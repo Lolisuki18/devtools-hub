@@ -1,0 +1,175 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { ArrowLeftRight, ClipboardCopy, Eraser, type LucideIcon } from "lucide-react";
+import { toast } from "sonner";
+
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { ToolLayout } from "@/components/layout/tool-layout";
+import { useLanguage } from "@/components/language-provider";
+import { transform, type CodecDirection, type CodecMode } from "@/lib/base64-url-utils";
+import { cn } from "@/lib/utils";
+
+interface Base64UrlEncoderProps {
+  icon: LucideIcon;
+}
+
+export function Base64UrlEncoder({ icon }: Base64UrlEncoderProps) {
+  const { dict } = useLanguage();
+  const t = dict.base64UrlEncoder;
+
+  const [mode, setMode] = useState<CodecMode>("base64");
+  const [direction, setDirection] = useState<CodecDirection>("encode");
+  const [input, setInput] = useState("");
+
+  const result = useMemo(
+    () => (input ? transform(mode, direction, input) : null),
+    [mode, direction, input]
+  );
+
+  const errorMessage =
+    result && !result.success
+      ? result.error === "invalidBase64"
+        ? t.invalidBase64
+        : t.invalidUrl
+      : null;
+
+  function handleSwap() {
+    if (result?.success) {
+      setInput(result.data);
+    }
+    setDirection((current) => (current === "encode" ? "decode" : "encode"));
+  }
+
+  function handleClear() {
+    setInput("");
+  }
+
+  async function handleCopy() {
+    if (!result?.success) return;
+    try {
+      await navigator.clipboard.writeText(result.data);
+      toast.success(dict.common.copiedToast);
+    } catch {
+      toast.error(dict.common.copyErrorToast);
+    }
+  }
+
+  const charCount = input.length;
+
+  return (
+    <ToolLayout
+      title={dict.tools["base64-url-encoder"].title}
+      description={dict.tools["base64-url-encoder"].description}
+      icon={icon}
+      actions={
+        <>
+          <Button variant="outline" size="sm" onClick={handleSwap} className="gap-1.5">
+            <ArrowLeftRight className="size-3.5" />
+            {t.swap}
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleCopy}
+            disabled={!result?.success}
+            className="gap-1.5"
+          >
+            <ClipboardCopy className="size-3.5" />
+            {dict.common.copy}
+          </Button>
+          <Button variant="ghost" size="sm" onClick={handleClear} className="gap-1.5">
+            <Eraser className="size-3.5" />
+            {dict.common.clear}
+          </Button>
+        </>
+      }
+      statusBar={
+        <>
+          <span>
+            {charCount.toLocaleString()} {dict.common.chars}
+          </span>
+          <span className="ml-auto flex items-center gap-1.5">
+            {!input ? (
+              <span className="text-muted-foreground">{dict.common.empty}</span>
+            ) : result?.success ? (
+              <span className="text-primary">{t.successStatus}</span>
+            ) : (
+              <span className="text-destructive">{t.errorStatus}</span>
+            )}
+          </span>
+        </>
+      }
+    >
+      <div className="flex h-full flex-col gap-4 p-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex rounded-md border p-0.5">
+            {(["base64", "url"] as const).map((m) => (
+              <button
+                key={m}
+                onClick={() => setMode(m)}
+                className={cn(
+                  "rounded-[5px] px-3 py-1 text-xs font-medium transition-colors",
+                  mode === m
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {m === "base64" ? t.modeBase64 : t.modeUrl}
+              </button>
+            ))}
+          </div>
+          <div className="flex rounded-md border p-0.5">
+            {(["encode", "decode"] as const).map((d) => (
+              <button
+                key={d}
+                onClick={() => setDirection(d)}
+                className={cn(
+                  "rounded-[5px] px-3 py-1 text-xs font-medium transition-colors",
+                  direction === d
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {d === "encode" ? t.encode : t.decode}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="flex flex-col gap-2">
+            <h2 className="text-sm font-medium text-muted-foreground">{dict.common.input}</h2>
+            <Textarea
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              spellCheck={false}
+              placeholder={
+                direction === "encode" ? t.inputPlaceholderEncode : t.inputPlaceholderDecode
+              }
+              className="min-h-[350px] flex-1 resize-none font-mono text-sm"
+            />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <h2 className="text-sm font-medium text-muted-foreground">{dict.common.output}</h2>
+            {errorMessage ? (
+              <div className="min-h-[350px] flex-1 rounded-md border bg-muted/20 p-4">
+                <p className="text-sm text-destructive">{errorMessage}</p>
+              </div>
+            ) : (
+              <Textarea
+                readOnly
+                value={result?.success ? result.data : ""}
+                placeholder={t.outputPlaceholder}
+                spellCheck={false}
+                className="min-h-[350px] flex-1 resize-none bg-muted/20 font-mono text-sm"
+              />
+            )}
+          </div>
+        </div>
+      </div>
+    </ToolLayout>
+  );
+}
