@@ -1,0 +1,104 @@
+"use client";
+
+import * as React from "react";
+import { useRouter } from "next/navigation";
+import { LayoutDashboard } from "lucide-react";
+
+import {
+  Command,
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+  CommandShortcut,
+} from "@/components/ui/command";
+import { toolCategories, toolsRegistry } from "@/lib/tools-registry";
+
+interface CommandPaletteContextValue {
+  open: boolean;
+  setOpen: (open: boolean) => void;
+}
+
+const CommandPaletteContext = React.createContext<CommandPaletteContextValue | null>(
+  null
+);
+
+export function useCommandPalette() {
+  const context = React.useContext(CommandPaletteContext);
+  if (!context) {
+    throw new Error("useCommandPalette must be used within CommandPaletteProvider");
+  }
+  return context;
+}
+
+export function CommandPaletteProvider({ children }: { children: React.ReactNode }) {
+  const [open, setOpen] = React.useState(false);
+  const router = useRouter();
+
+  React.useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (!(event.metaKey || event.ctrlKey)) return;
+
+      if (event.key === "k") {
+        event.preventDefault();
+        setOpen((value) => !value);
+        return;
+      }
+
+      const tool = toolsRegistry.find((t) => t.shortcut === event.key);
+      if (tool) {
+        event.preventDefault();
+        router.push(tool.href);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [router]);
+
+  function navigate(href: string) {
+    setOpen(false);
+    router.push(href);
+  }
+
+  return (
+    <CommandPaletteContext.Provider value={{ open, setOpen }}>
+      {children}
+      <CommandDialog open={open} onOpenChange={setOpen}>
+        <Command>
+          <CommandInput placeholder="Search tools..." />
+          <CommandList>
+            <CommandEmpty>No tool found.</CommandEmpty>
+            <CommandGroup heading="Navigate">
+              <CommandItem onSelect={() => navigate("/")}>
+                <LayoutDashboard />
+                <span>Dashboard</span>
+              </CommandItem>
+            </CommandGroup>
+            {toolCategories.map((category) => {
+              const tools = toolsRegistry.filter((t) => t.category === category);
+              if (tools.length === 0) return null;
+              return (
+                <React.Fragment key={category}>
+                  <CommandSeparator />
+                  <CommandGroup heading={category}>
+                    {tools.map((tool) => (
+                      <CommandItem key={tool.id} onSelect={() => navigate(tool.href)}>
+                        <tool.icon />
+                        <span>{tool.title}</span>
+                        <CommandShortcut>⌘{tool.shortcut}</CommandShortcut>
+                      </CommandItem>
+                    ))}
+                  </CommandGroup>
+                </React.Fragment>
+              );
+            })}
+          </CommandList>
+        </Command>
+      </CommandDialog>
+    </CommandPaletteContext.Provider>
+  );
+}

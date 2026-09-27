@@ -7,12 +7,18 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+export type ToolCategory = "Data" | "Encoding" | "Text";
+
 export interface ToolDefinition {
   id: string;
   title: string;
   description: string;
   href: string;
   icon: LucideIcon;
+  category: ToolCategory;
+  /** Digit shown as a ⌘-prefixed shortcut hint; also wired to a global Cmd/Ctrl+<digit> navigation shortcut. */
+  shortcut: string;
+  isNew?: boolean;
 }
 
 export const toolsRegistry: ToolDefinition[] = [
@@ -23,6 +29,9 @@ export const toolsRegistry: ToolDefinition[] = [
       "Parse, validate, and explore raw JSON in a collapsible, color-coded tree view.",
     href: "/json-formatter",
     icon: FileJson2,
+    category: "Data",
+    shortcut: "1",
+    isNew: true,
   },
   {
     id: "base64-url-encoder",
@@ -31,6 +40,8 @@ export const toolsRegistry: ToolDefinition[] = [
       "Encode or decode text between raw, Base64, and URL-encoded formats.",
     href: "/base64-url-encoder",
     icon: Binary,
+    category: "Encoding",
+    shortcut: "2",
   },
   {
     id: "markdown-editor",
@@ -39,6 +50,8 @@ export const toolsRegistry: ToolDefinition[] = [
       "Write GitHub-flavored Markdown with a live, syntax-highlighted preview.",
     href: "/markdown-editor",
     icon: FileText,
+    category: "Text",
+    shortcut: "3",
   },
   {
     id: "regex-tester",
@@ -47,6 +60,8 @@ export const toolsRegistry: ToolDefinition[] = [
       "Test regular expressions against sample text with live match highlighting.",
     href: "/regex-tester",
     icon: Regex,
+    category: "Text",
+    shortcut: "4",
   },
   {
     id: "text-diff-checker",
@@ -55,5 +70,9 @@ export const toolsRegistry: ToolDefinition[] = [
       "Compare two blocks of text and highlight additions, removals, and changes.",
     href: "/text-diff-checker",
     icon: GitCompareArrows,
+    category: "Text",
+    shortcut: "5",
   },
 ];
+
+export const toolCategories: ToolCategory[] = ["Data", "Encoding", "Text"];

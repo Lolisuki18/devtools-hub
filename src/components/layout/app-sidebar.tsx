@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard } from "lucide-react";
+import { ExternalLink, Search, Sparkles } from "lucide-react";
 
 import {
   Sidebar,
@@ -13,13 +13,19 @@ import {
   SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
+  SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarSeparator,
 } from "@/components/ui/sidebar";
-import { toolsRegistry } from "@/lib/tools-registry";
+import { Badge } from "@/components/ui/badge";
+import { toolCategories, toolsRegistry } from "@/lib/tools-registry";
+import { useCommandPalette } from "@/components/command-palette";
+import { cn } from "@/lib/utils";
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const { setOpen } = useCommandPalette();
 
   return (
     <Sidebar collapsible="icon">
@@ -27,47 +33,93 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" render={<Link href="/" />}>
-              <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                <LayoutDashboard className="size-4" />
+              <div
+                className="flex size-7 items-center justify-center rounded-md text-primary-foreground glow-primary"
+                style={{ backgroundImage: "var(--gradient-brand)" }}
+              >
+                <Sparkles className="size-4" />
               </div>
               <div className="flex flex-col leading-tight">
-                <span className="font-semibold">devtools-hub</span>
-                <span className="text-xs text-muted-foreground">
-                  Developer utilities
+                <span className="text-gradient-brand font-semibold">
+                  devtools-hub
                 </span>
+                <span className="text-xs text-muted-foreground">v0.1.0</span>
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
+        <button
+          onClick={() => setOpen(true)}
+          className="mt-2 flex items-center gap-2 rounded-md border border-sidebar-border bg-sidebar-accent/40 px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground group-data-[collapsible=icon]:hidden"
+        >
+          <Search className="size-3.5" />
+          <span className="flex-1 text-left">Search tools...</span>
+          <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px]">
+            ⌘K
+          </kbd>
+        </button>
       </SidebarHeader>
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Tools</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {toolsRegistry.map((tool) => {
-                const isActive = pathname === tool.href;
-                return (
-                  <SidebarMenuItem key={tool.id}>
-                    <SidebarMenuButton
-                      isActive={isActive}
-                      tooltip={tool.title}
-                      render={<Link href={tool.href} />}
-                    >
-                      <tool.icon />
-                      <span>{tool.title}</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {toolCategories.map((category) => {
+          const tools = toolsRegistry.filter((t) => t.category === category);
+          if (tools.length === 0) return null;
+
+          return (
+            <SidebarGroup key={category}>
+              <SidebarGroupLabel>{category}</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {tools.map((tool) => {
+                    const isActive = pathname === tool.href;
+                    return (
+                      <SidebarMenuItem key={tool.id}>
+                        <SidebarMenuButton
+                          isActive={isActive}
+                          tooltip={tool.title}
+                          render={<Link href={tool.href} />}
+                          className={cn(
+                            "border-l-2 border-transparent transition-colors",
+                            isActive &&
+                              "border-primary bg-gradient-to-r from-primary/10 to-transparent"
+                          )}
+                        >
+                          <tool.icon />
+                          <span>{tool.title}</span>
+                        </SidebarMenuButton>
+                        {tool.isNew ? (
+                          <SidebarMenuBadge>
+                            <Badge className="h-4 rounded-sm px-1 text-[10px] leading-none">
+                              New
+                            </Badge>
+                          </SidebarMenuBadge>
+                        ) : (
+                          <SidebarMenuBadge className="font-mono text-[10px] text-muted-foreground">
+                            ⌘{tool.shortcut}
+                          </SidebarMenuBadge>
+                        )}
+                      </SidebarMenuItem>
+                    );
+                  })}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          );
+        })}
       </SidebarContent>
       <SidebarFooter>
-        <p className="px-2 py-1 text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">
-          A centralized collection of developer tools.
-        </p>
+        <SidebarSeparator className="mb-1" />
+        <div className="flex items-center justify-between px-1 group-data-[collapsible=icon]:hidden">
+          <a
+            href="https://github.com/Lolisuki18/devtools-hub"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <ExternalLink className="size-3.5" />
+            GitHub
+          </a>
+          <span className="text-xs text-muted-foreground">v0.1.0</span>
+        </div>
       </SidebarFooter>
     </Sidebar>
   );
