@@ -21,11 +21,13 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { toolCategories, toolsRegistry } from "@/lib/tools-registry";
 import { useCommandPalette } from "@/components/command-palette";
+import { useLanguage } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
 
 export function AppSidebar() {
   const pathname = usePathname();
   const { setOpen } = useCommandPalette();
+  const { dict } = useLanguage();
 
   return (
     <Sidebar collapsible="icon">
@@ -53,7 +55,7 @@ export function AppSidebar() {
           className="mt-2 flex items-center gap-2 rounded-md border border-sidebar-border bg-sidebar-accent/40 px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground group-data-[collapsible=icon]:hidden"
         >
           <Search className="size-3.5" />
-          <span className="flex-1 text-left">Search tools...</span>
+          <span className="flex-1 text-left">{dict.common.searchTools}</span>
           <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px]">
             ⌘K
           </kbd>
@@ -66,30 +68,31 @@ export function AppSidebar() {
 
           return (
             <SidebarGroup key={category}>
-              <SidebarGroupLabel>{category}</SidebarGroupLabel>
+              <SidebarGroupLabel>{dict.categories[category]}</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
                   {tools.map((tool) => {
                     const isActive = pathname === tool.href;
+                    const title = dict.tools[tool.id].title;
                     return (
                       <SidebarMenuItem key={tool.id}>
                         <SidebarMenuButton
                           isActive={isActive}
-                          tooltip={tool.title}
+                          tooltip={title}
                           render={<Link href={tool.href} />}
                           className={cn(
-                            "border-l-2 border-transparent transition-colors",
+                            "border-l-2 border-transparent pr-10 transition-colors",
                             isActive &&
                               "border-primary bg-gradient-to-r from-primary/10 to-transparent"
                           )}
                         >
                           <tool.icon />
-                          <span>{tool.title}</span>
+                          <span className="truncate">{title}</span>
                         </SidebarMenuButton>
                         {tool.isNew ? (
                           <SidebarMenuBadge>
                             <Badge className="h-4 rounded-sm px-1 text-[10px] leading-none">
-                              New
+                              {dict.common.new}
                             </Badge>
                           </SidebarMenuBadge>
                         ) : (
@@ -116,7 +119,7 @@ export function AppSidebar() {
             className="flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
           >
             <ExternalLink className="size-3.5" />
-            GitHub
+            {dict.common.github}
           </a>
           <span className="text-xs text-muted-foreground">v0.1.0</span>
         </div>

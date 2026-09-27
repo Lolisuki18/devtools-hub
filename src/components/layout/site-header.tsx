@@ -8,11 +8,14 @@ import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { toolsRegistry } from "@/lib/tools-registry";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { LanguageToggle } from "@/components/layout/language-toggle";
 import { useCommandPalette } from "@/components/command-palette";
+import { useLanguage } from "@/components/language-provider";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const { setOpen } = useCommandPalette();
+  const { dict } = useLanguage();
   const activeTool = toolsRegistry.find((tool) => tool.href === pathname);
 
   return (
@@ -25,12 +28,14 @@ export function SiteHeader() {
           href="/"
           className="text-muted-foreground transition-colors hover:text-foreground"
         >
-          Dashboard
+          {dict.common.dashboard}
         </Link>
         {activeTool && (
           <>
             <span className="text-muted-foreground">/</span>
-            <span className="truncate font-semibold">{activeTool.title}</span>
+            <span className="truncate font-semibold">
+              {dict.tools[activeTool.id].title}
+            </span>
           </>
         )}
       </nav>
@@ -40,12 +45,13 @@ export function SiteHeader() {
         className="hidden items-center gap-2 rounded-md border border-border bg-muted/40 px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground sm:flex"
       >
         <Search className="size-3.5" />
-        <span>Search</span>
+        <span>{dict.common.search}</span>
         <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px]">
           ⌘K
         </kbd>
       </button>
 
+      <LanguageToggle />
       <ThemeToggle />
     </header>
   );

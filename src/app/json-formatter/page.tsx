@@ -8,7 +8,7 @@ const tool = toolsRegistry.find((t) => t.id === "json-formatter")!;
 export default function JsonFormatterPage() {
   return (
     <div className="h-full">
-      <JsonFormatter title={tool.title} description={tool.description} icon={tool.icon} />
+      <JsonFormatter icon={tool.icon} />
     </div>
   );
 }

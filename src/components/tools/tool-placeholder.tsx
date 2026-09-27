@@ -1,19 +1,21 @@
+"use client";
+
 import { Construction, type LucideIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useLanguage } from "@/components/language-provider";
+import type { ToolId } from "@/lib/tools-registry";
 
 interface ToolPlaceholderProps {
-  title: string;
-  description: string;
+  toolId: ToolId;
   icon: LucideIcon;
 }
 
-export function ToolPlaceholder({
-  title,
-  description,
-  icon: Icon,
-}: ToolPlaceholderProps) {
+export function ToolPlaceholder({ toolId, icon: Icon }: ToolPlaceholderProps) {
+  const { dict } = useLanguage();
+  const { title, description } = dict.tools[toolId];
+
   return (
     <div className="flex h-full items-center justify-center p-6">
       <Card className="max-w-md text-center">
@@ -27,7 +29,7 @@ export function ToolPlaceholder({
           <p>{description}</p>
           <Badge variant="secondary" className="gap-1">
             <Construction className="size-3" />
-            Coming soon
+            {dict.toolPlaceholder.comingSoon}
           </Badge>
         </CardContent>
       </Card>

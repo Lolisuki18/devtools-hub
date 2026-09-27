@@ -16,6 +16,7 @@ import {
   CommandShortcut,
 } from "@/components/ui/command";
 import { toolCategories, toolsRegistry } from "@/lib/tools-registry";
+import { useLanguage } from "@/components/language-provider";
 
 interface CommandPaletteContextValue {
   open: boolean;
@@ -37,6 +38,7 @@ export function useCommandPalette() {
 export function CommandPaletteProvider({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = React.useState(false);
   const router = useRouter();
+  const { dict } = useLanguage();
 
   React.useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -69,13 +71,13 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
       {children}
       <CommandDialog open={open} onOpenChange={setOpen}>
         <Command>
-          <CommandInput placeholder="Search tools..." />
+          <CommandInput placeholder={dict.commandPalette.inputPlaceholder} />
           <CommandList>
-            <CommandEmpty>No tool found.</CommandEmpty>
-            <CommandGroup heading="Navigate">
+            <CommandEmpty>{dict.commandPalette.empty}</CommandEmpty>
+            <CommandGroup heading={dict.commandPalette.navigate}>
               <CommandItem onSelect={() => navigate("/")}>
                 <LayoutDashboard />
-                <span>Dashboard</span>
+                <span>{dict.common.dashboard}</span>
               </CommandItem>
             </CommandGroup>
             {toolCategories.map((category) => {
@@ -84,11 +86,11 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
               return (
                 <React.Fragment key={category}>
                   <CommandSeparator />
-                  <CommandGroup heading={category}>
+                  <CommandGroup heading={dict.categories[category]}>
                     {tools.map((tool) => (
                       <CommandItem key={tool.id} onSelect={() => navigate(tool.href)}>
                         <tool.icon />
-                        <span>{tool.title}</span>
+                        <span>{dict.tools[tool.id].title}</span>
                         <CommandShortcut>⌘{tool.shortcut}</CommandShortcut>
                       </CommandItem>
                     ))}

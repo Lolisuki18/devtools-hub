@@ -1,13 +1,18 @@
+"use client";
+
 import { toolsRegistry } from "@/lib/tools-registry";
 import { ToolExplorer } from "@/components/home/tool-explorer";
-
-const stats = [
-  { label: "Tools", value: `${toolsRegistry.length}` },
-  { label: "Offline-ready", value: "100%" },
-  { label: "Type-safe", value: "Strict TS" },
-];
+import { useLanguage } from "@/components/language-provider";
 
 export default function Home() {
+  const { dict } = useLanguage();
+
+  const stats = [
+    { label: dict.home.statsTools, value: `${toolsRegistry.length}` },
+    { label: dict.home.statsOffline, value: "100%" },
+    { label: dict.home.statsTypeSafe, value: "Strict TS" },
+  ];
+
   return (
     <div className="relative mx-auto flex max-w-5xl flex-col gap-8 p-6">
       <div
@@ -24,10 +29,7 @@ export default function Home() {
         <h2 className="text-gradient-brand text-4xl font-bold tracking-tight sm:text-5xl">
           devtools-hub
         </h2>
-        <p className="max-w-xl text-muted-foreground">
-          A centralized collection of utilities for developers. Pick a tool to
-          get started&mdash;everything runs locally in your browser.
-        </p>
+        <p className="max-w-xl text-muted-foreground">{dict.home.subtitle}</p>
         <div className="flex flex-wrap gap-4 pt-1">
           {stats.map((stat) => (
             <div key={stat.label} className="flex items-baseline gap-1.5">
