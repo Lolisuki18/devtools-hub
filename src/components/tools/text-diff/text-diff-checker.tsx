@@ -1,0 +1,482 @@
+"use client";
+
+import { useState, useMemo, useRef, useCallback } from "react";
+import {
+  ArrowLeftRight,
+  Check,
+  ChevronDown,
+  Columns2,
+  Copy,
+  Eraser,
+  FileCode,
+  FileJson,
+  FileText,
+  GitCompare,
+  PencilLine,
+  Rows3,
+  Sparkles,
+  type LucideIcon,
+} from "lucide-react";
+import { toast } from "sonner";
+
+import { ToolLayout } from "@/components/layout/tool-layout";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
+import { useLanguage } from "@/components/language-provider";
+import {
+  calculateDiff,
+  DIFF_PRESETS,
+  type DiffGranularity,
+  type DiffOptions,
+  type DiffPreset,
+  type DiffViewMode,
+} from "@/lib/diff-utils";
+import { DiffStatsBadge } from "./diff-stats";
+import { DiffViewer } from "./diff-viewer";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+interface TextDiffCheckerProps {
+  icon: LucideIcon;
+}
+
+export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
+  const { dict, language } = useLanguage();
+  const t = dict.textDiffChecker;
+
+  // Initialize with the first rich code preset
+  const defaultPreset = DIFF_PRESETS[0];
+
+  const [originalText, setOriginalText] = useState(defaultPreset.original);
+  const [modifiedText, setModifiedText] = useState(defaultPreset.modified);
+
+  const [activeTab, setActiveTab] = useState<"diff" | "editor">("diff");
+  const [viewMode, setViewMode] = useState<DiffViewMode>("split");
+  const [granularity, setGranularity] = useState<DiffGranularity>("words");
+  const [ignoreWhitespace, setIgnoreWhitespace] = useState(false);
+  const [caseSensitive, setCaseSensitive] = useState(true);
+
+  // Sync scroll refs for input textareas
+  const originalTextareaRef = useRef<HTMLTextAreaElement>(null);
+  const modifiedTextareaRef = useRef<HTMLTextAreaElement>(null);
+  const isSyncingScrollRef = useRef(false);
+
+  const handleSyncScroll = useCallback(
+    (source: "original" | "modified") => {
+      if (isSyncingScrollRef.current) return;
+      isSyncingScrollRef.current = true;
+
+      const orig = originalTextareaRef.current;
+      const mod = modifiedTextareaRef.current;
+
+      if (orig && mod) {
+        if (source === "original") {
+          mod.scrollTop = orig.scrollTop;
+          mod.scrollLeft = orig.scrollLeft;
+        } else {
+          orig.scrollTop = mod.scrollTop;
+          orig.scrollLeft = mod.scrollLeft;
+        }
+      }
+
+      requestAnimationFrame(() => {
+        isSyncingScrollRef.current = false;
+      });
+    },
+    []
+  );
+
+  // Calculate diff using optimized engine
+  const diffOptions: DiffOptions = useMemo(
+    () => ({
+      viewMode,
+      granularity,
+      ignoreWhitespace,
+      caseSensitive,
+    }),
+    [viewMode, granularity, ignoreWhitespace, caseSensitive]
+  );
+
+  const diffResult = useMemo(() => {
+    return calculateDiff(originalText, modifiedText, diffOptions);
+  }, [originalText, modifiedText, diffOptions]);
+
+  // Actions
+  const handleSwap = () => {
+    const temp = originalText;
+    setOriginalText(modifiedText);
+    setModifiedText(temp);
+    toast.success(
+      language === "vi"
+        ? "Đã hoán đổi vị trí hai văn bản"
+        : "Swapped original and modified texts"
+    );
+  };
+
+  const handleClearBoth = () => {
+    setOriginalText("");
+    setModifiedText("");
+    toast.info(dict.common.clear);
+  };
+
+  const handleApplyPreset = (preset: DiffPreset) => {
+    setOriginalText(preset.original);
+    setModifiedText(preset.modified);
+    setActiveTab("diff");
+    toast.success(
+      language === "vi"
+        ? `Đã nạp mẫu "${preset.titleVi}"`
+        : `Loaded sample "${preset.titleEn}"`
+    );
+  };
+
+  const handleCopyUnifiedDiff = async () => {
+    if (!diffResult.unifiedPatch) {
+      toast.error(language === "vi" ? "Chưa có nội dung khác biệt" : "No diff to copy");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(diffResult.unifiedPatch);
+      toast.success(t.copiedUnified);
+    } catch {
+      toast.error(dict.common.copyErrorToast);
+    }
+  };
+
+  const originalLineCount = originalText ? originalText.split("\n").length : 0;
+  const modifiedLineCount = modifiedText ? modifiedText.split("\n").length : 0;
+
+  return (
+    <ToolLayout
+      title={dict.tools["text-diff-checker"].title}
+      description={dict.tools["text-diff-checker"].description}
+      icon={icon}
+      actions={
+        <>
+          {/* Swap Button */}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleSwap}
+            className="gap-1.5"
+            title={t.swap}
+          >
+            <ArrowLeftRight className="size-3.5" />
+            <span className="hidden sm:inline">{t.swap}</span>
+          </Button>
+
+          {/* Load Sample Presets Dropdown */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="sm" className="gap-1.5">
+                <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                <span>{t.loadSample}</span>
+                <ChevronDown className="size-3 opacity-60" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-64">
+              <DropdownMenuLabel className="text-xs text-muted-foreground">
+                {language === "vi" ? "Chọn mẫu thử nghiệm" : "Select Sample Preset"}
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              {DIFF_PRESETS.map((preset) => {
+                const IconComponent =
+                  preset.id === "typescript-code"
+                    ? FileCode
+                    : preset.id === "json-package"
+                    ? FileJson
+                    : FileText;
+
+                return (
+                  <DropdownMenuItem
+                    key={preset.id}
+                    onClick={() => handleApplyPreset(preset)}
+                    className="flex flex-col items-start gap-1 py-2 cursor-pointer"
+                  >
+                    <div className="flex items-center gap-2 font-medium text-xs text-foreground">
+                      <IconComponent className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <span>{language === "vi" ? preset.titleVi : preset.titleEn}</span>
+                    </div>
+                    <span className="text-[11px] text-muted-foreground line-clamp-1 pl-5.5">
+                      {language === "vi" ? preset.descriptionVi : preset.descriptionEn}
+                    </span>
+                  </DropdownMenuItem>
+                );
+              })}
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          {/* Copy Unified Diff */}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleCopyUnifiedDiff}
+            className="gap-1.5"
+          >
+            <Copy className="size-3.5" />
+            <span className="hidden sm:inline">{t.copyResult}</span>
+          </Button>
+
+          {/* Clear Both */}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleClearBoth}
+            className="gap-1.5 text-muted-foreground hover:text-foreground"
+          >
+            <Eraser className="size-3.5" />
+            <span className="hidden sm:inline">{t.clearBoth}</span>
+          </Button>
+        </>
+      }
+      statusBar={
+        <div className="flex w-full flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-3">
+            <DiffStatsBadge stats={diffResult.stats} />
+            <span className="text-muted-foreground/50">•</span>
+            <span className="text-muted-foreground">
+              {originalLineCount} {language === "vi" ? "dòng gốc" : "original lines"} / {modifiedLineCount} {language === "vi" ? "dòng mới" : "modified lines"}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[11px] text-muted-foreground/70">
+              {granularity === "lines"
+                ? language === "vi"
+                  ? "Từng dòng"
+                  : "Line diff"
+                : granularity === "words"
+                ? language === "vi"
+                  ? "Từng từ"
+                  : "Word diff"
+                : language === "vi"
+                ? "Từng ký tự"
+                : "Char diff"}
+            </span>
+          </div>
+        </div>
+      }
+    >
+      <div className="flex h-full min-h-0 flex-1 flex-col gap-3 p-4 overflow-hidden">
+        {/* Top Configuration & Mode Controls Bar */}
+        <div className="rounded-xl border border-border/80 bg-card/60 p-2.5 shadow-xs backdrop-blur-xs flex flex-wrap items-center justify-between gap-3 shrink-0">
+          {/* Left: View Mode & Main Tab Switcher */}
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Tab: Editor vs Diff */}
+            <div className="flex items-center gap-1 rounded-lg border border-border/70 bg-muted/30 p-0.5 text-xs">
+              <button
+                type="button"
+                onClick={() => setActiveTab("editor")}
+                className={cn(
+                  "flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer",
+                  activeTab === "editor"
+                    ? "bg-card text-foreground font-semibold shadow-2xs"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <PencilLine className="size-3.5" />
+                <span>{t.tabEdit}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab("diff")}
+                className={cn(
+                  "flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer",
+                  activeTab === "diff"
+                    ? "bg-card text-foreground font-semibold shadow-2xs"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <GitCompare className="size-3.5" />
+                <span>{t.tabDiff}</span>
+                {diffResult.stats.totalChanges > 0 && (
+                  <Badge
+                    variant="secondary"
+                    className="ml-0.5 h-4 px-1 text-[10px] font-mono bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                  >
+                    {diffResult.stats.totalChanges}
+                  </Badge>
+                )}
+              </button>
+            </div>
+
+            <div className="h-4 w-px bg-border/60 hidden sm:block" />
+
+            {/* Split (Side-by-side) vs Unified (Inline) Toggle */}
+            <div className="flex items-center gap-1 rounded-lg border border-border/70 bg-muted/30 p-0.5 text-xs">
+              <button
+                type="button"
+                onClick={() => setViewMode("split")}
+                title={t.viewSplit}
+                className={cn(
+                  "flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer",
+                  viewMode === "split"
+                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-500/30 shadow-2xs"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <Columns2 className="size-3.5" />
+                <span className="hidden sm:inline">{t.viewSplit}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setViewMode("unified")}
+                title={t.viewUnified}
+                className={cn(
+                  "flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer",
+                  viewMode === "unified"
+                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-500/30 shadow-2xs"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <Rows3 className="size-3.5" />
+                <span className="hidden sm:inline">{t.viewUnified}</span>
+              </button>
+            </div>
+
+            {/* Granularity Toggle */}
+            <div className="flex items-center gap-1 rounded-lg border border-border/70 bg-muted/30 p-0.5 text-xs">
+              {(
+                [
+                  { id: "lines", label: t.granularityLines },
+                  { id: "words", label: t.granularityWords },
+                  { id: "chars", label: t.granularityChars },
+                ] as const
+              ).map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setGranularity(item.id)}
+                  className={cn(
+                    "rounded-md px-2 py-1 font-medium transition-colors cursor-pointer",
+                    granularity === item.id
+                      ? "bg-card text-foreground font-semibold shadow-2xs"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: Ignore Options Switches */}
+          <div className="flex flex-wrap items-center gap-3 text-xs">
+            {/* Ignore Whitespace */}
+            <label className="flex items-center gap-1.5 select-none cursor-pointer text-muted-foreground hover:text-foreground">
+              <input
+                type="checkbox"
+                checked={ignoreWhitespace}
+                onChange={(e) => setIgnoreWhitespace(e.target.checked)}
+                className="size-3.5 rounded border-input text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
+              />
+              <span>{t.ignoreWhitespace}</span>
+            </label>
+
+            {/* Case Sensitive */}
+            <label className="flex items-center gap-1.5 select-none cursor-pointer text-muted-foreground hover:text-foreground">
+              <input
+                type="checkbox"
+                checked={caseSensitive}
+                onChange={(e) => setCaseSensitive(e.target.checked)}
+                className="size-3.5 rounded border-input text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
+              />
+              <span>{t.caseSensitive}</span>
+            </label>
+          </div>
+        </div>
+
+        {/* Main Content Workspace */}
+        <div className="relative min-h-[400px] flex-1 overflow-hidden rounded-xl border border-input bg-card/40 shadow-xs">
+          {/* TAB 1: Live Diff Result Viewer */}
+          {activeTab === "diff" && (
+            <div className="absolute inset-0 size-full flex flex-col overflow-hidden">
+              <DiffViewer
+                viewMode={viewMode}
+                splitRows={diffResult.splitRows}
+                unifiedLines={diffResult.unifiedLines}
+                stats={diffResult.stats}
+                onLoadSample={() => handleApplyPreset(DIFF_PRESETS[0])}
+                onSwitchToEdit={() => setActiveTab("editor")}
+              />
+            </div>
+          )}
+
+          {/* TAB 2: Side-by-side Synchronized Input Editor */}
+          {activeTab === "editor" && (
+            <div className="absolute inset-0 size-full grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-border/60">
+              {/* Original Text Pane */}
+              <div className="flex h-full min-h-0 flex-1 flex-col">
+                <div className="flex shrink-0 items-center justify-between border-b border-border/60 bg-muted/40 px-3.5 py-2">
+                  <div className="flex items-center gap-2">
+                    <span className="size-2 rounded-full bg-rose-500/80" />
+                    <span className="text-xs font-semibold text-foreground">
+                      {t.originalTitle}
+                    </span>
+                    <Badge variant="outline" className="text-[10px] h-4.5 px-1.5 font-mono">
+                      {originalLineCount} {t.lines}
+                    </Badge>
+                  </div>
+                  <span className="text-[11px] text-muted-foreground font-mono">
+                    {originalText.length.toLocaleString()} {dict.common.chars}
+                  </span>
+                </div>
+
+                <div className="relative flex-1 min-h-0">
+                  <textarea
+                    ref={originalTextareaRef}
+                    value={originalText}
+                    onChange={(e) => setOriginalText(e.target.value)}
+                    onScroll={() => handleSyncScroll("original")}
+                    placeholder={t.originalPlaceholder}
+                    spellCheck={false}
+                    className="size-full resize-none bg-transparent p-3.5 font-mono text-xs leading-relaxed text-foreground placeholder:text-muted-foreground/60 outline-none whitespace-pre overflow-auto"
+                  />
+                </div>
+              </div>
+
+              {/* Modified Text Pane */}
+              <div className="flex h-full min-h-0 flex-1 flex-col">
+                <div className="flex shrink-0 items-center justify-between border-b border-border/60 bg-muted/40 px-3.5 py-2">
+                  <div className="flex items-center gap-2">
+                    <span className="size-2 rounded-full bg-emerald-500/80" />
+                    <span className="text-xs font-semibold text-foreground">
+                      {t.modifiedTitle}
+                    </span>
+                    <Badge variant="outline" className="text-[10px] h-4.5 px-1.5 font-mono">
+                      {modifiedLineCount} {t.lines}
+                    </Badge>
+                  </div>
+                  <span className="text-[11px] text-muted-foreground font-mono">
+                    {modifiedText.length.toLocaleString()} {dict.common.chars}
+                  </span>
+                </div>
+
+                <div className="relative flex-1 min-h-0">
+                  <textarea
+                    ref={modifiedTextareaRef}
+                    value={modifiedText}
+                    onChange={(e) => setModifiedText(e.target.value)}
+                    onScroll={() => handleSyncScroll("modified")}
+                    placeholder={t.modifiedPlaceholder}
+                    spellCheck={false}
+                    className="size-full resize-none bg-transparent p-3.5 font-mono text-xs leading-relaxed text-foreground placeholder:text-muted-foreground/60 outline-none whitespace-pre overflow-auto"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </ToolLayout>
+  );
+}

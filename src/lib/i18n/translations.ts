@@ -120,6 +120,27 @@ export interface Dictionary {
     copyGroup: string;
     noExplanation: string;
   };
+  textDiffChecker: {
+    swap: string;
+    loadSample: string;
+    clearBoth: string;
+    copyResult: string;
+    copiedUnified: string;
+    originalTitle: string;
+    modifiedTitle: string;
+    originalPlaceholder: string;
+    modifiedPlaceholder: string;
+    viewSplit: string;
+    viewUnified: string;
+    granularityLines: string;
+    granularityWords: string;
+    granularityChars: string;
+    ignoreWhitespace: string;
+    caseSensitive: string;
+    tabEdit: string;
+    tabDiff: string;
+    lines: string;
+  };
   theme: {
     toggleLabel: string;
     light: string;
@@ -290,6 +311,27 @@ const vi: Dictionary = {
     fullMatch: "Khớp toàn bộ",
     copyGroup: "Sao chép giá trị nhóm",
     noExplanation: "Nhập một biểu thức chính quy hợp lệ để xem phân tích ý nghĩa từng thành phần.",
+  },
+  textDiffChecker: {
+    swap: "Hoán đổi vị trí",
+    loadSample: "Chèn mẫu thử",
+    clearBoth: "Xóa hết",
+    copyResult: "Sao chép kết quả",
+    copiedUnified: "Đã sao chép Unified Diff vào clipboard",
+    originalTitle: "Văn bản gốc (Original)",
+    modifiedTitle: "Văn bản đã sửa (Modified)",
+    originalPlaceholder: "Nhập hoặc dán văn bản gốc vào đây...",
+    modifiedPlaceholder: "Nhập hoặc dán văn bản đã sửa đổi vào đây...",
+    viewSplit: "Song song",
+    viewUnified: "Hợp nhất",
+    granularityLines: "Từng dòng",
+    granularityWords: "Từng từ",
+    granularityChars: "Từng ký tự",
+    ignoreWhitespace: "Bỏ qua khoảng trắng",
+    caseSensitive: "Phân biệt hoa/thường",
+    tabEdit: "Soạn thảo",
+    tabDiff: "Xem kết quả so sánh",
+    lines: "dòng",
   },
   theme: {
     toggleLabel: "Đổi giao diện",
@@ -463,6 +505,27 @@ const en: Dictionary = {
     fullMatch: "Full Match",
     copyGroup: "Copy group value",
     noExplanation: "Enter a valid regular expression pattern to see detailed explanation of each token.",
+  },
+  textDiffChecker: {
+    swap: "Swap Sides",
+    loadSample: "Load Sample",
+    clearBoth: "Clear Both",
+    copyResult: "Copy Diff",
+    copiedUnified: "Copied Unified Diff to clipboard",
+    originalTitle: "Original Text",
+    modifiedTitle: "Modified Text",
+    originalPlaceholder: "Enter or paste original text here...",
+    modifiedPlaceholder: "Enter or paste modified text here...",
+    viewSplit: "Split",
+    viewUnified: "Unified",
+    granularityLines: "Lines",
+    granularityWords: "Words",
+    granularityChars: "Chars",
+    ignoreWhitespace: "Ignore whitespace",
+    caseSensitive: "Case sensitive",
+    tabEdit: "Edit",
+    tabDiff: "Diff Result",
+    lines: "lines",
   },
   theme: {
     toggleLabel: "Toggle theme",
