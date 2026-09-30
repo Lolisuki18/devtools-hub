@@ -163,57 +163,61 @@ export function JsonFormatter({ icon }: JsonFormatterProps) {
         </>
       }
     >
-      <div className="grid h-full min-h-0 grid-cols-1 gap-4 p-4 lg:grid-cols-2">
-        <div className="flex h-full min-h-0 flex-col gap-2">
+      <div className="grid h-full min-h-0 flex-1 grid-cols-1 gap-4 p-4 lg:grid-cols-2">
+        <div className="flex h-full min-h-0 flex-1 flex-col gap-2">
           <div className="flex shrink-0 items-center justify-between">
             <h2 className="text-sm font-medium text-muted-foreground">{dict.common.input}</h2>
           </div>
-          <Textarea
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={handleTextareaKeyDown}
-            spellCheck={false}
-            placeholder={t.pasteHere}
-            className="h-full min-h-[350px] lg:min-h-0 flex-1 resize-none overflow-y-auto p-4 font-mono text-sm leading-relaxed"
-          />
+          <div className="relative min-h-[350px] lg:min-h-0 flex-1">
+            <Textarea
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={handleTextareaKeyDown}
+              spellCheck={false}
+              placeholder={t.pasteHere}
+              className="absolute inset-0 size-full resize-none overflow-y-auto p-4 font-mono text-sm leading-relaxed"
+            />
+          </div>
         </div>
 
-        <div className="flex h-full min-h-0 flex-col gap-2">
+        <div className="flex h-full min-h-0 flex-1 flex-col gap-2">
           <div className="flex shrink-0 items-center justify-between">
             <h2 className="text-sm font-medium text-muted-foreground">{dict.common.output}</h2>
           </div>
 
-          <div className="h-full min-h-[350px] lg:min-h-0 flex-1 overflow-hidden rounded-md border border-input bg-muted/20">
-            {isLargeInput && isStale ? (
-              <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-muted-foreground">
-                <AlertCircle className="size-6" />
-                <p>{t.largeInputWarning}</p>
-                <Button size="sm" onClick={handleManualParse}>
-                  {t.parseNow}
-                </Button>
-              </div>
-            ) : !input.trim() ? (
-              <div className="flex h-full items-center justify-center p-6 text-sm text-muted-foreground">
-                {t.pasteToSeeOutput}
-              </div>
-            ) : parseResult?.success === false ? (
-              <div className="flex h-full flex-col items-start gap-2 overflow-y-auto p-4">
-                <div className="flex items-center gap-2 text-destructive">
-                  <AlertCircle className="size-4 shrink-0" />
-                  <span className="text-sm font-medium">{t.invalidJson}</span>
+          <div className="relative min-h-[350px] lg:min-h-0 flex-1">
+            <div className="absolute inset-0 overflow-hidden rounded-md border border-input bg-muted/20">
+              {isLargeInput && isStale ? (
+                <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-muted-foreground">
+                  <AlertCircle className="size-6" />
+                  <p>{t.largeInputWarning}</p>
+                  <Button size="sm" onClick={handleManualParse}>
+                    {t.parseNow}
+                  </Button>
                 </div>
-                <p className="text-sm text-muted-foreground">
-                  {parseResult.error.line !== undefined
-                    ? `${t.line} ${parseResult.error.line}, ${t.column} ${parseResult.error.column}: `
-                    : ""}
-                  {parseResult.error.message}
-                </p>
-              </div>
-            ) : parseResult?.success ? (
-              <div className="h-full overflow-y-auto p-4">
-                <JsonTree data={parseResult.data} />
-              </div>
-            ) : null}
+              ) : !input.trim() ? (
+                <div className="flex h-full items-center justify-center p-6 text-sm text-muted-foreground">
+                  {t.pasteToSeeOutput}
+                </div>
+              ) : parseResult?.success === false ? (
+                <div className="flex h-full flex-col items-start gap-2 overflow-y-auto p-4">
+                  <div className="flex items-center gap-2 text-destructive">
+                    <AlertCircle className="size-4 shrink-0" />
+                    <span className="text-sm font-medium">{t.invalidJson}</span>
+                  </div>
+                  <p className="text-sm text-muted-foreground">
+                    {parseResult.error.line !== undefined
+                      ? `${t.line} ${parseResult.error.line}, ${t.column} ${parseResult.error.column}: `
+                      : ""}
+                    {parseResult.error.message}
+                  </p>
+                </div>
+              ) : parseResult?.success ? (
+                <div className="h-full overflow-y-auto p-4">
+                  <JsonTree data={parseResult.data} />
+                </div>
+              ) : null}
+            </div>
           </div>
         </div>
       </div>

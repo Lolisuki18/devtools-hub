@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import remarkBreaks from "remark-breaks";
 import rehypeHighlight from "rehype-highlight";
 import { ClipboardCopy, Eraser, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
@@ -104,29 +105,38 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
         </>
       }
     >
-      <div className="grid h-full min-h-0 grid-cols-1 gap-4 p-4 lg:grid-cols-2">
-        <div className="flex h-full min-h-0 flex-col gap-2">
+      <div className="grid h-full min-h-0 flex-1 grid-cols-1 gap-4 p-4 lg:grid-cols-2">
+        {/* Editor column */}
+        <div className="flex h-full min-h-0 flex-1 flex-col gap-2">
           <div className="flex shrink-0 items-center justify-between">
             <h2 className="text-sm font-medium text-muted-foreground">{t.editor}</h2>
           </div>
-          <Textarea
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            spellCheck={false}
-            placeholder={t.placeholder}
-            className="h-full min-h-[350px] lg:min-h-0 flex-1 resize-none overflow-y-auto p-4 font-mono text-sm leading-relaxed"
-          />
+          <div className="relative min-h-[350px] lg:min-h-0 flex-1">
+            <Textarea
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              spellCheck={false}
+              placeholder={t.placeholder}
+              className="absolute inset-0 size-full resize-none overflow-y-auto p-4 font-mono text-sm leading-relaxed"
+            />
+          </div>
         </div>
 
-        <div className="flex h-full min-h-0 flex-col gap-2">
+        {/* Preview column */}
+        <div className="flex h-full min-h-0 flex-1 flex-col gap-2">
           <div className="flex shrink-0 items-center justify-between">
             <h2 className="text-sm font-medium text-muted-foreground">{t.preview}</h2>
           </div>
-          <div className="h-full min-h-[350px] lg:min-h-0 flex-1 overflow-y-auto rounded-lg border border-input bg-card/40 p-4">
-            <div className="prose prose-sm dark:prose-invert max-w-none">
-              <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>
-                {input}
-              </Markdown>
+          <div className="relative min-h-[350px] lg:min-h-0 flex-1">
+            <div className="absolute inset-0 overflow-y-auto rounded-lg border border-input bg-card/40 p-4">
+              <div className="prose prose-sm dark:prose-invert max-w-none">
+                <Markdown
+                  remarkPlugins={[remarkGfm, remarkBreaks]}
+                  rehypePlugins={[rehypeHighlight]}
+                >
+                  {input}
+                </Markdown>
+              </div>
             </div>
           </div>
         </div>

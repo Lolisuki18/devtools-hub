@@ -46,9 +46,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <CommandPaletteProvider>
                 <SidebarProvider className="h-full overflow-hidden">
                   <AppSidebar />
-                  <SidebarInset>
+                  <SidebarInset className="h-full min-h-0 overflow-hidden">
                     <SiteHeader />
-                    <div className="min-h-0 flex-1 overflow-auto">
+                    <div className="flex min-h-0 flex-1 flex-col overflow-auto">
                       <PageTransition>{children}</PageTransition>
                     </div>
                   </SidebarInset>

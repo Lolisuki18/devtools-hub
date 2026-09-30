@@ -139,38 +139,42 @@ export function Base64UrlEncoder({ icon }: Base64UrlEncoderProps) {
         </div>
 
         <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-2">
-          <div className="flex h-full min-h-0 flex-col gap-2">
+          <div className="flex h-full min-h-0 flex-1 flex-col gap-2">
             <div className="flex shrink-0 items-center justify-between">
               <h2 className="text-sm font-medium text-muted-foreground">{dict.common.input}</h2>
             </div>
-            <Textarea
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              spellCheck={false}
-              placeholder={
-                direction === "encode" ? t.inputPlaceholderEncode : t.inputPlaceholderDecode
-              }
-              className="h-full min-h-[300px] lg:min-h-0 flex-1 resize-none overflow-y-auto p-4 font-mono text-sm leading-relaxed"
-            />
+            <div className="relative min-h-[350px] lg:min-h-0 flex-1">
+              <Textarea
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                spellCheck={false}
+                placeholder={
+                  direction === "encode" ? t.inputPlaceholderEncode : t.inputPlaceholderDecode
+                }
+                className="absolute inset-0 size-full resize-none overflow-y-auto p-4 font-mono text-sm leading-relaxed"
+              />
+            </div>
           </div>
 
-          <div className="flex h-full min-h-0 flex-col gap-2">
+          <div className="flex h-full min-h-0 flex-1 flex-col gap-2">
             <div className="flex shrink-0 items-center justify-between">
               <h2 className="text-sm font-medium text-muted-foreground">{dict.common.output}</h2>
             </div>
-            {errorMessage ? (
-              <div className="h-full min-h-[300px] lg:min-h-0 flex-1 overflow-y-auto rounded-md border border-input bg-muted/20 p-4">
-                <p className="text-sm text-destructive">{errorMessage}</p>
-              </div>
-            ) : (
-              <Textarea
-                readOnly
-                value={result?.success ? result.data : ""}
-                placeholder={t.outputPlaceholder}
-                spellCheck={false}
-                className="h-full min-h-[300px] lg:min-h-0 flex-1 resize-none overflow-y-auto bg-muted/20 p-4 font-mono text-sm leading-relaxed"
-              />
-            )}
+            <div className="relative min-h-[350px] lg:min-h-0 flex-1">
+              {errorMessage ? (
+                <div className="absolute inset-0 overflow-y-auto rounded-md border border-input bg-muted/20 p-4">
+                  <p className="text-sm text-destructive">{errorMessage}</p>
+                </div>
+              ) : (
+                <Textarea
+                  readOnly
+                  value={result?.success ? result.data : ""}
+                  placeholder={t.outputPlaceholder}
+                  spellCheck={false}
+                  className="absolute inset-0 size-full resize-none overflow-y-auto bg-muted/20 p-4 font-mono text-sm leading-relaxed"
+                />
+              )}
+            </div>
           </div>
         </div>
       </div>
