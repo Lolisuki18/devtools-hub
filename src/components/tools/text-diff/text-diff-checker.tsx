@@ -174,12 +174,12 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
 
           {/* Load Sample Presets Dropdown */}
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm" className="gap-1.5">
-                <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400" />
-                <span>{t.loadSample}</span>
-                <ChevronDown className="size-3 opacity-60" />
-              </Button>
+            <DropdownMenuTrigger
+              render={<Button variant="outline" size="sm" className="gap-1.5" />}
+            >
+              <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              <span>{t.loadSample}</span>
+              <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-64">
               <DropdownMenuLabel className="text-xs text-muted-foreground">
