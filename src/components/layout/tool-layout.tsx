@@ -20,7 +20,7 @@ export function ToolLayout({
 }: ToolLayoutProps) {
   return (
     <div className="flex h-full flex-col">
-      <div className="flex flex-col gap-3 border-b px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex shrink-0 flex-col gap-3 border-b px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <div
             className="flex size-9 shrink-0 items-center justify-center rounded-md text-primary-foreground"
@@ -36,10 +36,10 @@ export function ToolLayout({
         {actions && <div className="flex items-center gap-2">{actions}</div>}
       </div>
 
-      <div className="min-h-0 flex-1">{children}</div>
+      <div className="min-h-0 flex-1 overflow-hidden">{children}</div>
 
       {statusBar && (
-        <div className="flex items-center gap-4 border-t bg-muted/30 px-4 py-1.5 font-mono text-xs text-muted-foreground">
+        <div className="flex shrink-0 items-center gap-4 border-t bg-muted/30 px-4 py-1.5 font-mono text-xs text-muted-foreground">
           {statusBar}
         </div>
       )}

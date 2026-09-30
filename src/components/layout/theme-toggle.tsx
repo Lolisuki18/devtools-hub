@@ -20,7 +20,11 @@ export function ThemeToggle() {
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="ghost" size="icon" aria-label={dict.theme.toggleLabel} />
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={dict.theme.toggleLabel}
+          />
         }
       >
         <Sun className="size-4 rotate-0 scale-100 transition-all duration-300 dark:-rotate-90 dark:scale-0" />

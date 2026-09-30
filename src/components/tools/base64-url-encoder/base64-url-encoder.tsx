@@ -138,9 +138,11 @@ export function Base64UrlEncoder({ icon }: Base64UrlEncoderProps) {
           </div>
         </div>
 
-        <div className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-2">
-          <div className="flex flex-col gap-2">
-            <h2 className="text-sm font-medium text-muted-foreground">{dict.common.input}</h2>
+        <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="flex h-full min-h-0 flex-col gap-2">
+            <div className="flex shrink-0 items-center justify-between">
+              <h2 className="text-sm font-medium text-muted-foreground">{dict.common.input}</h2>
+            </div>
             <Textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -148,14 +150,16 @@ export function Base64UrlEncoder({ icon }: Base64UrlEncoderProps) {
               placeholder={
                 direction === "encode" ? t.inputPlaceholderEncode : t.inputPlaceholderDecode
               }
-              className="min-h-[350px] flex-1 resize-none font-mono text-sm"
+              className="h-full min-h-[300px] lg:min-h-0 flex-1 resize-none overflow-y-auto p-4 font-mono text-sm leading-relaxed"
             />
           </div>
 
-          <div className="flex flex-col gap-2">
-            <h2 className="text-sm font-medium text-muted-foreground">{dict.common.output}</h2>
+          <div className="flex h-full min-h-0 flex-col gap-2">
+            <div className="flex shrink-0 items-center justify-between">
+              <h2 className="text-sm font-medium text-muted-foreground">{dict.common.output}</h2>
+            </div>
             {errorMessage ? (
-              <div className="min-h-[350px] flex-1 rounded-md border bg-muted/20 p-4">
+              <div className="h-full min-h-[300px] lg:min-h-0 flex-1 overflow-y-auto rounded-md border border-input bg-muted/20 p-4">
                 <p className="text-sm text-destructive">{errorMessage}</p>
               </div>
             ) : (
@@ -164,7 +168,7 @@ export function Base64UrlEncoder({ icon }: Base64UrlEncoderProps) {
                 value={result?.success ? result.data : ""}
                 placeholder={t.outputPlaceholder}
                 spellCheck={false}
-                className="min-h-[350px] flex-1 resize-none bg-muted/20 font-mono text-sm"
+                className="h-full min-h-[300px] lg:min-h-0 flex-1 resize-none overflow-y-auto bg-muted/20 p-4 font-mono text-sm leading-relaxed"
               />
             )}
           </div>

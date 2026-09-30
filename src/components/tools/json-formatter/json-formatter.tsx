@@ -13,7 +13,6 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { safeParseJson, type ParseResult } from "@/lib/json-utils";
 import { JsonTree } from "@/components/tools/json-formatter/json-tree";
 import { ToolLayout } from "@/components/layout/tool-layout";
@@ -164,23 +163,27 @@ export function JsonFormatter({ icon }: JsonFormatterProps) {
         </>
       }
     >
-      <div className="grid h-full grid-cols-1 gap-4 p-4 lg:grid-cols-2">
-        <div className="flex flex-col gap-2">
-          <h2 className="text-sm font-medium text-muted-foreground">{dict.common.input}</h2>
+      <div className="grid h-full min-h-0 grid-cols-1 gap-4 p-4 lg:grid-cols-2">
+        <div className="flex h-full min-h-0 flex-col gap-2">
+          <div className="flex shrink-0 items-center justify-between">
+            <h2 className="text-sm font-medium text-muted-foreground">{dict.common.input}</h2>
+          </div>
           <Textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleTextareaKeyDown}
             spellCheck={false}
             placeholder={t.pasteHere}
-            className="min-h-[400px] flex-1 resize-none font-mono text-sm"
+            className="h-full min-h-[350px] lg:min-h-0 flex-1 resize-none overflow-y-auto p-4 font-mono text-sm leading-relaxed"
           />
         </div>
 
-        <div className="flex flex-col gap-2">
-          <h2 className="text-sm font-medium text-muted-foreground">{dict.common.output}</h2>
+        <div className="flex h-full min-h-0 flex-col gap-2">
+          <div className="flex shrink-0 items-center justify-between">
+            <h2 className="text-sm font-medium text-muted-foreground">{dict.common.output}</h2>
+          </div>
 
-          <div className="flex-1 rounded-md border bg-muted/20">
+          <div className="h-full min-h-[350px] lg:min-h-0 flex-1 overflow-hidden rounded-md border border-input bg-muted/20">
             {isLargeInput && isStale ? (
               <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-muted-foreground">
                 <AlertCircle className="size-6" />
@@ -194,7 +197,7 @@ export function JsonFormatter({ icon }: JsonFormatterProps) {
                 {t.pasteToSeeOutput}
               </div>
             ) : parseResult?.success === false ? (
-              <div className="flex h-full flex-col items-start gap-2 p-4">
+              <div className="flex h-full flex-col items-start gap-2 overflow-y-auto p-4">
                 <div className="flex items-center gap-2 text-destructive">
                   <AlertCircle className="size-4 shrink-0" />
                   <span className="text-sm font-medium">{t.invalidJson}</span>
@@ -207,11 +210,9 @@ export function JsonFormatter({ icon }: JsonFormatterProps) {
                 </p>
               </div>
             ) : parseResult?.success ? (
-              <ScrollArea className="h-[400px]">
-                <div className="p-4">
-                  <JsonTree data={parseResult.data} />
-                </div>
-              </ScrollArea>
+              <div className="h-full overflow-y-auto p-4">
+                <JsonTree data={parseResult.data} />
+              </div>
             ) : null}
           </div>
         </div>

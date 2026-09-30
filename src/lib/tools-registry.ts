@@ -3,6 +3,7 @@ import {
   FileJson2,
   FileText,
   GitCompareArrows,
+  KeyRound,
   Regex,
   type LucideIcon,
 } from "lucide-react";
@@ -13,7 +14,8 @@ export type ToolId =
   | "base64-url-encoder"
   | "markdown-editor"
   | "regex-tester"
-  | "text-diff-checker";
+  | "text-diff-checker"
+  | "jwt-decoder";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -61,6 +63,14 @@ export const toolsRegistry: ToolDefinition[] = [
     icon: GitCompareArrows,
     category: "Text",
     shortcut: "5",
+  },
+  {
+    id: "jwt-decoder",
+    href: "/jwt-decoder",
+    icon: KeyRound,
+    category: "Encoding",
+    shortcut: "6",
+    isNew: true,
   },
 ];
 

@@ -30,15 +30,33 @@ export interface Dictionary {
     statsTypeSafe: string;
     searchPlaceholder: string;
     noToolsFound: (query: string) => string;
+    badgeLive: string;
+    allTools: string;
+    showingCount: (count: number, total: number) => string;
+    clearSearch: string;
+    quickStatsTitle: string;
+    quickStatsLocal: string;
+    quickStatsPrivacy: string;
+    quickStatsShortcut: string;
   };
   tools: Record<
     | "json-formatter"
     | "base64-url-encoder"
     | "markdown-editor"
     | "regex-tester"
-    | "text-diff-checker",
+    | "text-diff-checker"
+    | "jwt-decoder",
     { title: string; description: string }
   >;
+  pagination: {
+    previous: string;
+    next: string;
+    page: string;
+    of: string;
+    itemsPerPage: string;
+    all: string;
+    showing: (start: number, end: number, total: number) => string;
+  };
   jsonFormatter: {
     format: string;
     formatErrorToast: string;
@@ -67,6 +85,12 @@ export interface Dictionary {
     invalidUrl: string;
     successStatus: string;
     errorStatus: string;
+  };
+  markdownEditor: {
+    editor: string;
+    preview: string;
+    placeholder: string;
+    words: string;
   };
   theme: {
     toggleLabel: string;
@@ -122,27 +146,35 @@ const vi: Dictionary = {
       "Bộ công cụ tập trung dành cho lập trình viên. Chọn một công cụ để bắt đầu — mọi thứ đều chạy ngay trên trình duyệt của bạn.",
     statsTools: "Công cụ",
     statsOffline: "Chạy offline",
-    statsTypeSafe: "An toàn kiểu dữ liệu",
+    statsTypeSafe: "Strict TS",
     searchPlaceholder: "Tìm công cụ theo tên hoặc mô tả...",
     noToolsFound: (query: string) => `Không tìm thấy công cụ nào khớp với "${query}".`,
+    badgeLive: "Sẵn sàng hoạt động",
+    allTools: "Tất cả công cụ",
+    showingCount: (count: number, total: number) => `Hiển thị ${count}/${total} công cụ`,
+    clearSearch: "Xóa bộ lọc",
+    quickStatsTitle: "Môi trường bảo mật",
+    quickStatsLocal: "Chạy 100% trên trình duyệt",
+    quickStatsPrivacy: "Không gửi dữ liệu ra ngoài",
+    quickStatsShortcut: "Nhấn ⌘K để mở menu lệnh",
   },
   tools: {
     "json-formatter": {
-      title: "Định dạng & Kiểm tra JSON",
+      title: "Kiểm tra JSON",
       description:
         "Phân tích, kiểm tra và khám phá JSON thô dưới dạng cây thu gọn, tô màu theo kiểu dữ liệu.",
     },
     "base64-url-encoder": {
-      title: "Mã hóa / Giải mã Base64 & URL",
+      title: "Mã hóa Base64",
       description: "Mã hóa hoặc giải mã văn bản giữa dạng thô, Base64 và URL-encoded.",
     },
     "markdown-editor": {
-      title: "Trình soạn thảo Markdown",
+      title: "Markdown Editor",
       description:
         "Viết Markdown chuẩn GitHub với bản xem trước trực tiếp, có tô màu cú pháp.",
     },
     "regex-tester": {
-      title: "Kiểm tra biểu thức chính quy",
+      title: "Kiểm tra Regex",
       description:
         "Thử nghiệm biểu thức chính quy trên văn bản mẫu với highlight kết quả trực tiếp.",
     },
@@ -151,6 +183,21 @@ const vi: Dictionary = {
       description:
         "So sánh hai đoạn văn bản và làm nổi bật phần thêm, xóa và thay đổi.",
     },
+    "jwt-decoder": {
+      title: "Giải mã JWT",
+      description:
+        "Giải mã, kiểm tra phần header, payload và chữ ký của JSON Web Token.",
+    },
+  },
+  pagination: {
+    previous: "Trước",
+    next: "Sau",
+    page: "Trang",
+    of: "trên",
+    itemsPerPage: "Mỗi trang",
+    all: "Tất cả",
+    showing: (start: number, end: number, total: number) =>
+      `Hiển thị ${start}–${end} trong ${total} công cụ`,
   },
   jsonFormatter: {
     format: "Định dạng",
@@ -181,6 +228,12 @@ const vi: Dictionary = {
     invalidUrl: "Chuỗi URL-encoded không hợp lệ, không thể giải mã.",
     successStatus: "Thành công",
     errorStatus: "Lỗi",
+  },
+  markdownEditor: {
+    editor: "Soạn thảo",
+    preview: "Xem trước",
+    placeholder: "Nhập Markdown ở đây...",
+    words: "từ",
   },
   theme: {
     toggleLabel: "Đổi giao diện",
@@ -236,19 +289,27 @@ const en: Dictionary = {
     subtitle:
       "A centralized collection of utilities for developers. Pick a tool to get started—everything runs locally in your browser.",
     statsTools: "Tools",
-    statsOffline: "Offline-ready",
-    statsTypeSafe: "Type-safe",
+    statsOffline: "100% Offline",
+    statsTypeSafe: "Strict TS",
     searchPlaceholder: "Search tools by name or description...",
     noToolsFound: (query: string) => `No tools match "${query}".`,
+    badgeLive: "Client-side workspace",
+    allTools: "All Tools",
+    showingCount: (count: number, total: number) => `Showing ${count} of ${total} tools`,
+    clearSearch: "Clear filter",
+    quickStatsTitle: "Secure Environment",
+    quickStatsLocal: "Runs 100% locally in browser",
+    quickStatsPrivacy: "Zero external network telemetry",
+    quickStatsShortcut: "Press ⌘K for instant command menu",
   },
   tools: {
     "json-formatter": {
-      title: "JSON Formatter & Validator",
+      title: "JSON Formatter",
       description:
         "Parse, validate, and explore raw JSON in a collapsible, color-coded tree view.",
     },
     "base64-url-encoder": {
-      title: "Base64 / URL Encoder & Decoder",
+      title: "Base64 / URL Encoder",
       description:
         "Encode or decode text between raw, Base64, and URL-encoded formats.",
     },
@@ -267,6 +328,21 @@ const en: Dictionary = {
       description:
         "Compare two blocks of text and highlight additions, removals, and changes.",
     },
+    "jwt-decoder": {
+      title: "JWT Decoder",
+      description:
+        "Decode, inspect and verify header, payload, and signature of JSON Web Tokens.",
+    },
+  },
+  pagination: {
+    previous: "Previous",
+    next: "Next",
+    page: "Page",
+    of: "of",
+    itemsPerPage: "Per page",
+    all: "All",
+    showing: (start: number, end: number, total: number) =>
+      `Showing ${start}–${end} of ${total} tools`,
   },
   jsonFormatter: {
     format: "Format",
@@ -297,6 +373,12 @@ const en: Dictionary = {
     invalidUrl: "Invalid URL-encoded string, can't decode.",
     successStatus: "Success",
     errorStatus: "Error",
+  },
+  markdownEditor: {
+    editor: "Editor",
+    preview: "Preview",
+    placeholder: "Type Markdown here...",
+    words: "words",
   },
   theme: {
     toggleLabel: "Toggle theme",

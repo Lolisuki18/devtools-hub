@@ -81,22 +81,24 @@ export function AppSidebar() {
                           tooltip={title}
                           render={<Link href={tool.href} />}
                           className={cn(
-                            "border-l-2 border-transparent pr-10 transition-colors",
+                            "border-l-2 border-transparent pr-8 transition-colors",
                             isActive &&
-                              "border-primary bg-gradient-to-r from-primary/10 to-transparent"
+                              "border-primary bg-gradient-to-r from-primary/10 to-transparent font-medium"
                           )}
                         >
-                          <tool.icon />
-                          <span className="truncate">{title}</span>
+                          <tool.icon className="size-4 shrink-0" />
+                          <span className="truncate" title={title}>
+                            {title}
+                          </span>
                         </SidebarMenuButton>
                         {tool.isNew ? (
                           <SidebarMenuBadge>
-                            <Badge className="h-4 rounded-sm px-1 text-[10px] leading-none">
+                            <Badge className="h-4 rounded-sm border-transparent bg-emerald-500/15 px-1 text-[10px] font-semibold text-emerald-700 leading-none dark:bg-emerald-500/25 dark:text-emerald-300">
                               {dict.common.new}
                             </Badge>
                           </SidebarMenuBadge>
                         ) : (
-                          <SidebarMenuBadge className="font-mono text-[10px] text-muted-foreground">
+                          <SidebarMenuBadge className="font-mono text-[10px] text-muted-foreground/80">
                             ⌘{tool.shortcut}
                           </SidebarMenuBadge>
                         )}

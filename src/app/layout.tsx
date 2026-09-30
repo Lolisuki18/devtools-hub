@@ -34,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${fontSans.variable} ${fontMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">
+      <body className="h-full overflow-hidden">
         <LanguageProvider>
           <ThemeProvider
             attribute="class"
@@ -44,13 +44,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             <TooltipProvider>
               <CommandPaletteProvider>
-                <SidebarProvider>
+                <SidebarProvider className="h-full overflow-hidden">
                   <AppSidebar />
                   <SidebarInset>
                     <SiteHeader />
-                    <main className="flex-1 overflow-auto">
+                    <div className="min-h-0 flex-1 overflow-auto">
                       <PageTransition>{children}</PageTransition>
-                    </main>
+                    </div>
                   </SidebarInset>
                 </SidebarProvider>
               </CommandPaletteProvider>
