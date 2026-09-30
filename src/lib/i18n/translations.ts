@@ -92,6 +92,34 @@ export interface Dictionary {
     placeholder: string;
     words: string;
   };
+  regexTester: {
+    patternPlaceholder: string;
+    testStringPlaceholder: string;
+    replacePlaceholder: string;
+    flags: string;
+    matchesTab: string;
+    replaceTab: string;
+    cheatSheetTab: string;
+    matchCount: (count: number) => string;
+    noMatches: string;
+    invalidRegex: string;
+    validRegex: string;
+    substitution: string;
+    substitutedOutput: string;
+    insertSample: string;
+    clear: string;
+    copyMatches: string;
+    copyReplaced: string;
+    group: string;
+    index: string;
+    presets: string;
+    applyPreset: string;
+    explanationTab: string;
+    captureGroups: string;
+    fullMatch: string;
+    copyGroup: string;
+    noExplanation: string;
+  };
   theme: {
     toggleLabel: string;
     light: string;
@@ -234,6 +262,34 @@ const vi: Dictionary = {
     preview: "Xem trước",
     placeholder: "Nhập Markdown ở đây...",
     words: "từ",
+  },
+  regexTester: {
+    patternPlaceholder: "Nhập biểu thức chính quy (ví dụ: [a-z0-9]+)...",
+    testStringPlaceholder: "Dán hoặc nhập văn bản mẫu cần kiểm tra tại đây...",
+    replacePlaceholder: "Nhập chuỗi thay thế (hỗ trợ $1, $2, $&)...",
+    flags: "Cờ kiểm tra",
+    matchesTab: "Kết quả khớp",
+    replaceTab: "Thay thế",
+    cheatSheetTab: "Mẫu có sẵn",
+    matchCount: (count: number) => `${count} kết quả khớp`,
+    noMatches: "Không tìm thấy kết quả khớp nào",
+    invalidRegex: "Biểu thức không hợp lệ",
+    validRegex: "Biểu thức hợp lệ",
+    substitution: "Thay thế văn bản",
+    substitutedOutput: "Kết quả sau khi thay thế",
+    insertSample: "Chèn mẫu thử",
+    clear: "Xóa hết",
+    copyMatches: "Sao chép kết quả",
+    copyReplaced: "Sao chép văn bản thay thế",
+    group: "Nhóm",
+    index: "Vị trí",
+    presets: "Mẫu regex thường dùng",
+    applyPreset: "Sử dụng mẫu",
+    explanationTab: "Giải thích",
+    captureGroups: "Nhóm bắt (Capture Groups)",
+    fullMatch: "Khớp toàn bộ",
+    copyGroup: "Sao chép giá trị nhóm",
+    noExplanation: "Nhập một biểu thức chính quy hợp lệ để xem phân tích ý nghĩa từng thành phần.",
   },
   theme: {
     toggleLabel: "Đổi giao diện",
@@ -379,6 +435,34 @@ const en: Dictionary = {
     preview: "Preview",
     placeholder: "Type Markdown here...",
     words: "words",
+  },
+  regexTester: {
+    patternPlaceholder: "Enter regex pattern (e.g. [a-z0-9]+)...",
+    testStringPlaceholder: "Paste or enter test string to match against here...",
+    replacePlaceholder: "Enter replacement string (supports $1, $2, $&)...",
+    flags: "Flags",
+    matchesTab: "Matches",
+    replaceTab: "Replace",
+    cheatSheetTab: "Presets",
+    matchCount: (count: number) => `${count} match${count === 1 ? "" : "es"}`,
+    noMatches: "No matches found",
+    invalidRegex: "Invalid regex",
+    validRegex: "Valid regex",
+    substitution: "Text Substitution",
+    substitutedOutput: "Substituted Result",
+    insertSample: "Insert sample",
+    clear: "Clear all",
+    copyMatches: "Copy matches",
+    copyReplaced: "Copy replaced text",
+    group: "Group",
+    index: "Index",
+    presets: "Common presets",
+    applyPreset: "Apply preset",
+    explanationTab: "Explanation",
+    captureGroups: "Capture Groups",
+    fullMatch: "Full Match",
+    copyGroup: "Copy group value",
+    noExplanation: "Enter a valid regular expression pattern to see detailed explanation of each token.",
   },
   theme: {
     toggleLabel: "Toggle theme",
