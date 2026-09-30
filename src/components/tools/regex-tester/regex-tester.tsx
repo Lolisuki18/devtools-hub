@@ -86,13 +86,14 @@ export function RegexTester({ icon }: RegexTesterProps) {
     return explainRegexPattern(pattern, flags);
   }, [pattern, flags]);
 
-  // Toggle individual regex flag
+  // Toggle individual regex flag with standard flag order
   const toggleFlag = (flagChar: string) => {
-    if (flags.includes(flagChar)) {
-      setFlags(flags.replace(flagChar, ""));
-    } else {
-      setFlags(flags + flagChar);
-    }
+    let nextFlags = flags.includes(flagChar)
+      ? flags.replace(flagChar, "")
+      : flags + flagChar;
+    const FLAG_ORDER = ["g", "i", "m", "s", "u"];
+    nextFlags = FLAG_ORDER.filter((f) => nextFlags.includes(f)).join("");
+    setFlags(nextFlags);
   };
 
   const handleApplyPreset = (preset: RegexPreset) => {
@@ -155,6 +156,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
     setPattern("");
     setTestString("");
     setReplacement("");
+    setFlags("gi");
   };
 
   const handleInsertSample = () => {
@@ -272,6 +274,27 @@ export function RegexTester({ icon }: RegexTesterProps) {
               })}
             </div>
           </div>
+
+          {/* Global Flag Notice if 'g' is turned off */}
+          {parseResult.isValid && !flags.includes("g") && (
+            <div className="flex items-center justify-between gap-2 rounded-md bg-amber-500/10 border border-amber-500/25 px-3 py-1.5 text-xs text-amber-800 dark:text-amber-200">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <AlertCircle className="size-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                <span className="truncate">
+                  {language === "vi"
+                    ? "Cờ g (Global) đang tắt — Regex chỉ dừng lại ở kết quả đầu tiên."
+                    : "Global flag (g) is off — Regex will only match the first occurrence."}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => toggleFlag("g")}
+                className="shrink-0 font-semibold underline underline-offset-2 hover:opacity-80 text-amber-900 dark:text-amber-100 cursor-pointer"
+              >
+                {language === "vi" ? "Bật cờ g ngay" : "Turn on 'g'"}
+              </button>
+            </div>
+          )}
 
           {/* Regex Validation Error Banner */}
           {!parseResult.isValid && parseResult.error && (
@@ -455,6 +478,26 @@ export function RegexTester({ icon }: RegexTesterProps) {
                 {/* Tab 1: Matches List with Capture Groups */}
                 {activeTab === "matches" && (
                   <div className="space-y-3.5">
+                    {parseResult.matches.length > 0 && !flags.includes("g") && (
+                      <div className="flex items-center justify-between gap-2 rounded-lg bg-amber-500/10 border border-amber-500/25 p-2.5 text-xs text-amber-800 dark:text-amber-200">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <AlertCircle className="size-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                          <span className="truncate">
+                            {language === "vi"
+                              ? "Cờ g (Global) chưa bật: Biểu thức chỉ tìm 1 kết quả đầu tiên."
+                              : "Global flag (g) is off: Regex only matched the first occurrence."}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => toggleFlag("g")}
+                          className="shrink-0 rounded bg-amber-500/20 px-2.5 py-1 font-semibold text-amber-900 dark:text-amber-100 hover:bg-amber-500/30 transition-colors cursor-pointer"
+                        >
+                          {language === "vi" ? "Bật cờ g để quét toàn bộ" : "Enable 'g' flag"}
+                        </button>
+                      </div>
+                    )}
+
                     {parseResult.matches.length === 0 ? (
                       <div className="flex h-full flex-col items-center justify-center py-16 text-center text-sm text-muted-foreground">
                         <Layers className="size-8 opacity-40 mb-2" />
@@ -589,32 +632,50 @@ export function RegexTester({ icon }: RegexTesterProps) {
                       <div className="space-y-2">
                         {explanationItems.map((item, idx) => {
                           const categoryColors: Record<string, string> = {
-                            anchor: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
-                            class: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-                            quantifier: "border-purple-500/30 bg-purple-500/10 text-purple-700 dark:text-purple-300",
-                            group: "border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-300",
-                            operator: "border-orange-500/30 bg-orange-500/10 text-orange-700 dark:text-orange-300",
-                            literal: "border-border bg-muted/40 text-muted-foreground",
-                            flag: "border-teal-500/30 bg-teal-500/10 text-teal-700 dark:text-teal-300",
+                            anchor: "border-amber-500/40 bg-amber-500/15 text-amber-800 dark:text-amber-300",
+                            class: "border-emerald-500/40 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 font-semibold",
+                            quantifier: "border-purple-500/40 bg-purple-500/15 text-purple-800 dark:text-purple-300 font-semibold",
+                            group: "border-blue-500/40 bg-blue-500/15 text-blue-800 dark:text-blue-300",
+                            operator: "border-orange-500/40 bg-orange-500/15 text-orange-800 dark:text-orange-300",
+                            literal: "border-border/80 bg-muted/60 text-muted-foreground",
+                            flag: "border-teal-500/40 bg-teal-500/15 text-teal-800 dark:text-teal-300",
+                          };
+
+                          const categoryLabels: Record<string, { vi: string; en: string }> = {
+                            anchor: { vi: "Neo ranh giới", en: "Anchor" },
+                            class: { vi: "Tập ký tự", en: "Character Class" },
+                            quantifier: { vi: "Lượng từ", en: "Quantifier" },
+                            group: { vi: "Nhóm bẫy", en: "Capture Group" },
+                            operator: { vi: "Toán tử", en: "Operator" },
+                            literal: { vi: "Ký tự gốc", en: "Literal" },
+                            flag: { vi: "Cờ bổ trợ", en: "Flag" },
                           };
 
                           return (
                             <div
                               key={idx}
-                              className="rounded-lg border border-border/70 bg-card/70 p-3 hover:border-emerald-500/30 transition-colors space-y-1"
+                              className="rounded-lg border border-border/70 bg-card/75 p-3 hover:border-emerald-500/30 transition-colors space-y-1.5 shadow-2xs"
                             >
                               <div className="flex items-center justify-between gap-2">
-                                <span className="font-semibold text-xs text-foreground">
-                                  {language === "vi" ? item.titleVi : item.titleEn}
+                                <div className="flex items-center gap-2 min-w-0">
+                                  <Badge
+                                    variant="outline"
+                                    className={cn(
+                                      "font-mono text-xs px-2.5 py-0.5 shadow-2xs shrink-0",
+                                      categoryColors[item.category]
+                                    )}
+                                  >
+                                    {item.raw}
+                                  </Badge>
+                                  <span className="font-semibold text-xs text-foreground truncate">
+                                    {language === "vi" ? item.titleVi : item.titleEn}
+                                  </span>
+                                </div>
+                                <span className="text-[10px] font-medium text-muted-foreground/80 shrink-0 bg-muted/40 px-2 py-0.5 rounded-full border border-border/40">
+                                  {language === "vi" ? categoryLabels[item.category]?.vi : categoryLabels[item.category]?.en}
                                 </span>
-                                <Badge
-                                  variant="outline"
-                                  className={cn("font-mono text-xs px-2 py-0.5", categoryColors[item.category])}
-                                >
-                                  {item.raw}
-                                </Badge>
                               </div>
-                              <p className="text-xs text-muted-foreground leading-relaxed">
+                              <p className="text-xs text-muted-foreground leading-relaxed pl-0.5">
                                 {language === "vi" ? item.descVi : item.descEn}
                               </p>
                             </div>

@@ -17,9 +17,9 @@ export const REGEX_PRESETS: RegexPreset[] = [
     titleEn: "Email Address",
     descriptionVi: "Tìm và xác thực định dạng email tiêu chuẩn",
     descriptionEn: "Match and validate standard email addresses",
-    pattern: "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}",
+    pattern: "([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+)\\.([a-zA-Z]{2,})",
     flags: "gi",
-    sampleText: `Liên hệ với chúng tôi qua leninh2004@gmail.com.
+    sampleText: `Liên hệ với chúng tôi qua leninh2004@gmail.com hoặc contact@example.com và support@devtools-hub.dev.
 Địa chỉ không hợp lệ: test@, @domain.com, hello@world.`,
     replacePattern: "[$&]",
   },
