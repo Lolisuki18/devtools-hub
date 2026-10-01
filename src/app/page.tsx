@@ -78,7 +78,7 @@ export default function Home() {
 
             <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-3.5 py-1.5 text-xs text-muted-foreground shadow-xs backdrop-blur-md transition-colors hover:border-emerald-500/30">
               <Code2 className="size-3.5 text-emerald-600 dark:text-emerald-400" />
-              <span className="font-semibold text-foreground">Strict TS</span>
+              <span className="font-semibold text-foreground">TypeScript</span>
               <span>{dict.home.statsTypeSafe}</span>
             </div>
           </div>

@@ -1,7 +1,20 @@
 "use client";
 
-import { useMemo, useState, useEffect } from "react";
-import { Search, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { useMemo, useState, useEffect, useRef } from "react";
+import {
+  Search,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  RotateCcw,
+  LayoutGrid,
+  Database,
+  Binary,
+  FileText,
+  Palette,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -10,17 +23,63 @@ import { toolCategories, toolsRegistry, type ToolCategory } from "@/lib/tools-re
 import { useLanguage } from "@/components/language-provider";
 import { ToolCard } from "./tool-card";
 
+const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  All: LayoutGrid,
+  Data: Database,
+  Encoding: Binary,
+  Text: FileText,
+  Design: Palette,
+  Security: ShieldCheck,
+  AI: Sparkles,
+};
+
 export function ToolExplorer() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<ToolCategory | "All">("All");
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState<number | "all">(9);
   const { dict } = useLanguage();
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  // Keyboard shortcut listener: Press "/" to focus search input
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.key === "/" &&
+        !["INPUT", "TEXTAREA"].includes((e.target as HTMLElement)?.tagName) &&
+        !(e.target as HTMLElement)?.isContentEditable
+      ) {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+      if (e.key === "Escape" && document.activeElement === searchInputRef.current) {
+        if (query) {
+          setQuery("");
+        } else {
+          searchInputRef.current?.blur();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [query]);
 
   // Reset to first page whenever query or category changes
   useEffect(() => {
     setCurrentPage(1);
   }, [query, category]);
+
+  // Calculate tool count per category
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {
+      All: toolsRegistry.length,
+    };
+    toolCategories.forEach((cat) => {
+      counts[cat] = toolsRegistry.filter((t) => t.category === cat).length;
+    });
+    return counts;
+  }, []);
 
   const filteredTools = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -49,8 +108,12 @@ export function ToolExplorer() {
     return filteredTools.slice(start, start + pageSize);
   }, [filteredTools, validPage, pageSize]);
 
-  const startItem = filteredTools.length === 0 ? 0 : (validPage - 1) * (pageSize === "all" ? filteredTools.length : pageSize) + 1;
-  const endItem = pageSize === "all" ? filteredTools.length : Math.min(validPage * pageSize, filteredTools.length);
+  const startItem =
+    filteredTools.length === 0
+      ? 0
+      : (validPage - 1) * (pageSize === "all" ? filteredTools.length : pageSize) + 1;
+  const endItem =
+    pageSize === "all" ? filteredTools.length : Math.min(validPage * pageSize, filteredTools.length);
 
   const hasActiveFilter = query.trim().length > 0 || category !== "All";
 
@@ -62,60 +125,108 @@ export function ToolExplorer() {
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Search Bar & Category Filter Bar */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-border/60 bg-card/40 p-2.5 backdrop-blur-md sm:flex-row sm:items-center sm:gap-4 sm:p-2 sm:px-3">
-        {/* Search Input Container */}
-        <div className="relative flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={dict.home.searchPlaceholder}
-            className="h-9 border-transparent bg-transparent pl-9 pr-8 text-sm placeholder:text-muted-foreground/70 focus-visible:border-border/60 focus-visible:bg-background/80 focus-visible:ring-1 focus-visible:ring-emerald-500/50"
-          />
-          {query ? (
-            <button
-              onClick={() => setQuery("")}
-              className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-muted-foreground/60 hover:text-foreground transition-colors"
-              aria-label={dict.home.clearSearch}
-            >
-              <X className="size-3.5" />
-            </button>
-          ) : (
-            <kbd className="pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 rounded border border-border/60 bg-muted/40 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:inline-block">
-              /
-            </kbd>
-          )}
-        </div>
-
-        {/* Separator on desktop */}
-        <div className="hidden h-5 w-px bg-border/60 sm:block" />
-
-        {/* Category Pills & Count */}
-        <div className="flex flex-wrap items-center justify-between gap-1.5 sm:justify-start">
-          <div className="flex flex-wrap gap-1">
-            {(["All", ...toolCategories] as const).map((cat) => {
-              const isSelected = category === cat;
-              return (
+      {/* Redesigned Search & Category Filter Section */}
+      <div className="flex flex-col gap-3 rounded-2xl border border-border/70 bg-card/50 p-3 sm:p-4 shadow-sm backdrop-blur-md">
+        {/* Row 1: Search Input & Meta Status */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          {/* Search Box */}
+          <div className="group relative flex-1">
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-emerald-500" />
+            <Input
+              ref={searchInputRef}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={dict.home.searchPlaceholder}
+              className="h-11 rounded-xl border-border/70 bg-background/70 pl-10 pr-20 text-sm shadow-xs transition-all placeholder:text-muted-foreground/60 focus-visible:border-emerald-500/60 focus-visible:bg-background focus-visible:ring-2 focus-visible:ring-emerald-500/20"
+            />
+            {/* Right inside accessories (Clear / Shortcut) */}
+            <div className="absolute top-1/2 right-3 -translate-y-1/2 flex items-center gap-1.5">
+              {query ? (
                 <button
-                  key={cat}
-                  onClick={() => setCategory(cat)}
-                  className={cn(
-                    "cursor-pointer rounded-lg px-2.5 py-1 text-xs font-medium transition-all duration-150",
-                    isSelected
-                      ? "border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 shadow-xs dark:bg-emerald-500/20 dark:text-emerald-300"
-                      : "border border-transparent text-muted-foreground hover:bg-muted/50 hover:text-foreground"
-                  )}
+                  type="button"
+                  onClick={() => setQuery("")}
+                  className="rounded-md p-1 text-muted-foreground/70 hover:bg-muted hover:text-foreground transition-colors"
+                  aria-label={dict.home.clearSearch}
                 >
-                  {cat === "All" ? dict.home.allTools : dict.categories[cat]}
+                  <X className="size-3.5" />
                 </button>
-              );
-            })}
+              ) : (
+                <kbd
+                  title="Nhấn phím / để tìm kiếm nhanh"
+                  className="pointer-events-none hidden sm:inline-flex items-center gap-0.5 rounded-md border border-border/80 bg-muted/60 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground shadow-xs"
+                >
+                  /
+                </kbd>
+              )}
+            </div>
           </div>
 
-          <span className="hidden font-mono text-xs text-muted-foreground/80 lg:inline-block pl-2">
-            {dict.home.showingCount(filteredTools.length, toolsRegistry.length)}
-          </span>
+          {/* Right Status & Quick Clear Action */}
+          <div className="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 px-1 sm:px-0">
+            {hasActiveFilter && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleResetFilters}
+                className="h-8 gap-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted/80"
+              >
+                <RotateCcw className="size-3 text-muted-foreground" />
+                <span>{dict.home.clearSearch}</span>
+              </Button>
+            )}
+
+            <div className="inline-flex items-center gap-2 rounded-xl border border-border/70 bg-background/60 px-3 py-1.5 text-xs font-mono text-muted-foreground shadow-xs">
+              <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>{dict.home.showingCount(filteredTools.length, toolsRegistry.length)}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Divider */}
+        <div className="h-px w-full bg-border/60" />
+
+        {/* Row 2: Category Filter Tabs */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 pt-0.5 scrollbar-none">
+          {(["All", ...toolCategories] as const).map((cat) => {
+            const isSelected = category === cat;
+            const Icon = CATEGORY_ICONS[cat] || LayoutGrid;
+            const count = categoryCounts[cat] ?? 0;
+            const label = cat === "All" ? dict.home.allTools : dict.categories[cat];
+
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setCategory(cat)}
+                className={cn(
+                  "group relative inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-medium transition-all duration-150 cursor-pointer shrink-0 border",
+                  isSelected
+                    ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-800 shadow-xs dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/50"
+                    : "border-transparent text-muted-foreground hover:bg-muted/60 hover:text-foreground hover:border-border/40"
+                )}
+              >
+                <Icon
+                  className={cn(
+                    "size-3.5 shrink-0 transition-colors",
+                    isSelected
+                      ? "text-emerald-600 dark:text-emerald-400"
+                      : "text-muted-foreground/70 group-hover:text-foreground"
+                  )}
+                />
+                <span>{label}</span>
+                <span
+                  className={cn(
+                    "rounded-full px-1.5 py-0.5 font-mono text-[10px] leading-none transition-colors",
+                    isSelected
+                      ? "bg-emerald-500/20 text-emerald-800 dark:bg-emerald-400/20 dark:text-emerald-200 font-bold"
+                      : "bg-muted/70 text-muted-foreground/80 group-hover:bg-muted group-hover:text-foreground"
+                  )}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
 

@@ -249,7 +249,7 @@ const vi: Dictionary = {
       "Bộ công cụ tập trung dành cho lập trình viên. Chọn một công cụ để bắt đầu — mọi thứ đều chạy ngay trên trình duyệt của bạn.",
     statsTools: "Công cụ",
     statsOffline: "Chạy offline",
-    statsTypeSafe: "Strict TS",
+    statsTypeSafe: "Strict Mode",
     searchPlaceholder: "Tìm công cụ theo tên hoặc mô tả...",
     noToolsFound: (query: string) => `Không tìm thấy công cụ nào khớp với "${query}".`,
     badgeLive: "Sẵn sàng hoạt động",
