@@ -12,6 +12,7 @@ import {
 import { toolsRegistry } from "@/lib/tools-registry";
 import { ToolExplorer } from "@/components/home/tool-explorer";
 import { useLanguage } from "@/components/language-provider";
+import { BrandLogo } from "@/components/layout/brand-logo";
 
 export default function Home() {
   const { dict } = useLanguage();
@@ -47,9 +48,12 @@ export default function Home() {
 
           {/* Main Title & Subtitle */}
           <div className="space-y-3">
-            <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              devtools<span className="text-gradient-brand">-hub</span>
-            </h1>
+            <div className="flex items-center gap-3.5">
+              <BrandLogo size={46} withGlow className="shrink-0" />
+              <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+                Dev<span className="text-gradient-brand">Forge</span>
+              </h1>
+            </div>
             <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
               {dict.home.subtitle}
             </p>

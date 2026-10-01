@@ -24,6 +24,8 @@ import { useCommandPalette } from "@/components/command-palette";
 import { useLanguage } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
 
+import { BrandLogo } from "@/components/layout/brand-logo";
+
 export function AppSidebar() {
   const pathname = usePathname();
   const { setOpen } = useCommandPalette();
@@ -35,17 +37,12 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" render={<Link href="/" />}>
-              <div
-                className="flex size-7 items-center justify-center rounded-md text-primary-foreground glow-primary"
-                style={{ backgroundImage: "var(--gradient-brand)" }}
-              >
-                <Sparkles className="size-4" />
-              </div>
+              <BrandLogo size={28} withGlow />
               <div className="flex flex-col leading-tight">
-                <span className="text-gradient-brand font-semibold">
-                  devtools-hub
+                <span className="font-bold text-[15px] tracking-tight text-foreground">
+                  Dev<span className="text-gradient-brand">Forge</span>
                 </span>
-                <span className="text-xs text-muted-foreground">v0.1.0</span>
+                <span className="text-[10px] font-mono text-muted-foreground">v1.0.0</span>
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>

@@ -19,7 +19,7 @@ import { ToolLayout } from "@/components/layout/tool-layout";
 import { useLanguage } from "@/components/language-provider";
 
 const SAMPLE_JSON = `{
-  "name": "devtools-hub",
+  "name": "devforge",
   "version": "0.1.0",
   "active": true,
   "rating": 4.8,

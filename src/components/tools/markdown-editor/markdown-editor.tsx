@@ -13,7 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { useLanguage } from "@/components/language-provider";
 
-const SAMPLE_MARKDOWN = `# devtools-hub
+const SAMPLE_MARKDOWN = `# DevForge
 
 A **collection** of _developer_ utilities, with support for ~~backend servers~~ zero backend.
 

@@ -23,8 +23,16 @@ const fontMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "devtools-hub",
-  description: "A centralized collection of utilities for developers.",
+  title: {
+    default: "DevForge - Bộ công cụ lập trình",
+    template: "%s | DevForge",
+  },
+  description:
+    "Xưởng công cụ tiện ích lập trình mạnh mẽ, hiện đại và bảo mật dành cho lập trình viên.",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
