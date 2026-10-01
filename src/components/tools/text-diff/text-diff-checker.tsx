@@ -401,10 +401,10 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
         </div>
 
         {/* Main Content Workspace */}
-        <div className="relative min-h-[400px] flex-1 overflow-hidden rounded-xl border border-input bg-card/40 shadow-xs">
+        <div className="relative min-h-[400px] flex-1 overflow-hidden rounded-xl border border-input bg-card/40 shadow-xs lg:min-h-0">
           {/* TAB 1: Live Diff Result Viewer */}
           {activeTab === "diff" && (
-            <div className="absolute inset-0 size-full flex flex-col overflow-hidden">
+            <div className="absolute inset-0 flex size-full flex-col overflow-hidden">
               <DiffViewer
                 viewMode={viewMode}
                 splitRows={diffResult.splitRows}
@@ -418,11 +418,11 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
 
           {/* TAB 2: Side-by-side Synchronized Input Editor */}
           {activeTab === "editor" && (
-            <div className="absolute inset-0 size-full flex flex-col overflow-hidden">
-              {/* Textareas Split Grid */}
-              <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-border/60">
+            <div className="flex size-full flex-col overflow-hidden lg:absolute lg:inset-0">
+              {/* Textareas — stacked on mobile, side-by-side on lg+ */}
+              <div className="flex flex-1 min-h-0 flex-col lg:grid lg:grid-cols-2 lg:divide-x divide-border/60 divide-y lg:divide-y-0 overflow-auto lg:overflow-hidden">
                 {/* Original Text Pane */}
-                <div className="flex h-full min-h-0 flex-1 flex-col">
+                <div className="flex min-h-[240px] flex-1 flex-col lg:h-full lg:min-h-0">
                   <div className="flex shrink-0 items-center justify-between border-b border-border/60 bg-muted/40 px-3.5 py-2">
                     <div className="flex items-center gap-2">
                       <span className="size-2 rounded-full bg-rose-500/80" />
@@ -453,7 +453,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                 </div>
 
                 {/* Modified Text Pane */}
-                <div className="flex h-full min-h-0 flex-1 flex-col">
+                <div className="flex min-h-[240px] flex-1 flex-col lg:h-full lg:min-h-0">
                   <div className="flex shrink-0 items-center justify-between border-b border-border/60 bg-muted/40 px-3.5 py-2">
                     <div className="flex items-center gap-2">
                       <span className="size-2 rounded-full bg-emerald-500/80" />

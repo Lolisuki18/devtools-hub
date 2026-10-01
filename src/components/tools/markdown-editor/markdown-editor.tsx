@@ -5,8 +5,9 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkBreaks from "remark-breaks";
 import rehypeHighlight from "rehype-highlight";
-import { ClipboardCopy, Eraser, type LucideIcon } from "lucide-react";
+import { ClipboardCopy, Eraser, Eye, PenLine, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
+import { cn } from "@/lib/utils";
 
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -50,6 +51,8 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
   const { dict } = useLanguage();
   const t = dict.markdownEditor;
   const [input, setInput] = useState(SAMPLE_MARKDOWN);
+  // Mobile-only tab toggle: "edit" | "preview"
+  const [mobileTab, setMobileTab] = useState<"edit" | "preview">("edit");
 
   const wordCount = useMemo(
     () => (input.trim() ? input.trim().split(/\s+/).length : 0),
@@ -71,6 +74,19 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
     }
   }
 
+  const previewPanel = (
+    <div className="absolute inset-0 overflow-y-auto overflow-x-hidden rounded-lg border border-input bg-card/40 p-4">
+      <div className="prose prose-sm dark:prose-invert max-w-none break-words">
+        <Markdown
+          remarkPlugins={[remarkGfm, remarkBreaks]}
+          rehypePlugins={[rehypeHighlight]}
+        >
+          {input}
+        </Markdown>
+      </div>
+    </div>
+  );
+
   return (
     <ToolLayout
       title={dict.tools["markdown-editor"].title}
@@ -86,7 +102,7 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
             className="gap-1.5"
           >
             <ClipboardCopy className="size-3.5" />
-            {dict.common.copy}
+            <span className="hidden sm:inline">{dict.common.copy}</span>
           </Button>
           <Button
             variant="ghost"
@@ -95,7 +111,7 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
             className="gap-1.5"
           >
             <Eraser className="size-3.5" />
-            {dict.common.clear}
+            <span className="hidden sm:inline">{dict.common.clear}</span>
           </Button>
         </>
       }
@@ -110,15 +126,47 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
         </>
       }
     >
-      <div className="grid h-full min-h-0 flex-1 grid-cols-1 gap-4 p-4 lg:grid-cols-2">
-        {/* Editor column */}
-        <div className="flex h-full min-h-0 flex-1 flex-col gap-2">
-          <div className="flex shrink-0 items-center justify-between">
-            <h2 className="text-sm font-medium text-muted-foreground">
-              {t.editor}
-            </h2>
+      {/* Mobile tab switcher (hidden on lg+) */}
+      <div className="flex shrink-0 items-center gap-1 border-b border-border/60 bg-muted/40 px-3 py-1.5 lg:hidden">
+        <button
+          onClick={() => setMobileTab("edit")}
+          className={cn(
+            "flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-all",
+            mobileTab === "edit"
+              ? "bg-card text-foreground shadow-xs border border-border/80"
+              : "text-muted-foreground hover:text-foreground",
+          )}
+        >
+          <PenLine className="size-3.5" />
+          {t.editor}
+        </button>
+        <button
+          onClick={() => setMobileTab("preview")}
+          className={cn(
+            "flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-all",
+            mobileTab === "preview"
+              ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 shadow-xs border border-emerald-500/40"
+              : "text-muted-foreground hover:text-foreground",
+          )}
+        >
+          <Eye className="size-3.5" />
+          {t.preview}
+        </button>
+      </div>
+
+      {/* Desktop: side-by-side | Mobile: single active pane */}
+      <div className="grid h-full min-h-0 flex-1 grid-cols-1 gap-4 p-3 sm:p-4 lg:grid-cols-2">
+        {/* Editor column — hidden on mobile when preview tab active */}
+        <div
+          className={cn(
+            "flex h-full min-h-0 flex-1 flex-col gap-2",
+            mobileTab === "preview" ? "hidden lg:flex" : "flex",
+          )}
+        >
+          <div className="hidden shrink-0 items-center justify-between lg:flex">
+            <h2 className="text-sm font-medium text-muted-foreground">{t.editor}</h2>
           </div>
-          <div className="relative min-h-[350px] lg:min-h-0 flex-1">
+          <div className="relative min-h-[320px] flex-1 lg:min-h-0">
             <Textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -129,24 +177,18 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
           </div>
         </div>
 
-        {/* Preview column */}
-        <div className="flex h-full min-h-0 flex-1 flex-col gap-2">
-          <div className="flex shrink-0 items-center justify-between">
-            <h2 className="text-sm font-medium text-muted-foreground">
-              {t.preview}
-            </h2>
+        {/* Preview column — hidden on mobile when edit tab active */}
+        <div
+          className={cn(
+            "flex h-full min-h-0 flex-1 flex-col gap-2",
+            mobileTab === "edit" ? "hidden lg:flex" : "flex",
+          )}
+        >
+          <div className="hidden shrink-0 items-center justify-between lg:flex">
+            <h2 className="text-sm font-medium text-muted-foreground">{t.preview}</h2>
           </div>
-          <div className="relative min-h-[350px] lg:min-h-0 flex-1">
-            <div className="absolute inset-0 overflow-y-auto rounded-lg border border-input bg-card/40 p-4">
-              <div className="prose prose-sm dark:prose-invert max-w-none">
-                <Markdown
-                  remarkPlugins={[remarkGfm, remarkBreaks]}
-                  rehypePlugins={[rehypeHighlight]}
-                >
-                  {input}
-                </Markdown>
-              </div>
-            </div>
+          <div className="relative min-h-[320px] flex-1 lg:min-h-0">
+            {previewPanel}
           </div>
         </div>
       </div>
