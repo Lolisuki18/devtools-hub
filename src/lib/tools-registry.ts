@@ -1,5 +1,6 @@
 import {
   Binary,
+  Code2,
   FileJson2,
   FileText,
   GitCompareArrows,
@@ -15,7 +16,8 @@ export type ToolId =
   | "markdown-editor"
   | "regex-tester"
   | "text-diff-checker"
-  | "jwt-decoder";
+  | "jwt-decoder"
+  | "json-to-code";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -70,6 +72,14 @@ export const toolsRegistry: ToolDefinition[] = [
     icon: KeyRound,
     category: "Encoding",
     shortcut: "6",
+    isNew: true,
+  },
+  {
+    id: "json-to-code",
+    href: "/json-to-code",
+    icon: Code2,
+    category: "Data",
+    shortcut: "7",
     isNew: true,
   },
 ];

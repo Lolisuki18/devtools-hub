@@ -45,7 +45,8 @@ export interface Dictionary {
     | "markdown-editor"
     | "regex-tester"
     | "text-diff-checker"
-    | "jwt-decoder",
+    | "jwt-decoder"
+    | "json-to-code",
     { title: string; description: string }
   >;
   pagination: {
@@ -262,6 +263,11 @@ const vi: Dictionary = {
       title: "Giải mã JWT",
       description:
         "Giải mã, kiểm tra phần header, payload và chữ ký của JSON Web Token.",
+    },
+    "json-to-code": {
+      title: "Chuyển JSON sang Code",
+      description:
+        "Sinh kiểu dữ liệu TypeScript, C#, Java, Dart từ JSON.",
     },
   },
   pagination: {
@@ -482,6 +488,11 @@ const en: Dictionary = {
       title: "JWT Decoder",
       description:
         "Decode, inspect and verify header, payload, and signature of JSON Web Tokens.",
+    },
+    "json-to-code": {
+      title: "JSON to Code",
+      description:
+        "Generate TypeScript, C#, Java, and Dart models from JSON.",
     },
   },
   pagination: {
