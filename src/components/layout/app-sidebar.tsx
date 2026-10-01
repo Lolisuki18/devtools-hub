@@ -35,12 +35,14 @@ export function AppSidebar() {
   const { setOpen: setSidebarOpen, setOpenMobile } = useSidebar();
   const prevPathnameRef = useRef<string | null>(null);
 
-  // Automatically close sidebar once on route transition, while still allowing the user to manually open it
+  // Automatically close sidebar once on any non-tool page route transition.
+  // This covers legal pages, changelog, shortcuts, 404, error pages, and any future pages.
+  // The user can still manually open the sidebar after it has been auto-closed.
   useEffect(() => {
-    const isLegalPage =
-      pathname === "/about" || pathname === "/privacy-policy" || pathname === "/terms";
+    const toolHrefs = new Set(toolsRegistry.map((t) => t.href));
+    const isToolOrHome = pathname === "/" || toolHrefs.has(pathname);
 
-    if (isLegalPage && prevPathnameRef.current !== pathname) {
+    if (!isToolOrHome && prevPathnameRef.current !== pathname) {
       setSidebarOpen(false);
       setOpenMobile(false);
     }
@@ -146,7 +148,7 @@ export function AppSidebar() {
             </a>
             <span className="font-mono text-[10px]">v0.1.0</span>
           </div>
-          <div className="flex items-center justify-between pt-1.5 pb-2 border-t border-border/40 text-[10.5px] text-muted-foreground/80">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 pb-2 border-t border-border/40 text-[10.5px] text-muted-foreground/80">
             <Link
               href="/about"
               onClick={handleLegalNavClick}
@@ -156,19 +158,27 @@ export function AppSidebar() {
             </Link>
             <span className="text-border/60">•</span>
             <Link
+              href="/changelog"
+              onClick={handleLegalNavClick}
+              className="hover:text-foreground transition-colors hover:underline underline-offset-2"
+            >
+              Changelog
+            </Link>
+            <span className="text-border/60">•</span>
+            <Link
+              href="/shortcuts"
+              onClick={handleLegalNavClick}
+              className="hover:text-foreground transition-colors hover:underline underline-offset-2"
+            >
+              {language === "vi" ? "Phím tắt" : "Shortcuts"}
+            </Link>
+            <span className="text-border/60">•</span>
+            <Link
               href="/privacy-policy"
               onClick={handleLegalNavClick}
               className="hover:text-foreground transition-colors hover:underline underline-offset-2"
             >
               {language === "vi" ? "Bảo mật" : "Privacy"}
-            </Link>
-            <span className="text-border/60">•</span>
-            <Link
-              href="/terms"
-              onClick={handleLegalNavClick}
-              className="hover:text-foreground transition-colors hover:underline underline-offset-2"
-            >
-              {language === "vi" ? "Điều khoản" : "Terms"}
             </Link>
           </div>
         </div>

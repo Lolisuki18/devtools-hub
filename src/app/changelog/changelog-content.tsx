@@ -1,0 +1,401 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  Rocket,
+  Wrench,
+  Bug,
+  Sparkles,
+  Shield,
+  Zap,
+  CheckCircle2,
+  Clock,
+  ChevronDown,
+  ChevronUp,
+} from "lucide-react";
+import { SiteFooter } from "@/components/layout/site-footer";
+
+type ChangeType = "feature" | "fix" | "improvement" | "security";
+
+interface Change {
+  type: ChangeType;
+  text: string;
+}
+
+interface Release {
+  version: string;
+  date: string;
+  label?: string;
+  labelVariant?: "new" | "stable";
+  summary: string;
+  changes: Change[];
+}
+
+const CHANGE_META: Record<
+  ChangeType,
+  { icon: typeof Rocket; color: string; bg: string; label: string }
+> = {
+  feature: {
+    icon: Sparkles,
+    color: "text-emerald-600 dark:text-emerald-400",
+    bg: "bg-emerald-500/10",
+    label: "Tính năng mới",
+  },
+  fix: {
+    icon: Bug,
+    color: "text-red-500 dark:text-red-400",
+    bg: "bg-red-500/10",
+    label: "Sửa lỗi",
+  },
+  improvement: {
+    icon: Zap,
+    color: "text-amber-500 dark:text-amber-400",
+    bg: "bg-amber-500/10",
+    label: "Cải tiến",
+  },
+  security: {
+    icon: Shield,
+    color: "text-blue-500 dark:text-blue-400",
+    bg: "bg-blue-500/10",
+    label: "Bảo mật",
+  },
+};
+
+const RELEASES: Release[] = [
+  {
+    version: "v1.0.0",
+    date: "01 tháng 10, 2026",
+    label: "Phát hành chính thức",
+    labelVariant: "new",
+    summary:
+      "Phát hành công khai lần đầu của DevForge với 9 công cụ lập trình viên client-side hoàn chỉnh, hỗ trợ song ngữ Việt–Anh và giao diện Emerald hiện đại.",
+    changes: [
+      { type: "feature", text: "Kiểm tra & Định dạng JSON với syntax highlighting và cây JSON trực quan." },
+      { type: "feature", text: "Chuyển đổi JSON sang TypeScript, C#, Java, Python, Go, Dart (Quicktype Core)." },
+      { type: "feature", text: "Chuyển lệnh cURL sang fetch / axios / Python requests / curl bash." },
+      { type: "feature", text: "UUID v4 / UUID v7 / ULID Generator với chế độ bulk (tối đa 500), Base64 và tùy chọn định dạng." },
+      { type: "feature", text: "Hash Generator: SHA-1, SHA-256, SHA-384, SHA-512 (Web Crypto API) và MD5 (pure JS) — hỗ trợ văn bản & tệp kéo thả." },
+      { type: "feature", text: "Mã hóa / Giải mã Base64 & Base64 URL-Safe, URL Encode/Decode, HTML Entity Encode/Decode." },
+      { type: "feature", text: "Giải mã JWT Token: xem Header, Payload và trạng thái chữ ký (HMAC-SHA256)." },
+      { type: "feature", text: "Trình soạn thảo Markdown với Preview trực tiếp, theme GitHub, chế độ toàn màn hình." },
+      { type: "feature", text: "Kiểm tra Biểu thức Regex: tô màu match, capture groups, bảng cheatsheet đầy đủ." },
+      { type: "feature", text: "So sánh Text Diff theo từng ký tự và từng dòng (Myers diff algorithm)." },
+      { type: "feature", text: "Hỗ trợ song ngữ Tiếng Việt và English với LanguageProvider toàn cục." },
+      { type: "feature", text: "Chế độ tối / sáng tự động theo hệ thống, có thể ghi đè thủ công." },
+      { type: "feature", text: "Command Palette (⌘K) để tìm và chuyển nhanh giữa các công cụ." },
+      { type: "feature", text: "Phím tắt bàn phím ⌘1–⌘9 để mở trực tiếp từng công cụ." },
+      { type: "feature", text: "Tài liệu SEO & FAQ chi tiết dưới mỗi công cụ để hỗ trợ Google AdSense." },
+      { type: "security", text: "Tất cả xử lý được thực hiện 100% phía trình duyệt (Client-Side) — dữ liệu không bao giờ rời khỏi thiết bị." },
+    ],
+  },
+  {
+    version: "v0.9.0",
+    date: "25 tháng 9, 2026",
+    label: "Beta",
+    labelVariant: "stable",
+    summary:
+      "Giai đoạn Beta nội bộ. Hoàn thiện kiến trúc App Router, tích hợp shadcn/ui và triển khai luồng dữ liệu song ngữ.",
+    changes: [
+      { type: "feature", text: "Thiết lập dự án Next.js 15 App Router với TypeScript strict mode." },
+      { type: "feature", text: "Tích hợp shadcn/ui, Radix UI Primitives và hệ thống design token Emerald." },
+      { type: "feature", text: "Xây dựng AppSidebar, SiteHeader, ToolLayout và CommandPalette." },
+      { type: "improvement", text: "Thêm PageTransition animation cho trải nghiệm điều hướng mượt mà." },
+      { type: "fix", text: "Khắc phục lỗi Hydration mismatch do import `typeof window` không đúng cách." },
+      { type: "fix", text: "Sửa lỗi Sidebar tự đóng khi chuyển sang trang pháp lý nhưng vẫn cho phép mở lại thủ công." },
+      { type: "security", text: "Audit toàn bộ dependency — loại bỏ thư viện có lỗ hổng CVE đã biết." },
+    ],
+  },
+  {
+    version: "v0.5.0",
+    date: "10 tháng 9, 2026",
+    label: "Alpha",
+    labelVariant: "stable",
+    summary:
+      "Proof-of-concept ban đầu với JSON Formatter và Regex Tester. Xác nhận kiến trúc Client-Side và tính khả thi của Web Crypto API.",
+    changes: [
+      { type: "feature", text: "Prototype JSON Formatter với Monaco-lite editor." },
+      { type: "feature", text: "Prototype Regex Tester với real-time highlighting." },
+      { type: "improvement", text: "Chứng minh Web Crypto API hoạt động ổn định với tệp lớn (>50 MB) trong trình duyệt." },
+      { type: "fix", text: "Điều chỉnh CSP header để cho phép Web Workers inline." },
+    ],
+  },
+];
+
+function ChangeIcon({ type }: { type: ChangeType }) {
+  const { icon: Icon, color, bg } = CHANGE_META[type];
+  return (
+    <span className={`inline-flex shrink-0 size-5 items-center justify-center rounded-md ${bg}`}>
+      <Icon className={`size-3 ${color}`} />
+    </span>
+  );
+}
+
+function ReleaseCard({
+  release,
+  idx,
+  defaultExpanded,
+}: {
+  release: Release;
+  idx: number;
+  defaultExpanded: boolean;
+}) {
+  const [expanded, setExpanded] = useState(defaultExpanded);
+  const isLatest = idx === 0;
+
+  return (
+    <article className="relative">
+      {/* Timeline dot */}
+      <div
+        className={`absolute -left-12 flex size-8 items-center justify-center rounded-full border-2 ${
+          isLatest
+            ? "border-emerald-500 bg-emerald-500/20 text-emerald-600 dark:text-emerald-400"
+            : "border-border/60 bg-background text-muted-foreground"
+        } shadow-sm`}
+      >
+        {isLatest ? (
+          <Rocket className="size-3.5" />
+        ) : (
+          <Clock className="size-3.5" />
+        )}
+      </div>
+
+      {/* Release card */}
+      <div
+        className={`rounded-2xl border ${
+          isLatest
+            ? "border-emerald-500/30 bg-gradient-to-br from-emerald-500/5 via-card/80 to-background"
+            : "border-border/60 bg-card/50"
+        } overflow-hidden transition-all`}
+      >
+        {/* Clickable header — always visible */}
+        <button
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          className="flex w-full items-start justify-between gap-4 p-5 sm:p-6 text-left group transition-colors hover:bg-muted/20"
+        >
+          <div className="space-y-1.5 flex-1 min-w-0">
+            {/* Version + label row */}
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <h2 className="text-xl font-bold tracking-tight text-foreground font-mono">
+                {release.version}
+              </h2>
+              {release.label && (
+                <span
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                    release.labelVariant === "new"
+                      ? "border border-emerald-500/30 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                      : "border border-border/60 bg-muted text-muted-foreground"
+                  }`}
+                >
+                  {release.labelVariant === "new" && (
+                    <Sparkles className="size-2.5" />
+                  )}
+                  {release.label}
+                </span>
+              )}
+              {isLatest && (
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                  <CheckCircle2 className="size-3" />
+                  Hiện tại
+                </span>
+              )}
+            </div>
+
+            {/* Date */}
+            <p className="text-xs text-muted-foreground flex items-center gap-1">
+              <Clock className="size-3" />
+              {release.date}
+            </p>
+
+            {/* Summary — always visible */}
+            <p className="text-sm text-muted-foreground leading-relaxed pt-0.5">
+              {release.summary}
+            </p>
+
+            {/* Collapsed count hint */}
+            {!expanded && (
+              <p className="text-[11px] text-muted-foreground/60 pt-1">
+                {release.changes.length} thay đổi — nhấn để xem chi tiết
+              </p>
+            )}
+          </div>
+
+          {/* Expand / collapse icon */}
+          <div
+            className={`mt-1 flex shrink-0 size-7 items-center justify-center rounded-lg border transition-all ${
+              expanded
+                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                : "border-border/60 bg-muted/50 text-muted-foreground group-hover:border-border group-hover:text-foreground"
+            }`}
+          >
+            {expanded ? (
+              <ChevronUp className="size-3.5" />
+            ) : (
+              <ChevronDown className="size-3.5" />
+            )}
+          </div>
+        </button>
+
+        {/* Collapsible change list */}
+        {expanded && (
+          <div className="border-t border-border/40 px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
+            {/* Badge count summary */}
+            <div className="mb-4 flex flex-wrap gap-2">
+              {(Object.keys(CHANGE_META) as ChangeType[]).map((type) => {
+                const count = release.changes.filter((c) => c.type === type).length;
+                if (count === 0) return null;
+                const meta = CHANGE_META[type];
+                const Icon = meta.icon;
+                return (
+                  <span
+                    key={type}
+                    className={`inline-flex items-center gap-1 rounded-md ${meta.bg} px-2 py-0.5 text-[10px] font-semibold ${meta.color}`}
+                  >
+                    <Icon className="size-2.5" />
+                    {count} {meta.label}
+                  </span>
+                );
+              })}
+            </div>
+
+            <ul className="space-y-2.5">
+              {release.changes.map((change, cIdx) => (
+                <li key={cIdx} className="flex items-start gap-2.5 text-sm">
+                  <ChangeIcon type={change.type} />
+                  <span className="text-foreground/85 leading-relaxed">
+                    {change.text}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            {/* Collapse button at the bottom */}
+            <button
+              onClick={() => setExpanded(false)}
+              className="mt-5 inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <ChevronUp className="size-3.5" />
+              Thu gọn
+            </button>
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
+export function ChangelogContent() {
+  const [allExpanded, setAllExpanded] = useState<boolean | null>(null);
+
+  return (
+    <div className="relative mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8 md:py-12">
+      {/* Back to home */}
+      <div className="flex items-center justify-between">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 rounded-lg border border-border/80 bg-background/80 px-3.5 py-1.5 text-xs font-semibold text-foreground hover:border-emerald-500/40 hover:bg-emerald-500/10 hover:text-emerald-600 transition-all shadow-xs"
+        >
+          <ArrowLeft className="size-3.5" />
+          <span>Quay về trang chủ</span>
+        </Link>
+        <span className="hidden text-xs text-muted-foreground sm:inline">
+          DevForge • Lịch sử cập nhật
+        </span>
+      </div>
+
+      {/* Page header */}
+      <div className="space-y-3 border-b border-border/60 pb-8">
+        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+          <Rocket className="size-3.5" />
+          <span>Release Notes</span>
+        </div>
+        <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+          Changelog & Lịch sử cập nhật
+        </h1>
+        <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed">
+          Theo dõi mọi tính năng mới, cải tiến hiệu năng và bản vá lỗi của
+          DevForge theo từng phiên bản. Mỗi bản cập nhật đều hướng tới mục tiêu
+          mang lại trải nghiệm lập trình viên nhanh hơn, an toàn hơn.
+        </p>
+      </div>
+
+      {/* Legend + global expand/collapse controls */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap gap-2">
+          {(Object.entries(CHANGE_META) as [ChangeType, (typeof CHANGE_META)[ChangeType]][]).map(
+            ([type, meta]) => {
+              const Icon = meta.icon;
+              return (
+                <div
+                  key={type}
+                  className={`inline-flex items-center gap-1.5 rounded-lg ${meta.bg} px-2.5 py-1 text-[11px] font-semibold ${meta.color}`}
+                >
+                  <Icon className="size-3" />
+                  {meta.label}
+                </div>
+              );
+            },
+          )}
+        </div>
+
+        {/* Expand / Collapse all */}
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            onClick={() => setAllExpanded(true)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border/70 bg-muted/40 px-3 py-1.5 text-[11px] font-semibold text-muted-foreground hover:border-emerald-500/40 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+          >
+            <ChevronDown className="size-3.5" />
+            Mở tất cả
+          </button>
+          <button
+            onClick={() => setAllExpanded(false)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border/70 bg-muted/40 px-3 py-1.5 text-[11px] font-semibold text-muted-foreground hover:border-border hover:text-foreground transition-colors"
+          >
+            <ChevronUp className="size-3.5" />
+            Thu tất cả
+          </button>
+        </div>
+      </div>
+
+      {/* Timeline */}
+      <div className="relative">
+        {/* Vertical line */}
+        <div className="absolute left-4 top-2 bottom-2 w-px bg-gradient-to-b from-emerald-500/40 via-border/40 to-transparent" />
+
+        <div className="flex flex-col gap-8 pl-12">
+          {RELEASES.map((release, idx) => (
+            <ReleaseCard
+              key={`${release.version}-${allExpanded}`}
+              release={release}
+              idx={idx}
+              defaultExpanded={allExpanded !== null ? allExpanded : idx === 0}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Footer nav */}
+      <div className="flex items-center justify-between border-t border-border/60 pt-6 text-xs text-muted-foreground">
+        <Link
+          href="/"
+          className="text-emerald-600 dark:text-emerald-400 hover:underline font-medium"
+        >
+          ← Quay lại Bảng điều khiển
+        </Link>
+        <div className="flex items-center gap-4">
+          <Link href="/about" className="hover:text-foreground hover:underline transition-colors">
+            Giới thiệu
+          </Link>
+          <span>•</span>
+          <Link href="/shortcuts" className="hover:text-foreground hover:underline transition-colors">
+            Phím tắt
+          </Link>
+        </div>
+      </div>
+
+      <SiteFooter />
+    </div>
+  );
+}

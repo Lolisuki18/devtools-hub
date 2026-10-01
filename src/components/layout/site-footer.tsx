@@ -60,6 +60,20 @@ export function SiteFooter({ className }: SiteFooterProps) {
               {language === "vi" ? "Giới thiệu" : "About"}
             </Link>
             <Link
+              href="/changelog"
+              onClick={handleLegalClick}
+              className="hover:text-foreground transition-colors hover:underline underline-offset-4"
+            >
+              Changelog
+            </Link>
+            <Link
+              href="/shortcuts"
+              onClick={handleLegalClick}
+              className="hover:text-foreground transition-colors hover:underline underline-offset-4"
+            >
+              {language === "vi" ? "Phím tắt" : "Shortcuts"}
+            </Link>
+            <Link
               href="/privacy-policy"
               onClick={handleLegalClick}
               className="hover:text-foreground transition-colors hover:underline underline-offset-4"

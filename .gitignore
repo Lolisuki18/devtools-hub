@@ -30,8 +30,14 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# env files — ignore all real env files, but allow the example template
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+# Allow the template to be committed so teammates know what vars to set
+!.env.example
 
 # vercel
 .vercel
