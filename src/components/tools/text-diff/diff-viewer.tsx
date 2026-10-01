@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, FileQuestion, Sparkles } from "lucide-react";
+import { CheckCircle2, FileQuestion, PencilLine, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type {
   DiffViewMode,
@@ -123,9 +123,22 @@ export function DiffViewer({
               <span className="size-2 rounded-full bg-emerald-500/80" />
               <span>{language === "vi" ? "Văn bản đã sửa (Modified)" : "Modified Text"}</span>
             </span>
-            <span className="font-mono text-[10px] text-muted-foreground/70">
-              {stats.modifiedLines} {language === "vi" ? "dòng" : "lines"}
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-[10px] text-muted-foreground/70">
+                {stats.modifiedLines} {language === "vi" ? "dòng" : "lines"}
+              </span>
+              {onSwitchToEdit && (
+                <button
+                  type="button"
+                  onClick={onSwitchToEdit}
+                  className="flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-colors cursor-pointer"
+                  title={language === "vi" ? "Quay lại soạn thảo (Ctrl+E)" : "Back to editor"}
+                >
+                  <PencilLine className="size-3" />
+                  <span>{language === "vi" ? "Sửa văn bản" : "Edit"}</span>
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
@@ -255,8 +268,21 @@ export function DiffViewer({
             +{stats.added} / -{stats.removed}
           </span>
         </div>
-        <div className="text-[10px] text-muted-foreground/70">
-          {unifiedLines.length} {language === "vi" ? "dòng hiển thị" : "rows"}
+        <div className="flex items-center gap-2">
+          <span className="text-[10px] text-muted-foreground/70">
+            {unifiedLines.length} {language === "vi" ? "dòng hiển thị" : "rows"}
+          </span>
+          {onSwitchToEdit && (
+            <button
+              type="button"
+              onClick={onSwitchToEdit}
+              className="flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-colors cursor-pointer"
+              title={language === "vi" ? "Quay lại soạn thảo (Ctrl+E)" : "Back to editor"}
+            >
+              <PencilLine className="size-3" />
+              <span>{language === "vi" ? "Sửa văn bản" : "Edit"}</span>
+            </button>
+          )}
         </div>
       </div>
 

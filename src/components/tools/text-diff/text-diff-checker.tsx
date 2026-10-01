@@ -153,6 +153,13 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
   const originalLineCount = originalText ? originalText.split("\n").length : 0;
   const modifiedLineCount = modifiedText ? modifiedText.split("\n").length : 0;
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+      e.preventDefault();
+      setActiveTab("diff");
+    }
+  };
+
   return (
     <ToolLayout
       title={dict.tools["text-diff-checker"].title}
@@ -268,17 +275,17 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
         {/* Top Configuration & Mode Controls Bar */}
         <div className="rounded-xl border border-border/80 bg-card/60 p-2.5 shadow-xs backdrop-blur-xs flex flex-wrap items-center justify-between gap-3 shrink-0">
           {/* Left: View Mode & Main Tab Switcher */}
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Tab: Editor vs Diff */}
-            <div className="flex items-center gap-1 rounded-lg border border-border/70 bg-muted/30 p-0.5 text-xs">
+          <div className="flex flex-wrap items-center gap-2.5">
+            {/* Primary Mode Switcher: Editor vs Diff */}
+            <div className="flex items-center gap-1 rounded-lg border border-border/80 bg-muted/60 p-1 text-xs shadow-2xs">
               <button
                 type="button"
                 onClick={() => setActiveTab("editor")}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer",
+                  "flex items-center gap-1.5 rounded-md px-3 py-1.5 font-semibold transition-all cursor-pointer",
                   activeTab === "editor"
-                    ? "bg-card text-foreground font-semibold shadow-2xs"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "bg-card text-foreground shadow-xs border border-border/80"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                 )}
               >
                 <PencilLine className="size-3.5" />
@@ -289,26 +296,24 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                 type="button"
                 onClick={() => setActiveTab("diff")}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer",
+                  "flex items-center gap-1.5 rounded-md px-3 py-1.5 font-semibold transition-all cursor-pointer",
                   activeTab === "diff"
-                    ? "bg-card text-foreground font-semibold shadow-2xs"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 shadow-xs border border-emerald-500/40"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                 )}
               >
                 <GitCompare className="size-3.5" />
                 <span>{t.tabDiff}</span>
                 {diffResult.stats.totalChanges > 0 && (
-                  <Badge
-                    variant="secondary"
-                    className="ml-0.5 h-4 px-1 text-[10px] font-mono bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                  >
+                  <span className="flex items-center gap-1 rounded-full bg-emerald-500/20 px-1.5 py-0.2 text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-300">
+                    <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     {diffResult.stats.totalChanges}
-                  </Badge>
+                  </span>
                 )}
               </button>
             </div>
 
-            <div className="h-4 w-px bg-border/60 hidden sm:block" />
+            <div className="h-5 w-px bg-border/80 hidden sm:block" />
 
             {/* Split (Side-by-side) vs Unified (Inline) Toggle */}
             <div className="flex items-center gap-1 rounded-lg border border-border/70 bg-muted/30 p-0.5 text-xs">
@@ -413,65 +418,120 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
 
           {/* TAB 2: Side-by-side Synchronized Input Editor */}
           {activeTab === "editor" && (
-            <div className="absolute inset-0 size-full grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-border/60">
-              {/* Original Text Pane */}
-              <div className="flex h-full min-h-0 flex-1 flex-col">
-                <div className="flex shrink-0 items-center justify-between border-b border-border/60 bg-muted/40 px-3.5 py-2">
-                  <div className="flex items-center gap-2">
-                    <span className="size-2 rounded-full bg-rose-500/80" />
-                    <span className="text-xs font-semibold text-foreground">
-                      {t.originalTitle}
+            <div className="absolute inset-0 size-full flex flex-col overflow-hidden">
+              {/* Textareas Split Grid */}
+              <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-border/60">
+                {/* Original Text Pane */}
+                <div className="flex h-full min-h-0 flex-1 flex-col">
+                  <div className="flex shrink-0 items-center justify-between border-b border-border/60 bg-muted/40 px-3.5 py-2">
+                    <div className="flex items-center gap-2">
+                      <span className="size-2 rounded-full bg-rose-500/80" />
+                      <span className="text-xs font-semibold text-foreground">
+                        {t.originalTitle}
+                      </span>
+                      <Badge variant="outline" className="text-[10px] h-4.5 px-1.5 font-mono">
+                        {originalLineCount} {t.lines}
+                      </Badge>
+                    </div>
+                    <span className="text-[11px] text-muted-foreground font-mono">
+                      {originalText.length.toLocaleString()} {dict.common.chars}
                     </span>
-                    <Badge variant="outline" className="text-[10px] h-4.5 px-1.5 font-mono">
-                      {originalLineCount} {t.lines}
-                    </Badge>
                   </div>
-                  <span className="text-[11px] text-muted-foreground font-mono">
-                    {originalText.length.toLocaleString()} {dict.common.chars}
-                  </span>
+
+                  <div className="relative flex-1 min-h-0">
+                    <textarea
+                      ref={originalTextareaRef}
+                      value={originalText}
+                      onChange={(e) => setOriginalText(e.target.value)}
+                      onScroll={() => handleSyncScroll("original")}
+                      onKeyDown={handleKeyDown}
+                      placeholder={t.originalPlaceholder}
+                      spellCheck={false}
+                      className="size-full resize-none bg-transparent p-3.5 font-mono text-xs leading-relaxed text-foreground placeholder:text-muted-foreground/60 outline-none whitespace-pre overflow-auto"
+                    />
+                  </div>
                 </div>
 
-                <div className="relative flex-1 min-h-0">
-                  <textarea
-                    ref={originalTextareaRef}
-                    value={originalText}
-                    onChange={(e) => setOriginalText(e.target.value)}
-                    onScroll={() => handleSyncScroll("original")}
-                    placeholder={t.originalPlaceholder}
-                    spellCheck={false}
-                    className="size-full resize-none bg-transparent p-3.5 font-mono text-xs leading-relaxed text-foreground placeholder:text-muted-foreground/60 outline-none whitespace-pre overflow-auto"
-                  />
+                {/* Modified Text Pane */}
+                <div className="flex h-full min-h-0 flex-1 flex-col">
+                  <div className="flex shrink-0 items-center justify-between border-b border-border/60 bg-muted/40 px-3.5 py-2">
+                    <div className="flex items-center gap-2">
+                      <span className="size-2 rounded-full bg-emerald-500/80" />
+                      <span className="text-xs font-semibold text-foreground">
+                        {t.modifiedTitle}
+                      </span>
+                      <Badge variant="outline" className="text-[10px] h-4.5 px-1.5 font-mono">
+                        {modifiedLineCount} {t.lines}
+                      </Badge>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-[11px] text-muted-foreground font-mono">
+                        {modifiedText.length.toLocaleString()} {dict.common.chars}
+                      </span>
+                      <Button
+                        size="xs"
+                        variant="outline"
+                        onClick={() => setActiveTab("diff")}
+                        className="h-5 px-1.5 text-[10px] gap-1 border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 font-medium cursor-pointer"
+                        title="Xem kết quả so sánh (Ctrl+Enter)"
+                      >
+                        <GitCompare className="size-2.5" />
+                        <span>{language === "vi" ? "So sánh →" : "Diff →"}</span>
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="relative flex-1 min-h-0">
+                    <textarea
+                      ref={modifiedTextareaRef}
+                      value={modifiedText}
+                      onChange={(e) => setModifiedText(e.target.value)}
+                      onScroll={() => handleSyncScroll("modified")}
+                      onKeyDown={handleKeyDown}
+                      placeholder={t.modifiedPlaceholder}
+                      spellCheck={false}
+                      className="size-full resize-none bg-transparent p-3.5 font-mono text-xs leading-relaxed text-foreground placeholder:text-muted-foreground/60 outline-none whitespace-pre overflow-auto"
+                    />
+                  </div>
                 </div>
               </div>
 
-              {/* Modified Text Pane */}
-              <div className="flex h-full min-h-0 flex-1 flex-col">
-                <div className="flex shrink-0 items-center justify-between border-b border-border/60 bg-muted/40 px-3.5 py-2">
-                  <div className="flex items-center gap-2">
-                    <span className="size-2 rounded-full bg-emerald-500/80" />
-                    <span className="text-xs font-semibold text-foreground">
-                      {t.modifiedTitle}
-                    </span>
-                    <Badge variant="outline" className="text-[10px] h-4.5 px-1.5 font-mono">
-                      {modifiedLineCount} {t.lines}
-                    </Badge>
-                  </div>
-                  <span className="text-[11px] text-muted-foreground font-mono">
-                    {modifiedText.length.toLocaleString()} {dict.common.chars}
+              {/* Bottom Action Bar for Editor */}
+              <div className="shrink-0 flex flex-wrap items-center justify-between gap-3 border-t border-border/80 bg-card/85 backdrop-blur-xs px-4 py-2.5 shadow-xs">
+                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <span className="flex size-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>
+                    {language === "vi"
+                      ? diffResult.stats.isEmpty
+                        ? "Nhập hoặc dán văn bản vào 2 khung phía trên để bắt đầu so sánh."
+                        : `Đã phát hiện ${diffResult.stats.totalChanges} thay đổi (+${diffResult.stats.added} / -${diffResult.stats.removed}).`
+                      : diffResult.stats.isEmpty
+                      ? "Enter text in both panes to start comparison."
+                      : `Found ${diffResult.stats.totalChanges} changes (+${diffResult.stats.added} / -${diffResult.stats.removed}).`}
+                  </span>
+                  <span className="hidden sm:inline text-muted-foreground/50">•</span>
+                  <span className="hidden sm:inline text-muted-foreground/70">
+                    {language === "vi" ? "Phím tắt:" : "Shortcut:"}{" "}
+                    <kbd className="rounded border border-border/80 bg-muted px-1.5 py-0.5 font-mono text-[10px] font-semibold text-foreground">
+                      Ctrl + Enter
+                    </kbd>
                   </span>
                 </div>
 
-                <div className="relative flex-1 min-h-0">
-                  <textarea
-                    ref={modifiedTextareaRef}
-                    value={modifiedText}
-                    onChange={(e) => setModifiedText(e.target.value)}
-                    onScroll={() => handleSyncScroll("modified")}
-                    placeholder={t.modifiedPlaceholder}
-                    spellCheck={false}
-                    className="size-full resize-none bg-transparent p-3.5 font-mono text-xs leading-relaxed text-foreground placeholder:text-muted-foreground/60 outline-none whitespace-pre overflow-auto"
-                  />
-                </div>
+                <Button
+                  size="sm"
+                  onClick={() => setActiveTab("diff")}
+                  className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-xs cursor-pointer px-4 h-8 transition-transform active:scale-95"
+                >
+                  <GitCompare className="size-3.5" />
+                  <span>{language === "vi" ? "Xem kết quả so sánh" : "View Comparison"}</span>
+                  {diffResult.stats.totalChanges > 0 && (
+                    <span className="rounded-full bg-emerald-800/80 px-1.5 py-0.2 text-[11px] font-mono">
+                      +{diffResult.stats.added} -{diffResult.stats.removed}
+                    </span>
+                  )}
+                  <span className="text-emerald-200 font-bold">→</span>
+                </Button>
               </div>
             </div>
           )}
