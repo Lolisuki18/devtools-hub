@@ -561,17 +561,17 @@ Một công cụ tiện ích nhỏ chạy trên web để phục vụ lập trì
 * Viết Markdown
 
 Lưu ý: Dữ liệu có thể được lưu tạm thời.`,
-    modified: `# 🛠️ DevTools Hub — Bộ Công Cụ Lập Trình Viên
+    modified: `# DevTools Hub — Bộ Công Cụ Lập Trình Viên
 
 DevTools Hub là không gian tập trung gồm các công cụ thiết yếu dành cho lập trình viên hiện đại, hoạt động **100% offline ngay trên trình duyệt**.
 
-## ✨ Các tính năng nổi bật:
-- ⚡ **Kiểm tra JSON**: Phân tích cú pháp và hiển thị cây dữ liệu trực quan.
-- 🔒 **Mã hóa Base64 & URL**: Hỗ trợ chuyển đổi chuỗi an toàn.
-- 📝 **Markdown Editor**: Soạn thảo với bản xem trước GitHub chuẩn xác.
-- 🎯 **Regex Tester**: Thử nghiệm biểu thức chính quy kèm giải thích chi tiết.
-- 🔍 **Text Diff Checker**: So sánh văn bản từng dòng và từng ký tự.
+## Các tính năng nổi bật:
+- **Kiểm tra JSON**: Phân tích cú pháp và hiển thị cây dữ liệu trực quan.
+- **Mã hóa Base64 & URL**: Hỗ trợ chuyển đổi chuỗi an toàn.
+- **Markdown Editor**: Soạn thảo với bản xem trước GitHub chuẩn xác.
+- **Regex Tester**: Thử nghiệm biểu thức chính quy kèm giải thích chi tiết.
+- **Text Diff Checker**: So sánh văn bản từng dòng và từng ký tự.
 
-> 🛡️ **Bảo mật tuyệt đối**: Toàn bộ dữ liệu được xử lý cục bộ tại máy khách, không gửi bất kỳ request nào ra ngoài.`,
+> **Bảo mật tuyệt đối**: Toàn bộ dữ liệu được xử lý cục bộ tại máy khách, không gửi bất kỳ request nào ra ngoài.`,
   },
 ];

@@ -15,6 +15,7 @@ import {
   GitCompare,
   FileText,
   KeyRound,
+  XCircle,
 } from "lucide-react";
 import { BrandLogo } from "@/components/layout/brand-logo";
 
@@ -89,8 +90,9 @@ export default function NotFoundPage() {
               <span className="text-foreground">GET {"{requested_path}"}</span>
             </p>
             <div className="mt-4 space-y-1">
-              <p className="text-red-400">
-                ✗ Error: Route not found (HTTP 404)
+              <p className="flex items-center gap-1.5 text-red-400">
+                <XCircle className="size-3.5 shrink-0" />
+                <span>Error: Route not found (HTTP 404)</span>
               </p>
               <p className="text-muted-foreground/70">
                 → The requested path does not exist in this workspace.

@@ -1,5 +1,6 @@
 "use client";
 
+import { Check } from "lucide-react";
 import {
   type JsonToCodeOptions,
   type TargetLanguageId,
@@ -354,8 +355,9 @@ export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
 
             <span className="text-border">•</span>
 
-            <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
-              ✓ Null-safety mặc định
+            <span className="flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
+              <Check className="size-3" />
+              <span>Null-safety mặc định</span>
             </span>
           </>
         )}

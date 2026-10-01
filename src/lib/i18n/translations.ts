@@ -51,7 +51,8 @@ export interface Dictionary {
     | "jwt-decoder"
     | "json-to-code"
     | "curl-to-code"
-    | "uuid-hash-generator",
+    | "uuid-hash-generator"
+    | "json-to-zod",
     { title: string; description: string }
   >;
   pagination: {
@@ -286,6 +287,11 @@ const vi: Dictionary = {
       title: "UUID / ULID & Hash",
       description:
         "Tạo UUID v4/v7, ULID và tính toán mã băm SHA-256, MD5.",
+    },
+    "json-to-zod": {
+      title: "JSON sang Schema Validation",
+      description:
+        "Tự động sinh schema Zod & Yup từ JSON với suy luận thông minh email, URL, UUID, datetime.",
     },
   },
   pagination: {
@@ -524,6 +530,11 @@ const en: Dictionary = {
       title: "UUID / ULID & Hash",
       description:
         "Generate UUID v4/v7, ULID and compute cryptographic hashes (SHA-256, MD5).",
+    },
+    "json-to-zod": {
+      title: "JSON to Validation Schema",
+      description:
+        "Auto-generate strict Zod & Yup schemas from JSON with smart email, URL, UUID & datetime inference.",
     },
   },
   pagination: {

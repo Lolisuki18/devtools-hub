@@ -8,6 +8,9 @@ import {
   Sparkles,
   Table,
   CheckCircle2,
+  AlertTriangle,
+  XCircle,
+  Info,
   Code2,
   ShieldCheck,
   Zap,
@@ -51,6 +54,46 @@ export interface ToolDocumentationProps {
   cheatsheet: ToolDocCheatsheet;
   faqs: ToolDocFAQ[];
   canonicalUrl?: string;
+}
+
+function renderCellContent(cell: string) {
+  if (cell.startsWith("[check]") || cell.startsWith("✅")) {
+    const text = cell.replace(/^(\[check\]|✅)\s*/, "");
+    return (
+      <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
+        <CheckCircle2 className="size-3.5 shrink-0" />
+        <span>{text}</span>
+      </span>
+    );
+  }
+  if (cell.startsWith("[warn]") || cell.startsWith("⚠️")) {
+    const text = cell.replace(/^(\[warn\]|⚠️)\s*/, "");
+    return (
+      <span className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-medium">
+        <AlertTriangle className="size-3.5 shrink-0" />
+        <span>{text}</span>
+      </span>
+    );
+  }
+  if (cell.startsWith("[cross]") || cell.startsWith("❌")) {
+    const text = cell.replace(/^(\[cross\]|❌)\s*/, "");
+    return (
+      <span className="inline-flex items-center gap-1.5 text-rose-600 dark:text-rose-400 font-medium">
+        <XCircle className="size-3.5 shrink-0" />
+        <span>{text}</span>
+      </span>
+    );
+  }
+  if (cell.startsWith("[info]") || cell.startsWith("ℹ️")) {
+    const text = cell.replace(/^(\[info\]|ℹ️)\s*/, "");
+    return (
+      <span className="inline-flex items-center gap-1.5 text-sky-600 dark:text-sky-400 font-medium">
+        <Info className="size-3.5 shrink-0" />
+        <span>{text}</span>
+      </span>
+    );
+  }
+  return cell;
 }
 
 export function ToolDocumentation({
@@ -212,7 +255,7 @@ export function ToolDocumentation({
                         <tr key={rIdx} className="hover:bg-muted/30 transition-colors">
                           {row.map((cell, cIdx) => (
                             <td key={cIdx} className="px-4 py-2.5 font-mono text-xs">
-                              {cell}
+                              {renderCellContent(cell)}
                             </td>
                           ))}
                         </tr>

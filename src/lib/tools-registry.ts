@@ -7,6 +7,7 @@ import {
   GitCompareArrows,
   KeyRound,
   Regex,
+  ShieldCheck,
   Terminal,
   type LucideIcon,
 } from "lucide-react";
@@ -21,7 +22,8 @@ export type ToolId =
   | "jwt-decoder"
   | "json-to-code"
   | "curl-to-code"
-  | "uuid-hash-generator";
+  | "uuid-hash-generator"
+  | "json-to-zod";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -67,6 +69,14 @@ export const toolsRegistry: ToolDefinition[] = [
     shortcut: "4",
     isNew: true,
   },
+  {
+    id: "json-to-zod",
+    href: "/json-to-zod",
+    icon: ShieldCheck,
+    category: "Data",
+    shortcut: "5",
+    isNew: true,
+  },
 
   // 2. Nhóm Mã hóa (Encoding - 2 công cụ)
   {
@@ -74,14 +84,14 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/base64-url-encoder",
     icon: Binary,
     category: "Encoding",
-    shortcut: "5",
+    shortcut: "6",
   },
   {
     id: "jwt-decoder",
     href: "/jwt-decoder",
     icon: KeyRound,
     category: "Encoding",
-    shortcut: "6",
+    shortcut: "7",
     isNew: true,
   },
 
@@ -91,21 +101,21 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/markdown-editor",
     icon: FileText,
     category: "Text",
-    shortcut: "7",
+    shortcut: "8",
   },
   {
     id: "regex-tester",
     href: "/regex-tester",
     icon: Regex,
     category: "Text",
-    shortcut: "8",
+    shortcut: "9",
   },
   {
     id: "text-diff-checker",
     href: "/text-diff-checker",
     icon: GitCompareArrows,
     category: "Text",
-    shortcut: "9",
+    shortcut: "0",
   },
 ];
 

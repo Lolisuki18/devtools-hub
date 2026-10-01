@@ -46,7 +46,7 @@ Môi trường dev: http://localhost:3000/regex-tester.`,
     flags: "g",
     sampleText: `Hotline 1: 0912345678, CSKH: +84987654321.
 Số bàn: 02438255555, Số nước ngoài: +1-555-0199.`,
-    replacePattern: "📞 $&",
+    replacePattern: "Tel: $&",
   },
   {
     id: "ipv4",
