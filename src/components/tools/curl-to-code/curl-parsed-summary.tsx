@@ -1,32 +1,123 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   ChevronDown,
   ChevronRight,
+  Copy,
+  Eye,
+  EyeOff,
   Globe,
   KeyRound,
   Layers,
   ListFilter,
-  FileText,
+  Plus,
   ShieldAlert,
+  Trash2,
+  FileText,
 } from "lucide-react";
+import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { type ParsedCurl } from "@/lib/curl-to-code-utils";
 import { cn } from "@/lib/utils";
 
-interface CurlParsedSummaryProps {
-  parsed: ParsedCurl;
+interface QueryParamItem {
+  id: string;
+  key: string;
+  value: string;
+  enabled: boolean;
 }
 
-export function CurlParsedSummary({ parsed }: CurlParsedSummaryProps) {
+interface CurlParsedSummaryProps {
+  parsed: ParsedCurl;
+  onUpdateUrl?: (newUrl: string) => void;
+}
+
+export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProps) {
   const [isOpen, setIsOpen] = useState(true);
   const [showBody, setShowBody] = useState(false);
+  const [showAuthToken, setShowAuthToken] = useState(false);
+
+  // Local query params state for live editing
+  const [queryParamsList, setQueryParamsList] = useState<QueryParamItem[]>([]);
+  const isInternalChangeRef = useRef(false);
+
+  // Sync query params when parsed URL changes from outside
+  useEffect(() => {
+    if (isInternalChangeRef.current) {
+      isInternalChangeRef.current = false;
+      return;
+    }
+    setQueryParamsList(
+      parsed.queryParams.map((p, idx) => ({
+        id: `param-${idx}-${p.key}`,
+        key: p.key,
+        value: p.value,
+        enabled: true,
+      }))
+    );
+  }, [parsed.url, parsed.queryParams]);
 
   if (!parsed.isValid) {
     return null;
   }
+
+  // Handle live updating of query params
+  const applyParamsUpdate = (newList: QueryParamItem[]) => {
+    setQueryParamsList(newList);
+    if (!onUpdateUrl || !parsed.url) return;
+
+    isInternalChangeRef.current = true;
+    const baseUrl = parsed.url.split("?")[0];
+    const activeParams = newList.filter((p) => p.enabled && p.key.trim().length > 0);
+
+    if (activeParams.length === 0) {
+      onUpdateUrl(baseUrl);
+    } else {
+      const searchString = activeParams
+        .map((p) => `${encodeURIComponent(p.key.trim())}=${encodeURIComponent(p.value)}`)
+        .join("&");
+      onUpdateUrl(`${baseUrl}?${searchString}`);
+    }
+  };
+
+  const handleToggleParam = (index: number) => {
+    const updated = queryParamsList.map((item, idx) =>
+      idx === index ? { ...item, enabled: !item.enabled } : item
+    );
+    applyParamsUpdate(updated);
+  };
+
+  const handleKeyChange = (index: number, newKey: string) => {
+    const updated = queryParamsList.map((item, idx) =>
+      idx === index ? { ...item, key: newKey } : item
+    );
+    applyParamsUpdate(updated);
+  };
+
+  const handleValueChange = (index: number, newValue: string) => {
+    const updated = queryParamsList.map((item, idx) =>
+      idx === index ? { ...item, value: newValue } : item
+    );
+    applyParamsUpdate(updated);
+  };
+
+  const handleDeleteParam = (index: number) => {
+    const updated = queryParamsList.filter((_, idx) => idx !== index);
+    applyParamsUpdate(updated);
+  };
+
+  const handleAddParam = () => {
+    const newItem: QueryParamItem = {
+      id: `param-${Date.now()}`,
+      key: "",
+      value: "",
+      enabled: true,
+    };
+    const updated = [...queryParamsList, newItem];
+    setQueryParamsList(updated);
+  };
 
   const getMethodBadgeColor = (method: string) => {
     switch (method.toUpperCase()) {
@@ -46,6 +137,7 @@ export function CurlParsedSummary({ parsed }: CurlParsedSummaryProps) {
   };
 
   const headersList = Object.entries(parsed.headers);
+  const activeParamsCount = queryParamsList.filter((p) => p.enabled && p.key.trim()).length;
 
   return (
     <div className="rounded-lg border border-border/80 bg-background/80 overflow-hidden shadow-2xs transition-all">
@@ -78,9 +170,9 @@ export function CurlParsedSummary({ parsed }: CurlParsedSummaryProps) {
               {headersList.length} headers
             </span>
           )}
-          {parsed.queryParams.length > 0 && (
+          {queryParamsList.length > 0 && (
             <span className="text-[10px] text-muted-foreground bg-muted/60 px-1.5 py-0.5 rounded font-mono">
-              {parsed.queryParams.length} params
+              {activeParamsCount} params
             </span>
           )}
           {parsed.body && (
@@ -95,7 +187,7 @@ export function CurlParsedSummary({ parsed }: CurlParsedSummaryProps) {
       {isOpen && (
         <div className="border-t border-border/50 px-3 py-2.5 flex flex-col gap-2.5 text-xs bg-muted/10">
           {/* Endpoint breakdown */}
-          <div className="flex items-center gap-2 text-[11px]">
+          <div className="flex items-center gap-2 text-[11px] flex-wrap">
             <Globe className="size-3.5 text-muted-foreground shrink-0" />
             <span className="text-muted-foreground">Origin:</span>
             <span className="font-mono text-foreground truncate">{parsed.origin || "(none)"}</span>
@@ -104,18 +196,63 @@ export function CurlParsedSummary({ parsed }: CurlParsedSummaryProps) {
             <span className="font-mono font-medium text-foreground truncate">{parsed.pathname || "/"}</span>
           </div>
 
-          {/* Authorization info */}
+          {/* Authorization info with Hide/Show Bearer Token toggle */}
           {parsed.auth && (
-            <div className="flex items-center gap-2 rounded bg-amber-500/10 border border-amber-500/20 px-2.5 py-1.5 text-[11px] text-amber-800 dark:text-amber-300">
-              <KeyRound className="size-3.5 shrink-0" />
-              <span className="font-semibold uppercase tracking-wider text-[10px]">
-                Auth ({parsed.auth.type}):
-              </span>
-              <span className="font-mono truncate">
-                {parsed.auth.token
-                  ? `${parsed.auth.token.slice(0, 14)}...`
-                  : parsed.auth.raw}
-              </span>
+            <div className="flex items-center justify-between gap-2 rounded bg-amber-500/10 border border-amber-500/20 px-2.5 py-1.5 text-[11px] text-amber-900 dark:text-amber-300">
+              <div className="flex items-center gap-2 overflow-hidden flex-1 min-w-0">
+                <KeyRound className="size-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                <span className="font-semibold uppercase tracking-wider text-[10px] shrink-0">
+                  Auth ({parsed.auth.type}):
+                </span>
+                <span className="font-mono truncate select-all">
+                  {parsed.auth.token ? (
+                    showAuthToken ? (
+                      parsed.auth.token
+                    ) : (
+                      <span className="tracking-wider">
+                        {parsed.auth.token.slice(0, 8)}••••••••••••••••{parsed.auth.token.slice(-6)}
+                      </span>
+                    )
+                  ) : showAuthToken ? (
+                    parsed.auth.raw
+                  ) : (
+                    <span className="tracking-wider">••••••••••••••••</span>
+                  )}
+                </span>
+              </div>
+
+              {/* Eye Hide/Show and Copy Actions */}
+              <div className="flex items-center gap-1 shrink-0">
+                <Button
+                  variant="ghost"
+                  size="xs"
+                  onClick={() => setShowAuthToken(!showAuthToken)}
+                  className="h-6 w-6 p-0 text-amber-800 dark:text-amber-300 hover:bg-amber-500/20 cursor-pointer"
+                  title={showAuthToken ? "Ẩn token để bảo mật khi livestream" : "Hiện toàn bộ token"}
+                >
+                  {showAuthToken ? (
+                    <EyeOff className="size-3.5" />
+                  ) : (
+                    <Eye className="size-3.5" />
+                  )}
+                </Button>
+
+                <Button
+                  variant="ghost"
+                  size="xs"
+                  onClick={() => {
+                    const textToCopy = parsed.auth?.token || parsed.auth?.raw || "";
+                    if (textToCopy) {
+                      navigator.clipboard.writeText(textToCopy);
+                      toast.success("Đã sao chép token vào clipboard");
+                    }
+                  }}
+                  className="h-6 w-6 p-0 text-amber-800 dark:text-amber-300 hover:bg-amber-500/20 cursor-pointer"
+                  title="Sao chép token"
+                >
+                  <Copy className="size-3" />
+                </Button>
+              </div>
             </div>
           )}
 
@@ -123,36 +260,96 @@ export function CurlParsedSummary({ parsed }: CurlParsedSummaryProps) {
           {parsed.insecure && (
             <div className="flex items-center gap-2 rounded bg-rose-500/10 border border-rose-500/20 px-2 py-1 text-[11px] text-rose-700 dark:text-rose-300">
               <ShieldAlert className="size-3.5 shrink-0" />
-              <span>Bỏ qua chứng chỉ SSL (-k / --insecure)</span>
+              <span>Bỏ qua kiểm tra chứng chỉ SSL (-k / --insecure)</span>
             </div>
           )}
 
-          {/* Query Parameters list */}
-          {parsed.queryParams.length > 0 && (
-            <div className="flex flex-col gap-1">
+          {/* Interactive Query Parameters Table */}
+          <div className="flex flex-col gap-1.5 pt-1 border-t border-border/40">
+            <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5 text-[11px] font-semibold text-muted-foreground">
-                <ListFilter className="size-3" />
-                <span>Query Parameters ({parsed.queryParams.length}):</span>
+                <ListFilter className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                <span>Query Parameters:</span>
+                <span className="font-mono text-[10px] text-muted-foreground bg-muted px-1.5 py-0.2 rounded font-normal">
+                  {activeParamsCount} đang bật
+                </span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 font-mono text-[11px]">
-                {parsed.queryParams.map((param, idx) => (
+
+              <Button
+                variant="ghost"
+                size="xs"
+                onClick={handleAddParam}
+                className="h-5 px-1.5 text-[10px] text-emerald-700 dark:text-emerald-400 hover:text-emerald-600 hover:bg-emerald-500/10 gap-1 font-medium"
+              >
+                <Plus className="size-3" />
+                <span>Thêm param</span>
+              </Button>
+            </div>
+
+            {queryParamsList.length === 0 ? (
+              <p className="text-[11px] text-muted-foreground/60 italic pl-1">
+                Không có query parameters. Nhấn &quot;Thêm param&quot; để bổ sung tham số URL.
+              </p>
+            ) : (
+              <div className="flex flex-col gap-1">
+                {queryParamsList.map((param, idx) => (
                   <div
-                    key={idx}
-                    className="flex items-center justify-between rounded bg-muted/40 px-2 py-1 border border-border/40"
+                    key={param.id || idx}
+                    className={cn(
+                      "flex items-center gap-1.5 rounded-md border p-1 transition-colors",
+                      param.enabled
+                        ? "bg-background/90 border-border/70"
+                        : "bg-muted/30 border-border/30 opacity-60"
+                    )}
                   >
-                    <span className="font-semibold text-foreground truncate mr-2">{param.key}</span>
-                    <span className="text-muted-foreground truncate" title={param.value}>
-                      {param.value}
-                    </span>
+                    {/* Checkbox toggle */}
+                    <input
+                      type="checkbox"
+                      checked={param.enabled}
+                      onChange={() => handleToggleParam(idx)}
+                      className="size-3.5 rounded border-input text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600 shrink-0"
+                      title={param.enabled ? "Tắt param này" : "Bật param này"}
+                    />
+
+                    {/* Param Key Input */}
+                    <input
+                      type="text"
+                      value={param.key}
+                      onChange={(e) => handleKeyChange(idx, e.target.value)}
+                      placeholder="key"
+                      className="h-6 w-28 sm:w-36 rounded border border-input/60 bg-transparent px-1.5 font-mono text-[11px] font-semibold text-foreground outline-none focus:border-emerald-500/60"
+                    />
+
+                    <span className="text-muted-foreground/50 font-mono text-xs">=</span>
+
+                    {/* Param Value Input */}
+                    <input
+                      type="text"
+                      value={param.value}
+                      onChange={(e) => handleValueChange(idx, e.target.value)}
+                      placeholder="value"
+                      className="h-6 min-w-0 flex-1 rounded border border-input/60 bg-transparent px-1.5 font-mono text-[11px] text-foreground outline-none focus:border-emerald-500/60"
+                    />
+
+                    {/* Delete button */}
+                    <Button
+                      variant="ghost"
+                      size="xs"
+                      onClick={() => handleDeleteParam(idx)}
+                      className="h-6 w-6 p-0 text-muted-foreground hover:text-destructive hover:bg-destructive/10 shrink-0 cursor-pointer"
+                      title="Xóa tham số này"
+                    >
+                      <Trash2 className="size-3" />
+                    </Button>
                   </div>
                 ))}
               </div>
-            </div>
-          )}
+            )}
+          </div>
 
           {/* Headers list */}
           {headersList.length > 0 && (
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-1 pt-1 border-t border-border/40">
               <div className="flex items-center gap-1.5 text-[11px] font-semibold text-muted-foreground">
                 <Layers className="size-3" />
                 <span>Headers ({headersList.length}):</span>
@@ -175,7 +372,7 @@ export function CurlParsedSummary({ parsed }: CurlParsedSummaryProps) {
 
           {/* Request Body preview */}
           {parsed.body && (
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-1 pt-1 border-t border-border/40">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5 text-[11px] font-semibold text-muted-foreground">
                   <FileText className="size-3" />

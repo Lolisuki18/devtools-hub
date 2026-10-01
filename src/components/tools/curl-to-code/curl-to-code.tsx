@@ -133,6 +133,19 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
     }
   };
 
+  const handleUpdateUrl = useCallback(
+    (newUrl: string) => {
+      if (!parsed.url) return;
+      setRawCurl((prev) => {
+        if (prev.includes(parsed.url)) {
+          return prev.replace(parsed.url, newUrl);
+        }
+        return prev;
+      });
+    },
+    [parsed.url]
+  );
+
   const meta = getTargetLanguageMetadata(targetLang);
 
   return (
@@ -340,8 +353,8 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
 
             {/* Parsed cURL Summary Card */}
             {parsed.isValid && (
-              <div className="shrink-0 max-h-[250px] overflow-auto">
-                <CurlParsedSummary parsed={parsed} />
+              <div className="shrink-0 max-h-[280px] overflow-auto">
+                <CurlParsedSummary parsed={parsed} onUpdateUrl={handleUpdateUrl} />
               </div>
             )}
           </div>
