@@ -66,7 +66,7 @@ export function AppSidebar() {
                   Dev<span className="text-gradient-brand">Forge</span>
                 </span>
                 <span className="text-[10px] font-mono text-muted-foreground">
-                  v1.0.0
+                  v1.1.0
                 </span>
               </div>
             </SidebarMenuButton>
@@ -146,7 +146,7 @@ export function AppSidebar() {
               <ExternalLink className="size-3.5" />
               <span>{dict.common.github}</span>
             </a>
-            <span className="font-mono text-[10px]">v0.1.0</span>
+            <span className="font-mono text-[10px]">v1.1.0</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 pb-2 border-t border-border/40 text-[10.5px] text-muted-foreground/80">
             <Link

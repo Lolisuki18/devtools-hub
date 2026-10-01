@@ -12,6 +12,7 @@ import {
   Paintbrush,
   Palette,
   Regex,
+  Share2,
   ShieldCheck,
   Terminal,
   type LucideIcon,
@@ -33,7 +34,8 @@ export type ToolId =
   | "framer-spring"
   | "css-to-tailwind"
   | "cron-visualizer"
-  | "svg-to-tsx";
+  | "svg-to-tsx"
+  | "open-graph-previewer";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -113,7 +115,7 @@ export const toolsRegistry: ToolDefinition[] = [
     isNew: true,
   },
 
-  // 3. Nhóm Văn bản (Text - 3 công cụ)
+  // 3. Nhóm Văn bản (Text - 4 công cụ)
   {
     id: "markdown-editor",
     href: "/markdown-editor",
@@ -134,6 +136,14 @@ export const toolsRegistry: ToolDefinition[] = [
     icon: GitCompareArrows,
     category: "Text",
     shortcut: "0",
+  },
+  {
+    id: "open-graph-previewer",
+    href: "/open-graph-previewer",
+    icon: Share2,
+    category: "Text",
+    shortcut: "o",
+    isNew: true,
   },
 
   // 4. Nhóm Thiết kế (Design - 4 công cụ)

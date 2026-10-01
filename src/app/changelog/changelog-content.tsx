@@ -65,10 +65,28 @@ const CHANGE_META: Record<
 
 const RELEASES: Release[] = [
   {
-    version: "v1.0.0",
+    version: "v1.1.0",
     date: "01 tháng 10, 2026",
-    label: "Phát hành chính thức",
+    label: "Bản cập nhật mới nhất",
     labelVariant: "new",
+    summary:
+      "Bổ sung 7 công cụ mới — nâng tổng số lên 16 công cụ — xoay quanh thiết kế UI, animation, SEO và tự động hóa code, cùng một nhóm Design hoàn toàn mới.",
+    changes: [
+      { type: "feature", text: "Trình tạo Theme shadcn/ui: sinh trọn bộ biến CSS HSL cho Light & Dark từ 1 màu Primary, tự đảm bảo tương phản chuẩn WCAG AA." },
+      { type: "feature", text: "Framer Motion Spring Visualizer: tinh chỉnh trực quan stiffness/damping/mass/velocity, xem đường cong dao động và sao chép mã React chính xác." },
+      { type: "feature", text: "Chuyển đổi CSS sang Tailwind: map CSS thuần sang class Tailwind theo đúng thang đo mặc định, dùng arbitrary value cho mọi trường hợp không khớp." },
+      { type: "feature", text: "Trình mô phỏng lịch Cron: diễn giải biểu thức Cron bằng ngôn ngữ tự nhiên, tính lần chạy kế tiếp với dropdown chọn múi giờ hiển thị (UTC, giờ thiết bị, hoặc múi giờ server phổ biến)." },
+      { type: "feature", text: "Chuyển đổi SVG sang React Component: sinh component .tsx có kiểu dữ liệu đầy đủ, hỗ trợ cả React DOM lẫn react-native-svg, kéo-thả tệp .svg trực tiếp." },
+      { type: "feature", text: "Trình xem trước Open Graph & SEO: mô phỏng link chia sẻ trên Google/Facebook/Twitter kèm bộ đếm ký tự cảnh báo và xuất sẵn code Next.js Metadata." },
+      { type: "improvement", text: "Thêm nhóm công cụ \"Thiết kế\" (Design) mới trong sidebar và trang chủ để chứa các công cụ UI/UX." },
+      { type: "improvement", text: "Đồng bộ lại toàn bộ trang Giới thiệu và Phím tắt để tự động lấy danh sách công cụ từ registry — không còn số liệu hay danh sách bị lạc hậu theo thời gian." },
+    ],
+  },
+  {
+    version: "v1.0.0",
+    date: "28 tháng 9, 2026",
+    label: "Phát hành chính thức",
+    labelVariant: "stable",
     summary:
       "Phát hành công khai lần đầu của DevForge với 9 công cụ lập trình viên client-side hoàn chỉnh, hỗ trợ song ngữ Việt–Anh và giao diện Emerald hiện đại.",
     changes: [

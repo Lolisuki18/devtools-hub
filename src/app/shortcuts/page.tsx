@@ -4,14 +4,8 @@ import {
   ArrowLeft,
   Keyboard,
   FileJson,
-  Code2,
-  Terminal,
-  Hash,
-  Lock,
-  KeyRound,
   FileText,
   Regex,
-  GitCompare,
   Command,
   Search,
   Sun,
@@ -22,6 +16,13 @@ import {
   Slash,
 } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { toolsRegistry, type ToolId } from "@/lib/tools-registry";
+import { dictionaries } from "@/lib/i18n/translations";
+
+function shortcutLabel(id: ToolId): string {
+  const tool = toolsRegistry.find((t) => t.id === id)!;
+  return `⌘${tool.shortcut.toUpperCase()}`;
+}
 
 export const metadata: Metadata = {
   title: "Phím tắt bàn phím — Keyboard Shortcuts",
@@ -44,21 +45,6 @@ interface ShortcutSection {
 
 const SHORTCUT_SECTIONS: ShortcutSection[] = [
   {
-    title: "Mở nhanh công cụ",
-    icon: Command,
-    shortcuts: [
-      { keys: ["⌘", "1"], description: "Kiểm tra & Định dạng JSON" },
-      { keys: ["⌘", "2"], description: "Chuyển JSON sang Code" },
-      { keys: ["⌘", "3"], description: "Chuyển cURL sang Code" },
-      { keys: ["⌘", "4"], description: "UUID / ULID & Mã băm" },
-      { keys: ["⌘", "5"], description: "Mã hóa / Giải mã Base64" },
-      { keys: ["⌘", "6"], description: "Giải mã Token JWT" },
-      { keys: ["⌘", "7"], description: "Trình soạn thảo Markdown" },
-      { keys: ["⌘", "8"], description: "Kiểm tra Biểu thức Regex" },
-      { keys: ["⌘", "9"], description: "So sánh & Tìm khác biệt Text" },
-    ],
-  },
-  {
     title: "Điều hướng & Giao diện",
     icon: Keyboard,
     shortcuts: [
@@ -70,7 +56,7 @@ const SHORTCUT_SECTIONS: ShortcutSection[] = [
     ],
   },
   {
-    title: "JSON Formatter (⌘1)",
+    title: `JSON Formatter (${shortcutLabel("json-formatter")})`,
     icon: FileJson,
     shortcuts: [
       { keys: ["⌘", "Enter"], description: "Format & Prettify JSON ngay lập tức" },
@@ -80,7 +66,7 @@ const SHORTCUT_SECTIONS: ShortcutSection[] = [
     ],
   },
   {
-    title: "Regex Tester (⌘8)",
+    title: `Regex Tester (${shortcutLabel("regex-tester")})`,
     icon: Regex,
     shortcuts: [
       { keys: ["⌘", "Enter"], description: "Chạy kiểm tra Regex ngay lập tức" },
@@ -90,7 +76,7 @@ const SHORTCUT_SECTIONS: ShortcutSection[] = [
     ],
   },
   {
-    title: "Markdown Editor (⌘7)",
+    title: `Markdown Editor (${shortcutLabel("markdown-editor")})`,
     icon: FileText,
     shortcuts: [
       { keys: ["⌘", "B"], description: "In đậm văn bản được chọn (**bold**)" },
@@ -110,18 +96,6 @@ const SHORTCUT_SECTIONS: ShortcutSection[] = [
     ],
   },
 ];
-
-const TOOL_ICONS: Record<string, typeof Keyboard> = {
-  "⌘1": FileJson,
-  "⌘2": Code2,
-  "⌘3": Terminal,
-  "⌘4": Hash,
-  "⌘5": Lock,
-  "⌘6": KeyRound,
-  "⌘7": FileText,
-  "⌘8": Regex,
-  "⌘9": GitCompare,
-};
 
 function Kbd({ children }: { children: string }) {
   return (
@@ -174,15 +148,14 @@ export default function ShortcutsPage() {
       <section className="space-y-4">
         <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
           <Command className="size-5 text-emerald-600 dark:text-emerald-400" />
-          Mở nhanh 9 công cụ (⌘1 – ⌘9)
+          Mở nhanh {toolsRegistry.length} công cụ (⌘ + số / chữ)
         </h2>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {SHORTCUT_SECTIONS[0].shortcuts.map((sc, idx) => {
-            const numKey = sc.keys.join("").replace("⌘", "⌘");
-            const Icon = TOOL_ICONS[numKey] ?? Keyboard;
+          {toolsRegistry.map((tool) => {
+            const Icon = tool.icon;
             return (
               <div
-                key={idx}
+                key={tool.id}
                 className="group flex items-center gap-3 rounded-xl border border-border/70 bg-card/60 p-3.5 hover:border-emerald-500/30 hover:bg-emerald-500/5 transition-all"
               >
                 <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
@@ -190,12 +163,11 @@ export default function ShortcutsPage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-xs font-medium text-foreground/90">
-                    {sc.description}
+                    {dictionaries.vi.tools[tool.id].title}
                   </p>
                   <div className="mt-1 flex items-center gap-1">
-                    {sc.keys.map((k) => (
-                      <Kbd key={k}>{k}</Kbd>
-                    ))}
+                    <Kbd>⌘</Kbd>
+                    <Kbd>{tool.shortcut.toUpperCase()}</Kbd>
                   </div>
                 </div>
               </div>
@@ -206,7 +178,7 @@ export default function ShortcutsPage() {
 
       {/* Remaining sections */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {SHORTCUT_SECTIONS.slice(1).map((section) => {
+        {SHORTCUT_SECTIONS.map((section) => {
           const Icon = section.icon;
           return (
             <section

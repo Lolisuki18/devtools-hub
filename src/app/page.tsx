@@ -131,7 +131,7 @@ export default function Home() {
                     {dict.home.quickStatsShortcut}
                   </span>
                   <p className="text-[11px] text-muted-foreground">
-                    Shortcuts ⌘1–5 to quick launch
+                    Shortcuts ⌘1–0 or ⌘K to quick launch
                   </p>
                 </div>
               </div>

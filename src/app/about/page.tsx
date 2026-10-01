@@ -12,10 +12,11 @@ import {
   Lock,
   ArrowRight,
   ArrowLeft,
-  ExternalLink,
 } from "lucide-react";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { toolsRegistry } from "@/lib/tools-registry";
+import { dictionaries } from "@/lib/i18n/translations";
 
 export const metadata: Metadata = {
   title: "Giới thiệu về DevForge",
@@ -216,12 +217,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Bộ 9 công cụ tích hợp */}
+      {/* Bộ công cụ tích hợp */}
       <section className="space-y-4 rounded-xl border border-border/70 bg-card/60 p-5 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="space-y-1">
             <h2 className="text-lg font-bold text-foreground">
-              9 Công cụ lập trình viên sẵn sàng sử dụng
+              {toolsRegistry.length} Công cụ lập trình viên sẵn sàng sử dụng
             </h2>
             <p className="text-xs text-muted-foreground">
               Tất cả đều miễn phí, không yêu cầu đăng ký tài khoản hay cài đặt
@@ -238,23 +239,15 @@ export default function AboutPage() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-2 text-xs">
-          {[
-            "1. Kiểm tra & Định dạng JSON",
-            "2. Chuyển JSON sang Code",
-            "3. Chuyển cURL sang Code",
-            "4. UUID / ULID & Mã băm",
-            "5. Mã hóa / Giải mã Base64",
-            "6. Giải mã Token JWT",
-            "7. Trình soạn thảo Markdown",
-            "8. Kiểm tra Biểu thức Regex",
-            "9. So sánh & Tìm khác biệt Text Diff",
-          ].map((tool, idx) => (
+          {toolsRegistry.map((tool, idx) => (
             <div
-              key={idx}
+              key={tool.id}
               className="flex items-center gap-1.5 rounded-md border border-border/50 bg-background/50 px-2.5 py-1.5 text-foreground/85 font-medium"
             >
               <CheckCircle2 className="size-3 text-emerald-500 shrink-0" />
-              <span className="truncate">{tool}</span>
+              <span className="truncate">
+                {idx + 1}. {dictionaries.vi.tools[tool.id].title}
+              </span>
             </div>
           ))}
         </div>

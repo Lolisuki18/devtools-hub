@@ -58,7 +58,8 @@ export interface Dictionary {
     | "framer-spring"
     | "css-to-tailwind"
     | "cron-visualizer"
-    | "svg-to-tsx",
+    | "svg-to-tsx"
+    | "open-graph-previewer",
     { title: string; description: string }
   >;
   pagination: {
@@ -324,6 +325,11 @@ const vi: Dictionary = {
       title: "Chuyển đổi SVG sang React Component",
       description:
         "Dán mã SVG, nhận ngay component React/TSX có kiểu dữ liệu đầy đủ — xử lý hoàn toàn trên trình duyệt.",
+    },
+    "open-graph-previewer": {
+      title: "Trình xem trước Open Graph & SEO",
+      description:
+        "Nhập metadata, xem ngay link hiển thị trên Google, Facebook, Twitter và lấy sẵn code Next.js Metadata.",
     },
   },
   pagination: {
@@ -593,6 +599,11 @@ const en: Dictionary = {
       title: "SVG to React Component",
       description:
         "Paste SVG markup and get a fully typed React/TSX component — fully processed in your browser.",
+    },
+    "open-graph-previewer": {
+      title: "Open Graph & SEO Previewer",
+      description:
+        "Preview how your link looks on Google, Facebook, and Twitter, and get ready-to-use Next.js Metadata code.",
     },
   },
   pagination: {
