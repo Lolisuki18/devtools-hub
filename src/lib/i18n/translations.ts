@@ -141,6 +141,32 @@ export interface Dictionary {
     tabDiff: string;
     lines: string;
   };
+  jwtDecoder: {
+    encodedToken: string;
+    tokenPlaceholder: string;
+    header: string;
+    payload: string;
+    signature: string;
+    claimsBreakdown: string;
+    verifySignature: string;
+    secretPlaceholder: string;
+    secretBase64: string;
+    signatureVerified: string;
+    signatureInvalid: string;
+    signatureEmpty: string;
+    signatureUnsupported: string;
+    expired: string;
+    active: string;
+    noExp: string;
+    loadSample: string;
+    copyPayload: string;
+    copyToken: string;
+    copiedPayloadToast: string;
+    copiedTokenToast: string;
+    invalidToken: string;
+    pasteToken: string;
+    clear: string;
+  };
   theme: {
     toggleLabel: string;
     light: string;
@@ -332,6 +358,32 @@ const vi: Dictionary = {
     tabEdit: "Soạn thảo",
     tabDiff: "Xem kết quả so sánh",
     lines: "dòng",
+  },
+  jwtDecoder: {
+    encodedToken: "Mã JWT đã mã hóa",
+    tokenPlaceholder: "Dán chuỗi JWT (Header.Payload.Signature) vào đây...",
+    header: "Tiêu đề (Header)",
+    payload: "Dữ liệu (Payload - Claims)",
+    signature: "Chữ ký (Signature)",
+    claimsBreakdown: "Chi tiết Claims",
+    verifySignature: "Xác thực chữ ký HMAC",
+    secretPlaceholder: "Nhập secret key (vd: your-256-bit-secret)...",
+    secretBase64: "Secret được mã hóa dạng Base64",
+    signatureVerified: "Chữ ký hợp lệ",
+    signatureInvalid: "Chữ ký không khớp",
+    signatureEmpty: "Nhập secret để kiểm tra",
+    signatureUnsupported: "Chỉ hỗ trợ xác thực trực tiếp thuật toán đối xứng HMAC (HS256/384/512)",
+    expired: "Đã hết hạn",
+    active: "Còn hiệu lực",
+    noExp: "Không có exp",
+    loadSample: "Chèn mẫu thử",
+    copyPayload: "Sao chép Payload",
+    copyToken: "Sao chép Token",
+    copiedPayloadToast: "Đã sao chép Payload JSON vào clipboard",
+    copiedTokenToast: "Đã sao chép chuỗi JWT vào clipboard",
+    invalidToken: "Token không đúng định dạng",
+    pasteToken: "Dán từ clipboard",
+    clear: "Xóa hết",
   },
   theme: {
     toggleLabel: "Đổi giao diện",
@@ -526,6 +578,32 @@ const en: Dictionary = {
     tabEdit: "Edit",
     tabDiff: "Diff Result",
     lines: "lines",
+  },
+  jwtDecoder: {
+    encodedToken: "Encoded JWT Token",
+    tokenPlaceholder: "Paste JWT token (Header.Payload.Signature) here...",
+    header: "Header",
+    payload: "Payload (Claims)",
+    signature: "Signature",
+    claimsBreakdown: "Claims Breakdown",
+    verifySignature: "Verify HMAC Signature",
+    secretPlaceholder: "Enter secret key (e.g. your-256-bit-secret)...",
+    secretBase64: "Secret is base64 encoded",
+    signatureVerified: "Signature Verified",
+    signatureInvalid: "Signature Mismatch",
+    signatureEmpty: "Enter secret to verify",
+    signatureUnsupported: "Only HMAC symmetric algorithms (HS256/384/512) are supported for verification",
+    expired: "Expired",
+    active: "Active",
+    noExp: "No expiration",
+    loadSample: "Load Sample",
+    copyPayload: "Copy Payload",
+    copyToken: "Copy Token",
+    copiedPayloadToast: "Copied Payload JSON to clipboard",
+    copiedTokenToast: "Copied JWT Token to clipboard",
+    invalidToken: "Invalid JWT format",
+    pasteToken: "Paste from clipboard",
+    clear: "Clear all",
   },
   theme: {
     toggleLabel: "Toggle theme",

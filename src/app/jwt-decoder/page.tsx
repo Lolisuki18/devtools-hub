@@ -1,10 +1,11 @@
 "use client";
 
-import { ToolPlaceholder } from "@/components/tools/tool-placeholder";
+import { JwtDecoder } from "@/components/tools/jwt-decoder/jwt-decoder";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const tool = toolsRegistry.find((t) => t.id === "jwt-decoder")!;
 
 export default function JwtDecoderPage() {
-  return <ToolPlaceholder toolId={tool.id} icon={tool.icon} />;
+  return <JwtDecoder icon={tool.icon} />;
 }
+
