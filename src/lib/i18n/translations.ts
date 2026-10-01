@@ -67,7 +67,8 @@ export interface Dictionary {
     | "ef-core-to-sql"
     | "embeddings-similarity"
     | "ai-tokenizer"
-    | "image-ocr",
+    | "image-ocr"
+    | "sql-explain-visualizer",
     { title: string; description: string }
   >;
   pagination: {
@@ -370,6 +371,11 @@ const vi: Dictionary = {
       title: "Trích xuất chữ từ ảnh (OCR)",
       description:
         "Nhận dạng chữ viết từ hình ảnh, ảnh chụp màn hình và tài liệu 100% trên trình duyệt qua WebAssembly Tesseract.js, bảo mật tuyệt đối.",
+    },
+    "sql-explain-visualizer": {
+      title: "Trực quan hóa PostgreSQL EXPLAIN",
+      description:
+        "Phân tích kế hoạch thực thi EXPLAIN (JSON/Text) của PostgreSQL, vẽ sơ đồ cây phân cấp, cảnh báo điểm nghẽn và đưa ra gợi ý tối ưu hóa chỉ mục.",
     },
   },
   pagination: {
@@ -676,6 +682,11 @@ const en: Dictionary = {
       title: "Client-side Image OCR",
       description:
         "Extract text from images, screenshots, and documents 100% in-browser using Tesseract.js WASM with high accuracy and complete privacy.",
+    },
+    "sql-explain-visualizer": {
+      title: "PostgreSQL EXPLAIN Visualizer",
+      description:
+        "Visualize PostgreSQL EXPLAIN ANALYZE execution plans, highlight query bottlenecks, inspect buffer cache hits, and get actionable index advice.",
     },
   },
   pagination: {

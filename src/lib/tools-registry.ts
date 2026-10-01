@@ -13,6 +13,7 @@ import {
   GitCompareArrows,
   Image,
   KeyRound,
+  Network,
   Paintbrush,
   Palette,
   Regex,
@@ -47,7 +48,8 @@ export type ToolId =
   | "ef-core-to-sql"
   | "embeddings-similarity"
   | "ai-tokenizer"
-  | "image-ocr";
+  | "image-ocr"
+  | "sql-explain-visualizer";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -119,6 +121,13 @@ export const toolsRegistry: ToolDefinition[] = [
     id: "ef-core-to-sql",
     href: "/ef-core-to-sql",
     icon: Database,
+    category: "Data",
+    isNew: true,
+  },
+  {
+    id: "sql-explain-visualizer",
+    href: "/sql-explain-visualizer",
+    icon: Network,
     category: "Data",
     isNew: true,
   },
