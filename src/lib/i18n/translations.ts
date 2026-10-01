@@ -26,6 +26,7 @@ export interface Dictionary {
     Encoding: string;
     Text: string;
     Design: string;
+    Security: string;
   };
   home: {
     subtitle: string;
@@ -60,7 +61,8 @@ export interface Dictionary {
     | "cron-visualizer"
     | "svg-to-tsx"
     | "open-graph-previewer"
-    | "docker-to-compose",
+    | "docker-to-compose"
+    | "csp-builder",
     { title: string; description: string }
   >;
   pagination: {
@@ -234,6 +236,7 @@ const vi: Dictionary = {
     Encoding: "Mã hóa",
     Text: "Văn bản",
     Design: "Thiết kế",
+    Security: "Bảo mật",
   },
   home: {
     subtitle:
@@ -336,6 +339,11 @@ const vi: Dictionary = {
       title: "Docker Run sang Compose",
       description:
         "Chuyển đổi lệnh docker run CLI thành file docker-compose.yml hoàn chỉnh, hỗ trợ đa dịch vụ, volume và mạng.",
+    },
+    "csp-builder": {
+      title: "Trình tạo Content Security Policy (CSP)",
+      description:
+        "Xây dựng chính sách bảo mật CSP trực quan, ngăn chặn XSS & Clickjacking, xuất code Next.js và Header HTTP.",
     },
   },
   pagination: {
@@ -512,6 +520,7 @@ const en: Dictionary = {
     Encoding: "Encoding",
     Text: "Text",
     Design: "Design",
+    Security: "Security",
   },
   home: {
     subtitle:
@@ -615,6 +624,11 @@ const en: Dictionary = {
       title: "Docker Run to Compose",
       description:
         "Convert complex docker run CLI commands into clean, production-ready docker-compose.yml files.",
+    },
+    "csp-builder": {
+      title: "Content Security Policy (CSP) Builder",
+      description:
+        "Visually generate secure Content Security Policy headers, preventing XSS and clickjacking attacks.",
     },
   },
   pagination: {

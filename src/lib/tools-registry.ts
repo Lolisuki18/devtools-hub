@@ -14,12 +14,13 @@ import {
   Palette,
   Regex,
   Share2,
+  ShieldAlert,
   ShieldCheck,
   Terminal,
   type LucideIcon,
 } from "lucide-react";
 
-export type ToolCategory = "Data" | "Encoding" | "Text" | "Design";
+export type ToolCategory = "Data" | "Encoding" | "Text" | "Design" | "Security";
 export type ToolId =
   | "json-formatter"
   | "base64-url-encoder"
@@ -37,7 +38,8 @@ export type ToolId =
   | "cron-visualizer"
   | "svg-to-tsx"
   | "open-graph-previewer"
-  | "docker-to-compose";
+  | "docker-to-compose"
+  | "csp-builder";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -182,6 +184,15 @@ export const toolsRegistry: ToolDefinition[] = [
     category: "Design",
     isNew: true,
   },
+
+  // 5. Nhóm Bảo mật (Security - 1 công cụ)
+  {
+    id: "csp-builder",
+    href: "/csp-builder",
+    icon: ShieldAlert,
+    category: "Security",
+    isNew: true,
+  },
 ];
 
-export const toolCategories: ToolCategory[] = ["Data", "Encoding", "Text", "Design"];
+export const toolCategories: ToolCategory[] = ["Data", "Encoding", "Text", "Design", "Security"];
