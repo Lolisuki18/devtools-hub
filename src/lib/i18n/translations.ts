@@ -70,7 +70,8 @@ export interface Dictionary {
     | "image-ocr"
     | "sql-explain-visualizer"
     | "jwt-security-audit"
-    | "db-pk-calculator",
+    | "db-pk-calculator"
+    | "pqc-playground",
     { title: string; description: string }
   >;
   pagination: {
@@ -388,6 +389,11 @@ const vi: Dictionary = {
       title: "Máy tính Lưu trữ Primary Key & B-Tree",
       description:
         "So sánh dung lượng đĩa, độ sâu B-Tree và nguy cơ phân mảnh Page Splitting giữa BIGINT, UUID v7, ULID và UUID v4 trên PostgreSQL và MySQL InnoDB.",
+    },
+    "pqc-playground": {
+      title: "Sân chơi Mật mã Kháng Lượng tử (PQC)",
+      description:
+        "Mô phỏng và thực thi trực tiếp chuẩn NIST FIPS 203 (ML-KEM / Kyber) và FIPS 204 (ML-DSA / Dilithium), so sánh kích thước khóa và phân mảnh gói tin TCP MTU.",
     },
   },
   pagination: {
@@ -709,6 +715,11 @@ const en: Dictionary = {
       title: "Primary Key & B-Tree Storage Calculator",
       description:
         "Compare storage footprint, B-Tree depth, and page split fragmentation across BIGINT, UUID v7, ULID, and UUID v4 on PostgreSQL and MySQL InnoDB.",
+    },
+    "pqc-playground": {
+      title: "Post-Quantum Cryptography Playground",
+      description:
+        "Simulate and run NIST FIPS 203 (ML-KEM / Kyber) and FIPS 204 (ML-DSA / Dilithium) 100% in-browser, with classical size comparison and MTU packet fragmentation analysis.",
     },
   },
   pagination: {

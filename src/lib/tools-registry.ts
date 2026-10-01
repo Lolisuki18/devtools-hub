@@ -1,5 +1,6 @@
 import {
   Activity,
+  Atom,
   Binary,
   BrainCircuit,
   Calculator,
@@ -51,7 +52,8 @@ export type ToolId =
   | "image-ocr"
   | "sql-explain-visualizer"
   | "jwt-security-audit"
-  | "db-pk-calculator";
+  | "db-pk-calculator"
+  | "pqc-playground";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -230,6 +232,13 @@ export const toolsRegistry: ToolDefinition[] = [
     id: "jwt-security-audit",
     href: "/jwt-security-audit",
     icon: ShieldCheck,
+    category: "Security",
+    isNew: true,
+  },
+  {
+    id: "pqc-playground",
+    href: "/pqc-playground",
+    icon: Atom,
     category: "Security",
     isNew: true,
   },
