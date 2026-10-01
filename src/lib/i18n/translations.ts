@@ -62,7 +62,8 @@ export interface Dictionary {
     | "svg-to-tsx"
     | "open-graph-previewer"
     | "docker-to-compose"
-    | "csp-builder",
+    | "csp-builder"
+    | "ef-core-to-sql",
     { title: string; description: string }
   >;
   pagination: {
@@ -344,6 +345,11 @@ const vi: Dictionary = {
       title: "Trình tạo Content Security Policy (CSP)",
       description:
         "Xây dựng chính sách bảo mật CSP trực quan, ngăn chặn XSS & Clickjacking, xuất code Next.js và Header HTTP.",
+    },
+    "ef-core-to-sql": {
+      title: "C# EF Core sang PostgreSQL DDL",
+      description:
+        "Chuyển đổi lớp C# POCO với EF Core Data Annotations thành câu lệnh SQL CREATE TABLE cho PostgreSQL.",
     },
   },
   pagination: {
@@ -629,6 +635,11 @@ const en: Dictionary = {
       title: "Content Security Policy (CSP) Builder",
       description:
         "Visually generate secure Content Security Policy headers, preventing XSS and clickjacking attacks.",
+    },
+    "ef-core-to-sql": {
+      title: "C# EF Core to PostgreSQL DDL",
+      description:
+        "Convert C# POCO classes with EF Core Data Annotations into production-ready PostgreSQL CREATE TABLE DDL.",
     },
   },
   pagination: {

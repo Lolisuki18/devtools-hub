@@ -4,6 +4,7 @@ import {
   Clock,
   Code2,
   Container,
+  Database,
   FileJson2,
   FileText,
   Fingerprint,
@@ -39,7 +40,8 @@ export type ToolId =
   | "svg-to-tsx"
   | "open-graph-previewer"
   | "docker-to-compose"
-  | "csp-builder";
+  | "csp-builder"
+  | "ef-core-to-sql";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -52,7 +54,7 @@ export interface ToolDefinition {
 }
 
 export const toolsRegistry: ToolDefinition[] = [
-  // 1. Nhóm Dữ liệu (Data - 5 công cụ)
+  // 1. Nhóm Dữ liệu (Data - 7 công cụ)
   {
     id: "json-formatter",
     href: "/json-formatter",
@@ -104,6 +106,13 @@ export const toolsRegistry: ToolDefinition[] = [
     id: "docker-to-compose",
     href: "/docker-run-to-compose",
     icon: Container,
+    category: "Data",
+    isNew: true,
+  },
+  {
+    id: "ef-core-to-sql",
+    href: "/ef-core-to-sql",
+    icon: Database,
     category: "Data",
     isNew: true,
   },

@@ -1,8 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
-import { AlertTriangle, RefreshCw, ExternalLink, ChevronDown, ChevronUp, Home } from "lucide-react";
+import {
+  AlertTriangle,
+  RefreshCw,
+  ChevronDown,
+  ChevronUp,
+  Home,
+  Mail,
+  Copy,
+  Check,
+  X,
+  Send,
+} from "lucide-react";
+
+const SUPPORT_EMAIL = "leninh2004@gmail.com";
 
 export default function GlobalError({
   error,
@@ -12,10 +25,77 @@ export default function GlobalError({
   reset: () => void;
 }) {
   const [showDetails, setShowDetails] = useState(false);
+  const [showReportModal, setShowReportModal] = useState(false);
+  const [copiedTemplate, setCopiedTemplate] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [userNotes, setUserNotes] = useState("");
 
   useEffect(() => {
     console.error("[DevForge Error Boundary]", error);
   }, [error]);
+
+  const currentUrl = typeof window !== "undefined" ? window.location.href : "N/A";
+  const userAgent = typeof navigator !== "undefined" ? navigator.userAgent : "N/A";
+  const timestamp = new Date().toLocaleString("vi-VN", {
+    timeZoneName: "short",
+  });
+
+  const emailSubject = `[DevForge Bug Report] Lỗi hiển thị: ${error.name || "Runtime Error"}${
+    error.message ? ` - ${error.message.slice(0, 45)}` : ""
+  }`;
+
+  // Complete pre-filled email template for the user
+  const emailTemplate = useMemo(() => {
+    return `Kính gửi đội ngũ phát triển DevForge,
+
+Tôi gặp phải sự cố khi sử dụng ứng dụng. Dưới đây là thông tin chi tiết:
+
+---
+[1. MÔ TẢ THAO TÁC GÂY LỖI]
+${userNotes.trim() ? userNotes.trim() : "- Thao tác trước khi lỗi xảy ra: (Ví dụ: đang nhấn nút chuyển đổi, dán dữ liệu, mở công cụ...)"}
+- Kết quả mong muốn: Trang hoạt động bình thường, không bị crash.
+
+---
+[2. THÔNG TIN HỆ THỐNG TỰ ĐỘNG]
+- Trang gặp sự cố (URL): ${currentUrl}
+- Thời gian xảy ra lỗi: ${timestamp}
+- Tên lỗi (Error Name): ${error.name || "Error"}
+- Thông báo lỗi (Message): ${error.message || "An unknown error occurred."}
+- Mã phân loại lỗi (Digest): ${error.digest || "N/A"}
+- Trình duyệt & Thiết bị: ${userAgent}
+
+---
+[3. CHI TIẾT KỸ THUẬT (STACK TRACE)]
+${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
+`;
+  }, [error, currentUrl, timestamp, userAgent, userNotes]);
+
+  // Construct mailto URI
+  const mailtoLink = useMemo(() => {
+    return `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
+      emailSubject
+    )}&body=${encodeURIComponent(emailTemplate)}`;
+  }, [emailSubject, emailTemplate]);
+
+  const handleCopyTemplate = async () => {
+    try {
+      await navigator.clipboard.writeText(emailTemplate);
+      setCopiedTemplate(true);
+      setTimeout(() => setCopiedTemplate(false), 2500);
+    } catch {
+      // Fallback
+    }
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SUPPORT_EMAIL);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Fallback
+    }
+  };
 
   return (
     <div className="flex min-h-full flex-col items-center justify-center gap-6 px-4 py-16">
@@ -61,8 +141,9 @@ export default function GlobalError({
             {/* Technical details collapsible */}
             <div className="rounded-xl border border-border/60 bg-muted/30 overflow-hidden">
               <button
+                type="button"
                 onClick={() => setShowDetails((v) => !v)}
-                className="flex w-full items-center justify-between px-4 py-2.5 text-xs font-semibold text-foreground/80 hover:bg-muted/60 transition-colors"
+                className="flex w-full items-center justify-between px-4 py-2.5 text-xs font-semibold text-foreground/80 hover:bg-muted/60 transition-colors cursor-pointer"
               >
                 <span className="font-mono">Chi tiết kỹ thuật</span>
                 {showDetails ? (
@@ -94,8 +175,9 @@ export default function GlobalError({
             {/* Action buttons */}
             <div className="flex flex-col gap-2 sm:flex-row">
               <button
+                type="button"
                 onClick={() => reset()}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500 transition-colors"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500 transition-colors cursor-pointer"
               >
                 <RefreshCw className="size-4" />
                 <span>Thử lại (Reset)</span>
@@ -109,19 +191,14 @@ export default function GlobalError({
                 <span>Về Trang chủ</span>
               </Link>
 
-              <a
-                href={`https://github.com/Lolisuki18/devtools-hub/issues/new?title=${encodeURIComponent(
-                  `[Bug] ${error.name ?? "Error"}: ${(error.message ?? "").slice(0, 80)}`,
-                )}&body=${encodeURIComponent(
-                  `**Error digest:** ${error.digest ?? "N/A"}\n**Message:** ${error.message ?? "N/A"}\n\n**Steps to reproduce:**\n1. \n\n**Stack trace:**\n\`\`\`\n${(error.stack ?? "").slice(0, 500)}\n\`\`\``,
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-border/80 px-4 py-2.5 text-sm font-semibold text-foreground hover:border-red-500/40 hover:text-red-500 transition-colors"
+              <button
+                type="button"
+                onClick={() => setShowReportModal(true)}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-border/80 px-4 py-2.5 text-sm font-semibold text-foreground hover:border-red-500/40 hover:text-red-500 transition-colors cursor-pointer"
               >
-                <ExternalLink className="size-3.5" />
+                <Mail className="size-3.5 text-red-500" />
                 <span>Báo lỗi</span>
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -132,6 +209,145 @@ export default function GlobalError({
           được gửi lên bất kỳ máy chủ nào của DevForge.
         </p>
       </div>
+
+      {/* Bug Report Template Modal */}
+      {showReportModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-xs animate-in fade-in-0 duration-150"
+        >
+          <div className="relative w-full max-w-xl max-h-[90vh] flex flex-col rounded-2xl border border-border bg-card shadow-2xl overflow-hidden">
+            {/* Modal Header */}
+            <div className="flex items-center justify-between border-b border-border/70 bg-muted/40 px-5 py-3.5">
+              <div className="flex items-center gap-2.5">
+                <div className="flex size-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                  <Mail className="size-4" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-foreground">
+                    Báo cáo lỗi qua Email
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    Gửi phản hồi trực tiếp tới nhà phát triển
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowReportModal(false)}
+                className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
+                title="Đóng cửa sổ"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+
+            {/* Modal Content */}
+            <div className="p-5 space-y-4 overflow-y-auto">
+              {/* Recipient info */}
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/70 bg-muted/20 px-3.5 py-2.5 text-xs">
+                <div className="flex items-center gap-1.5 text-muted-foreground">
+                  <span className="font-semibold text-foreground">Gửi tới:</span>
+                  <code className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">
+                    {SUPPORT_EMAIL}
+                  </code>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-1 rounded-md border border-border/80 bg-background px-2 py-1 text-[11px] font-medium text-foreground hover:border-emerald-500/50 hover:text-emerald-600 transition-colors cursor-pointer"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check className="size-3 text-emerald-600" />
+                      <span>Đã sao chép</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="size-3" />
+                      <span>Sao chép email</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {/* Optional user notes */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-foreground flex items-center justify-between">
+                  <span>Mô tả ngắn thao tác của bạn (tùy chọn):</span>
+                  <span className="text-[10px] text-muted-foreground font-normal">
+                    Giúp sửa lỗi nhanh hơn
+                  </span>
+                </label>
+                <input
+                  type="text"
+                  value={userNotes}
+                  onChange={(e) => setUserNotes(e.target.value)}
+                  placeholder="Ví dụ: Đang nhấn nút nạp mẫu thì trang bị trắng..."
+                  className="w-full rounded-lg border border-input bg-background px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground/60 outline-none focus:ring-1 focus:ring-emerald-500"
+                />
+              </div>
+
+              {/* Template preview */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-semibold text-foreground">
+                    Mẫu nội dung báo lỗi (Email Template):
+                  </label>
+                  <span className="text-[10px] text-muted-foreground">
+                    Tự động tạo từ thông tin lỗi
+                  </span>
+                </div>
+                <div className="relative">
+                  <pre className="h-44 overflow-y-auto rounded-xl border border-border/70 bg-muted/40 p-3 font-mono text-[11px] leading-relaxed text-muted-foreground whitespace-pre-wrap select-all">
+                    {emailTemplate}
+                  </pre>
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Footer Actions */}
+            <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-2.5 border-t border-border/70 bg-muted/30 px-5 py-3.5">
+              <button
+                type="button"
+                onClick={() => setShowReportModal(false)}
+                className="w-full sm:w-auto px-4 py-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              >
+                Đóng
+              </button>
+
+              <div className="flex w-full sm:w-auto items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleCopyTemplate}
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl border border-border/80 bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:border-emerald-500/50 hover:text-emerald-600 transition-colors cursor-pointer"
+                >
+                  {copiedTemplate ? (
+                    <>
+                      <Check className="size-3.5 text-emerald-600" />
+                      <span>Đã sao chép mẫu!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="size-3.5" />
+                      <span>Sao chép mẫu</span>
+                    </>
+                  )}
+                </button>
+
+                <a
+                  href={mailtoLink}
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-emerald-500 transition-colors"
+                >
+                  <Send className="size-3.5" />
+                  <span>Mở ứng dụng Email</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

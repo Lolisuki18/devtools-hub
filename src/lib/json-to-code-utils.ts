@@ -307,7 +307,7 @@ export const JSON_CODE_PRESETS: JsonCodePreset[] = [
           avatar_url: "https://avatar.devforge.dev/u/7a8b9c.png",
           bio: "Fullstack Software Engineer building developer tools.",
           social: {
-            github: "Lolisuki18",
+            email: "leninh2004@gmail.com",
             twitter: "@anninhle",
             website: "https://devforge.dev",
           },

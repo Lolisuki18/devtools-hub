@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ExternalLink, Search, Sparkles } from "lucide-react";
+import { ExternalLink, Mail, Search, Sparkles } from "lucide-react";
 
 import {
   Sidebar,
@@ -138,15 +138,14 @@ export function AppSidebar() {
         <div className="flex flex-col gap-1.5 px-1 py-1 text-[11px] text-muted-foreground group-data-[collapsible=icon]:hidden">
           <div className="flex items-center justify-between">
             <a
-              href="https://github.com/Lolisuki18"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-1.5 transition-colors hover:text-foreground"
+              href="mailto:leninh2004@gmail.com"
+              className="flex items-center gap-1.5 transition-colors hover:text-foreground truncate"
+              title="Liên hệ: leninh2004@gmail.com"
             >
-              <ExternalLink className="size-3.5" />
-              <span>{dict.common.github}</span>
+              <Mail className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <span className="truncate">leninh2004@gmail.com</span>
             </a>
-            <span className="font-mono text-[10px]">v1.1.0</span>
+            <span className="font-mono text-[10px] shrink-0">v1.1.0</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 pb-2 border-t border-border/40 text-[10.5px] text-muted-foreground/80">
             <Link

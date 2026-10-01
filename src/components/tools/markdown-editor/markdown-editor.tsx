@@ -40,7 +40,7 @@ function greet(name: string): string {
 }
 \`\`\`
 
-Learn more at [devtools-hub on GitHub](https://github.com/Lolisuki18).
+Contact: [leninh2004@gmail.com](mailto:leninh2004@gmail.com).
 `;
 
 interface MarkdownEditorProps {

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { useLanguage } from "@/components/language-provider";
-import { ExternalLink, ShieldCheck } from "lucide-react";
+import { ExternalLink, Mail, ShieldCheck } from "lucide-react";
 import { useSidebar } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 
@@ -88,13 +88,12 @@ export function SiteFooter({ className }: SiteFooterProps) {
               {language === "vi" ? "Điều khoản dịch vụ" : "Terms of Service"}
             </Link>
             <a
-              href="https://github.com/Lolisuki18"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
+              href="mailto:leninh2004@gmail.com"
+              className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors text-emerald-600 dark:text-emerald-400 font-medium"
+              title="Gửi email cho nhà phát triển"
             >
-              <span>GitHub</span>
-              <ExternalLink className="size-3" />
+              <Mail className="size-3" />
+              <span>leninh2004@gmail.com</span>
             </a>
           </nav>
         </div>
