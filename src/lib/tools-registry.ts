@@ -1,6 +1,7 @@
 import {
   Activity,
   Binary,
+  BrainCircuit,
   Clock,
   Code2,
   Container,
@@ -21,7 +22,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export type ToolCategory = "Data" | "Encoding" | "Text" | "Design" | "Security";
+export type ToolCategory = "Data" | "Encoding" | "Text" | "Design" | "Security" | "AI";
 export type ToolId =
   | "json-formatter"
   | "base64-url-encoder"
@@ -41,7 +42,8 @@ export type ToolId =
   | "open-graph-previewer"
   | "docker-to-compose"
   | "csp-builder"
-  | "ef-core-to-sql";
+  | "ef-core-to-sql"
+  | "embeddings-similarity";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -202,6 +204,15 @@ export const toolsRegistry: ToolDefinition[] = [
     category: "Security",
     isNew: true,
   },
+
+  // 6. Nhóm Trí tuệ nhân tạo (AI - 1 công cụ)
+  {
+    id: "embeddings-similarity",
+    href: "/embeddings-similarity",
+    icon: BrainCircuit,
+    category: "AI",
+    isNew: true,
+  },
 ];
 
-export const toolCategories: ToolCategory[] = ["Data", "Encoding", "Text", "Design", "Security"];
+export const toolCategories: ToolCategory[] = ["Data", "Encoding", "Text", "Design", "Security", "AI"];

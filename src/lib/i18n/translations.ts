@@ -27,6 +27,7 @@ export interface Dictionary {
     Text: string;
     Design: string;
     Security: string;
+    AI: string;
   };
   home: {
     subtitle: string;
@@ -63,7 +64,8 @@ export interface Dictionary {
     | "open-graph-previewer"
     | "docker-to-compose"
     | "csp-builder"
-    | "ef-core-to-sql",
+    | "ef-core-to-sql"
+    | "embeddings-similarity",
     { title: string; description: string }
   >;
   pagination: {
@@ -238,6 +240,7 @@ const vi: Dictionary = {
     Text: "Văn bản",
     Design: "Thiết kế",
     Security: "Bảo mật",
+    AI: "Trí tuệ nhân tạo (AI)",
   },
   home: {
     subtitle:
@@ -350,6 +353,11 @@ const vi: Dictionary = {
       title: "C# EF Core sang PostgreSQL DDL",
       description:
         "Chuyển đổi lớp C# POCO với EF Core Data Annotations thành câu lệnh SQL CREATE TABLE cho PostgreSQL.",
+    },
+    "embeddings-similarity": {
+      title: "Embeddings & So sánh Cosine (AI)",
+      description:
+        "Trích xuất vector ngữ nghĩa 384 chiều và đo độ tương đồng Cosine bằng mô hình Transformer all-MiniLM-L6-v2 chạy 100% trên trình duyệt qua WebAssembly.",
     },
   },
   pagination: {
@@ -527,6 +535,7 @@ const en: Dictionary = {
     Text: "Text",
     Design: "Design",
     Security: "Security",
+    AI: "AI & Machine Learning",
   },
   home: {
     subtitle:
@@ -640,6 +649,11 @@ const en: Dictionary = {
       title: "C# EF Core to PostgreSQL DDL",
       description:
         "Convert C# POCO classes with EF Core Data Annotations into production-ready PostgreSQL CREATE TABLE DDL.",
+    },
+    "embeddings-similarity": {
+      title: "Local Text Embeddings & Similarity",
+      description:
+        "Extract 384-dimensional dense vectors and compute Cosine Similarity using all-MiniLM-L6-v2 running 100% in your browser via WebAssembly.",
     },
   },
   pagination: {
