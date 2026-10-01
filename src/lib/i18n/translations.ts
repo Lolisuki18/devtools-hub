@@ -66,7 +66,8 @@ export interface Dictionary {
     | "csp-builder"
     | "ef-core-to-sql"
     | "embeddings-similarity"
-    | "ai-tokenizer",
+    | "ai-tokenizer"
+    | "image-ocr",
     { title: string; description: string }
   >;
   pagination: {
@@ -364,6 +365,11 @@ const vi: Dictionary = {
       title: "Đếm Token AI & Tính chi phí API",
       description:
         "Đếm token thời gian thực (o200k_base, cl100k_base), trực quan hóa tách từ và tính toán chi phí API cho GPT-4o, Claude 3.5 và Gemini 1.5.",
+    },
+    "image-ocr": {
+      title: "Trích xuất chữ từ ảnh (OCR)",
+      description:
+        "Nhận dạng chữ viết từ hình ảnh, ảnh chụp màn hình và tài liệu 100% trên trình duyệt qua WebAssembly Tesseract.js, bảo mật tuyệt đối.",
     },
   },
   pagination: {
@@ -665,6 +671,11 @@ const en: Dictionary = {
       title: "AI Tokenizer & API Cost Calculator",
       description:
         "Real-time token counting (o200k_base, cl100k_base), visual token coloring, and precise API cost estimation for GPT-4o, Claude 3.5, and Gemini 1.5.",
+    },
+    "image-ocr": {
+      title: "Client-side Image OCR",
+      description:
+        "Extract text from images, screenshots, and documents 100% in-browser using Tesseract.js WASM with high accuracy and complete privacy.",
     },
   },
   pagination: {

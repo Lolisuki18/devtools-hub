@@ -16,6 +16,7 @@ import {
   Paintbrush,
   Palette,
   Regex,
+  ScanText,
   Share2,
   ShieldAlert,
   ShieldCheck,
@@ -45,7 +46,8 @@ export type ToolId =
   | "csp-builder"
   | "ef-core-to-sql"
   | "embeddings-similarity"
-  | "ai-tokenizer";
+  | "ai-tokenizer"
+  | "image-ocr";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -219,6 +221,13 @@ export const toolsRegistry: ToolDefinition[] = [
     id: "ai-tokenizer",
     href: "/ai-tokenizer",
     icon: Calculator,
+    category: "AI",
+    isNew: true,
+  },
+  {
+    id: "image-ocr",
+    href: "/image-ocr",
+    icon: ScanText,
     category: "AI",
     isNew: true,
   },
