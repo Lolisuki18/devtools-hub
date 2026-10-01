@@ -7,6 +7,7 @@ import {
   FileText,
   Fingerprint,
   GitCompareArrows,
+  Image,
   KeyRound,
   Paintbrush,
   Palette,
@@ -31,7 +32,8 @@ export type ToolId =
   | "shadcn-theme"
   | "framer-spring"
   | "css-to-tailwind"
-  | "cron-visualizer";
+  | "cron-visualizer"
+  | "svg-to-tsx";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -134,7 +136,7 @@ export const toolsRegistry: ToolDefinition[] = [
     shortcut: "0",
   },
 
-  // 4. Nhóm Thiết kế (Design - 3 công cụ)
+  // 4. Nhóm Thiết kế (Design - 4 công cụ)
   {
     id: "shadcn-theme",
     href: "/shadcn-theme-builder",
@@ -157,6 +159,14 @@ export const toolsRegistry: ToolDefinition[] = [
     icon: Paintbrush,
     category: "Design",
     shortcut: "c",
+    isNew: true,
+  },
+  {
+    id: "svg-to-tsx",
+    href: "/svg-to-tsx",
+    icon: Image,
+    category: "Design",
+    shortcut: "s",
     isNew: true,
   },
 ];

@@ -57,7 +57,8 @@ export interface Dictionary {
     | "shadcn-theme"
     | "framer-spring"
     | "css-to-tailwind"
-    | "cron-visualizer",
+    | "cron-visualizer"
+    | "svg-to-tsx",
     { title: string; description: string }
   >;
   pagination: {
@@ -318,6 +319,11 @@ const vi: Dictionary = {
       title: "Trình mô phỏng lịch Cron",
       description:
         "Dịch biểu thức Cron sang ngôn ngữ tự nhiên và tính thời điểm chạy kế tiếp — không nhầm lẫn múi giờ.",
+    },
+    "svg-to-tsx": {
+      title: "Chuyển đổi SVG sang React Component",
+      description:
+        "Dán mã SVG, nhận ngay component React/TSX có kiểu dữ liệu đầy đủ — xử lý hoàn toàn trên trình duyệt.",
     },
   },
   pagination: {
@@ -582,6 +588,11 @@ const en: Dictionary = {
       title: "Cron Expression Visualizer",
       description:
         "Translate cron expressions to plain language and compute upcoming run times — without timezone confusion.",
+    },
+    "svg-to-tsx": {
+      title: "SVG to React Component",
+      description:
+        "Paste SVG markup and get a fully typed React/TSX component — fully processed in your browser.",
     },
   },
   pagination: {
