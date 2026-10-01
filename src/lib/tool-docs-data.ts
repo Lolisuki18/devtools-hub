@@ -812,4 +812,169 @@ export const TOOL_DOCUMENTATION_MAP: Record<ToolId, Omit<ToolDocumentationProps,
       },
     ],
   },
+
+  // 11. shadcn/ui Theme Builder
+  "shadcn-theme": {
+    toolName: "Trình tạo Theme shadcn/ui (shadcn/ui Theme Builder)",
+    category: "Nhóm Thiết kế (Design)",
+    overview:
+      "shadcn/ui định nghĩa toàn bộ bảng màu của một ứng dụng thông qua các biến CSS dạng HSL (ví dụ --background, --primary, --muted) được đọc bởi Tailwind CSS. Việc tự tay cân chỉnh 19 biến màu này cho cả Light và Dark mode, sao cho vừa hài hòa vừa đảm bảo độ tương phản đọc được (WCAG AA), là một công việc tốn thời gian và dễ sai sót. Trình tạo Theme của DevForge giải quyết vấn đề này: bạn chỉ cần chọn một màu chủ đạo (Primary) duy nhất, công cụ sẽ tính toán toán học trên không gian màu HSL (xoay Hue, điều chỉnh Saturation/Lightness) để sinh ra toàn bộ bộ token còn lại — card, popover, secondary, muted, accent, destructive, border, ring — cho cả hai chế độ sáng/tối, đồng thời tự động kiểm tra và hiệu chỉnh độ tương phản chữ/nền để đảm bảo đạt chuẩn accessibility.",
+    features: [
+      {
+        title: "Sinh theme từ 1 màu duy nhất",
+        description:
+          "Chỉ cần chọn mã HEX của màu Primary, thuật toán tự suy ra toàn bộ 19 biến CSS còn lại dựa trên Hue của màu đó, không cần tự phối màu thủ công.",
+      },
+      {
+        title: "Tự động đảm bảo độ tương phản WCAG AA",
+        description:
+          "Mỗi cặp nền/chữ (đặc biệt là Primary và Destructive) được kiểm tra tỷ lệ tương phản bằng thuật toán luminance chuẩn W3C; nếu chưa đạt 4.5:1, độ sáng (Lightness) sẽ tự động được nhích ra xa vùng \"xám chết\" cho đến khi đạt chuẩn.",
+      },
+      {
+        title: "Xem trước trực tiếp & xuất code tức thì",
+        description:
+          "Dashboard mẫu dựng từ chính các component shadcn/ui thật (Button, Card, Badge, Input, Switch) phản ứng ngay khi đổi màu, bo góc hay chế độ sáng/tối — không cần build lại ứng dụng để xem kết quả.",
+      },
+    ],
+    cheatsheet: {
+      title: "Cấu trúc các biến CSS được sinh ra",
+      description:
+        "Toàn bộ theme được xuất dưới dạng khối @layer base chuẩn shadcn/ui (Tailwind v3/v4 kinh điển), dùng định dạng HSL thuần (không bọc hàm hsl()) để tương thích với mọi cấu hình tailwind.config đã dùng hsl(var(--token)):",
+      headers: ["Nhóm biến", "Vai trò", "Nguồn gốc tính toán"],
+      rows: [
+        [
+          "--background / --foreground",
+          "Nền trang & chữ chính",
+          "Giữ hue của Primary ở độ bão hòa rất thấp (gần trung tính)",
+        ],
+        [
+          "--primary / --primary-foreground",
+          "Nút & thành phần nhấn mạnh chính",
+          "Chính là màu HEX bạn chọn, đã hiệu chỉnh Lightness để đạt tương phản",
+        ],
+        [
+          "--secondary / --muted / --accent",
+          "Nền phụ, trạng thái hover, vùng ít nổi bật",
+          "Cùng hue Primary, Lightness cao (light) hoặc thấp (dark), Saturation giảm dần",
+        ],
+        [
+          "--destructive",
+          "Hành động nguy hiểm (xóa, hủy)",
+          "Hue đỏ cố định (không phụ thuộc Primary), tự hiệu chỉnh để luôn đọc rõ",
+        ],
+        [
+          "--border / --input / --ring",
+          "Viền, khung input, vòng focus",
+          "Trung tính nhạt (light) / đậm (dark); --ring dùng lại màu Primary",
+        ],
+        [
+          "--radius",
+          "Độ bo góc toàn hệ thống",
+          "Lấy trực tiếp từ thanh trượt Radius (0 – 2rem)",
+        ],
+      ],
+    },
+    faqs: [
+      {
+        question: "Vì sao công cụ xuất ra định dạng \"222.2 84% 4.9%\" thay vì \"hsl(222.2, 84%, 4.9%)\"?",
+        answer:
+          "Đây là quy ước gốc của shadcn/ui: biến CSS chỉ lưu 3 thành phần H S% L%, còn file tailwind.config hoặc globals.css của bạn sẽ bọc nó lại bằng hsl(var(--primary)) khi dùng. Giữ đúng định dạng này giúp bạn dán thẳng khối code vào dự án shadcn/ui có sẵn mà không cần sửa gì thêm.",
+      },
+      {
+        question: "Màu Destructive (nút xóa/nguy hiểm) có đổi theo màu Primary tôi chọn không?",
+        answer:
+          "Không. Theo đúng quy ước của shadcn/ui, --destructive luôn giữ tông đỏ cố định bất kể Primary là màu gì, vì đây là tín hiệu cảnh báo mang tính phổ quát (universal warning color) mà người dùng đã quen thuộc. Công cụ chỉ tự động hiệu chỉnh độ sáng của tông đỏ đó để đảm bảo đủ tương phản.",
+      },
+      {
+        question: "\"Zinc/Neutral base\" khác gì so với \"Default\" trong tùy chọn Style variant?",
+        answer:
+          "Default giữ lại một chút sắc thái (tint) của màu Primary trong các bề mặt trung tính như --card, --border, --muted — tạo cảm giác đồng bộ, ấm áp hơn. Zinc/Neutral base loại bỏ hoàn toàn sắc thái đó, đưa các bề mặt trung tính về thang xám thuần túy (giống theme Zinc gốc của shadcn/ui), chỉ còn Primary là có màu — phù hợp với gu thiết kế tối giản, tập trung.",
+      },
+      {
+        question: "Công cụ tính độ tương phản như thế nào để \"đảm bảo accessibility\"?",
+        answer:
+          "Với mỗi bề mặt nền đặc (như nút Primary), công cụ dùng công thức relative luminance theo chuẩn WCAG 2.0 để tính tỷ lệ tương phản giữa nền đó với chữ trắng và chữ đen, rồi chọn màu chữ nào cho tỷ lệ cao hơn. Nếu tỷ lệ tốt nhất vẫn chưa đạt ngưỡng 4.5:1 (chuẩn AA cho chữ thường), công cụ sẽ tăng/giảm dần Lightness của màu nền (giữ nguyên Hue và Saturation) cho đến khi đạt chuẩn, đảm bảo theme sinh ra luôn đọc được.",
+      },
+      {
+        question: "Tôi có thể dùng theme này với dự án Tailwind v4 (OKLCH) không?",
+        answer:
+          "Khối CSS xuất ra dùng định dạng HSL kinh điển, phù hợp nhất với các dự án shadcn/ui theo chuẩn Tailwind v3 hoặc v4 cấu hình theo kiểu cũ (biến màu là chuỗi HSL thô). Nếu dự án của bạn dùng @theme inline với biến màu là hàm oklch() đầy đủ, bạn cần bọc lại giá trị bằng hsl(...) khi gán vào biến, ví dụ: --primary: hsl(222.2 47.4% 11.2%);.",
+      },
+    ],
+  },
+
+  // 12. Framer Motion Spring Visualizer
+  "framer-spring": {
+    toolName: "Trình xem vật lý Spring (Framer Motion Spring Visualizer)",
+    category: "Nhóm Thiết kế (Design)",
+    overview:
+      "Hệ thống animation `type: \"spring\"` của framer-motion mô phỏng một lò xo vật lý thực thụ thay vì dùng easing curve cố định (ease-in-out, cubic-bezier...). Ba tham số stiffness (độ cứng), damping (độ giảm chấn) và mass (khối lượng) tương tác với nhau theo phương trình dao động điều hòa tắt dần, khiến việc hình dung trước \"cảm giác chuyển động\" chỉ bằng cách đọc số thuần túy gần như bất khả thi — nhà phát triển thường phải sửa số, lưu file, chờ hot-reload, xem lại trên trình duyệt, lặp đi lặp lại hàng chục lần. Trình xem vật lý Spring của DevForge giải quyết đúng vòng lặp đó: mọi thay đổi trên thanh trượt được áp dụng tức thì lên một khối hộp thử nghiệm thật (dựng bằng chính framer-motion) và một biểu đồ đường cong dao động, đồng thời luôn hiển thị sẵn đoạn mã `<motion.div>` tương ứng để sao chép thẳng vào dự án.",
+    features: [
+      {
+        title: "Mô phỏng vật lý thời gian thực",
+        description:
+          "Thanh trượt stiffness, damping, mass, velocity cập nhật ngay lập tức cả khối hộp thử nghiệm lẫn đường cong dao động, dựa trên phép tích phân số của phương trình lò xo tắt dần — cùng mô hình vật lý mà framer-motion dùng nội bộ.",
+      },
+      {
+        title: "Ba cách kích hoạt animation",
+        description:
+          "Có thể nhấn (tap) hoặc di chuột (hover) trực tiếp vào khối hộp, hoặc dùng nút \"Phát / Phát lại\" riêng — mỗi lần kích hoạt đều phát lại animation từ đầu để dễ so sánh các cấu hình khác nhau.",
+      },
+      {
+        title: "Xuất mã React chính xác tức thì",
+        description:
+          "Khối mã `<motion.div transition={{ type: \"spring\", ... }}>` được sinh ra và tô màu cú pháp theo đúng giá trị hiện tại của các thanh trượt, kèm nút sao chép — dán thẳng vào component React mà không cần chỉnh sửa gì thêm.",
+      },
+    ],
+    cheatsheet: {
+      title: "Ý nghĩa các tham số spring của framer-motion",
+      description:
+        "Bốn tham số điều khiển toàn bộ \"cảm giác\" của chuyển động spring, tương tự như một lò xo vật lý thật ngoài đời:",
+      headers: ["Tham số", "Vai trò", "Ảnh hưởng khi tăng giá trị"],
+      rows: [
+        [
+          "stiffness",
+          "Độ cứng của lò xo — lực kéo vật thể về vị trí đích",
+          "Chuyển động nhanh hơn, dứt khoát hơn, dễ gây nảy (overshoot) nếu damping thấp",
+        ],
+        [
+          "damping",
+          "Lực cản/ma sát làm tắt dần dao động",
+          "Giảm độ nảy, chuyển động êm và dừng nhanh hơn; quá cao sẽ mất cảm giác lò xo (giống easing thường)",
+        ],
+        [
+          "mass",
+          "Khối lượng \"ảo\" của vật thể đang chuyển động",
+          "Tăng mass làm chuyển động chậm, nặng nề và dao động lâu tắt hơn dù stiffness/damping không đổi",
+        ],
+        [
+          "velocity",
+          "Vận tốc ban đầu khi animation bắt đầu",
+          "Giá trị khác 0 khiến vật thể \"xuất phát\" như đã đang chuyển động (hữu ích khi nối tiếp một animation khác)",
+        ],
+      ],
+    },
+    faqs: [
+      {
+        question: "Vì sao cùng một bộ số stiffness/damping/mass nhưng animation lại thấy khác nhau giữa các dự án?",
+        answer:
+          "Vì thời gian hoàn thành và độ nảy của spring phụ thuộc vào biên độ di chuyển thực tế (ví dụ di chuyển 50px sẽ \"nhanh và dứt khoát\" hơn cảm giác so với di chuyển 500px với cùng một bộ tham số). Công cụ này dùng biên độ cố định (200px) để bạn có một chuẩn tham chiếu nhất quán khi so sánh các cấu hình; khi áp dụng vào dự án thật với biên độ khác, cảm giác có thể cần tinh chỉnh lại đôi chút.",
+      },
+      {
+        question: "Đường cong dao động trong công cụ được tính như thế nào?",
+        answer:
+          "Bằng tích phân số (numerical integration) phương trình dao động điều hòa tắt dần: gia tốc = (-stiffness × độ lệch - damping × vận tốc) / mass, lặp lại theo từng bước thời gian rất nhỏ (1/120 giây) cho đến khi vật thể ổn định tại vị trí đích. Đây chính là mô hình vật lý nền tảng mà `type: \"spring\"` của framer-motion sử dụng, nên đường cong phản ánh sát với animation thật.",
+      },
+      {
+        question: "Tại sao nên dùng spring thay vì transition duration + easing cố định?",
+        answer:
+          "Easing cố định (vd. ease-in-out 0.3s) luôn chạy đúng 0.3 giây bất kể vật thể đang ở trạng thái nào, nên khi animation bị ngắt giữa chừng (ví dụ người dùng tương tác lại trước khi animation trước kết thúc) sẽ có cảm giác giật. Spring tính toán dựa trên vận tốc hiện tại, nên có thể mượt mà tiếp nối hoặc đảo chiều animation đang chạy dở — đây là lý do framer-motion khuyến khích dùng spring cho các tương tác người dùng trực tiếp (kéo, thả, vuốt).",
+      },
+      {
+        question: "Giá trị velocity nên để khi nào khác 0?",
+        answer:
+          "Để mặc định 0 trong hầu hết trường hợp — animation sẽ bắt đầu từ trạng thái đứng yên. Chỉ nên đặt velocity khác 0 khi bạn muốn mô phỏng việc animation này tiếp nối ngay sau một chuyển động khác đang có vận tốc (ví dụ: người dùng vừa kéo-thả (drag) một phần tử rồi thả tay, framer-motion có thể lấy vận tốc kéo thả đó làm velocity ban đầu cho animation \"bay\" tiếp theo).",
+      },
+    ],
+  },
 };

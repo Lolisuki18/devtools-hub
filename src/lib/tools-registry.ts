@@ -1,4 +1,5 @@
 import {
+  Activity,
   Binary,
   Code2,
   FileJson2,
@@ -6,13 +7,14 @@ import {
   Fingerprint,
   GitCompareArrows,
   KeyRound,
+  Palette,
   Regex,
   ShieldCheck,
   Terminal,
   type LucideIcon,
 } from "lucide-react";
 
-export type ToolCategory = "Data" | "Encoding" | "Text";
+export type ToolCategory = "Data" | "Encoding" | "Text" | "Design";
 export type ToolId =
   | "json-formatter"
   | "base64-url-encoder"
@@ -23,7 +25,9 @@ export type ToolId =
   | "json-to-code"
   | "curl-to-code"
   | "uuid-hash-generator"
-  | "json-to-zod";
+  | "json-to-zod"
+  | "shadcn-theme"
+  | "framer-spring";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -117,6 +121,24 @@ export const toolsRegistry: ToolDefinition[] = [
     category: "Text",
     shortcut: "0",
   },
+
+  // 4. Nhóm Thiết kế (Design - 2 công cụ)
+  {
+    id: "shadcn-theme",
+    href: "/shadcn-theme-builder",
+    icon: Palette,
+    category: "Design",
+    shortcut: "t",
+    isNew: true,
+  },
+  {
+    id: "framer-spring",
+    href: "/framer-motion-visualizer",
+    icon: Activity,
+    category: "Design",
+    shortcut: "m",
+    isNew: true,
+  },
 ];
 
-export const toolCategories: ToolCategory[] = ["Data", "Encoding", "Text"];
+export const toolCategories: ToolCategory[] = ["Data", "Encoding", "Text", "Design"];

@@ -25,6 +25,7 @@ export interface Dictionary {
     Data: string;
     Encoding: string;
     Text: string;
+    Design: string;
   };
   home: {
     subtitle: string;
@@ -52,7 +53,9 @@ export interface Dictionary {
     | "json-to-code"
     | "curl-to-code"
     | "uuid-hash-generator"
-    | "json-to-zod",
+    | "json-to-zod"
+    | "shadcn-theme"
+    | "framer-spring",
     { title: string; description: string }
   >;
   pagination: {
@@ -225,6 +228,7 @@ const vi: Dictionary = {
     Data: "Dữ liệu",
     Encoding: "Mã hóa",
     Text: "Văn bản",
+    Design: "Thiết kế",
   },
   home: {
     subtitle:
@@ -292,6 +296,16 @@ const vi: Dictionary = {
       title: "JSON sang Schema Validation",
       description:
         "Tự động sinh schema Zod & Yup từ JSON với suy luận thông minh email, URL, UUID, datetime.",
+    },
+    "shadcn-theme": {
+      title: "Trình tạo Theme shadcn/ui",
+      description:
+        "Chọn một màu chủ đạo, tự động sinh trọn bộ biến CSS HSL cho theme shadcn/ui (Light & Dark) với độ tương phản chuẩn WCAG.",
+    },
+    "framer-spring": {
+      title: "Trình xem vật lý Spring (Framer Motion)",
+      description:
+        "Tinh chỉnh trực quan stiffness, damping, mass của spring animation và sao chép ngay mã React chính xác.",
     },
   },
   pagination: {
@@ -467,6 +481,7 @@ const en: Dictionary = {
     Data: "Data",
     Encoding: "Encoding",
     Text: "Text",
+    Design: "Design",
   },
   home: {
     subtitle:
@@ -535,6 +550,16 @@ const en: Dictionary = {
       title: "JSON to Validation Schema",
       description:
         "Auto-generate strict Zod & Yup schemas from JSON with smart email, URL, UUID & datetime inference.",
+    },
+    "shadcn-theme": {
+      title: "shadcn/ui Theme Builder",
+      description:
+        "Pick a primary color and generate a full shadcn/ui HSL theme (Light & Dark) with WCAG-guaranteed contrast.",
+    },
+    "framer-spring": {
+      title: "Framer Motion Spring Visualizer",
+      description:
+        "Visually tune spring stiffness, damping, and mass, then copy the exact React code.",
     },
   },
   pagination: {
