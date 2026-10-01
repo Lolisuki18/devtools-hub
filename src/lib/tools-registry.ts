@@ -3,6 +3,7 @@ import {
   Binary,
   Clock,
   Code2,
+  Container,
   FileJson2,
   FileText,
   Fingerprint,
@@ -35,7 +36,8 @@ export type ToolId =
   | "css-to-tailwind"
   | "cron-visualizer"
   | "svg-to-tsx"
-  | "open-graph-previewer";
+  | "open-graph-previewer"
+  | "docker-to-compose";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -93,6 +95,13 @@ export const toolsRegistry: ToolDefinition[] = [
     id: "cron-visualizer",
     href: "/cron-visualizer",
     icon: Clock,
+    category: "Data",
+    isNew: true,
+  },
+  {
+    id: "docker-to-compose",
+    href: "/docker-run-to-compose",
+    icon: Container,
     category: "Data",
     isNew: true,
   },

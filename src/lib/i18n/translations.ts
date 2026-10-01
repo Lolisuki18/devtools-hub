@@ -59,7 +59,8 @@ export interface Dictionary {
     | "css-to-tailwind"
     | "cron-visualizer"
     | "svg-to-tsx"
-    | "open-graph-previewer",
+    | "open-graph-previewer"
+    | "docker-to-compose",
     { title: string; description: string }
   >;
   pagination: {
@@ -330,6 +331,11 @@ const vi: Dictionary = {
       title: "Trình xem trước Open Graph & SEO",
       description:
         "Nhập metadata, xem ngay link hiển thị trên Google, Facebook, Twitter và lấy sẵn code Next.js Metadata.",
+    },
+    "docker-to-compose": {
+      title: "Docker Run sang Compose",
+      description:
+        "Chuyển đổi lệnh docker run CLI thành file docker-compose.yml hoàn chỉnh, hỗ trợ đa dịch vụ, volume và mạng.",
     },
   },
   pagination: {
@@ -604,6 +610,11 @@ const en: Dictionary = {
       title: "Open Graph & SEO Previewer",
       description:
         "Preview how your link looks on Google, Facebook, and Twitter, and get ready-to-use Next.js Metadata code.",
+    },
+    "docker-to-compose": {
+      title: "Docker Run to Compose",
+      description:
+        "Convert complex docker run CLI commands into clean, production-ready docker-compose.yml files.",
     },
   },
   pagination: {
