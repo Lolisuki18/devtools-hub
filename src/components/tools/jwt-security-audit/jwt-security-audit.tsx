@@ -10,14 +10,10 @@ import {
   AlertCircle,
   FileCode2,
   ChevronDown,
-  Lock,
-  Layers,
-  Flame,
-  AlertTriangle,
-  Lightbulb,
-  FileText,
+  ShieldAlert,
+  Calendar,
   KeyRound,
-  Eye,
+  Shield,
   type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -124,6 +120,47 @@ export function JwtSecurityAudit({
     }
   };
 
+  // Human-readable timestamp helper for the Claims Inspector
+  const humanTimestamps = useMemo(() => {
+    if (!decoded?.payload) return [];
+    const items = [];
+
+    if (typeof decoded.payload.iat === "number") {
+      items.push({
+        claim: "iat",
+        label: language === "vi" ? "Thời điểm phát hành (Issued At)" : "Issued At",
+        unix: decoded.payload.iat,
+        human: new Date(decoded.payload.iat * 1000).toLocaleString(
+          language === "vi" ? "vi-VN" : "en-US"
+        ),
+      });
+    }
+
+    if (typeof decoded.payload.nbf === "number") {
+      items.push({
+        claim: "nbf",
+        label: language === "vi" ? "Hiệu lực từ (Not Before)" : "Not Before",
+        unix: decoded.payload.nbf,
+        human: new Date(decoded.payload.nbf * 1000).toLocaleString(
+          language === "vi" ? "vi-VN" : "en-US"
+        ),
+      });
+    }
+
+    if (typeof decoded.payload.exp === "number") {
+      items.push({
+        claim: "exp",
+        label: language === "vi" ? "Thời điểm hết hạn (Expires At)" : "Expires At",
+        unix: decoded.payload.exp,
+        human: new Date(decoded.payload.exp * 1000).toLocaleString(
+          language === "vi" ? "vi-VN" : "en-US"
+        ),
+      });
+    }
+
+    return items;
+  }, [decoded?.payload, language]);
+
   return (
     <ToolLayout
       title={
@@ -208,9 +245,9 @@ export function JwtSecurityAudit({
       }
     >
       <div className="flex h-full min-h-0 flex-col gap-3">
-        {/* Split View Container */}
-        <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-12">
-          {/* LEFT COLUMN: Input Token & Decoded Parts (col-span-6) */}
+        {/* Split View Container: h-full min-h-0 with equal-height columns */}
+        <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-12 h-full">
+          {/* LEFT PANEL: Input Token, Decoded Parts & Timestamps Inspector (col-span-6) */}
           <div className="flex h-full min-h-0 flex-col rounded-xl border border-input bg-card/60 shadow-xs overflow-hidden lg:col-span-6">
             {/* Header Toolbar */}
             <div className="flex shrink-0 items-center justify-between border-b border-border/70 bg-muted/40 px-3.5 py-2">
@@ -254,9 +291,9 @@ export function JwtSecurityAudit({
               })}
             </div>
 
-            {/* Scrollable inputs & decoded JSON viewers */}
-            <div className="flex min-h-0 flex-1 flex-col p-3.5 overflow-y-auto space-y-4">
-              {/* Raw JWT Input with Colored parts */}
+            {/* Scrollable content area */}
+            <div className="flex-1 min-h-0 overflow-y-auto p-3.5 space-y-3.5">
+              {/* Raw JWT Input with Character Counter */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-[11px] text-muted-foreground">
                   <span>{language === "vi" ? "Chuỗi Token nguyên bản:" : "Raw Token String:"}</span>
@@ -270,7 +307,7 @@ export function JwtSecurityAudit({
                     setActivePreset("");
                   }}
                   placeholder="Paste JWT here (e.g. eyJhbGciOi...)"
-                  className="h-24 w-full resize-none rounded-lg border border-border bg-background p-2.5 font-mono text-xs leading-relaxed text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
+                  className="min-h-[85px] w-full resize-none rounded-lg border border-border bg-background p-2.5 font-mono text-xs leading-relaxed text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
                 />
 
                 {errorMsg && (
@@ -304,7 +341,7 @@ export function JwtSecurityAudit({
                       <span>Copy</span>
                     </button>
                   </div>
-                  <pre className="rounded-lg border border-rose-500/30 bg-rose-500/5 p-3 font-mono text-xs text-rose-950 dark:text-rose-100 overflow-x-auto leading-relaxed">
+                  <pre className="rounded-lg border border-rose-500/30 bg-rose-500/5 p-2.5 font-mono text-xs text-rose-950 dark:text-rose-100 overflow-x-auto leading-relaxed">
                     {JSON.stringify(decoded.header, null, 2)}
                   </pre>
                 </div>
@@ -333,7 +370,7 @@ export function JwtSecurityAudit({
                       <span>Copy</span>
                     </button>
                   </div>
-                  <pre className="rounded-lg border border-purple-500/30 bg-purple-500/5 p-3 font-mono text-xs text-purple-950 dark:text-purple-100 overflow-x-auto leading-relaxed">
+                  <pre className="rounded-lg border border-purple-500/30 bg-purple-500/5 p-2.5 font-mono text-xs text-purple-950 dark:text-purple-100 overflow-x-auto leading-relaxed">
                     {JSON.stringify(decoded.payload, null, 2)}
                   </pre>
                 </div>
@@ -371,38 +408,105 @@ export function JwtSecurityAudit({
                   </div>
                 </div>
               )}
+
+              {/* Claims & Timestamps Inspector */}
+              {decoded && humanTimestamps.length > 0 && (
+                <div className="space-y-1.5 pt-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                      <Calendar className="size-3.5 text-primary" />
+                      {language === "vi"
+                        ? "Giải mã mốc thời gian (Decoded Timestamps)"
+                        : "Decoded Timestamps"}
+                    </span>
+                    <span className="text-[10px] text-muted-foreground font-mono">Unix → Local</span>
+                  </div>
+
+                  <div className="rounded-lg border border-border/70 bg-muted/30 p-2.5 space-y-1.5">
+                    {humanTimestamps.map((ts) => (
+                      <div
+                        key={ts.claim}
+                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs border-b border-border/40 pb-1 last:border-none last:pb-0"
+                      >
+                        <div className="flex items-center gap-1.5 font-mono">
+                          <Badge variant="outline" className="text-[10px] h-4 px-1 font-bold">
+                            {ts.claim}
+                          </Badge>
+                          <span className="text-muted-foreground text-[11px]">{ts.label}:</span>
+                        </div>
+                        <div className="font-mono text-[11px] text-foreground font-medium flex items-center gap-1.5">
+                          <span className="text-primary">{ts.human}</span>
+                          <span className="text-muted-foreground/60 text-[10px]">({ts.unix})</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Audit Matrix & Verification Sandbox (col-span-6) */}
-          <div className="flex h-full min-h-0 flex-col gap-3 lg:col-span-6 overflow-y-auto">
-            {auditReport && decoded ? (
-              <>
-                {/* 1. Audit Report Card (Score, Expiration, Vulnerabilities) */}
-                <AuditReportCard report={auditReport} />
-
-                {/* 2. Signature Verifier & Web Crypto Simulator */}
-                <SignatureVerifier
-                  decoded={decoded}
-                  defaultSecret={defaultSecret}
-                  onTokenUpdated={(newToken) => {
-                    setRawToken(newToken);
-                  }}
-                />
-              </>
-            ) : (
-              <div className="h-full flex flex-col items-center justify-center p-8 text-center rounded-xl border border-dashed border-border bg-card/30">
-                <ShieldCheck className="size-12 text-muted-foreground/40 mb-3 stroke-1" />
-                <p className="text-sm font-semibold text-foreground">
-                  {language === "vi" ? "Chưa có token nào được nạp" : "No JWT Loaded"}
-                </p>
-                <p className="text-xs text-muted-foreground mt-1 max-w-sm">
+          {/* RIGHT PANEL: Audit Matrix & Verification Sandbox (col-span-6) */}
+          <div className="flex h-full min-h-0 flex-col rounded-xl border border-input bg-card/60 shadow-xs overflow-hidden lg:col-span-6">
+            {/* Header Toolbar */}
+            <div className="flex shrink-0 items-center justify-between border-b border-border/70 bg-muted/40 px-3.5 py-2">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="size-4 text-primary" />
+                <span className="font-mono text-xs font-bold text-foreground">
                   {language === "vi"
-                    ? "Dán chuỗi JWT ở khung bên trái hoặc chọn một kịch bản mẫu để thực hiện kiểm toán bảo mật."
-                    : "Paste a JWT token on the left or select a sample preset to run security audit."}
-                </p>
+                    ? "Kiểm toán bảo mật & Xác thực chữ ký"
+                    : "Security Audit & Signature Verification"}
+                </span>
               </div>
-            )}
+
+              {auditReport && (
+                <div className="flex items-center gap-2 font-mono text-xs">
+                  <Badge
+                    variant="outline"
+                    className={`font-mono text-[10px] h-4.5 px-2 font-bold ${
+                      auditReport.score >= 80
+                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                        : auditReport.score >= 50
+                        ? "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                        : "border-red-500/40 bg-red-500/10 text-red-600 dark:text-red-400"
+                    }`}
+                  >
+                    Score: {auditReport.score}/100
+                  </Badge>
+                </div>
+              )}
+            </div>
+
+            {/* Scrollable Right Content */}
+            <div className="flex-1 min-h-0 overflow-y-auto p-3.5 space-y-3.5">
+              {auditReport && decoded ? (
+                <>
+                  {/* 1. Audit Report Card (Score, Expiration, Vulnerabilities) */}
+                  <AuditReportCard report={auditReport} />
+
+                  {/* 2. Signature Verifier & Web Crypto Simulator */}
+                  <SignatureVerifier
+                    decoded={decoded}
+                    defaultSecret={defaultSecret}
+                    onTokenUpdated={(newToken) => {
+                      setRawToken(newToken);
+                    }}
+                  />
+                </>
+              ) : (
+                <div className="flex h-full flex-col items-center justify-center p-8 text-center rounded-xl border border-dashed border-border bg-card/30">
+                  <ShieldCheck className="size-12 text-muted-foreground/40 mb-3 stroke-1" />
+                  <p className="text-sm font-semibold text-foreground">
+                    {language === "vi" ? "Chưa có token nào được nạp" : "No JWT Loaded"}
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-1 max-w-sm">
+                    {language === "vi"
+                      ? "Dán chuỗi JWT ở khung bên trái hoặc chọn một kịch bản mẫu để thực hiện kiểm toán bảo mật."
+                      : "Paste a JWT token on the left or select a sample preset to run security audit."}
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
