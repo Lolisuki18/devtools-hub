@@ -69,7 +69,8 @@ export interface Dictionary {
     | "ai-tokenizer"
     | "image-ocr"
     | "sql-explain-visualizer"
-    | "jwt-security-audit",
+    | "jwt-security-audit"
+    | "db-pk-calculator",
     { title: string; description: string }
   >;
   pagination: {
@@ -382,6 +383,11 @@ const vi: Dictionary = {
       title: "Kiểm toán bảo mật JWT & Chữ ký số",
       description:
         "Kiểm toán cấu hình JSON Web Token phòng thủ, phát hiện lỗ hổng alg: none, kiểm tra hạn dùng, rò rỉ dữ liệu và xác thực chữ ký HMAC-SHA256 với Web Crypto API.",
+    },
+    "db-pk-calculator": {
+      title: "Máy tính Lưu trữ Primary Key & B-Tree",
+      description:
+        "So sánh dung lượng đĩa, độ sâu B-Tree và nguy cơ phân mảnh Page Splitting giữa BIGINT, UUID v7, ULID và UUID v4 trên PostgreSQL và MySQL InnoDB.",
     },
   },
   pagination: {
@@ -698,6 +704,11 @@ const en: Dictionary = {
       title: "JWT Security Audit & Signature",
       description:
         "Defensive auditing tool for JSON Web Tokens: detect alg: none, inspect expiration, scan for sensitive data leaks, and verify HMAC-SHA256 signatures via Web Crypto API.",
+    },
+    "db-pk-calculator": {
+      title: "Primary Key & B-Tree Storage Calculator",
+      description:
+        "Compare storage footprint, B-Tree depth, and page split fragmentation across BIGINT, UUID v7, ULID, and UUID v4 on PostgreSQL and MySQL InnoDB.",
     },
   },
   pagination: {

@@ -50,7 +50,8 @@ export type ToolId =
   | "ai-tokenizer"
   | "image-ocr"
   | "sql-explain-visualizer"
-  | "jwt-security-audit";
+  | "jwt-security-audit"
+  | "db-pk-calculator";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -129,6 +130,13 @@ export const toolsRegistry: ToolDefinition[] = [
     id: "sql-explain-visualizer",
     href: "/sql-explain-visualizer",
     icon: Network,
+    category: "Data",
+    isNew: true,
+  },
+  {
+    id: "db-pk-calculator",
+    href: "/db-pk-calculator",
+    icon: Database,
     category: "Data",
     isNew: true,
   },
