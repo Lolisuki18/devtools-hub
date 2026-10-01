@@ -96,11 +96,11 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
       }
       statusBar={
         <>
-          <span>
-            {charCount.toLocaleString()} {dict.common.chars}
+          <span suppressHydrationWarning>
+            {charCount.toLocaleString("en-US")} {dict.common.chars}
           </span>
-          <span>
-            {wordCount.toLocaleString()} {t.words}
+          <span suppressHydrationWarning>
+            {wordCount.toLocaleString("en-US")} {t.words}
           </span>
         </>
       }

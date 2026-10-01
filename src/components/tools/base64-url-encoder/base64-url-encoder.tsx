@@ -87,8 +87,8 @@ export function Base64UrlEncoder({ icon }: Base64UrlEncoderProps) {
       }
       statusBar={
         <>
-          <span>
-            {charCount.toLocaleString()} {dict.common.chars}
+          <span suppressHydrationWarning>
+            {charCount.toLocaleString("en-US")} {dict.common.chars}
           </span>
           <span className="ml-auto flex items-center gap-1.5">
             {!input ? (

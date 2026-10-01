@@ -14,7 +14,7 @@ export function ToolExplorer() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<ToolCategory | "All">("All");
   const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState<number | "all">(6);
+  const [pageSize, setPageSize] = useState<number | "all">(9);
   const { dict } = useLanguage();
 
   // Reset to first page whenever query or category changes
@@ -166,7 +166,7 @@ export function ToolExplorer() {
                 <span className="px-2 text-[11px] text-muted-foreground/70 hidden sm:inline">
                   {dict.pagination.itemsPerPage}:
                 </span>
-                {([6, 12, "all"] as const).map((size) => {
+                {([9, 18, "all"] as const).map((size) => {
                   const isSelected = pageSize === size;
                   return (
                     <button

@@ -137,8 +137,8 @@ export function JsonFormatter({ icon }: JsonFormatterProps) {
       }
       statusBar={
         <>
-          <span>
-            {charCount.toLocaleString()} {dict.common.chars}
+          <span suppressHydrationWarning>
+            {charCount.toLocaleString("en-US")} {dict.common.chars}
           </span>
           <span>
             {lineCount} {t.lines}

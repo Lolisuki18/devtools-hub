@@ -243,8 +243,8 @@ export function CurlCodeViewer({
       {/* Code stats footer */}
       {code && isValid && (
         <div className="flex items-center justify-between text-[11px] text-muted-foreground px-1 pt-1">
-          <span className="font-mono">
-            {lines.length} {uiLang === "vi" ? "dòng" : "lines"} • {code.length.toLocaleString()}{" "}
+          <span className="font-mono" suppressHydrationWarning>
+            {lines.length} {uiLang === "vi" ? "dòng" : "lines"} • {code.length.toLocaleString("en-US")}{" "}
             {uiLang === "vi" ? "ký tự" : "characters"}
           </span>
           <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">

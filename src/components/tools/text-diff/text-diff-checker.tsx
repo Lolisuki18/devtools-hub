@@ -433,8 +433,8 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                         {originalLineCount} {t.lines}
                       </Badge>
                     </div>
-                    <span className="text-[11px] text-muted-foreground font-mono">
-                      {originalText.length.toLocaleString()} {dict.common.chars}
+                    <span className="text-[11px] text-muted-foreground font-mono" suppressHydrationWarning>
+                      {originalText.length.toLocaleString("en-US")} {dict.common.chars}
                     </span>
                   </div>
 
@@ -465,8 +465,8 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                       </Badge>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] text-muted-foreground font-mono">
-                        {modifiedText.length.toLocaleString()} {dict.common.chars}
+                      <span className="text-[11px] text-muted-foreground font-mono" suppressHydrationWarning>
+                        {modifiedText.length.toLocaleString("en-US")} {dict.common.chars}
                       </span>
                       <Button
                         size="xs"

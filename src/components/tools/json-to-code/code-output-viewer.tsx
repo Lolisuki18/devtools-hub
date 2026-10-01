@@ -122,8 +122,8 @@ export function CodeOutputViewer({
         {/* Action Buttons */}
         <div className="flex items-center gap-1.5">
           {code && (
-            <span className="hidden sm:inline font-mono text-[11px] text-muted-foreground mr-1">
-              {lines.length} dòng • {code.length.toLocaleString()} ký tự
+            <span className="hidden sm:inline font-mono text-[11px] text-muted-foreground mr-1" suppressHydrationWarning>
+              {lines.length} dòng • {code.length.toLocaleString("en-US")} ký tự
             </span>
           )}
 

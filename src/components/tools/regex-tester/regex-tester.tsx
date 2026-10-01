@@ -202,8 +202,8 @@ export function RegexTester({ icon }: RegexTesterProps) {
               /{pattern}/{flags}
             </span>
             <span className="text-muted-foreground/60">•</span>
-            <span className="text-muted-foreground">
-              {testString.length.toLocaleString()} {dict.common.chars}
+            <span className="text-muted-foreground" suppressHydrationWarning>
+              {testString.length.toLocaleString("en-US")} {dict.common.chars}
             </span>
             <span className="text-muted-foreground/60">•</span>
             <span className="text-muted-foreground">

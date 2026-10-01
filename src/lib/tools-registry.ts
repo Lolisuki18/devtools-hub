@@ -3,6 +3,7 @@ import {
   Code2,
   FileJson2,
   FileText,
+  Fingerprint,
   GitCompareArrows,
   KeyRound,
   Regex,
@@ -19,7 +20,8 @@ export type ToolId =
   | "text-diff-checker"
   | "jwt-decoder"
   | "json-to-code"
-  | "curl-to-code";
+  | "curl-to-code"
+  | "uuid-hash-generator";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -32,6 +34,7 @@ export interface ToolDefinition {
 }
 
 export const toolsRegistry: ToolDefinition[] = [
+  // 1. Nhóm Dữ liệu (Data - 4 công cụ)
   {
     id: "json-formatter",
     href: "/json-formatter",
@@ -41,31 +44,36 @@ export const toolsRegistry: ToolDefinition[] = [
     isNew: true,
   },
   {
+    id: "json-to-code",
+    href: "/json-to-code",
+    icon: Code2,
+    category: "Data",
+    shortcut: "2",
+    isNew: true,
+  },
+  {
+    id: "curl-to-code",
+    href: "/curl-to-code",
+    icon: Terminal,
+    category: "Data",
+    shortcut: "3",
+    isNew: true,
+  },
+  {
+    id: "uuid-hash-generator",
+    href: "/uuid-hash-generator",
+    icon: Fingerprint,
+    category: "Data",
+    shortcut: "4",
+    isNew: true,
+  },
+
+  // 2. Nhóm Mã hóa (Encoding - 2 công cụ)
+  {
     id: "base64-url-encoder",
     href: "/base64-url-encoder",
     icon: Binary,
     category: "Encoding",
-    shortcut: "2",
-  },
-  {
-    id: "markdown-editor",
-    href: "/markdown-editor",
-    icon: FileText,
-    category: "Text",
-    shortcut: "3",
-  },
-  {
-    id: "regex-tester",
-    href: "/regex-tester",
-    icon: Regex,
-    category: "Text",
-    shortcut: "4",
-  },
-  {
-    id: "text-diff-checker",
-    href: "/text-diff-checker",
-    icon: GitCompareArrows,
-    category: "Text",
     shortcut: "5",
   },
   {
@@ -76,21 +84,28 @@ export const toolsRegistry: ToolDefinition[] = [
     shortcut: "6",
     isNew: true,
   },
+
+  // 3. Nhóm Văn bản (Text - 3 công cụ)
   {
-    id: "json-to-code",
-    href: "/json-to-code",
-    icon: Code2,
-    category: "Data",
+    id: "markdown-editor",
+    href: "/markdown-editor",
+    icon: FileText,
+    category: "Text",
     shortcut: "7",
-    isNew: true,
   },
   {
-    id: "curl-to-code",
-    href: "/curl-to-code",
-    icon: Terminal,
-    category: "Data",
+    id: "regex-tester",
+    href: "/regex-tester",
+    icon: Regex,
+    category: "Text",
     shortcut: "8",
-    isNew: true,
+  },
+  {
+    id: "text-diff-checker",
+    href: "/text-diff-checker",
+    icon: GitCompareArrows,
+    category: "Text",
+    shortcut: "9",
   },
 ];
 

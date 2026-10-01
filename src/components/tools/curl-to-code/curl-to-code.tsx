@@ -251,8 +251,8 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
 
             <span className="text-muted-foreground/40">•</span>
 
-            <span className="font-mono text-muted-foreground text-[11px]">
-              {rawCurl.length.toLocaleString()} {dict.common.chars} ({inputLines.length} {language === "vi" ? "dòng" : "lines"})
+            <span className="font-mono text-muted-foreground text-[11px]" suppressHydrationWarning>
+              {rawCurl.length.toLocaleString("en-US")} {dict.common.chars} ({inputLines.length} {language === "vi" ? "dòng" : "lines"})
             </span>
           </div>
 

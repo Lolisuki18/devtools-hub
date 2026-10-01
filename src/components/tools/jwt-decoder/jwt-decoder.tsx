@@ -327,7 +327,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
 
           <div className="flex items-center gap-2 text-muted-foreground">
             <span suppressHydrationWarning className="font-mono text-[11px]">
-              {rawToken.length.toLocaleString()} {dict.common.chars}
+              {rawToken.length.toLocaleString("en-US")} {dict.common.chars}
             </span>
           </div>
         </div>

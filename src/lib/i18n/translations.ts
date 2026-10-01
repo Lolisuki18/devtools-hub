@@ -47,7 +47,8 @@ export interface Dictionary {
     | "text-diff-checker"
     | "jwt-decoder"
     | "json-to-code"
-    | "curl-to-code",
+    | "curl-to-code"
+    | "uuid-hash-generator",
     { title: string; description: string }
   >;
   pagination: {
@@ -274,6 +275,11 @@ const vi: Dictionary = {
       title: "Chuyển cURL sang Code",
       description:
         "Chuyển đổi lệnh cURL thành mã gọi API cho JavaScript (Fetch, Axios), C# HttpClient, Dart và Python.",
+    },
+    "uuid-hash-generator": {
+      title: "UUID / ULID & Hash",
+      description:
+        "Tạo UUID v4/v7, ULID và tính toán mã băm SHA-256, MD5.",
     },
   },
   pagination: {
@@ -504,6 +510,11 @@ const en: Dictionary = {
       title: "cURL to Code",
       description:
         "Convert cURL commands to API request code for JavaScript (Fetch, Axios), C# HttpClient, Dart, and Python.",
+    },
+    "uuid-hash-generator": {
+      title: "UUID / ULID & Hash",
+      description:
+        "Generate UUID v4/v7, ULID and compute cryptographic hashes (SHA-256, MD5).",
     },
   },
   pagination: {

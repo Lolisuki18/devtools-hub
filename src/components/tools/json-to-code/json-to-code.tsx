@@ -292,8 +292,8 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
 
             <span className="text-muted-foreground/40">•</span>
 
-            <span className="font-mono text-muted-foreground text-[11px]">
-              {rawJson.length.toLocaleString()} {dict.common.chars} ({inputLines.length} {language === "vi" ? "dòng" : "lines"})
+            <span className="font-mono text-muted-foreground text-[11px]" suppressHydrationWarning>
+              {rawJson.length.toLocaleString("en-US")} {dict.common.chars} ({inputLines.length} {language === "vi" ? "dòng" : "lines"})
             </span>
           </div>
 
