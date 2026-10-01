@@ -6,6 +6,7 @@ import {
   GitCompareArrows,
   KeyRound,
   Regex,
+  Terminal,
   type LucideIcon,
 } from "lucide-react";
 
@@ -17,7 +18,8 @@ export type ToolId =
   | "regex-tester"
   | "text-diff-checker"
   | "jwt-decoder"
-  | "json-to-code";
+  | "json-to-code"
+  | "curl-to-code";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -80,6 +82,14 @@ export const toolsRegistry: ToolDefinition[] = [
     icon: Code2,
     category: "Data",
     shortcut: "7",
+    isNew: true,
+  },
+  {
+    id: "curl-to-code",
+    href: "/curl-to-code",
+    icon: Terminal,
+    category: "Data",
+    shortcut: "8",
     isNew: true,
   },
 ];

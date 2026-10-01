@@ -46,7 +46,8 @@ export interface Dictionary {
     | "regex-tester"
     | "text-diff-checker"
     | "jwt-decoder"
-    | "json-to-code",
+    | "json-to-code"
+    | "curl-to-code",
     { title: string; description: string }
   >;
   pagination: {
@@ -268,6 +269,11 @@ const vi: Dictionary = {
       title: "Chuyển JSON sang Code",
       description:
         "Sinh kiểu dữ liệu TypeScript, C#, Java, Dart từ JSON.",
+    },
+    "curl-to-code": {
+      title: "Chuyển cURL sang Code",
+      description:
+        "Chuyển đổi lệnh cURL thành mã gọi API cho JavaScript (Fetch, Axios), C# HttpClient, Dart và Python.",
     },
   },
   pagination: {
@@ -493,6 +499,11 @@ const en: Dictionary = {
       title: "JSON to Code",
       description:
         "Generate TypeScript, C#, Java, and Dart models from JSON.",
+    },
+    "curl-to-code": {
+      title: "cURL to Code",
+      description:
+        "Convert cURL commands to API request code for JavaScript (Fetch, Axios), C# HttpClient, Dart, and Python.",
     },
   },
   pagination: {
