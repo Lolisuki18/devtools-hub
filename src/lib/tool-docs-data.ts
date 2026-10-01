@@ -1057,4 +1057,64 @@ export const TOOL_DOCUMENTATION_MAP: Record<ToolId, Omit<ToolDocumentationProps,
       },
     ],
   },
+
+  // 14. Cron Expression Visualizer
+  "cron-visualizer": {
+    toolName: "Trình mô phỏng lịch Cron (Cron Expression Visualizer)",
+    category: "Nhóm Dữ liệu (Data)",
+    overview:
+      "Biểu thức Cron (5 trường: phút, giờ, ngày-trong-tháng, tháng, thứ-trong-tuần) là cú pháp lập lịch chuẩn trên mọi hệ thống Unix/Linux, crontab, GitHub Actions hay các job scheduler phổ biến, nhưng lại cực kỳ khó đọc trực quan — `0 22 * * 1-5` không nói lên điều gì nếu không tra cứu. Vấn đề còn nghiêm trọng hơn ở khía cạnh múi giờ: hầu hết server production chạy crontab theo giờ UTC bất kể lập trình viên đang ở múi giờ nào, dẫn đến tình huống kinh điển \"tưởng job chạy lúc 10 giờ tối giờ của mình, hoá ra nó chạy lúc 10 giờ tối UTC — tức 5 giờ sáng hôm sau ở Việt Nam\". Trình mô phỏng lịch Cron của DevForge giải quyết cả hai vấn đề cùng lúc: dịch biểu thức sang câu mô tả tự nhiên bằng tiếng Việt, đồng thời tính sẵn các lần chạy kế tiếp và cho phép chuyển đổi hiển thị giữa giờ UTC (đúng như server thấy) và giờ thiết bị của bạn (giờ thực tế bạn sẽ nhận được thông báo/log) chỉ bằng một nút gạt.",
+    features: [
+      {
+        title: "Diễn giải ngôn ngữ tự nhiên song ngữ",
+        description:
+          "Biểu thức Cron được dịch thành câu mô tả đầy đủ bằng tiếng Việt hoặc tiếng Anh (vd. \"Vào lúc 22:00, Thứ Hai đến Thứ Sáu\"), dựa trên thư viện cronstrue với gói ngôn ngữ tiếng Việt chính thức.",
+      },
+      {
+        title: "Giải quyết triệt để nỗi đau múi giờ",
+        description:
+          "Mọi biểu thức được coi là lịch chạy theo giờ UTC (đúng chuẩn server thực tế), sau đó bạn gạt công tắc để xem các lần chạy kế tiếp hiển thị theo UTC hoặc quy đổi sang giờ thiết bị đang dùng, dùng Intl.DateTimeFormat của trình duyệt — không cần tự tay cộng trừ lệch múi giờ.",
+      },
+      {
+        title: "Xác thực cú pháp tức thì",
+        description:
+          "Biểu thức sai cú pháp (sai số trường, giá trị ngoài phạm vi...) được phát hiện ngay bằng cron-parser và hiển thị thông báo lỗi rõ ràng thay vì một kết quả mô tả sai lệch.",
+      },
+    ],
+    cheatsheet: {
+      title: "Cấu trúc 5 trường của biểu thức Cron",
+      description:
+        "Mỗi biểu thức Cron chuẩn gồm 5 trường cách nhau bởi khoảng trắng, theo đúng thứ tự sau:",
+      headers: ["Trường", "Giá trị hợp lệ", "Ký tự đặc biệt", "Ví dụ"],
+      rows: [
+        ["Phút", "0 - 59", "* , - /", "*/15 → mỗi 15 phút"],
+        ["Giờ", "0 - 23", "* , - /", "9-17 → từ 9 giờ đến 17 giờ"],
+        ["Ngày trong tháng", "1 - 31", "* , - / ?", "1 → ngày 1 hàng tháng"],
+        ["Tháng", "1 - 12", "* , - /", "1,6,12 → tháng 1, 6 và 12"],
+        ["Thứ trong tuần", "0 - 6 (0 = Chủ Nhật)", "* , - /", "1-5 → Thứ Hai đến Thứ Sáu"],
+      ],
+    },
+    faqs: [
+      {
+        question: "Vì sao công cụ luôn giả định biểu thức Cron chạy theo giờ UTC?",
+        answer:
+          "Vì đây là mặc định thực tế của tuyệt đại đa số hệ thống production (Linux crontab mặc định theo giờ hệ thống, mà server thường được cấu hình UTC; các nền tảng CI/CD như GitHub Actions cũng bắt buộc dùng UTC cho cron trigger). Giả định này giúp công cụ phản ánh đúng hành vi thực tế của job khi deploy lên server, thay vì tính theo giờ máy cá nhân của bạn có thể gây hiểu nhầm.",
+      },
+      {
+        question: "Công tắc \"Giờ thiết bị\" / \"UTC\" thay đổi điều gì chính xác?",
+        answer:
+          "Công tắc chỉ thay đổi CÁCH HIỂN THỊ, không thay đổi thời điểm thực tế job sẽ chạy. Cả hai chế độ đều hiển thị cùng một tập thời điểm tuyệt đối (cùng một Date instant) — \"UTC\" hiển thị đúng con số giờ mà server/crontab nhìn thấy, còn \"Giờ thiết bị\" quy đổi sang múi giờ hệ điều hành của máy bạn đang dùng để bạn biết chính xác lúc nào (theo đồng hồ của mình) thông báo/log sẽ xuất hiện.",
+      },
+      {
+        question: "Công cụ có hỗ trợ cron 6 trường (có thêm trường giây) không?",
+        answer:
+          "Có, thư viện cron-parser hỗ trợ cả định dạng 5 trường chuẩn POSIX lẫn định dạng mở rộng 6 trường (thêm trường giây ở đầu, thường thấy ở Quartz Scheduler hoặc một số thư viện lập lịch của Node.js/Java). Công cụ tự nhận diện số trường dựa trên số lượng phần tử bạn nhập.",
+      },
+      {
+        question: "Tại sao kết quả \"lần chạy tiếp theo\" luôn tính từ thời điểm hiện tại?",
+        answer:
+          "Vì mục đích của công cụ là mô phỏng chính xác những gì một cron scheduler thực tế sẽ làm nếu triển khai biểu thức này ngay bây giờ — cron-parser lấy thời điểm hiện tại của bạn làm mốc neo, rồi tìm 8 thời điểm khớp với biểu thức gần nhất tính từ mốc đó trở về sau.",
+      },
+    ],
+  },
 };

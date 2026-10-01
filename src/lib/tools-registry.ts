@@ -1,6 +1,7 @@
 import {
   Activity,
   Binary,
+  Clock,
   Code2,
   FileJson2,
   FileText,
@@ -29,7 +30,8 @@ export type ToolId =
   | "json-to-zod"
   | "shadcn-theme"
   | "framer-spring"
-  | "css-to-tailwind";
+  | "css-to-tailwind"
+  | "cron-visualizer";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -81,6 +83,14 @@ export const toolsRegistry: ToolDefinition[] = [
     icon: ShieldCheck,
     category: "Data",
     shortcut: "5",
+    isNew: true,
+  },
+  {
+    id: "cron-visualizer",
+    href: "/cron-visualizer",
+    icon: Clock,
+    category: "Data",
+    shortcut: "k",
     isNew: true,
   },
 

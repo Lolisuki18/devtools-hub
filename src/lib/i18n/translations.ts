@@ -56,7 +56,8 @@ export interface Dictionary {
     | "json-to-zod"
     | "shadcn-theme"
     | "framer-spring"
-    | "css-to-tailwind",
+    | "css-to-tailwind"
+    | "cron-visualizer",
     { title: string; description: string }
   >;
   pagination: {
@@ -312,6 +313,11 @@ const vi: Dictionary = {
       title: "Chuyển đổi CSS sang Tailwind",
       description:
         "Dán CSS thuần, nhận ngay class Tailwind CSS tương ứng — xử lý hoàn toàn trên trình duyệt.",
+    },
+    "cron-visualizer": {
+      title: "Trình mô phỏng lịch Cron",
+      description:
+        "Dịch biểu thức Cron sang ngôn ngữ tự nhiên và tính thời điểm chạy kế tiếp — không nhầm lẫn múi giờ.",
     },
   },
   pagination: {
@@ -571,6 +577,11 @@ const en: Dictionary = {
       title: "CSS to Tailwind Converter",
       description:
         "Paste raw CSS and instantly get the equivalent Tailwind utility classes — fully client-side.",
+    },
+    "cron-visualizer": {
+      title: "Cron Expression Visualizer",
+      description:
+        "Translate cron expressions to plain language and compute upcoming run times — without timezone confusion.",
     },
   },
   pagination: {
