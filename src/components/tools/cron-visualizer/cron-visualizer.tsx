@@ -7,7 +7,6 @@ import {
   Check,
   Copy,
   Globe2,
-  MonitorSmartphone,
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
@@ -15,7 +14,13 @@ import { toast } from "sonner";
 
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useLanguage } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
 import {
@@ -24,7 +29,7 @@ import {
   formatExecutionDate,
   getDeviceTimezone,
   getNextExecutions,
-  type CronTimezoneMode,
+  getTimezoneOptions,
 } from "@/lib/cron-utils";
 
 interface CronVisualizerProps {
@@ -37,10 +42,12 @@ const EXECUTION_COUNT = 8;
 export function CronVisualizer({ icon }: CronVisualizerProps) {
   const { dict, language } = useLanguage();
 
-  const [expression, setExpression] = useState(DEFAULT_EXPRESSION);
-  const [timezoneMode, setTimezoneMode] = useState<CronTimezoneMode>("local");
-
   const deviceTimezone = useMemo(() => getDeviceTimezone(), []);
+  const timezoneOptions = useMemo(() => getTimezoneOptions(deviceTimezone), [deviceTimezone]);
+
+  const [expression, setExpression] = useState(DEFAULT_EXPRESSION);
+  const [selectedTz, setSelectedTz] = useState(deviceTimezone);
+
   const result = useMemo(() => describeCron(expression, language), [expression, language]);
   const nextExecutions = useMemo(
     () => (result.isValid ? getNextExecutions(expression, EXECUTION_COUNT) : []),
@@ -65,8 +72,7 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
     translationLabel: language === "vi" ? "Diễn giải" : "Translation",
     invalidTitle: language === "vi" ? "Biểu thức Cron không hợp lệ" : "Invalid cron expression",
     nextRunsLabel: language === "vi" ? "Các lần chạy tiếp theo" : "Next executions",
-    local: language === "vi" ? "Giờ thiết bị" : "Local time",
-    utc: language === "vi" ? "Giờ Server (UTC)" : "UTC (Server time)",
+    timezoneLabel: language === "vi" ? "Múi giờ hiển thị" : "Display timezone",
     waiting: language === "vi" ? "Nhập biểu thức hợp lệ để xem lịch chạy" : "Enter a valid expression to see the schedule",
     next: language === "vi" ? "Kế tiếp" : "Next",
   };
@@ -180,19 +186,24 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
               <h3 className="text-xs font-semibold text-foreground">{t.nextRunsLabel}</h3>
             </div>
 
-            <label className="flex items-center gap-2 text-xs font-medium text-muted-foreground cursor-pointer">
-              <Globe2 className={cn("size-3.5", timezoneMode === "utc" && "text-emerald-600 dark:text-emerald-400")} />
-              <span>{t.utc}</span>
-              <Switch
-                checked={timezoneMode === "local"}
-                onCheckedChange={(checked) => setTimezoneMode(checked ? "local" : "utc")}
-                size="sm"
-              />
-              <span>{t.local}</span>
-              <MonitorSmartphone
-                className={cn("size-3.5", timezoneMode === "local" && "text-emerald-600 dark:text-emerald-400")}
-              />
-            </label>
+            <div className="flex items-center gap-2">
+              <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground">
+                <Globe2 className="size-3.5" />
+                {t.timezoneLabel}
+              </span>
+              <Select value={selectedTz} onValueChange={(value) => value && setSelectedTz(value)}>
+                <SelectTrigger size="sm" className="min-w-[220px] font-mono text-xs">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {timezoneOptions.map((tz) => (
+                    <SelectItem key={tz.value} value={tz.value}>
+                      {language === "vi" ? tz.labelVi : tz.labelEn}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
           </div>
 
           <div className="min-h-0 flex-1 overflow-auto rounded-lg border border-border/60">
@@ -213,7 +224,7 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
                     >
                       <td className="w-10 px-3 py-2 font-mono text-muted-foreground/60">{i + 1}</td>
                       <td className="px-3 py-2 font-mono text-foreground">
-                        {formatExecutionDate(exec.date, timezoneMode, language)}
+                        {formatExecutionDate(exec.date, selectedTz, language)}
                       </td>
                       <td className="px-3 py-2 text-right">
                         {i === 0 && (

@@ -3,7 +3,45 @@ import "cronstrue/locales/vi";
 import { CronExpressionParser } from "cron-parser";
 
 export type CronLocale = "vi" | "en";
-export type CronTimezoneMode = "local" | "utc";
+
+export interface TimezoneOption {
+  value: string;
+  labelVi: string;
+  labelEn: string;
+}
+
+const COMMON_TIMEZONES: Omit<TimezoneOption, "labelVi" | "labelEn">[] = [
+  { value: "UTC" },
+  { value: "America/New_York" },
+  { value: "Europe/London" },
+  { value: "Asia/Tokyo" },
+];
+
+const TIMEZONE_LABELS: Record<string, { vi: string; en: string }> = {
+  UTC: { vi: "UTC (Giờ Server chuẩn)", en: "UTC (Standard server time)" },
+  "America/New_York": { vi: "America/New_York (EST/EDT)", en: "America/New_York (EST/EDT)" },
+  "Europe/London": { vi: "Europe/London (GMT/BST)", en: "Europe/London (GMT/BST)" },
+  "Asia/Tokyo": { vi: "Asia/Tokyo (JST)", en: "Asia/Tokyo (JST)" },
+};
+
+/** Builds the timezone dropdown options: the device's own zone first, then common reference zones (deduped). */
+export function getTimezoneOptions(deviceTimezone: string): TimezoneOption[] {
+  const options: TimezoneOption[] = [
+    {
+      value: deviceTimezone,
+      labelVi: `Giờ thiết bị (${deviceTimezone})`,
+      labelEn: `Local device (${deviceTimezone})`,
+    },
+  ];
+
+  for (const { value } of COMMON_TIMEZONES) {
+    if (value === deviceTimezone) continue;
+    const label = TIMEZONE_LABELS[value];
+    options.push({ value, labelVi: label.vi, labelEn: label.en });
+  }
+
+  return options;
+}
 
 export interface CronPreset {
   id: string;
@@ -61,7 +99,12 @@ export interface NextExecution {
   isoUtc: string;
 }
 
-/** Computes the next N execution instants, treating the cron fields as a UTC schedule (the standard server default). */
+/**
+ * Computes the next N execution instants. The cron fields are always interpreted as a UTC
+ * schedule — the standard assumption for a server crontab — so that switching the *display*
+ * timezone (see formatExecutionDate) actually shows different wall-clock values instead of
+ * silently recomputing an equivalent schedule in lockstep and looking like a no-op.
+ */
 export function getNextExecutions(expression: string, count: number): NextExecution[] {
   const trimmed = expression.trim();
   if (!trimmed) return [];
@@ -76,9 +119,9 @@ export function getNextExecutions(expression: string, count: number): NextExecut
   }
 }
 
-export function formatExecutionDate(date: Date, mode: CronTimezoneMode, locale: CronLocale): string {
+export function formatExecutionDate(date: Date, tz: string, locale: CronLocale): string {
   return new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-US", {
-    timeZone: mode === "utc" ? "UTC" : undefined,
+    timeZone: tz,
     weekday: "short",
     year: "numeric",
     month: "2-digit",

@@ -1063,7 +1063,7 @@ export const TOOL_DOCUMENTATION_MAP: Record<ToolId, Omit<ToolDocumentationProps,
     toolName: "Trình mô phỏng lịch Cron (Cron Expression Visualizer)",
     category: "Nhóm Dữ liệu (Data)",
     overview:
-      "Biểu thức Cron (5 trường: phút, giờ, ngày-trong-tháng, tháng, thứ-trong-tuần) là cú pháp lập lịch chuẩn trên mọi hệ thống Unix/Linux, crontab, GitHub Actions hay các job scheduler phổ biến, nhưng lại cực kỳ khó đọc trực quan — `0 22 * * 1-5` không nói lên điều gì nếu không tra cứu. Vấn đề còn nghiêm trọng hơn ở khía cạnh múi giờ: hầu hết server production chạy crontab theo giờ UTC bất kể lập trình viên đang ở múi giờ nào, dẫn đến tình huống kinh điển \"tưởng job chạy lúc 10 giờ tối giờ của mình, hoá ra nó chạy lúc 10 giờ tối UTC — tức 5 giờ sáng hôm sau ở Việt Nam\". Trình mô phỏng lịch Cron của DevForge giải quyết cả hai vấn đề cùng lúc: dịch biểu thức sang câu mô tả tự nhiên bằng tiếng Việt, đồng thời tính sẵn các lần chạy kế tiếp và cho phép chuyển đổi hiển thị giữa giờ UTC (đúng như server thấy) và giờ thiết bị của bạn (giờ thực tế bạn sẽ nhận được thông báo/log) chỉ bằng một nút gạt.",
+      "Biểu thức Cron (5 trường: phút, giờ, ngày-trong-tháng, tháng, thứ-trong-tuần) là cú pháp lập lịch chuẩn trên mọi hệ thống Unix/Linux, crontab, GitHub Actions hay các job scheduler phổ biến, nhưng lại cực kỳ khó đọc trực quan — `0 22 * * 1-5` không nói lên điều gì nếu không tra cứu. Vấn đề còn nghiêm trọng hơn ở khía cạnh múi giờ: hầu hết server production chạy crontab theo giờ UTC bất kể lập trình viên đang ở múi giờ nào, dẫn đến tình huống kinh điển \"tưởng job chạy lúc 10 giờ tối giờ của mình, hoá ra nó chạy lúc 10 giờ tối UTC — tức 5 giờ sáng hôm sau ở Việt Nam\". Trình mô phỏng lịch Cron của DevForge giải quyết cả hai vấn đề cùng lúc: dịch biểu thức sang câu mô tả tự nhiên bằng tiếng Việt, đồng thời tính sẵn các lần chạy kế tiếp (luôn coi biểu thức là lịch UTC — đúng mặc định server thực tế) và cho phép xem cùng những thời điểm đó quy đổi sang giờ thiết bị, hoặc bất kỳ múi giờ server phổ biến nào khác, qua một dropdown.",
     features: [
       {
         title: "Diễn giải ngôn ngữ tự nhiên song ngữ",
@@ -1071,9 +1071,9 @@ export const TOOL_DOCUMENTATION_MAP: Record<ToolId, Omit<ToolDocumentationProps,
           "Biểu thức Cron được dịch thành câu mô tả đầy đủ bằng tiếng Việt hoặc tiếng Anh (vd. \"Vào lúc 22:00, Thứ Hai đến Thứ Sáu\"), dựa trên thư viện cronstrue với gói ngôn ngữ tiếng Việt chính thức.",
       },
       {
-        title: "Giải quyết triệt để nỗi đau múi giờ",
+        title: "Quy đổi sang bất kỳ múi giờ nào để so sánh",
         description:
-          "Mọi biểu thức được coi là lịch chạy theo giờ UTC (đúng chuẩn server thực tế), sau đó bạn gạt công tắc để xem các lần chạy kế tiếp hiển thị theo UTC hoặc quy đổi sang giờ thiết bị đang dùng, dùng Intl.DateTimeFormat của trình duyệt — không cần tự tay cộng trừ lệch múi giờ.",
+          "Danh sách lần chạy kế tiếp luôn được TÍNH một lần duy nhất theo giờ UTC (đúng chuẩn server), sau đó dropdown múi giờ (giờ thiết bị, UTC, America/New_York, Europe/London, Asia/Tokyo...) chỉ đổi cách HIỂN THỊ cùng tập thời điểm đó qua Intl.DateTimeFormat — nên bạn luôn thấy đúng một lịch chạy, nhìn dưới nhiều múi giờ khác nhau.",
       },
       {
         title: "Xác thực cú pháp tức thì",
@@ -1082,28 +1082,33 @@ export const TOOL_DOCUMENTATION_MAP: Record<ToolId, Omit<ToolDocumentationProps,
       },
     ],
     cheatsheet: {
-      title: "Cấu trúc 5 trường của biểu thức Cron",
+      title: "Ký tự đặc biệt & cấu trúc biểu thức Cron",
       description:
-        "Mỗi biểu thức Cron chuẩn gồm 5 trường cách nhau bởi khoảng trắng, theo đúng thứ tự sau:",
-      headers: ["Trường", "Giá trị hợp lệ", "Ký tự đặc biệt", "Ví dụ"],
+        "Mỗi trường trong biểu thức Cron chấp nhận các ký tự đặc biệt sau để biểu diễn tập giá trị — trong đó dấu `/` (bước nhảy) là ký tự lập trình viên hay quên ý nghĩa nhất:",
+      headers: ["Ký tự", "Ý nghĩa", "Ví dụ", "Giải thích"],
       rows: [
-        ["Phút", "0 - 59", "* , - /", "*/15 → mỗi 15 phút"],
-        ["Giờ", "0 - 23", "* , - /", "9-17 → từ 9 giờ đến 17 giờ"],
-        ["Ngày trong tháng", "1 - 31", "* , - / ?", "1 → ngày 1 hàng tháng"],
-        ["Tháng", "1 - 12", "* , - /", "1,6,12 → tháng 1, 6 và 12"],
-        ["Thứ trong tuần", "0 - 6 (0 = Chủ Nhật)", "* , - /", "1-5 → Thứ Hai đến Thứ Sáu"],
+        ["*", "Mọi giá trị (any)", "* * * * *", "Khớp với mọi giá trị hợp lệ của trường đó — không ràng buộc gì"],
+        [",", "Danh sách (list)", "1,15,30 * * * *", "Chạy vào đúng các giá trị được liệt kê: phút thứ 1, 15 và 30"],
+        ["-", "Khoảng giá trị (range)", "9-17 * * * *", "Chạy trong khoảng liên tục từ 9 đến 17 (bao gồm cả hai đầu mút)"],
+        ["/", "Bước nhảy (step)", "*/15 * * * *", "Chạy lặp lại mỗi 15 đơn vị bắt đầu từ giá trị nhỏ nhất của trường (phút 0, 15, 30, 45) — ký tự dễ quên nhất!"],
+        ["?", "Không xác định", "0 0 1 * ?", "Dùng ở trường ngày-trong-tháng hoặc thứ-trong-tuần khi trường còn lại đã được chỉ định cụ thể (phổ biến ở Quartz Scheduler)"],
       ],
+      codeSnippet: {
+        title: "Thứ tự 5 trường trong một biểu thức Cron chuẩn",
+        language: "text",
+        code: "┌───────────── phút (0 - 59)\n│ ┌───────────── giờ (0 - 23)\n│ │ ┌───────────── ngày trong tháng (1 - 31)\n│ │ │ ┌───────────── tháng (1 - 12)\n│ │ │ │ ┌───────────── thứ trong tuần (0 - 6, 0 = Chủ Nhật)\n│ │ │ │ │\n* * * * *",
+      },
     },
     faqs: [
       {
-        question: "Vì sao công cụ luôn giả định biểu thức Cron chạy theo giờ UTC?",
+        question: "Dropdown múi giờ hoạt động như thế nào — nó đổi cách hiển thị hay đổi luôn lịch chạy?",
         answer:
-          "Vì đây là mặc định thực tế của tuyệt đại đa số hệ thống production (Linux crontab mặc định theo giờ hệ thống, mà server thường được cấu hình UTC; các nền tảng CI/CD như GitHub Actions cũng bắt buộc dùng UTC cho cron trigger). Giả định này giúp công cụ phản ánh đúng hành vi thực tế của job khi deploy lên server, thay vì tính theo giờ máy cá nhân của bạn có thể gây hiểu nhầm.",
+          "Chỉ đổi CÁCH HIỂN THỊ. Biểu thức Cron luôn được cron-parser tính toán đúng một lần duy nhất với giả định chạy theo giờ UTC (đúng mặc định server thực tế) để ra một tập thời điểm tuyệt đối cố định. Dropdown múi giờ sau đó chỉ quyết định tập thời điểm ấy được Intl.DateTimeFormat hiển thị theo đồng hồ treo tường của múi giờ nào — chọn \"Asia/Tokyo\" nghĩa là \"cùng lịch chạy đó, nhưng cho tôi xem nó sẽ hiện trên đồng hồ ở Tokyo là mấy giờ\", không phải \"tính lại lịch chạy như thể server đặt ở Tokyo\".",
       },
       {
-        question: "Công tắc \"Giờ thiết bị\" / \"UTC\" thay đổi điều gì chính xác?",
+        question: "Vì sao danh sách múi giờ mặc định chọn sẵn giờ thiết bị của tôi?",
         answer:
-          "Công tắc chỉ thay đổi CÁCH HIỂN THỊ, không thay đổi thời điểm thực tế job sẽ chạy. Cả hai chế độ đều hiển thị cùng một tập thời điểm tuyệt đối (cùng một Date instant) — \"UTC\" hiển thị đúng con số giờ mà server/crontab nhìn thấy, còn \"Giờ thiết bị\" quy đổi sang múi giờ hệ điều hành của máy bạn đang dùng để bạn biết chính xác lúc nào (theo đồng hồ của mình) thông báo/log sẽ xuất hiện.",
+          "Vì đây là câu hỏi hầu hết lập trình viên cần trả lời đầu tiên: \"job chạy theo UTC lúc X giờ thì ở chỗ tôi là mấy giờ?\". Mặc định hiển thị theo giờ thiết bị giúp bạn thấy ngay câu trả lời đó mà không cần thao tác gì thêm, trước khi chuyển sang xem đúng theo UTC (giờ server) hoặc một múi giờ khác để so sánh.",
       },
       {
         question: "Công cụ có hỗ trợ cron 6 trường (có thêm trường giây) không?",
