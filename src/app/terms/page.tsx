@@ -8,6 +8,7 @@ import {
   Code2,
   Mail,
   CheckCircle2,
+  ArrowLeft,
 } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
 
@@ -24,6 +25,20 @@ export const metadata: Metadata = {
 export default function TermsOfServicePage() {
   return (
     <div className="relative mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8 md:py-12">
+      {/* Top Action Bar: Back to Home */}
+      <div className="flex items-center justify-between">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 rounded-lg border border-border/80 bg-background/80 px-3.5 py-1.5 text-xs font-semibold text-foreground hover:border-emerald-500/40 hover:bg-emerald-500/10 hover:text-emerald-600 transition-all shadow-xs"
+        >
+          <ArrowLeft className="size-3.5" />
+          <span>Quay về trang chủ</span>
+        </Link>
+        <span className="text-xs text-muted-foreground hidden sm:inline">
+          DevForge &bull; Thỏa thuận dịch vụ &amp; Quy định pháp lý
+        </span>
+      </div>
+
       {/* Header */}
       <div className="space-y-3 border-b border-border/60 pb-6">
         <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
@@ -192,11 +207,11 @@ export default function TermsOfServicePage() {
           </p>
           <div className="pt-2">
             <a
-              href="mailto:legal@devforge.dev"
+              href="mailto:leninh2004@gmail.com"
               className="inline-flex items-center gap-2 rounded-lg border border-border/80 bg-background px-4 py-2 text-sm font-semibold text-foreground hover:border-emerald-500 hover:text-emerald-600 transition-colors"
             >
               <Mail className="size-4 text-emerald-500" />
-              <span>legal@devforge.dev</span>
+              <span>leninh2004@gmail.com</span>
             </a>
           </div>
         </section>

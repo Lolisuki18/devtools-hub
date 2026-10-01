@@ -11,11 +11,11 @@ import {
   CheckCircle2,
   Lock,
   ArrowRight,
+  ArrowLeft,
   ExternalLink,
 } from "lucide-react";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "Giới thiệu về DevForge",
@@ -80,7 +80,21 @@ const VALUE_PROPOSITIONS = [
 
 export default function AboutPage() {
   return (
-    <div className="relative mx-auto flex w-full max-w-4xl flex-col gap-10 px-4 py-8 sm:px-6 lg:px-8 md:py-12">
+    <div className="relative mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8 md:py-12">
+      {/* Top Action Bar: Back to Home */}
+      <div className="flex items-center justify-between">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 rounded-lg border border-border/80 bg-background/80 px-3.5 py-1.5 text-xs font-semibold text-foreground hover:border-emerald-500/40 hover:bg-emerald-500/10 hover:text-emerald-600 transition-all shadow-xs"
+        >
+          <ArrowLeft className="size-3.5" />
+          <span>Quay về trang chủ</span>
+        </Link>
+        <span className="text-xs text-muted-foreground hidden sm:inline">
+          DevForge &bull; Tiện ích lập trình viên 100% Client-Side
+        </span>
+      </div>
+
       {/* Hero Header */}
       <div className="flex flex-col items-start gap-4 border-b border-border/60 pb-8 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-3">
@@ -266,11 +280,11 @@ export default function AboutPage() {
 
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <a
-            href="mailto:contact@devforge.dev?subject=[DevForge%20Feedback]%20Góp%20ý%20tính%20năng"
+            href="mailto:leninh2004@gmail.com?subject=[DevForge%20Feedback]%20Góp%20ý%20tính%20năng"
             className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-emerald-500 transition-colors"
           >
             <Mail className="size-4" />
-            <span>Gửi phản hồi qua Email (contact@devforge.dev)</span>
+            <span>Gửi phản hồi qua Email (leninh2004@gmail.com)</span>
           </a>
 
           <a

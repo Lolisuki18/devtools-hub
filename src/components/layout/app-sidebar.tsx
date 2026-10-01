@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ExternalLink, Search, Sparkles } from "lucide-react";
@@ -17,6 +18,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarSeparator,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { Badge } from "@/components/ui/badge";
 import { toolCategories, toolsRegistry } from "@/lib/tools-registry";
@@ -28,8 +30,27 @@ import { BrandLogo } from "@/components/layout/brand-logo";
 
 export function AppSidebar() {
   const pathname = usePathname();
-  const { setOpen } = useCommandPalette();
+  const { setOpen: setCommandOpen } = useCommandPalette();
   const { dict, language } = useLanguage();
+  const { setOpen: setSidebarOpen, setOpenMobile } = useSidebar();
+  const prevPathnameRef = useRef<string | null>(null);
+
+  // Automatically close sidebar once on route transition, while still allowing the user to manually open it
+  useEffect(() => {
+    const isLegalPage =
+      pathname === "/about" || pathname === "/privacy-policy" || pathname === "/terms";
+
+    if (isLegalPage && prevPathnameRef.current !== pathname) {
+      setSidebarOpen(false);
+      setOpenMobile(false);
+    }
+    prevPathnameRef.current = pathname;
+  }, [pathname, setSidebarOpen, setOpenMobile]);
+
+  const handleLegalNavClick = () => {
+    setSidebarOpen(false);
+    setOpenMobile(false);
+  };
 
   return (
     <Sidebar collapsible="icon">
@@ -50,7 +71,7 @@ export function AppSidebar() {
           </SidebarMenuItem>
         </SidebarMenu>
         <button
-          onClick={() => setOpen(true)}
+          onClick={() => setCommandOpen(true)}
           className="mt-2 flex items-center gap-2 rounded-md border border-sidebar-border bg-sidebar-accent/40 px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground group-data-[collapsible=icon]:hidden"
         >
           <Search className="size-3.5" />
@@ -128,6 +149,7 @@ export function AppSidebar() {
           <div className="flex items-center justify-between pt-1.5 pb-2 border-t border-border/40 text-[10.5px] text-muted-foreground/80">
             <Link
               href="/about"
+              onClick={handleLegalNavClick}
               className="hover:text-foreground transition-colors hover:underline underline-offset-2"
             >
               {language === "vi" ? "Giới thiệu" : "About"}
@@ -135,6 +157,7 @@ export function AppSidebar() {
             <span className="text-border/60">•</span>
             <Link
               href="/privacy-policy"
+              onClick={handleLegalNavClick}
               className="hover:text-foreground transition-colors hover:underline underline-offset-2"
             >
               {language === "vi" ? "Bảo mật" : "Privacy"}
@@ -142,7 +165,8 @@ export function AppSidebar() {
             <span className="text-border/60">•</span>
             <Link
               href="/terms"
-              className="hover:text-foreground transition-colors"
+              onClick={handleLegalNavClick}
+              className="hover:text-foreground transition-colors hover:underline underline-offset-2"
             >
               {language === "vi" ? "Điều khoản" : "Terms"}
             </Link>

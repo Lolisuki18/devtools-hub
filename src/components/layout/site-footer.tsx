@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { useLanguage } from "@/components/language-provider";
 import { ExternalLink, ShieldCheck } from "lucide-react";
+import { useSidebar } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 
 interface SiteFooterProps {
@@ -12,6 +13,12 @@ interface SiteFooterProps {
 
 export function SiteFooter({ className }: SiteFooterProps) {
   const { language } = useLanguage();
+  const { setOpen, setOpenMobile } = useSidebar();
+
+  const handleLegalClick = () => {
+    setOpen(false);
+    setOpenMobile(false);
+  };
 
   return (
     <footer
@@ -47,18 +54,21 @@ export function SiteFooter({ className }: SiteFooterProps) {
           >
             <Link
               href="/about"
+              onClick={handleLegalClick}
               className="hover:text-foreground transition-colors hover:underline underline-offset-4"
             >
               {language === "vi" ? "Giới thiệu" : "About"}
             </Link>
             <Link
               href="/privacy-policy"
+              onClick={handleLegalClick}
               className="hover:text-foreground transition-colors hover:underline underline-offset-4"
             >
               {language === "vi" ? "Chính sách bảo mật" : "Privacy Policy"}
             </Link>
             <Link
               href="/terms"
+              onClick={handleLegalClick}
               className="hover:text-foreground transition-colors hover:underline underline-offset-4"
             >
               {language === "vi" ? "Điều khoản dịch vụ" : "Terms of Service"}

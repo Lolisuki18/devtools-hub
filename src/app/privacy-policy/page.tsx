@@ -9,6 +9,7 @@ import {
   Mail,
   AlertTriangle,
   ServerOff,
+  ArrowLeft,
 } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
 
@@ -25,6 +26,20 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <div className="relative mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8 md:py-12">
+      {/* Top Action Bar: Back to Home */}
+      <div className="flex items-center justify-between">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 rounded-lg border border-border/80 bg-background/80 px-3.5 py-1.5 text-xs font-semibold text-foreground hover:border-emerald-500/40 hover:bg-emerald-500/10 hover:text-emerald-600 transition-all shadow-xs"
+        >
+          <ArrowLeft className="size-3.5" />
+          <span>Quay về trang chủ</span>
+        </Link>
+        <span className="text-xs text-muted-foreground hidden sm:inline">
+          DevForge &bull; Cam kết bảo mật 100% Client-Side
+        </span>
+      </div>
+
       {/* Header */}
       <div className="space-y-3 border-b border-border/60 pb-6">
         <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
@@ -197,10 +212,10 @@ export default function PrivacyPolicyPage() {
           </p>
           <div className="pt-1">
             <a
-              href="mailto:privacy@devforge.dev"
+              href="mailto:leninh2004@gmail.com"
               className="font-mono text-sm font-semibold text-emerald-600 hover:underline dark:text-emerald-400"
             >
-              privacy@devforge.dev
+              leninh2004@gmail.com
             </a>
           </div>
         </section>
