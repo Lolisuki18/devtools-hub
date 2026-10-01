@@ -74,7 +74,8 @@ export function SignatureVerifier({
         decoded.headerB64,
         decoded.payloadB64,
         decoded.signatureB64,
-        secretKey
+        secretKey,
+        language
       );
 
       setVerificationResult({
@@ -97,7 +98,9 @@ export function SignatureVerifier({
     } catch (err: any) {
       setVerificationResult({
         isValid: false,
-        message: err?.message || "Lỗi xác thực chữ ký Web Crypto.",
+        message: language === "vi"
+          ? (err instanceof Error ? err.message : "Lỗi xác thực chữ ký Web Crypto.")
+          : (err instanceof Error ? err.message : "Web Crypto signature verification error."),
         checked: true,
       });
     } finally {
@@ -135,7 +138,9 @@ export function SignatureVerifier({
 
       setVerificationResult({
         isValid: true,
-        message: "Chữ ký vừa được sinh và xác thực thành công với Secret Key.",
+        message: language === "vi"
+          ? "Chữ ký vừa được sinh và xác thực thành công với Secret Key."
+          : "Signature successfully generated and verified against the Secret Key.",
         checked: true,
       });
     } catch (err: any) {
@@ -143,7 +148,7 @@ export function SignatureVerifier({
     }
   };
 
-  const isAlgNone = decoded?.header?.alg?.toLowerCase() === "none";
+  const isAlgNone = (decoded?.header?.alg as string | undefined)?.toLowerCase() === "none";
 
   return (
     <div className="rounded-xl border border-border/80 bg-card/60 p-3.5 space-y-3.5 shadow-xs">

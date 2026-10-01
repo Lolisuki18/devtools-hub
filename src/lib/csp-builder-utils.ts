@@ -442,7 +442,8 @@ export interface SecurityAuditResult {
   recommendations: string[];
 }
 
-export function evaluateCspSecurity(state: CspState): SecurityAuditResult {
+export function evaluateCspSecurity(state: CspState, lang: "vi" | "en" = "en"): SecurityAuditResult {
+  const isVi = lang === "vi";
   const warnings: string[] = [];
   const passes: string[] = [];
   const recommendations: string[] = [];
@@ -456,28 +457,56 @@ export function evaluateCspSecurity(state: CspState): SecurityAuditResult {
   // 1. default-src check
   const hasDefaultSrc = buildDirectiveString("default-src", defaultSrc).length > 0;
   if (!hasDefaultSrc) {
-    warnings.push("Thiếu chỉ thị 'default-src': Các loại tài nguyên chưa được định nghĩa riêng sẽ không có chính sách bảo vệ dự phòng.");
+    warnings.push(
+      isVi
+        ? "Thiếu chỉ thị 'default-src': Các loại tài nguyên chưa được định nghĩa riêng sẽ không có chính sách bảo vệ dự phòng."
+        : "Missing 'default-src' directive: Undefined resource types will have no fallback protection policy."
+    );
   } else {
-    passes.push("Đã khai báo 'default-src' dự phòng hợp lệ.");
+    passes.push(
+      isVi
+        ? "Đã khai báo 'default-src' dự phòng hợp lệ."
+        : "Valid fallback 'default-src' directive declared."
+    );
   }
 
   // 2. object-src check
   if (!objectSrc.none) {
-    warnings.push("Chỉ thị 'object-src' chưa được đặt là 'none': Tiềm ẩn nguy cơ khai thác mã độc thông qua Flash hoặc Java plugins.");
+    warnings.push(
+      isVi
+        ? "Chỉ thị 'object-src' chưa được đặt là 'none': Tiềm ẩn nguy cơ khai thác mã độc thông qua Flash hoặc Java plugins."
+        : "'object-src' directive is not set to 'none': Risk of malicious exploitation via legacy Flash or Java plugins."
+    );
   } else {
-    passes.push("'object-src' đã được khóa chặt ('none').");
+    passes.push(
+      isVi
+        ? "'object-src' đã được khóa chặt ('none')."
+        : "'object-src' is locked down ('none')."
+    );
   }
 
   // 3. unsafe-eval in script-src
   if (scriptSrc.unsafeEval) {
-    warnings.push("'unsafe-eval' đang bật trong 'script-src': Cho phép sử dụng eval(), làm tăng nguy cơ tấn công XSS từ chuỗi độc hại.");
+    warnings.push(
+      isVi
+        ? "'unsafe-eval' đang bật trong 'script-src': Cho phép sử dụng eval(), làm tăng nguy cơ tấn công XSS từ chuỗi độc hại."
+        : "'unsafe-eval' enabled in 'script-src': Allows eval(), significantly increasing XSS exploitation risk."
+    );
   } else {
-    passes.push("Đã chặn eval() ('unsafe-eval' bị tắt).");
+    passes.push(
+      isVi
+        ? "Đã chặn eval() ('unsafe-eval' bị tắt)."
+        : "eval() is blocked ('unsafe-eval' disabled)."
+    );
   }
 
   // 4. unsafe-inline in script-src
   if (scriptSrc.unsafeInline && !scriptSrc.strictDynamic) {
-    recommendations.push("'unsafe-inline' đang bật cho script: Trình duyệt sẽ cho phép thực thi inline <script>. Hãy cân nhắc dùng Nonce hoặc Hash nếu có thể.");
+    recommendations.push(
+      isVi
+        ? "'unsafe-inline' đang bật cho script: Trình duyệt sẽ cho phép thực thi inline <script>. Hãy cân nhắc dùng Nonce hoặc Hash nếu có thể."
+        : "'unsafe-inline' enabled for scripts: Browsers will execute inline <script>. Consider using Nonce or Hash if possible."
+    );
   }
 
   // 5. wildcard check
@@ -486,24 +515,44 @@ export function evaluateCspSecurity(state: CspState): SecurityAuditResult {
     const s = state.directives[meta.key];
     if (s && s.wildcard) {
       hasWildcard = true;
-      warnings.push(`Ký tự đại diện '*' trong '${meta.key}' cho phép nạp tài nguyên từ mọi nguồn trên internet.`);
+      warnings.push(
+        isVi
+          ? `Ký tự đại diện '*' trong '${meta.key}' cho phép nạp tài nguyên từ mọi nguồn trên internet.`
+          : `Wildcard '*' in '${meta.key}' permits loading resources from any origin on the internet.`
+      );
     }
   }
 
   // 6. frame-ancestors
   const hasFrameAncestors = buildDirectiveString("frame-ancestors", frameAncestors).length > 0;
   if (!hasFrameAncestors) {
-    recommendations.push("Chưa cấu hình 'frame-ancestors': Trang web có thể bị nhúng lén vào iframe của kẻ tấn công (Clickjacking).");
+    recommendations.push(
+      isVi
+        ? "Chưa cấu hình 'frame-ancestors': Trang web có thể bị nhúng lén vào iframe của kẻ tấn công (Clickjacking)."
+        : "'frame-ancestors' not configured: Site could be embedded in malicious attacker iframes (Clickjacking risk)."
+    );
   } else {
-    passes.push("Đã cấu hình 'frame-ancestors' chống tấn công Clickjacking.");
+    passes.push(
+      isVi
+        ? "Đã cấu hình 'frame-ancestors' chống tấn công Clickjacking."
+        : "'frame-ancestors' configured to prevent Clickjacking attacks."
+    );
   }
 
   // 7. base-uri
   const hasBaseUri = buildDirectiveString("base-uri", baseUri).length > 0;
   if (hasBaseUri) {
-    passes.push("Đã giới hạn thẻ <base> qua 'base-uri'.");
+    passes.push(
+      isVi
+        ? "Đã giới hạn thẻ <base> qua 'base-uri'."
+        : "<base> tag restricted via 'base-uri'."
+    );
   } else {
-    recommendations.push("Nên cấu hình 'base-uri' thành 'self' để ngăn kẻ tấn công thay đổi đường dẫn tài nguyên tương đối.");
+    recommendations.push(
+      isVi
+        ? "Nên cấu hình 'base-uri' thành 'self' để ngăn kẻ tấn công thay đổi đường dẫn tài nguyên tương đối."
+        : "Consider setting 'base-uri' to 'self' to prevent attackers from altering relative resource base URLs."
+    );
   }
 
   // Calculate score

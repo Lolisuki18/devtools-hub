@@ -96,11 +96,11 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
             {report.expiration.hasExp
               ? report.expiration.isExpired
                 ? language === "vi"
-                  ? `Hết hạn: ${report.expiration.humanTimeRemaining}`
-                  : `Expired: ${report.expiration.humanTimeRemaining}`
+                  ? `Hết hạn: ${report.expiration.humanTimeRemainingVi}`
+                  : `Expired: ${report.expiration.humanTimeRemainingEn}`
                 : language === "vi"
-                ? `Thời hạn: ${report.expiration.humanTimeRemaining}`
-                : `Validity: ${report.expiration.humanTimeRemaining}`
+                ? `Thời hạn: ${report.expiration.humanTimeRemainingVi}`
+                : `Validity: ${report.expiration.humanTimeRemainingEn}`
               : language === "vi"
               ? "Không có trường exp"
               : "No exp claim"}
@@ -197,7 +197,7 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
                   ) : (
                     <Info className="size-4 text-primary shrink-0" />
                   )}
-                  <span>{finding.title}</span>
+                  <span>{language === "vi" ? finding.titleVi : finding.titleEn}</span>
                 </div>
 
                 <Badge
@@ -215,7 +215,7 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
               </div>
 
               <p className="text-muted-foreground leading-relaxed pl-6">
-                {finding.description}
+                {language === "vi" ? finding.descriptionVi : finding.descriptionEn}
               </p>
 
               <div className="mt-1.5 pl-6 pt-1 border-t border-border/40 text-[11px] text-foreground font-mono flex items-start gap-1.5">
@@ -223,7 +223,7 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
                   {language === "vi" ? "Khuyến nghị: " : "Action: "}
                 </span>
                 <span className="leading-relaxed select-all">
-                  {finding.recommendation}
+                  {language === "vi" ? finding.recommendationVi : finding.recommendationEn}
                 </span>
               </div>
             </div>

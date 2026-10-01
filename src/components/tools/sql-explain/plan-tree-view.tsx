@@ -222,7 +222,7 @@ function TreeNodeItem({
               <span>
                 {language === "vi" ? "Dòng thực tế: " : "Rows: "}
                 <strong className="text-foreground">{node.actualRows.toLocaleString()}</strong>
-                <span className="opacity-70"> (kế hoạch: {node.planRows.toLocaleString()})</span>
+                <span className="opacity-70"> ({language === "vi" ? "kế hoạch" : "planned"}: {node.planRows.toLocaleString()})</span>
               </span>
             ) : (
               <span>

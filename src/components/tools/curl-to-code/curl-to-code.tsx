@@ -67,14 +67,14 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
 
   // Real-time parsing of cURL
   const parsed = useMemo(() => {
-    return parseCurl(rawCurl);
-  }, [rawCurl]);
+    return parseCurl(rawCurl, language);
+  }, [rawCurl, language]);
 
   // Generated code calculation
   const generatedCode = useMemo(() => {
     if (!rawCurl.trim()) return "";
-    return generateCodeFromCurl(parsed, targetLang);
-  }, [rawCurl, parsed, targetLang]);
+    return generateCodeFromCurl(parsed, targetLang, language);
+  }, [rawCurl, parsed, targetLang, language]);
 
   // Handlers
   const handleApplyPreset = (preset: CurlCodePreset) => {

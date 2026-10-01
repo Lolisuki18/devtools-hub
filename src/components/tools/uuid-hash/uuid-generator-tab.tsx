@@ -313,7 +313,7 @@ export function UuidGeneratorTab() {
                   size="xs"
                   onClick={() => handleCopySingle(item, idx)}
                   className="h-6 w-6 p-0 text-muted-foreground group-hover:text-foreground opacity-60 group-hover:opacity-100 transition-opacity cursor-pointer shrink-0"
-                  title="Sao chép mã này"
+                  title={language === "vi" ? "Sao chép mã này" : "Copy this identifier"}
                 >
                   {copiedIndex === idx ? (
                     <Check className="size-3 text-emerald-600 dark:text-emerald-400" />

@@ -70,8 +70,8 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
   }, [rawCommand]);
 
   const runParser = useCallback(
-    (input: string, opts: DockerToComposeOptions) => {
-      const parsed = parseDockerRunCommands(input, opts);
+    (input: string, opts: DockerToComposeOptions, lang: "vi" | "en") => {
+      const parsed = parseDockerRunCommands(input, opts, lang);
       setResult(parsed);
     },
     []
@@ -79,10 +79,10 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      runParser(rawCommand, options);
+      runParser(rawCommand, options, language);
     }, 150);
     return () => clearTimeout(timer);
-  }, [rawCommand, options, runParser]);
+  }, [rawCommand, options, language, runParser]);
 
   // Handlers
   const handleApplyPreset = (preset: DockerPreset) => {

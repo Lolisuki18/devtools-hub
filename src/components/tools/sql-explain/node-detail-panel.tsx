@@ -114,15 +114,15 @@ export function NodeDetailPanel({
                   ) : (
                     <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                   )}
-                  <span>{issue.title}</span>
+                  <span>{language === "vi" ? issue.titleVi : issue.titleEn}</span>
                 </div>
-                <p className="leading-relaxed opacity-90">{issue.description}</p>
+                <p className="leading-relaxed opacity-90">{language === "vi" ? issue.descriptionVi : issue.descriptionEn}</p>
                 <div className="pt-1 border-t border-current/20 flex items-start gap-1 font-medium">
                   <span className="font-bold text-[11px] shrink-0">
                     {language === "vi" ? "Giải pháp: " : "Action: "}
                   </span>
                   <span className="font-mono text-[11px] leading-relaxed select-all">
-                    {issue.recommendation}
+                    {language === "vi" ? issue.recommendationVi : issue.recommendationEn}
                   </span>
                 </div>
               </div>

@@ -183,7 +183,7 @@ export function HashCalculatorTab() {
               <div className="flex items-center justify-between text-xs text-muted-foreground">
                 <span>{language === "vi" ? "Văn bản đầu vào:" : "Input text:"}</span>
                 <span className="font-mono text-[11px]" suppressHydrationWarning>
-                  {rawText.length.toLocaleString("en-US")} ký tự ({new TextEncoder().encode(rawText).length} bytes)
+                  {rawText.length.toLocaleString("en-US")} {language === "vi" ? "ký tự" : "characters"} ({new TextEncoder().encode(rawText).length} bytes)
                 </span>
               </div>
 
@@ -355,7 +355,7 @@ export function HashCalculatorTab() {
                         size="xs"
                         onClick={() => handleCopyHash(displayHex, item.algorithm)}
                         className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground cursor-pointer"
-                        title={`Sao chép mã ${item.algorithm}`}
+                        title={language === "vi" ? `Sao chép mã ${item.algorithm}` : `Copy ${item.algorithm} hash`}
                       >
                         {copiedKey === item.algorithm ? (
                           <Check className="size-3 text-emerald-600 dark:text-emerald-400" />

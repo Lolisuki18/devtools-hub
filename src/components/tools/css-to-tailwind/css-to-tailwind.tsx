@@ -46,7 +46,7 @@ export function CssToTailwind({ icon }: CssToTailwindProps) {
     return rawCss.split("\n").map((_, i) => i + 1);
   }, [rawCss]);
 
-  const result = useMemo(() => convertCssToTailwind(rawCss), [rawCss]);
+  const result = useMemo(() => convertCssToTailwind(rawCss, language), [rawCss, language]);
 
   async function handlePasteClipboard() {
     try {

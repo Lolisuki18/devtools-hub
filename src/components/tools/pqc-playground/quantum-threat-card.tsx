@@ -37,7 +37,7 @@ export function QuantumThreatCard({ isVi }: QuantumThreatCardProps) {
               </CardTitle>
             </div>
             <Badge variant="destructive" className="text-xs">
-              Mối đe dọa Hiện tại (Active Threat)
+              {isVi ? "Mối đe dọa Hiện tại (Active Threat)" : "Active Threat"}
             </Badge>
           </div>
         </CardHeader>
@@ -102,33 +102,73 @@ export function QuantumThreatCard({ isVi }: QuantumThreatCardProps) {
           <div className="relative border-l border-border pl-6 ml-2 space-y-6">
             <div className="relative">
               <div className="absolute -left-[31px] top-0 size-4 rounded-full border-2 border-emerald-500 bg-background" />
-              <div className="font-bold text-foreground">2024: NIST Ban hành Tiêu chuẩn FIPS Chính thức</div>
+              <div className="font-bold text-foreground">
+                {isVi ? "2024: NIST Ban hành Tiêu chuẩn FIPS Chính thức" : "2024: NIST Releases Official FIPS Standards"}
+              </div>
               <p className="text-muted-foreground mt-0.5">
-                NIST hoàn tất chuẩn hóa <strong>FIPS 203 (ML-KEM)</strong>, <strong>FIPS 204 (ML-DSA)</strong> và <strong>FIPS 205 (SLH-DSA)</strong>. Các trình duyệt như Chrome và Firefox bắt đầu hỗ trợ chế độ lai (Hybrid X25519 + ML-KEM-768).
+                {isVi ? (
+                  <>
+                    NIST hoàn tất chuẩn hóa <strong>FIPS 203 (ML-KEM)</strong>, <strong>FIPS 204 (ML-DSA)</strong> và <strong>FIPS 205 (SLH-DSA)</strong>. Các trình duyệt như Chrome và Firefox bắt đầu hỗ trợ chế độ lai (Hybrid X25519 + ML-KEM-768).
+                  </>
+                ) : (
+                  <>
+                    NIST finalized standards for <strong>FIPS 203 (ML-KEM)</strong>, <strong>FIPS 204 (ML-DSA)</strong>, and <strong>FIPS 205 (SLH-DSA)</strong>. Browsers such as Chrome and Firefox roll out hybrid key exchange (Hybrid X25519 + ML-KEM-768).
+                  </>
+                )}
               </p>
             </div>
 
             <div className="relative">
               <div className="absolute -left-[31px] top-0 size-4 rounded-full border-2 border-sky-500 bg-background" />
-              <div className="font-bold text-foreground">2026 - 2028: Áp dụng Bắt buộc cho Hạ tầng Chính phủ & Ngân hàng</div>
+              <div className="font-bold text-foreground">
+                {isVi ? "2026 - 2028: Áp dụng Bắt buộc cho Hạ tầng Chính phủ & Ngân hàng" : "2026 - 2028: Mandates for Government & Financial Infrastructure"}
+              </div>
               <p className="text-muted-foreground mt-0.5">
-                Chỉ thị của Nhà Trắng (NSM-10) và cơ quan an ninh ANSSI (Pháp), BSI (Đức) yêu cầu các hệ thống an ninh mạng trọng yếu chuyển sang cơ chế lai (Hybrid PQC) trong TLS 1.3 và SSH.
+                {isVi ? (
+                  <>
+                    Chỉ thị của Nhà Trắng (NSM-10) và cơ quan an ninh ANSSI (Pháp), BSI (Đức) yêu cầu các hệ thống an ninh mạng trọng yếu chuyển sang cơ chế lai (Hybrid PQC) trong TLS 1.3 và SSH.
+                  </>
+                ) : (
+                  <>
+                    White House directives (NSM-10), French ANSSI, and German BSI mandate critical cybersecurity infrastructure to transition to hybrid post-quantum cryptography in TLS 1.3 and SSH.
+                  </>
+                )}
               </p>
             </div>
 
             <div className="relative">
               <div className="absolute -left-[31px] top-0 size-4 rounded-full border-2 border-amber-500 bg-background" />
-              <div className="font-bold text-foreground">2030: Loại bỏ Hoàn toàn Thuật toán Cổ điển 128-bit</div>
+              <div className="font-bold text-foreground">
+                {isVi ? "2030: Loại bỏ Hoàn toàn Thuật toán Cổ điển 128-bit" : "2030: Deprecation of Classical 128-bit Algorithms"}
+              </div>
               <p className="text-muted-foreground mt-0.5">
-                NIST chính thức khai tử RSA-2048, 3DES, SHA-1 và khuyến nghị ngừng sử dụng ECC đơn lẻ. Các chứng chỉ số TLS không dùng PQC sẽ bị trình duyệt cảnh báo không an toàn.
+                {isVi ? (
+                  <>
+                    NIST chính thức khai tử RSA-2048, 3DES, SHA-1 và khuyến nghị ngừng sử dụng ECC đơn lẻ. Các chứng chỉ số TLS không dùng PQC sẽ bị trình duyệt cảnh báo không an toàn.
+                  </>
+                ) : (
+                  <>
+                    NIST formally disallows RSA-2048, 3DES, and SHA-1, while strongly deprecating standalone ECC. Non-PQC TLS certificates begin triggering insecure warnings in modern browsers.
+                  </>
+                )}
               </p>
             </div>
 
             <div className="relative">
               <div className="absolute -left-[31px] top-0 size-4 rounded-full border-2 border-rose-500 bg-background" />
-              <div className="font-bold text-foreground">2035+: Ngày 'Q-Day' (Sự xuất hiện của CRQC)</div>
+              <div className="font-bold text-foreground">
+                {isVi ? "2035+: Ngày 'Q-Day' (Sự xuất hiện của CRQC)" : "2035+: 'Q-Day' (Emergence of CRQCs)"}
+              </div>
               <p className="text-muted-foreground mt-0.5">
-                Thời điểm dự báo các siêu máy tính lượng tử đạt ngưỡng hàng nghìn logical qubits với khả năng sửa lỗi (Fault-Tolerant Quantum Computing), đủ sức bẻ gãy mọi khóa RSA và ECC chỉ trong vài phút.
+                {isVi ? (
+                  <>
+                    Thời điểm dự báo các siêu máy tính lượng tử đạt ngưỡng hàng nghìn logical qubits với khả năng sửa lỗi (Fault-Tolerant Quantum Computing), đủ sức bẻ gãy mọi khóa RSA và ECC chỉ trong vài phút.
+                  </>
+                ) : (
+                  <>
+                    Anticipated arrival of fault-tolerant quantum computers with thousands of stable logical qubits, capable of compromising classical RSA and ECC keypairs in minutes.
+                  </>
+                )}
               </p>
             </div>
           </div>

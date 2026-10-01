@@ -56,7 +56,8 @@ function parseAttrs(raw: string): SvgAttr[] {
   return attrs;
 }
 
-export function parseSvgMarkup(rawSvg: string): { root: SvgElementNode | null; error?: string } {
+export function parseSvgMarkup(rawSvg: string, lang: "vi" | "en" = "en"): { root: SvgElementNode | null; error?: string } {
+  const isVi = lang === "vi";
   const svg = stripNoise(rawSvg);
   const stack: SvgElementNode[] = [];
   let root: SvgElementNode | null = null;
@@ -96,10 +97,20 @@ export function parseSvgMarkup(rawSvg: string): { root: SvgElementNode | null; e
   if (!root && stack.length > 0) root = stack[0];
 
   if (!root) {
-    return { root: null, error: "Không tìm thấy phần tử XML hợp lệ trong mã đầu vào." };
+    return {
+      root: null,
+      error: isVi
+        ? "Không tìm thấy phần tử XML hợp lệ trong mã đầu vào."
+        : "No valid XML element found in the input.",
+    };
   }
   if (root.tag.toLowerCase() !== "svg") {
-    return { root: null, error: `Phần tử gốc phải là <svg>, nhưng tìm thấy <${root.tag}>.` };
+    return {
+      root: null,
+      error: isVi
+        ? `Phần tử gốc phải là <svg>, nhưng tìm thấy <${root.tag}>.`
+        : `Root element must be <svg>, but found <${root.tag}>.`,
+    };
   }
   return { root };
 }
@@ -320,13 +331,21 @@ function nodeToJsx(
 
 // --- Public API ------------------------------------------------------------------------------
 
-export function convertSvgToComponent(rawSvg: string, options: ConvertOptions): ConvertResult {
+export function convertSvgToComponent(
+  rawSvg: string,
+  options: ConvertOptions,
+  lang: "vi" | "en" = "en"
+): ConvertResult {
+  const isVi = lang === "vi";
   const trimmed = rawSvg.trim();
   if (!trimmed) return { code: "" };
 
-  const { root, error } = parseSvgMarkup(trimmed);
+  const { root, error } = parseSvgMarkup(trimmed, lang);
   if (!root || error) {
-    return { code: "", error: error ?? "Không thể phân tích mã SVG." };
+    return {
+      code: "",
+      error: error ?? (isVi ? "Không thể phân tích mã SVG." : "Unable to parse SVG markup."),
+    };
   }
 
   const componentName = sanitizeComponentName(options.componentName || "Icon");

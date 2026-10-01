@@ -40,7 +40,7 @@ export function SvgToTsx({ icon }: SvgToTsxProps) {
 
   const inputLines = useMemo(() => (rawSvg ? rawSvg.split("\n").map((_, i) => i + 1) : [1]), [rawSvg]);
 
-  const result = useMemo(() => convertSvgToComponent(rawSvg, options), [rawSvg, options]);
+  const result = useMemo(() => convertSvgToComponent(rawSvg, options, language), [rawSvg, options, language]);
 
   function updateOption<K extends keyof ConvertOptions>(key: K, value: ConvertOptions[K]) {
     setOptions((prev) => ({ ...prev, [key]: value }));

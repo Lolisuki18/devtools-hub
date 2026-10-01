@@ -507,7 +507,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                       type="button"
                       onClick={() => setShowSecret(!showSecret)}
                       className="absolute right-2 p-1 text-muted-foreground hover:text-foreground cursor-pointer"
-                      title={showSecret ? "Ẩn secret" : "Hiện secret"}
+                      title={showSecret ? (language === "vi" ? "Ẩn secret" : "Hide secret") : (language === "vi" ? "Hiện secret" : "Show secret")}
                     >
                       {showSecret ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
                     </button>
@@ -848,7 +848,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                     <div className="grid grid-cols-2 gap-2.5">
                       <div className="rounded-lg border border-border/70 bg-card/70 p-2.5">
                         <span className="text-[10px] text-muted-foreground uppercase font-semibold">
-                          Thuật toán (Algorithm)
+                          {language === "vi" ? "Thuật toán (Algorithm)" : "Algorithm"}
                         </span>
                         <p className="font-mono text-sm font-bold text-rose-600 dark:text-rose-400">
                           {decodeResult.algorithm}
@@ -857,7 +857,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
 
                       <div className="rounded-lg border border-border/70 bg-card/70 p-2.5">
                         <span className="text-[10px] text-muted-foreground uppercase font-semibold">
-                          Loại Token (Type)
+                          {language === "vi" ? "Loại Token (Type)" : "Token Type"}
                         </span>
                         <p className="font-mono text-sm font-bold text-foreground">
                           {decodeResult.tokenType}

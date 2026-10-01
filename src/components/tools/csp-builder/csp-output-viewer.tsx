@@ -41,7 +41,10 @@ export function CspOutputViewer({ state }: CspOutputViewerProps) {
   const [copied, setCopied] = useState(false);
   const [showAuditDetails, setShowAuditDetails] = useState(false);
 
-  const securityAudit = useMemo(() => evaluateCspSecurity(state), [state]);
+  const securityAudit = useMemo(
+    () => evaluateCspSecurity(state, language),
+    [state, language]
+  );
 
   const outputCode = useMemo(() => {
     switch (activeFormat) {

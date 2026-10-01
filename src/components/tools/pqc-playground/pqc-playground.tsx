@@ -9,12 +9,9 @@ import {
   ShieldAlert,
   Cpu,
   ShieldCheck,
-  RotateCcw,
-  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 import { ToolLayout } from "@/components/layout/tool-layout";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
 import { KemSandbox } from "./kem-sandbox";

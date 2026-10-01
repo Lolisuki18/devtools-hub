@@ -95,8 +95,12 @@ export function SqlExplainVisualizer({
         setSelectedNode(res.rootNode);
       }
     } catch (err: any) {
-      console.error("Parse explain plan failed:", err);
-      setErrorMsg(err?.message || "Không thể phân tích kết quả EXPLAIN. Vui lòng kiểm tra lại định dạng.");
+      setErrorMsg(
+        err?.message ||
+          (language === "vi"
+            ? "Không thể phân tích kết quả EXPLAIN. Vui lòng kiểm tra lại định dạng."
+            : "Failed to parse EXPLAIN plan. Please check the format.")
+      );
       setParsedResult(null);
       setSelectedNode(null);
     }
@@ -440,7 +444,7 @@ export function SqlExplainVisualizer({
                                     <AlertTriangle className="size-4 text-amber-500 shrink-0" />
                                   )}
                                   <span className="font-semibold text-xs text-foreground">
-                                    {item.issue.title}
+                                    {language === "vi" ? item.issue.titleVi : item.issue.titleEn}
                                   </span>
                                 </div>
                                 <Badge variant="outline" className="font-mono text-[10px]">
@@ -448,11 +452,11 @@ export function SqlExplainVisualizer({
                                 </Badge>
                               </div>
                               <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                                {item.issue.description}
+                                {language === "vi" ? item.issue.descriptionVi : item.issue.descriptionEn}
                               </p>
                               <div className="mt-2 text-xs font-medium text-foreground bg-muted/50 p-2 rounded-lg border border-border/50 flex items-start gap-1">
                                 <Lightbulb className="size-3.5 text-amber-500 shrink-0 mt-0.5" />
-                                <span>{item.issue.recommendation}</span>
+                                <span>{language === "vi" ? item.issue.recommendationVi : item.issue.recommendationEn}</span>
                               </div>
                             </div>
                           ))

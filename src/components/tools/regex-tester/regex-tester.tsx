@@ -35,11 +35,11 @@ interface RegexTesterProps {
 }
 
 const AVAILABLE_FLAGS = [
-  { flag: "g", label: "g", desc: "Global (tìm tất cả kết quả)" },
-  { flag: "i", label: "i", desc: "Case-insensitive (không phân biệt hoa/thường)" },
-  { flag: "m", label: "m", desc: "Multiline (^ và $ khớp đầu/cuối mỗi dòng)" },
-  { flag: "s", label: "s", desc: "DotAll (. khớp cả dấu xuống dòng)" },
-  { flag: "u", label: "u", desc: "Unicode (hỗ trợ đầy đủ UTF-16)" },
+  { flag: "g", label: "g", descVi: "Global (tìm tất cả kết quả)", descEn: "Global search (find all matches)" },
+  { flag: "i", label: "i", descVi: "Case-insensitive (không phân biệt hoa/thường)", descEn: "Case-insensitive search" },
+  { flag: "m", label: "m", descVi: "Multiline (^ và $ khớp đầu/cuối mỗi dòng)", descEn: "Multiline (^ and $ match start/end of each line)" },
+  { flag: "s", label: "s", descVi: "DotAll (. khớp cả dấu xuống dòng)", descEn: "DotAll (. matches newline characters)" },
+  { flag: "u", label: "u", descVi: "Unicode (hỗ trợ đầy đủ UTF-16)", descEn: "Unicode (enable full UTF-16 compliance)" },
 ] as const;
 
 export function RegexTester({ icon }: RegexTesterProps) {
@@ -207,7 +207,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
             </span>
             <span className="text-muted-foreground/60">•</span>
             <span className="text-muted-foreground">
-              {testString.split("\n").length} dòng
+              {testString.split("\n").length} {language === "vi" ? "dòng" : "lines"}
             </span>
           </div>
 
@@ -254,13 +254,13 @@ export function RegexTester({ icon }: RegexTesterProps) {
 
             {/* Flags toggle buttons */}
             <div className="flex items-center gap-1 self-start sm:self-auto">
-              {AVAILABLE_FLAGS.map(({ flag, label, desc }) => {
+              {AVAILABLE_FLAGS.map(({ flag, label, descVi, descEn }) => {
                 const isActive = flags.includes(flag);
                 return (
                   <button
                     key={flag}
                     onClick={() => toggleFlag(flag)}
-                    title={desc}
+                    title={language === "vi" ? descVi : descEn}
                     className={cn(
                       "size-8 rounded-md font-mono text-xs font-semibold transition-all cursor-pointer",
                       isActive

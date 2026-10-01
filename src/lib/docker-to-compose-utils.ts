@@ -200,8 +200,10 @@ export function tokenizeCommandLine(cli: string): string[] {
 
 export function parseDockerRunCommands(
   rawInput: string,
-  options: DockerToComposeOptions = DEFAULT_DOCKER_OPTIONS
+  options: DockerToComposeOptions = DEFAULT_DOCKER_OPTIONS,
+  lang: "vi" | "en" = "en"
 ): ParseResult {
+  const isVi = lang === "vi";
   const trimmed = rawInput.trim();
   if (!trimmed) {
     return {
@@ -243,7 +245,9 @@ export function parseDockerRunCommands(
       idx++;
     } else {
       errors.push(
-        `Lệnh thứ ${blockIdx + 1} không nhận diện được cú pháp 'docker run' hoặc 'podman run'.`
+        isVi
+          ? `Lệnh thứ ${blockIdx + 1} không nhận diện được cú pháp 'docker run' hoặc 'podman run'.`
+          : `Command #${blockIdx + 1}: Unrecognized syntax, expected 'docker run' or 'podman run'.`
       );
       continue;
     }
@@ -518,7 +522,11 @@ export function parseDockerRunCommands(
             if (token.includes("i")) service.stdin_open = true;
             if (token.includes("t")) service.tty = true;
           } else {
-            warnings.push(`Cờ chưa hỗ trợ hoặc bị bỏ qua: '${token}'`);
+            warnings.push(
+              isVi
+                ? `Cờ chưa hỗ trợ hoặc bị bỏ qua: '${token}'`
+                : `Unsupported or ignored flag: '${token}'`
+            );
           }
           break;
       }
@@ -528,7 +536,9 @@ export function parseDockerRunCommands(
 
     if (!service.image) {
       errors.push(
-        `Lệnh thứ ${blockIdx + 1}: Không tìm thấy tên Docker image (ví dụ: postgres:16). Vui lòng kiểm tra lại câu lệnh.`
+        isVi
+          ? `Lệnh thứ ${blockIdx + 1}: Không tìm thấy tên Docker image (ví dụ: postgres:16). Vui lòng kiểm tra lại câu lệnh.`
+          : `Command #${blockIdx + 1}: Missing Docker image name (e.g., postgres:16). Please check the command.`
       );
       continue;
     }
@@ -557,7 +567,11 @@ export function parseDockerRunCommands(
 
   const sKeys = Object.keys(services);
   if (sKeys.length === 0 && errors.length === 0) {
-    errors.push("Không tìm thấy lệnh docker run hợp lệ nào.");
+    errors.push(
+      isVi
+        ? "Không tìm thấy lệnh docker run hợp lệ nào."
+        : "No valid docker run commands found."
+    );
   }
 
   if (errors.length > 0 && sKeys.length === 0) {

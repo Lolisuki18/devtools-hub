@@ -295,7 +295,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-foreground flex items-center gap-1.5">
                         <Layers className="size-3.5 text-sky-500" />
-                        <span>Ciphertext (ct) - Gửi qua mạng</span>
+                        <span>Ciphertext (ct) - {isVi ? "Gửi qua mạng" : "Sent over network"}</span>
                       </span>
                       <Badge variant="secondary" className="font-mono text-[10px]">
                         1,088 bytes

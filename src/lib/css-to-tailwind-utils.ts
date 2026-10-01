@@ -6,6 +6,8 @@ export interface CssDeclaration {
 export interface ConversionWarning {
   property: string;
   message: string;
+  messageVi?: string;
+  messageEn?: string;
 }
 
 export interface ConversionResult {
@@ -493,7 +495,8 @@ function parseBorderShorthand(value: string): string[] {
 
 // --- Public API ------------------------------------------------------------
 
-export function convertCssToTailwind(raw: string): ConversionResult {
+export function convertCssToTailwind(raw: string, lang: "vi" | "en" = "en"): ConversionResult {
+  const isVi = lang === "vi";
   const declarations = parseCssDeclarations(raw);
   const classes: string[] = [];
   const warnings: ConversionWarning[] = [];
@@ -503,18 +506,26 @@ export function convertCssToTailwind(raw: string): ConversionResult {
     if (!converter) {
       // Arbitrary-property fallback keeps every declaration representable.
       classes.push(`[${property}:${value.replace(/\s+/g, "_")}]`);
+      const msgVi = `Không có mapping chuẩn cho "${property}" — đã dùng cú pháp arbitrary property.`;
+      const msgEn = `No standard mapping for "${property}" — used arbitrary property syntax.`;
       warnings.push({
         property,
-        message: `Không có mapping chuẩn cho "${property}" — đã dùng cú pháp arbitrary property.`,
+        message: isVi ? msgVi : msgEn,
+        messageVi: msgVi,
+        messageEn: msgEn,
       });
       continue;
     }
     const result = converter(value);
     if (!result) {
       classes.push(`[${property}:${value.replace(/\s+/g, "_")}]`);
+      const msgVi = `Giá trị "${value}" của "${property}" chưa được nhận diện — đã dùng cú pháp arbitrary property.`;
+      const msgEn = `Value "${value}" for "${property}" not recognized — used arbitrary property syntax.`;
       warnings.push({
         property,
-        message: `Giá trị "${value}" của "${property}" chưa được nhận diện — đã dùng cú pháp arbitrary property.`,
+        message: isVi ? msgVi : msgEn,
+        messageVi: msgVi,
+        messageEn: msgEn,
       });
       continue;
     }

@@ -473,7 +473,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                         variant="outline"
                         onClick={() => setActiveTab("diff")}
                         className="h-5 px-1.5 text-[10px] gap-1 border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 font-medium cursor-pointer"
-                        title="Xem kết quả so sánh (Ctrl+Enter)"
+                        title={language === "vi" ? "Xem kết quả so sánh (Ctrl+Enter)" : "View diff results (Ctrl+Enter)"}
                       >
                         <GitCompare className="size-2.5" />
                         <span>{language === "vi" ? "So sánh →" : "Diff →"}</span>

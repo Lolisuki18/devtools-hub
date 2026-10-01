@@ -14,6 +14,8 @@ export interface ParsedCurl {
   raw: string;
   isValid: boolean;
   error?: string;
+  errorVi?: string;
+  errorEn?: string;
   method: string;
   url: string;
   origin: string;
@@ -137,13 +139,18 @@ export function tokenizeCurlCommand(command: string): string[] {
 /**
  * Parses raw cURL command into structured object
  */
-export function parseCurl(command: string): ParsedCurl {
+export function parseCurl(command: string, lang: "vi" | "en" = "en"): ParsedCurl {
+  const isVi = lang === "vi";
   const trimmed = command.trim();
   if (!trimmed) {
+    const errorVi = "Lệnh cURL đang để trống.";
+    const errorEn = "cURL command is empty.";
     return {
       raw: "",
       isValid: false,
-      error: "Lệnh cURL đang để trống.",
+      error: isVi ? errorVi : errorEn,
+      errorVi,
+      errorEn,
       method: "GET",
       url: "",
       origin: "",
@@ -156,10 +163,14 @@ export function parseCurl(command: string): ParsedCurl {
 
   const tokens = tokenizeCurlCommand(trimmed);
   if (tokens.length === 0 || (!tokens[0].toLowerCase().includes("curl") && !tokens.some((t) => t.startsWith("http")))) {
+    const errorVi = "Không nhận diện được lệnh cURL. Lệnh cần bắt đầu bằng 'curl' hoặc chứa URL hợp lệ.";
+    const errorEn = "Unrecognized cURL command. Must start with 'curl' or contain a valid URL.";
     return {
       raw: command,
       isValid: false,
-      error: "Không nhận diện được lệnh cURL. Lệnh cần bắt đầu bằng 'curl' hoặc chứa URL hợp lệ.",
+      error: isVi ? errorVi : errorEn,
+      errorVi,
+      errorEn,
       method: "GET",
       url: "",
       origin: "",
@@ -330,10 +341,14 @@ export function parseCurl(command: string): ParsedCurl {
   }
 
   if (!url) {
+    const errorVi = "Không tìm thấy URL hợp lệ trong lệnh cURL.";
+    const errorEn = "No valid URL found in cURL command.";
     return {
       raw: command,
       isValid: false,
-      error: "Không tìm thấy URL hợp lệ trong lệnh cURL.",
+      error: isVi ? errorVi : errorEn,
+      errorVi,
+      errorEn,
       method: method || "GET",
       url: "",
       origin: "",
@@ -789,9 +804,16 @@ function formatPythonObject(obj: unknown, indent = 4): string {
 /**
  * Master dispatcher for generating code based on target language
  */
-export function generateCodeFromCurl(parsed: ParsedCurl, target: CurlTargetLanguage): string {
+export function generateCodeFromCurl(
+  parsed: ParsedCurl,
+  target: CurlTargetLanguage,
+  lang: "vi" | "en" = "en"
+): string {
   if (!parsed.isValid) {
-    return `// Lỗi phân tích cú pháp cURL:\n// ${parsed.error || "Lệnh cURL không hợp lệ."}`;
+    const isVi = lang === "vi";
+    return isVi
+      ? `// Lỗi phân tích cú pháp cURL:\n// ${parsed.errorVi || parsed.error || "Lệnh cURL không hợp lệ."}`
+      : `// cURL parsing error:\n// ${parsed.errorEn || parsed.error || "Invalid cURL command."}`;
   }
 
   switch (target) {

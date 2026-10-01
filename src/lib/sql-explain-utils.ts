@@ -14,9 +14,17 @@ export interface BufferStats {
 
 export interface PlanIssue {
   type: "critical" | "warning" | "info";
+  /** Resolved by render layer */
   title: string;
   description: string;
   recommendation: string;
+  /** Bilingual raw fields */
+  titleVi: string;
+  titleEn: string;
+  descriptionVi: string;
+  descriptionEn: string;
+  recommendationVi: string;
+  recommendationEn: string;
 }
 
 export interface ExplainNode {
@@ -99,12 +107,13 @@ function analyzeNode(
   // 1. Primary Runtime Bottleneck (> 30% of query time)
   if (totalQueryTime > 0 && node.percentOfTotal >= 30) {
     node.isBottleneck = true;
-    issues.push({
-      type: "critical",
-      title: `Điểm nghẽn chính (${node.percentOfTotal.toFixed(1)}% thời gian thực thi)`,
-      description: `Thao tác này chiếm ${node.exclusiveTime.toFixed(2)} ms trên tổng số ${totalQueryTime.toFixed(2)} ms của toàn bộ câu truy vấn.`,
-      recommendation: "Đây là vị trí đầu tiên cần tập trung tối ưu hóa chỉ mục (Index) hoặc cấu trúc câu lệnh SQL.",
-    });
+    const _titleVi1 = `Điểm nghẽn chính (${node.percentOfTotal.toFixed(1)}% thời gian thực thi)`;
+    const _titleEn1 = `Primary Bottleneck (${node.percentOfTotal.toFixed(1)}% of total runtime)`;
+    const _descVi1 = `Thao tác này chiếm ${node.exclusiveTime.toFixed(2)} ms trên tổng số ${totalQueryTime.toFixed(2)} ms của toàn bộ câu truy vấn.`;
+    const _descEn1 = `This operation takes ${node.exclusiveTime.toFixed(2)} ms out of ${totalQueryTime.toFixed(2)} ms total query time.`;
+    const _recVi1 = "Đây là vị trí đầu tiên cần tập trung tối ưu hóa chỉ mục (Index) hoặc cấu trúc câu lệnh SQL.";
+    const _recEn1 = "This is the primary target for optimization. Add or improve an Index, or restructure the SQL query.";
+    issues.push({ type: "critical", title: _titleVi1, description: _descVi1, recommendation: _recVi1, titleVi: _titleVi1, titleEn: _titleEn1, descriptionVi: _descVi1, descriptionEn: _descEn1, recommendationVi: _recVi1, recommendationEn: _recEn1 });
   }
 
   // 2. Sequential Scan on Large Table
@@ -114,29 +123,26 @@ function analyzeNode(
       (node.rowsRemovedByFilter && node.rowsRemovedByFilter > 2000) ||
       node.totalCost > 500)
   ) {
-    issues.push({
-      type: "critical",
-      title: `Quét toàn bộ bảng (Seq Scan) trên '${node.relationName || "table"}'`,
-      description: `Hệ cơ sở dữ liệu phải duyệt qua từng bản ghi của bảng thay vì dùng chỉ mục B-Tree. ${
-        node.rowsRemovedByFilter
-          ? `Có tới ${node.rowsRemovedByFilter.toLocaleString()} dòng bị loại bỏ bởi Filter!`
-          : ""
-      }`,
-      recommendation: node.filter
-        ? `Tạo chỉ mục (Index) trên các cột tham gia mệnh đề Filter: ${node.filter}.`
-        : `Tạo Index trên các cột tìm kiếm hoặc khóa ngoại liên quan của bảng '${node.relationName}'.`,
-    });
+    const _relName2 = node.relationName || "table";
+    const _titleVi2 = `Quét toàn bộ bảng (Seq Scan) trên '${_relName2}'`;
+    const _titleEn2 = `Full Table Scan (Seq Scan) on '${_relName2}'`;
+    const _descVi2 = `Hệ cơ sở dữ liệu phải duyệt qua từng bản ghi của bảng thay vì dùng chỉ mục B-Tree. ${node.rowsRemovedByFilter ? `Có tới ${node.rowsRemovedByFilter.toLocaleString()} dòng bị loại bỏ bởi Filter!` : ""}`;
+    const _descEn2 = `The database must scan every row instead of using a B-Tree index. ${node.rowsRemovedByFilter ? `${node.rowsRemovedByFilter.toLocaleString()} rows were discarded by the Filter!` : ""}`;
+    const _recVi2 = node.filter ? `Tạo chỉ mục (Index) trên các cột tham gia mệnh đề Filter: ${node.filter}.` : `Tạo Index trên các cột tìm kiếm hoặc khóa ngoại liên quan của bảng '${_relName2}'.`;
+    const _recEn2 = node.filter ? `Create an index on the columns in the Filter clause: ${node.filter}.` : `Create an index on the search columns or foreign keys of table '${_relName2}'.`;
+    issues.push({ type: "critical", title: _titleVi2, description: _descVi2, recommendation: _recVi2, titleVi: _titleVi2, titleEn: _titleEn2, descriptionVi: _descVi2, descriptionEn: _descEn2, recommendationVi: _recVi2, recommendationEn: _recEn2 });
   }
 
   // 3. Stale Statistics (Actual Rows vastly different from Planned Rows)
   if (node.isStaleStats && node.actualRows !== undefined && node.planRows > 0) {
     const isUnder = node.actualRows > node.planRows;
-    issues.push({
-      type: "warning",
-      title: "Số liệu thống kê cũ (Stale Statistics / Bad Estimation)",
-      description: `Bộ lập lịch ước lượng ${node.planRows.toLocaleString()} dòng nhưng thực tế trả về ${node.actualRows.toLocaleString()} dòng (chênh lệch ${node.estimationFactor.toFixed(1)}x).`,
-      recommendation: `Chạy lệnh \`ANALYZE ${node.relationName || "ten_bang"};\` để cập nhật bảng thống kê pg_statistic, giúp Optimizer chọn giải thuật Join hoặc Scan chính xác.`,
-    });
+    const _titleVi3 = "Số liệu thống kê cũ (Stale Statistics / Bad Estimation)";
+    const _titleEn3 = "Stale Statistics / Bad Row Estimation";
+    const _descVi3 = `Bộ lập lịch ước lượng ${node.planRows.toLocaleString()} dòng nhưng thực tế trả về ${node.actualRows!.toLocaleString()} dòng (chênh lệch ${node.estimationFactor.toFixed(1)}x).`;
+    const _descEn3 = `Planner estimated ${node.planRows.toLocaleString()} rows but actual was ${node.actualRows!.toLocaleString()} rows (${node.estimationFactor.toFixed(1)}x off).`;
+    const _recVi3 = `Chạy lệnh \`ANALYZE ${node.relationName || "ten_bang"};\` để cập nhật bảng thống kê pg_statistic, giúp Optimizer chọn giải thuật Join hoặc Scan chính xác.`;
+    const _recEn3 = `Run \`ANALYZE ${node.relationName || "table_name"};\` to refresh pg_statistic so the Optimizer can choose the correct Join and Scan strategies.`;
+    issues.push({ type: "warning", title: _titleVi3, description: _descVi3, recommendation: _recVi3, titleVi: _titleVi3, titleEn: _titleEn3, descriptionVi: _descVi3, descriptionEn: _descEn3, recommendationVi: _recVi3, recommendationEn: _recEn3 });
   }
 
   // 4. Rows Removed by Filter > 70% of scanned rows
@@ -146,12 +152,13 @@ function analyzeNode(
     node.rowsRemovedByFilter > 1000 &&
     node.rowsRemovedByFilter > node.actualRows * 3
   ) {
-    issues.push({
-      type: "warning",
-      title: `Lãng phí I/O: ${node.rowsRemovedByFilter.toLocaleString()} dòng bị loại bỏ bởi Filter`,
-      description: `PostgreSQL đã đọc nhiều dòng từ đĩa/RAM nhưng sau đó phải lọc bỏ hầu hết dữ liệu.`,
-      recommendation: "Cân nhắc tạo Composite Index hoặc Partial Index (chỉ mục có điều kiện WHERE) để chỉ đọc đúng dữ liệu thỏa mãn.",
-    });
+    const _titleVi4 = `Lãng phí I/O: ${node.rowsRemovedByFilter!.toLocaleString()} dòng bị loại bỏ bởi Filter`;
+    const _titleEn4 = `I/O Waste: ${node.rowsRemovedByFilter!.toLocaleString()} rows removed by Filter`;
+    const _descVi4 = "PostgreSQL đã đọc nhiều dòng từ đĩa/RAM nhưng sau đó phải lọc bỏ hầu hết dữ liệu.";
+    const _descEn4 = "PostgreSQL read many rows from disk/RAM but then discarded most of them during Filter evaluation.";
+    const _recVi4 = "Cân nhắc tạo Composite Index hoặc Partial Index (chỉ mục có điều kiện WHERE) để chỉ đọc đúng dữ liệu thỏa mãn.";
+    const _recEn4 = "Consider creating a Composite Index or Partial Index (with a WHERE clause) to read only the qualifying rows.";
+    issues.push({ type: "warning", title: _titleVi4, description: _descVi4, recommendation: _recVi4, titleVi: _titleVi4, titleEn: _titleEn4, descriptionVi: _descVi4, descriptionEn: _descEn4, recommendationVi: _recVi4, recommendationEn: _recEn4 });
   }
 
   // 5. Disk Spill in Sort or Hash
@@ -159,12 +166,13 @@ function analyzeNode(
     node.sortSpaceType === "Disk" ||
     (node.sortMethod && node.sortMethod.toLowerCase().includes("external"))
   ) {
-    issues.push({
-      type: "critical",
-      title: "Bộ nhớ tràn ra đĩa (Sort Spilled to Disk)",
-      description: `Thao tác sắp xếp vượt quá dung lượng \`work_mem\` (${node.sortSpaceUsed || 0} kB) và phải ghi tạm ra ổ đĩa, làm giảm hiệu năng nghiêm trọng.`,
-      recommendation: "Tăng biến cấu hình `SET work_mem = '64MB';` cho session truy vấn hoặc tạo Index sắp xếp sẵn theo Sort Key.",
-    });
+    const _titleVi5 = "Bộ nhớ tràn ra đĩa (Sort Spilled to Disk)";
+    const _titleEn5 = "Sort Spilled to Disk (Memory Overflow)";
+    const _descVi5 = `Thao tác sắp xếp vượt quá dung lượng \`work_mem\` (${node.sortSpaceUsed || 0} kB) và phải ghi tạm ra ổ đĩa, làm giảm hiệu năng nghiêm trọng.`;
+    const _descEn5 = `Sort operation exceeded \`work_mem\` (${node.sortSpaceUsed || 0} kB) and spilled to disk, severely degrading performance.`;
+    const _recVi5 = "Tăng biến cấu hình `SET work_mem = '64MB';` cho session truy vấn hoặc tạo Index sắp xếp sẵn theo Sort Key.";
+    const _recEn5 = "Increase `SET work_mem = '64MB';` for the query session, or create a pre-sorted index matching the Sort Key.";
+    issues.push({ type: "critical", title: _titleVi5, description: _descVi5, recommendation: _recVi5, titleVi: _titleVi5, titleEn: _titleEn5, descriptionVi: _descVi5, descriptionEn: _descEn5, recommendationVi: _recVi5, recommendationEn: _recEn5 });
   }
 
   // 6. Nested Loop with very high loops
@@ -174,22 +182,24 @@ function analyzeNode(
     node.actualLoops > 1000 &&
     node.inclusiveTime > 50
   ) {
-    issues.push({
-      type: "warning",
-      title: `Vòng lặp lồng nhau lớn (${node.actualLoops.toLocaleString()} Loops)`,
-      description: `Nhánh bên trong của Nested Loop bị gọi lặp lại hàng nghìn lần.`,
-      recommendation: "Kiểm tra xem nhánh trong đã có Index trên khóa ngoại chưa, hoặc kiểm tra xem Optimizer có bị ép dùng Nested Loop thay vì Hash Join không.",
-    });
+    const _titleVi6 = `Vòng lặp lồng nhau lớn (${node.actualLoops!.toLocaleString()} Loops)`;
+    const _titleEn6 = `High Nested Loop Count (${node.actualLoops!.toLocaleString()} Loops)`;
+    const _descVi6 = "Nhánh bên trong của Nested Loop bị gọi lặp lại hàng nghìn lần.";
+    const _descEn6 = "The inner branch of the Nested Loop is being invoked thousands of times.";
+    const _recVi6 = "Kiểm tra xem nhánh trong đã có Index trên khóa ngoại chưa, hoặc kiểm tra xem Optimizer có bị ép dùng Nested Loop thay vì Hash Join không.";
+    const _recEn6 = "Check whether the inner branch has an index on the foreign key. Verify the Optimizer is not being forced to use Nested Loop instead of Hash Join.";
+    issues.push({ type: "warning", title: _titleVi6, description: _descVi6, recommendation: _recVi6, titleVi: _titleVi6, titleEn: _titleEn6, descriptionVi: _descVi6, descriptionEn: _descEn6, recommendationVi: _recVi6, recommendationEn: _recEn6 });
   }
 
   // 7. Low Cache Hit Ratio
   if (node.buffers && node.buffers.hitRatio < 80 && (node.buffers.sharedRead > 100)) {
-    issues.push({
-      type: "warning",
-      title: `Tỷ lệ trúng bộ nhớ đệm thấp (${node.buffers.hitRatio.toFixed(1)}%)`,
-      description: `Thao tác phải đọc ${node.buffers.sharedRead.toLocaleString()} blocks vật lý từ ổ đĩa (I/O Disk).`,
-      recommendation: "Cân nhắc tăng `shared_buffers` trong cấu hình PostgreSQL hoặc giảm kích thước dữ liệu cần scan.",
-    });
+    const _titleVi7 = `Tỷ lệ trúng bộ nhớ đệm thấp (${node.buffers.hitRatio.toFixed(1)}%)`;
+    const _titleEn7 = `Low Cache Hit Ratio (${node.buffers.hitRatio.toFixed(1)}%)`;
+    const _descVi7 = `Thao tác phải đọc ${node.buffers.sharedRead.toLocaleString()} blocks vật lý từ ổ đĩa (I/O Disk).`;
+    const _descEn7 = `Operation had to read ${node.buffers.sharedRead.toLocaleString()} physical blocks from disk (I/O).`;
+    const _recVi7 = "Cân nhắc tăng `shared_buffers` trong cấu hình PostgreSQL hoặc giảm kích thước dữ liệu cần scan.";
+    const _recEn7 = "Consider increasing `shared_buffers` in PostgreSQL configuration, or reduce the dataset size being scanned.";
+    issues.push({ type: "warning", title: _titleVi7, description: _descVi7, recommendation: _recVi7, titleVi: _titleVi7, titleEn: _titleEn7, descriptionVi: _descVi7, descriptionEn: _descEn7, recommendationVi: _recVi7, recommendationEn: _recEn7 });
   }
 
   node.issues = issues;
@@ -275,7 +285,7 @@ export function parseExplainJson(rawJson: string): ParsedExplainResult {
   try {
     parsed = JSON.parse(rawJson);
   } catch (err: any) {
-    throw new Error(`JSON không hợp lệ: ${err?.message || "Cú pháp không đúng"}`);
+    throw new Error(`Invalid JSON: ${(err as Error)?.message || "Syntax error"}`);
   }
 
   let rootPlanObj: any = null;
@@ -297,7 +307,7 @@ export function parseExplainJson(rawJson: string): ParsedExplainResult {
   }
 
   if (!rootPlanObj) {
-    throw new Error("Không tìm thấy thuộc tính 'Plan' trong dữ liệu JSON của PostgreSQL EXPLAIN.");
+    throw new Error("No 'Plan' property found in the PostgreSQL EXPLAIN JSON output.");
   }
 
   let nodeIdCounter = 0;
@@ -530,7 +540,7 @@ export function parseExplainText(rawText: string): ParsedExplainResult {
   }
 
   if (rootLineNodes.length === 0) {
-    throw new Error("Không tìm thấy các khối nút thực thi kế hoạch trong văn bản EXPLAIN.");
+    throw new Error("No execution plan nodes found in the EXPLAIN text output.");
   }
 
   let nodeIdCounter = 0;
@@ -760,7 +770,7 @@ export function parseExplainText(rawText: string): ParsedExplainResult {
 export function parseExplainPlan(rawInput: string): ParsedExplainResult {
   const trimmed = rawInput.trim();
   if (!trimmed) {
-    throw new Error("Vui lòng dán kết quả EXPLAIN ANALYZE để phân tích.");
+    throw new Error("Please paste EXPLAIN ANALYZE output to analyze.");
   }
 
   if (trimmed.startsWith("{") || trimmed.startsWith("[")) {

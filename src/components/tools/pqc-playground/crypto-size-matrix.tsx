@@ -256,7 +256,7 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
                 >
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-bold text-foreground">
-                      Gói TCP #{pkt.packetNumber}
+                      {isVi ? `Gói TCP #${pkt.packetNumber}` : `TCP Packet #${pkt.packetNumber}`}
                     </span>
                     <Badge variant={pkt.isSpillover ? "outline" : "secondary"} className="text-[10px]">
                       {pkt.isSpillover ? (isVi ? "Gói tràn (Spillover)" : "Spillover") : "Initial Packet"}
@@ -300,7 +300,7 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
                   : "Real-world Network Engineering Impact of PQC"}
               </span>
             </div>
-            {selectedAlgo.id.includes("dsa") || selectedAlgo.id.includes("kem") ? (
+            {selectedAlgo.family.includes("Post-Quantum") ? (
               <p>
                 {isVi
                   ? `Với ${selectedAlgo.name}, quá trình bắt tay TLS 1.3 ClientHello bị tràn qua ${fragmentationModel.packetCount} gói TCP (vượt ngưỡng MTU 1,500 bytes tiêu chuẩn). Điều này làm tăng độ trễ mạng do phải chờ thêm 1 vòng RTT (Round Trip Time) để nhận đủ các gói tin, đồng thời gây rủi ro packet loss trên giao thức UDP/QUIC (HTTP/3) hoặc bị tường lửa (Middleboxes) chặn do các gói IP bị phân mảnh.`
