@@ -1,0 +1,454 @@
+// AI Tokenizer & Cost Calculator Utilities
+// Pure client-side tokenization with js-tiktoken
+
+import { getEncoding, type Tiktoken } from "js-tiktoken";
+
+export type SupportedEncoding = "o200k_base" | "cl100k_base" | "p50k_base" | "r50k_base";
+
+export interface AIModelConfig {
+  id: string;
+  name: string;
+  provider: "OpenAI" | "Anthropic" | "Google" | "DeepSeek";
+  encoding: SupportedEncoding;
+  contextWindow: number;
+  inputCostPer1M: number;  // In USD ($)
+  outputCostPer1M: number; // In USD ($)
+  cachedInputCostPer1M?: number;
+  description: string;
+  isPopular?: boolean;
+}
+
+export const AI_MODELS: AIModelConfig[] = [
+  // OpenAI Models
+  {
+    id: "gpt-4o",
+    name: "GPT-4o",
+    provider: "OpenAI",
+    encoding: "o200k_base",
+    contextWindow: 128000,
+    inputCostPer1M: 2.5,
+    outputCostPer1M: 10.0,
+    cachedInputCostPer1M: 1.25,
+    description: "Mô hình đa phương thức hàng đầu của OpenAI (o200k_base tokenizer)",
+    isPopular: true,
+  },
+  {
+    id: "gpt-4o-mini",
+    name: "GPT-4o mini",
+    provider: "OpenAI",
+    encoding: "o200k_base",
+    contextWindow: 128000,
+    inputCostPer1M: 0.15,
+    outputCostPer1M: 0.6,
+    cachedInputCostPer1M: 0.075,
+    description: "Mô hình nhỏ, chi phí siêu rẻ, tối ưu cho tác vụ nhanh",
+    isPopular: true,
+  },
+  {
+    id: "o1",
+    name: "o1 (Reasoning)",
+    provider: "OpenAI",
+    encoding: "o200k_base",
+    contextWindow: 200000,
+    inputCostPer1M: 15.0,
+    outputCostPer1M: 60.0,
+    cachedInputCostPer1M: 7.5,
+    description: "Mô hình suy luận sâu chuyên sâu về toán học và lập trình",
+  },
+  {
+    id: "o3-mini",
+    name: "o3-mini",
+    provider: "OpenAI",
+    encoding: "o200k_base",
+    contextWindow: 200000,
+    inputCostPer1M: 1.1,
+    outputCostPer1M: 4.4,
+    cachedInputCostPer1M: 0.55,
+    description: "Mô hình suy luận tốc độ cao, giá rẻ hơn o1",
+    isPopular: true,
+  },
+  {
+    id: "gpt-4-turbo",
+    name: "GPT-4 Turbo",
+    provider: "OpenAI",
+    encoding: "cl100k_base",
+    contextWindow: 128000,
+    inputCostPer1M: 10.0,
+    outputCostPer1M: 30.0,
+    description: "Mô hình GPT-4 chuẩn với bộ mã hóa cl100k_base",
+  },
+  {
+    id: "gpt-3.5-turbo",
+    name: "GPT-3.5 Turbo",
+    provider: "OpenAI",
+    encoding: "cl100k_base",
+    contextWindow: 16385,
+    inputCostPer1M: 0.5,
+    outputCostPer1M: 1.5,
+    description: "Mô hình legacy thế hệ GPT-3.5 với 16k context",
+  },
+  {
+    id: "text-embedding-3-small",
+    name: "Text Embedding 3 Small",
+    provider: "OpenAI",
+    encoding: "cl100k_base",
+    contextWindow: 8191,
+    inputCostPer1M: 0.02,
+    outputCostPer1M: 0.0,
+    description: "Mô hình tạo vector nhúng 1536 chiều cho tìm kiếm RAG",
+  },
+  {
+    id: "text-embedding-3-large",
+    name: "Text Embedding 3 Large",
+    provider: "OpenAI",
+    encoding: "cl100k_base",
+    contextWindow: 8191,
+    inputCostPer1M: 0.13,
+    outputCostPer1M: 0.0,
+    description: "Mô hình vector nhúng chất lượng cao 3072 chiều",
+  },
+
+  // Anthropic Claude (Uses BPE tokenizer, cl100k_base equivalent approximation)
+  {
+    id: "claude-3-5-sonnet",
+    name: "Claude 3.5 Sonnet",
+    provider: "Anthropic",
+    encoding: "cl100k_base",
+    contextWindow: 200000,
+    inputCostPer1M: 3.0,
+    outputCostPer1M: 15.0,
+    description: "Mô hình AI lập trình và phân tích logic hàng đầu của Anthropic",
+    isPopular: true,
+  },
+  {
+    id: "claude-3-5-haiku",
+    name: "Claude 3.5 Haiku",
+    provider: "Anthropic",
+    encoding: "cl100k_base",
+    contextWindow: 200000,
+    inputCostPer1M: 0.8,
+    outputCostPer1M: 4.0,
+    description: "Mô hình phản hồi tức thì với chi phí tối ưu",
+    isPopular: true,
+  },
+  {
+    id: "claude-3-opus",
+    name: "Claude 3 Opus",
+    provider: "Anthropic",
+    encoding: "cl100k_base",
+    contextWindow: 200000,
+    inputCostPer1M: 15.0,
+    outputCostPer1M: 75.0,
+    description: "Mô hình flagship mạnh mẽ xử lý các tác vụ phức tạp",
+  },
+
+  // Google Gemini (Uses SentencePiece, cl100k_base closest approximation)
+  {
+    id: "gemini-1-5-pro",
+    name: "Gemini 1.5 Pro",
+    provider: "Google",
+    encoding: "cl100k_base",
+    contextWindow: 2000000,
+    inputCostPer1M: 1.25,
+    outputCostPer1M: 5.0,
+    description: "Cửa sổ ngữ cảnh khổng lồ 2 triệu tokens",
+    isPopular: true,
+  },
+  {
+    id: "gemini-1-5-flash",
+    name: "Gemini 1.5 Flash",
+    provider: "Google",
+    encoding: "cl100k_base",
+    contextWindow: 1000000,
+    inputCostPer1M: 0.075,
+    outputCostPer1M: 0.3,
+    description: "Tốc độ phản hồi cực nhanh với chi phí thấp nhất",
+    isPopular: true,
+  },
+
+  // DeepSeek
+  {
+    id: "deepseek-v3",
+    name: "DeepSeek V3",
+    provider: "DeepSeek",
+    encoding: "cl100k_base",
+    contextWindow: 64000,
+    inputCostPer1M: 0.14,
+    outputCostPer1M: 0.28,
+    cachedInputCostPer1M: 0.014,
+    description: "Mô hình mã nguồn mở hiệu năng cao với chi phí đột phá",
+    isPopular: true,
+  },
+  {
+    id: "deepseek-r1",
+    name: "DeepSeek R1",
+    provider: "DeepSeek",
+    encoding: "cl100k_base",
+    contextWindow: 64000,
+    inputCostPer1M: 0.55,
+    outputCostPer1M: 2.19,
+    cachedInputCostPer1M: 0.14,
+    description: "Mô hình suy luận chuỗi tư duy (Chain-of-Thought) mã nguồn mở",
+    isPopular: true,
+  },
+];
+
+export interface VisualToken {
+  id: number;
+  index: number;
+  text: string;
+  bytes: number[];
+  hex: string;
+}
+
+export interface TokenizeResult {
+  tokens: number[];
+  visualTokens: VisualToken[];
+  tokenCount: number;
+  charCount: number;
+  wordCount: number;
+  charsPerToken: number;
+  encoding: SupportedEncoding;
+  model: AIModelConfig;
+  inputCost: number;
+  outputCost: number;
+  costPer1kRequests: number;
+}
+
+export interface TokenizerPreset {
+  id: string;
+  nameVi: string;
+  nameEn: string;
+  descriptionVi: string;
+  descriptionEn: string;
+  text: string;
+}
+
+export const TOKENIZER_PRESETS: TokenizerPreset[] = [
+  {
+    id: "system-prompt",
+    nameVi: "System Prompt (AI Agent)",
+    nameEn: "System Prompt (AI Agent)",
+    descriptionVi: "Chỉ thị hệ thống cho AI lập trình kèm quy tắc nghiêm ngặt",
+    descriptionEn: "System instructions for an AI coding assistant",
+    text: `You are an expert agentic AI coding assistant. Follow these strict guidelines:
+1. Always maintain 100% type safety with strict TypeScript.
+2. Never execute destructive operations without explicit confirmation.
+3. Optimize for readability, performance, and WCAG accessibility standards.
+4. Keep responses concise, structured in GitHub-flavored Markdown.`,
+  },
+  {
+    id: "vietnamese-diacritics",
+    nameVi: "Văn bản Tiếng Việt có dấu",
+    nameEn: "Vietnamese with Diacritics",
+    descriptionVi: "Kiểm tra cách bộ mã hóa xử lý ký tự đa byte và dấu thanh Tiếng Việt",
+    descriptionEn: "Test how tokenizers segment Vietnamese multi-byte diacritics",
+    text: `Trí tuệ nhân tạo (AI) đang làm thay đổi toàn diện cách thức các kỹ sư phần mềm thiết kế và xây dựng ứng dụng. Các mô hình ngôn ngữ lớn (LLM) như GPT-4o, Claude 3.5 Sonnet và Gemini 1.5 Pro có khả năng hiểu ngữ cảnh sâu sắc, hỗ trợ gỡ lỗi và tự động hóa các tác vụ phức tạp một cách chuẩn xác.`,
+  },
+  {
+    id: "react-code",
+    nameVi: "Mã nguồn React / TypeScript",
+    nameEn: "React / TypeScript Code",
+    descriptionVi: "Đoạn component React với hooks, generic types và JSX",
+    descriptionEn: "React component snippet with hooks, generics, and JSX",
+    text: `import React, { useState, useCallback, useMemo } from "react";
+
+interface CounterProps<T = number> {
+  initialValue: T;
+  onIncrement?: (val: T) => void;
+}
+
+export const Counter: React.FC<CounterProps> = ({ initialValue, onIncrement }) => {
+  const [count, setCount] = useState<number>(Number(initialValue));
+  
+  const handleAdd = useCallback(() => {
+    setCount((prev) => {
+      const next = prev + 1;
+      onIncrement?.(next);
+      return next;
+    });
+  }, [onIncrement]);
+
+  return (
+    <div className="flex items-center gap-3 p-4 rounded-xl border">
+      <span className="font-mono text-lg font-bold">{count}</span>
+      <button onClick={handleAdd} className="btn-primary">Increment</button>
+    </div>
+  );
+};`,
+  },
+  {
+    id: "json-payload",
+    nameVi: "JSON API Request Payload",
+    nameEn: "JSON API Request Payload",
+    descriptionVi: "Cấu trúc dữ liệu JSON gửi tới OpenAI Chat Completions API",
+    descriptionEn: "OpenAI Chat Completions JSON request payload",
+    text: `{
+  "model": "gpt-4o",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a database optimization expert specializing in PostgreSQL indexing."
+    },
+    {
+      "role": "user",
+      "content": "How do B-tree indexes differ from GIN and BRIN indexes in PostgreSQL?"
+    }
+  ],
+  "temperature": 0.2,
+  "max_tokens": 2048,
+  "response_format": { "type": "json_object" }
+}`,
+  },
+];
+
+// Cache tokenizer instances to prevent re-instantiation lag
+const encoderCache = new Map<SupportedEncoding, Tiktoken>();
+
+export function getCachedEncoder(encoding: SupportedEncoding): Tiktoken {
+  let enc = encoderCache.get(encoding);
+  if (!enc) {
+    enc = getEncoding(encoding);
+    encoderCache.set(encoding, enc);
+  }
+  return enc;
+}
+
+// Convert byte array to hexadecimal string
+export function bytesToHex(bytes: number[]): string {
+  return bytes.map((b) => b.toString(16).padStart(2, "0").toUpperCase()).join(" ");
+}
+
+// Format cost to readable USD string (e.g. $0.0025 or $0.000045)
+export function formatCost(cost: number): string {
+  if (cost === 0) return "$0.00";
+  if (cost < 0.0001) {
+    return `$${cost.toFixed(6)}`;
+  }
+  if (cost < 0.01) {
+    return `$${cost.toFixed(5)}`;
+  }
+  return `$${cost.toFixed(4)}`;
+}
+
+// Core tokenization and visual mapping function
+export function tokenizeText(
+  text: string,
+  model: AIModelConfig = AI_MODELS[0]
+): TokenizeResult {
+  const charCount = text.length;
+  const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
+
+  if (!text) {
+    return {
+      tokens: [],
+      visualTokens: [],
+      tokenCount: 0,
+      charCount: 0,
+      wordCount: 0,
+      charsPerToken: 0,
+      encoding: model.encoding,
+      model,
+      inputCost: 0,
+      outputCost: 0,
+      costPer1kRequests: 0,
+    };
+  }
+
+  const enc = getCachedEncoder(model.encoding);
+  const tokens = enc.encode(text);
+  const tokenCount = tokens.length;
+  const charsPerToken = tokenCount > 0 ? Math.round((charCount / tokenCount) * 10) / 10 : 0;
+
+  // Build visual tokens with byte mapping
+  const visualTokens: VisualToken[] = [];
+  const tiktokenInternal = enc as unknown as { textMap?: Map<number, Uint8Array> };
+  const textMap = tiktokenInternal.textMap;
+  const decoder = new TextDecoder("utf-8", { fatal: false });
+
+  // Stream decoding allows multi-byte characters to reconstruct properly
+  for (let i = 0; i < tokens.length; i++) {
+    const id = tokens[i];
+    const rawBytes = textMap?.get(id);
+    const bytes: number[] = rawBytes ? Array.from(rawBytes) : [];
+    const hex = bytesToHex(bytes);
+
+    let decodedPiece = "";
+    if (rawBytes) {
+      decodedPiece = decoder.decode(rawBytes, { stream: i < tokens.length - 1 });
+    } else {
+      try {
+        decodedPiece = enc.decode([id]);
+      } catch {
+        decodedPiece = "";
+      }
+    }
+
+    visualTokens.push({
+      id,
+      index: i + 1,
+      text: decodedPiece,
+      bytes,
+      hex,
+    });
+  }
+
+  // Cost calculations: (tokens / 1,000,000) * pricePer1M
+  const inputCost = (tokenCount / 1_000_000) * model.inputCostPer1M;
+  const outputCost = (tokenCount / 1_000_000) * model.outputCostPer1M;
+  const costPer1kRequests = inputCost * 1_000;
+
+  return {
+    tokens,
+    visualTokens,
+    tokenCount,
+    charCount,
+    wordCount,
+    charsPerToken,
+    encoding: model.encoding,
+    model,
+    inputCost,
+    outputCost,
+    costPer1kRequests,
+  };
+}
+
+// 6 Alternating pastel background & text color classes for visual tokens
+export const TOKEN_COLOR_PALETTES = [
+  {
+    bg: "bg-sky-500/15 dark:bg-sky-500/25",
+    text: "text-sky-900 dark:text-sky-200",
+    border: "border-sky-500/30",
+    name: "Sky",
+  },
+  {
+    bg: "bg-purple-500/15 dark:bg-purple-500/25",
+    text: "text-purple-900 dark:text-purple-200",
+    border: "border-purple-500/30",
+    name: "Purple",
+  },
+  {
+    bg: "bg-emerald-500/15 dark:bg-emerald-500/25",
+    text: "text-emerald-900 dark:text-emerald-200",
+    border: "border-emerald-500/30",
+    name: "Emerald",
+  },
+  {
+    bg: "bg-amber-500/15 dark:bg-amber-500/25",
+    text: "text-amber-900 dark:text-amber-200",
+    border: "border-amber-500/30",
+    name: "Amber",
+  },
+  {
+    bg: "bg-rose-500/15 dark:bg-rose-500/25",
+    text: "text-rose-900 dark:text-rose-200",
+    border: "border-rose-500/30",
+    name: "Rose",
+  },
+  {
+    bg: "bg-indigo-500/15 dark:bg-indigo-500/25",
+    text: "text-indigo-900 dark:text-indigo-200",
+    border: "border-indigo-500/30",
+    name: "Indigo",
+  },
+];

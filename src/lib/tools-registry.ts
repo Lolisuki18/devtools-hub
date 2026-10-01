@@ -2,6 +2,7 @@ import {
   Activity,
   Binary,
   BrainCircuit,
+  Calculator,
   Clock,
   Code2,
   Container,
@@ -43,7 +44,8 @@ export type ToolId =
   | "docker-to-compose"
   | "csp-builder"
   | "ef-core-to-sql"
-  | "embeddings-similarity";
+  | "embeddings-similarity"
+  | "ai-tokenizer";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -205,11 +207,18 @@ export const toolsRegistry: ToolDefinition[] = [
     isNew: true,
   },
 
-  // 6. Nhóm Trí tuệ nhân tạo (AI - 1 công cụ)
+  // 6. Nhóm Trí tuệ nhân tạo (AI - 2 công cụ)
   {
     id: "embeddings-similarity",
     href: "/embeddings-similarity",
     icon: BrainCircuit,
+    category: "AI",
+    isNew: true,
+  },
+  {
+    id: "ai-tokenizer",
+    href: "/ai-tokenizer",
+    icon: Calculator,
     category: "AI",
     isNew: true,
   },

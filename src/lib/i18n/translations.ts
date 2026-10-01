@@ -65,7 +65,8 @@ export interface Dictionary {
     | "docker-to-compose"
     | "csp-builder"
     | "ef-core-to-sql"
-    | "embeddings-similarity",
+    | "embeddings-similarity"
+    | "ai-tokenizer",
     { title: string; description: string }
   >;
   pagination: {
@@ -358,6 +359,11 @@ const vi: Dictionary = {
       title: "Embeddings & So sánh Cosine (AI)",
       description:
         "Trích xuất vector ngữ nghĩa 384 chiều và đo độ tương đồng Cosine bằng mô hình Transformer all-MiniLM-L6-v2 chạy 100% trên trình duyệt qua WebAssembly.",
+    },
+    "ai-tokenizer": {
+      title: "Đếm Token AI & Tính chi phí API",
+      description:
+        "Đếm token thời gian thực (o200k_base, cl100k_base), trực quan hóa tách từ và tính toán chi phí API cho GPT-4o, Claude 3.5 và Gemini 1.5.",
     },
   },
   pagination: {
@@ -654,6 +660,11 @@ const en: Dictionary = {
       title: "Local Text Embeddings & Similarity",
       description:
         "Extract 384-dimensional dense vectors and compute Cosine Similarity using all-MiniLM-L6-v2 running 100% in your browser via WebAssembly.",
+    },
+    "ai-tokenizer": {
+      title: "AI Tokenizer & API Cost Calculator",
+      description:
+        "Real-time token counting (o200k_base, cl100k_base), visual token coloring, and precise API cost estimation for GPT-4o, Claude 3.5, and Gemini 1.5.",
     },
   },
   pagination: {
