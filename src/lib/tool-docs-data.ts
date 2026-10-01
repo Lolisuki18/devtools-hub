@@ -1,0 +1,709 @@
+import type { ToolDocumentationProps } from "@/components/shared/tool-documentation";
+import type { ToolId } from "@/lib/tools-registry";
+
+export const TOOL_DOCUMENTATION_MAP: Record<ToolId, Omit<ToolDocumentationProps, "toolId">> = {
+  // 1. JSON Formatter & Validator
+  "json-formatter": {
+    toolName: "Kiểm tra & Định dạng JSON (JSON Formatter & Validator)",
+    category: "Nhóm Dữ liệu (Data)",
+    overview:
+      "JSON (JavaScript Object Notation - chuẩn RFC 8259 và ECMA-404) là định dạng trao đổi dữ liệu dạng văn bản nhẹ, phổ biến nhất trong kiến trúc RESTful API, Microservices và cơ sở dữ liệu NoSQL (như MongoDB, PostgreSQL JSONB). Tiện ích JSON Formatter của DevForge cung cấp giải pháp xác thực cú pháp nghiêm ngặt, tự động thụt lề chuẩn hóa 2/4 spaces, nén minify và chuyển đổi trực quan cấu trúc JSON sang cây dữ liệu (Tree View). Điểm đặc biệt là toàn bộ quy trình phân tích cú pháp diễn ra 100% trong bộ nhớ RAM trình duyệt thông qua JavaScript engine nguyên bản, đảm bảo dữ liệu payload nhạy cảm không bao giờ bị truyền tải ra internet.",
+    features: [
+      {
+        title: "Xác thực chuẩn RFC 8259",
+        description:
+          "Phát hiện chính xác số dòng, số cột của các lỗi cú pháp kinh điển như thiếu dấu ngoặc, dùng nháy đơn thay cho nháy kép, hoặc để thừa dấu phẩy (trailing comma).",
+      },
+      {
+        title: "Duyệt cây dữ liệu tương tác",
+        description:
+          "Hỗ trợ chế độ xem dạng cây (Tree View) cho phép đóng/mở từng node, tô màu trực quan theo kiểu dữ liệu (string, number, boolean, null, array, object).",
+      },
+      {
+        title: "Bảo mật tuyệt đối & Tốc độ tức thì",
+        description:
+          "Xử lý trực tiếp trên client với tốc độ tức thì, không bị giới hạn độ dài payload do không phụ thuộc vào băng thông tải lên máy chủ.",
+      },
+    ],
+    cheatsheet: {
+      title: "Bảng tra cứu lỗi cú pháp JSON thường gặp & Cách khắc phục",
+      description:
+        "Chuẩn JSON có quy tắc cú pháp khắt khe hơn JavaScript Object thông thường. Dưới đây là các lỗi phổ biến khiến JSON.parse() bị crash:",
+      headers: ["Lỗi thường gặp", "Cú pháp không hợp lệ (Invalid)", "Cú pháp chuẩn RFC 8259 (Valid)", "Nguyên nhân & Quy tắc"],
+      rows: [
+        [
+          "Dấu phẩy thừa (Trailing Comma)",
+          '{"id": 1, "name": "Dev",}',
+          '{"id": 1, "name": "Dev"}',
+          "JSON cấm hoàn toàn dấu phẩy ở phần tử cuối cùng của mảng hoặc object.",
+        ],
+        [
+          "Dùng nháy đơn thay vì nháy kép",
+          "{'role': 'admin'}",
+          '{"role": "admin"}',
+          "Khóa (Key) và giá trị dạng chuỗi (String) bắt buộc phải bọc trong dấu nháy kép (\").",
+        ],
+        [
+          "Khóa không bọc ngoặc kép",
+          '{active: true, count: 10}',
+          '{"active": true, "count": 10}',
+          "Không giống như JS Object literal, JSON bắt buộc tất cả thuộc tính phải là chuỗi có nháy kép.",
+        ],
+        [
+          "Kiểu số không hợp lệ (NaN/Infinity)",
+          '{"timeout": Infinity, "val": NaN}',
+          '{"timeout": null, "val": 0}',
+          "JSON không hỗ trợ các giá trị đặc biệt như NaN, Infinity hoặc -Infinity. Phải dùng null hoặc số.",
+        ],
+        [
+          "Chú thích (Comments)",
+          '{\n  // Đây là ghi chú\n  "ok": true\n}',
+          '{\n  "ok": true\n}',
+          "Chuẩn JSON nguyên bản không hỗ trợ comment. Nếu cần comment, hãy chuyển sang JSON5 hoặc YAML.",
+        ],
+      ],
+    },
+    faqs: [
+      {
+        question: "Tại sao chuẩn JSON không cho phép dấu phẩy ở cuối (trailing comma)?",
+        answer:
+          "Theo đặc tả RFC 8259 của IETF, ngữ pháp của JSON được thiết kế với tiêu chí tối giản và dễ phân tích cú pháp nhất (simple parsing grammar) trên mọi ngôn ngữ lập trình từ C, C++, Java đến Python. Việc cho phép trailing comma đòi hỏi parser phải duy trì trạng thái nhìn trước (lookahead), điều này làm tăng độ phức tạp của trình phân tích cú pháp và có thể gây bất đồng bộ giữa các hệ thống khác nhau.",
+      },
+      {
+        question: "Sự khác biệt giữa JSON, JSON5 và YAML là gì?",
+        answer:
+          "JSON là tiêu chuẩn nghiêm ngặt nhất (chỉ dùng nháy kép, không comment, không trailing comma). JSON5 là phần mở rộng nới lỏng dành cho lập trình viên (cho phép comment, nháy đơn, trailing comma, số thập phân mở rộng). YAML là ngôn ngữ cấu hình hướng tới con người sử dụng thụt lề (indentation) thay vì dấu ngoặc nhọn. JSON vẫn là tiêu chuẩn trao đổi API toàn cầu nhờ tốc độ parse nhanh nhất và tính tương thích 100%.",
+      },
+      {
+        question: "JSON có hỗ trợ kiểu số nguyên 64-bit (BigInt) không?",
+        answer:
+          "Mặc dù chuẩn JSON không giới hạn kích thước số, nhưng phần lớn JavaScript engines phân tích số JSON thành kiểu IEEE 754 Floating Point (64-bit float). Điều này khiến các số nguyên lớn hơn 2^53 - 1 (như Snowflake ID của Twitter/Discord hay số dư tài khoản ngân hàng) bị mất độ chính xác. Giải pháp an toàn nhất là truyền các số lớn dưới dạng chuỗi (String) trong JSON payload.",
+      },
+      {
+        question: "Dữ liệu JSON tôi nhập vào DevForge có được gửi lên máy chủ không?",
+        answer:
+          "Tuyệt đối không. DevForge được xây dựng theo kiến trúc 100% Client-Side. Trình phân tích cú pháp, định dạng, thu gọn và hiển thị cây đều chạy trực tiếp trong engine V8/JavaScriptCore của trình duyệt bạn. Không có bất kỳ dòng log, telemetry hay backend server nào lưu trữ dữ liệu của bạn.",
+      },
+    ],
+  },
+
+  // 2. Base64 & URL Encoder/Decoder
+  "base64-url-encoder": {
+    toolName: "Mã hóa & Giải mã Base64 / URL (Base64 & URL Encoder/Decoder)",
+    category: "Nhóm Mã hóa (Encoding)",
+    overview:
+      "Base64 là kỹ thuật chuyển đổi dữ liệu nhị phân (Binary) sang tập hợp 64 ký tự ASCII an toàn cho việc truyền tải qua các giao thức vốn chỉ hỗ trợ văn bản (như email MIME, HTTP Headers, JSON). Trong khi đó, URL Encoding (Percent-encoding theo chuẩn RFC 3986) chuyển đổi các ký tự đặc biệt thành định dạng %XX để tránh xung đột với các thành phần điều khiển của URI. Tiện ích này của DevForge cung cấp giải pháp chuyển đổi hai chiều tức thì giữa Text thô, Base64 tiêu chuẩn, URL-Safe Base64 và URL Percent-Encoding với sự hỗ trợ đầy đủ bảng mã Unicode UTF-8 đa ngôn ngữ.",
+    features: [
+      {
+        title: "Hỗ trợ URL-Safe Base64 (RFC 4648 §5)",
+        description:
+          "Tự động thay thế các ký tự xung đột URL: '+' đổi thành '-', '/' đổi thành '_', và tùy chọn lược bỏ dấu đệm '=' dùng trong JWT và WebSafe URL.",
+      },
+      {
+        title: "Bảo toàn bảng mã Unicode UTF-8",
+        description:
+          "Sử dụng TextEncoder và TextDecoder Web API để mã hóa chính xác 100% tiếng Việt có dấu, emoji và ký tự đặc biệt mà không bao giờ bị lỗi 'URI malformed' hay 'Latin1 out of range'.",
+      },
+      {
+        title: "Hoán đổi chế độ 1-click",
+        description:
+          "Chuyển đổi linh hoạt giữa Encode và Decode, xem dung lượng byte thực tế và tỷ lệ tăng kích thước payload (thường tăng ~33% đối với Base64).",
+      },
+    ],
+    cheatsheet: {
+      title: "So sánh tập ký tự Base64 tiêu chuẩn, URL-Safe Base64 & URL Encoding",
+      description:
+        "Bảng quy chuẩn chuyển đổi giữa các chuẩn mã hóa phổ biến trong phát triển Web & API:",
+      headers: ["Đặc tính", "Base64 Tiêu chuẩn (RFC 4648 §4)", "URL-Safe Base64 (RFC 4648 §5)", "URL Percent-Encoding (RFC 3986)"],
+      rows: [
+        [
+          "Bảng chữ cái (Charset)",
+          "A-Z, a-z, 0-9, '+', '/'",
+          "A-Z, a-z, 0-9, '-', '_'",
+          "Ký tự an toàn giữ nguyên, ký tự khác thành %HEX",
+        ],
+        [
+          "Ký tự đệm (Padding)",
+          "Sử dụng dấu '=' (0, 1 hoặc 2 dấu)",
+          "Thường lược bỏ dấu '=' (như trong JWT)",
+          "Không áp dụng",
+        ],
+        [
+          "Mục đích sử dụng chính",
+          "Đính kèm tệp tin Email, Data URI ảnh, Basic Auth header",
+          "JWT Token, Query parameters, Cookie, Webhook signature",
+          "Query string URL (?q=...), Form data POST (x-www-form-urlencoded)",
+        ],
+        [
+          "Độ phình dữ liệu (Overhead)",
+          "Tăng chính xác ~33.3% dung lượng",
+          "Tăng chính xác ~33.3% dung lượng",
+          "Thay đổi tùy theo số lượng ký tự đặc biệt (mỗi byte = 3 ký tự)",
+        ],
+      ],
+    },
+    faqs: [
+      {
+        question: "Tại sao Base64 lại làm tăng khoảng 33% dung lượng tệp tin?",
+        answer:
+          "Cơ chế của Base64 là gom cụm mỗi 3 byte nhị phân (3 x 8 = 24 bit) và chia nhỏ thành 4 khối, mỗi khối 6 bit (4 x 6 = 24 bit). Mỗi khối 6 bit tương ứng với 1 ký tự ASCII có giá trị từ 0 đến 63. Vì vậy, cứ 3 byte đầu vào sẽ tạo thành 4 byte đầu ra, làm tăng chính xác 4/3 = 133.33% dung lượng so với dữ liệu gốc.",
+      },
+      {
+        question: "Dấu bằng '=' (padding) ở cuối chuỗi Base64 có ý nghĩa gì?",
+        answer:
+          "Khi số byte đầu vào không chia hết cho 3, trình mã hóa sẽ thêm các byte 0 vào cuối và dùng ký tự '=' để báo hiệu cho trình giải mã biết có bao nhiêu byte bù (1 dấu '=' nghĩa là thiếu 1 byte, 2 dấu '=' nghĩa là thiếu 2 byte). Trong URL-Safe Base64 và JWT, dấu '=' thường bị lược bỏ vì độ dài chuỗi có thể suy luận trực tiếp số byte cần đệm modulo 4.",
+      },
+      {
+        question: "Base64 có phải là một thuật toán mã hóa bảo mật (Encryption) không?",
+        answer:
+          "Không. Base64 là mã hóa biểu diễn (Encoding), không phải là mã hóa bảo mật (Encryption). Bất kỳ ai cũng có thể giải mã Base64 về dạng thô ngay lập tức mà không cần mật khẩu hay khóa bí mật. Bạn tuyệt đối không được dùng Base64 để che giấu mật khẩu, token hay dữ liệu riêng tư mà không đi kèm thuật toán mã hóa (như AES-GCM).",
+      },
+      {
+        question: "Tại sao hàm btoa() có sẵn trong JavaScript thường xuyên bị lỗi với tiếng Việt?",
+        answer:
+          "Hàm nguyên bản btoa() của trình duyệt chỉ hỗ trợ dải ký tự Latin1 (mã ASCII từ 0 đến 255). Các ký tự tiếng Việt hoặc Emoji sử dụng 2 đến 4 byte trong UTF-8, vượt quá 255 dẫn đến lỗi 'Character Out of Range'. DevForge khắc phục triệt để bằng cách chuyển chuỗi sang Uint8Array qua TextEncoder trước khi chuyển đổi.",
+      },
+    ],
+  },
+
+  // 3. Markdown Editor & GFM Preview
+  "markdown-editor": {
+    toolName: "Trình soạn thảo Markdown trực tiếp (GitHub Flavored Markdown)",
+    category: "Nhóm Văn bản (Text)",
+    overview:
+      "Markdown là ngôn ngữ đánh dấu siêu văn bản siêu nhẹ được tạo ra bởi John Gruber, nhằm giúp lập trình viên viết tài liệu kỹ thuật nhanh chóng bằng văn bản thô dễ đọc nhưng có thể xuất ra mã HTML chuẩn xác. Tiện ích Markdown Editor của DevForge hỗ trợ đầy đủ đặc tả GitHub Flavored Markdown (GFM - RFC 7763), bao gồm bảng dữ liệu (Tables), danh sách tác vụ (Task Lists), khối mã nguồn tô màu cú pháp (Syntax Highlighted Code Fences) và trích dẫn nâng cao. Hệ thống hiển thị hai khung soạn thảo và xem trước trực tiếp (Live Preview) mượt mà với thống kê từ và ký tự theo thời gian thực.",
+    features: [
+      {
+        title: "Tương thích 100% chuẩn GitHub (GFM)",
+        description:
+          "Hỗ trợ đầy đủ các tiện ích mở rộng của GitHub: gạch ngang chữ (~~strike~~), bảng kẻ cột, hộp kiểm công việc (- [x]), và liên kết tự động nhận diện URL.",
+      },
+      {
+        title: "Tô màu cú pháp hơn 50+ ngôn ngữ",
+        description:
+          "Tích hợp highlight.js tự động nhận diện ngôn ngữ trong các khối code (```typescript, ```csharp, ```python...) giúp xem trước README.md chân thực như trên repo GitHub.",
+      },
+      {
+        title: "Giao diện chia đôi trực quan (Split Editor)",
+        description:
+          "Cuộn đồng bộ mượt mà giữa ô nhập Markdown và bản xem trước HTML, phím tắt định dạng văn bản nhanh chóng, tối ưu hóa cho màn hình rộng.",
+      },
+    ],
+    cheatsheet: {
+      title: "Bảng tra cứu cú pháp GitHub Flavored Markdown (GFM) thông dụng",
+      description:
+        "Cẩm nang cú pháp Markdown chuẩn giúp bạn viết README.md, tài liệu API và ghi chú dự án chuyên nghiệp:",
+      headers: ["Yếu tố định dạng", "Cú pháp Markdown", "Kết quả hiển thị", "Lưu ý sử dụng"],
+      rows: [
+        [
+          "Tiêu đề (Headings)",
+          "# H1\n## H2\n### H3",
+          "Tiêu đề cấp độ 1, 2, 3",
+          "Luôn cách 1 dấu cách sau ký tự #.",
+        ],
+        [
+          "Khối mã nguồn (Code Block)",
+          "```typescript\nconst x: number = 42;\n```",
+          "Khối code có tô màu cú pháp",
+          "Ghi tên ngôn ngữ (ts, js, cs, py, sh) ngay sau 3 dấu backticks.",
+        ],
+        [
+          "Bảng dữ liệu (Tables)",
+          "| Cột 1 | Cột 2 |\n| :--- | ---: |\n| Trái | Phải |",
+          "Bảng căn lề trái / phải",
+          "Dùng dấu hai chấm (:) ở hàng phân cách để căn lề (:--- trái, ---: phải, :---: giữa).",
+        ],
+        [
+          "Danh sách công việc (Task List)",
+          "- [x] Đã xong\n- [ ] Chưa xong",
+          "Checkbox tương tác",
+          "Chữ x viết hoa hoặc thường bên trong ngoặc vuông biểu thị hoàn thành.",
+        ],
+        [
+          "Trích dẫn cảnh báo (Alerts)",
+          "> [!NOTE]\n> Thông tin lưu ý quan trọng",
+          "Hộp thông báo nổi bật màu xanh/vàng",
+          "Cú pháp GitHub Alerts mới: [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION].",
+        ],
+      ],
+    },
+    faqs: [
+      {
+        question: "CommonMark và GitHub Flavored Markdown (GFM) khác nhau như thế nào?",
+        answer:
+          "CommonMark là chuẩn hóa nghiêm ngặt của cú pháp Markdown nguyên bản để đảm bảo mọi trình biên dịch đều cho ra một kết quả HTML giống hệt nhau. GFM là phần mở rộng do GitHub phát triển dựa trên CommonMark, bổ sung thêm các tính năng thiết yếu cho lập trình viên như Bảng (Tables), Danh sách việc cần làm (Task lists), Gạch ngang (Strikethrough) và tự động nhận diện link.",
+      },
+      {
+        question: "Làm thế nào để xuống dòng trong Markdown mà không tạo đoạn văn mới?",
+        answer:
+          "Trong chuẩn Markdown, để ngắt dòng mềm (thẻ <br>) thay vì tạo đoạn văn mới (thẻ <p>), bạn có 2 cách: (1) Thêm 2 dấu cách trắng ở cuối dòng rồi nhấn Enter; hoặc (2) Bật tính năng 'remark-breaks' (được DevForge tích hợp sẵn) cho phép xuống dòng chỉ với một phím Enter đơn giản.",
+      },
+      {
+        question: "Tài liệu Markdown tôi đang viết có được lưu tự động nếu vô tình đóng trình duyệt?",
+        answer:
+          "Có. DevForge sử dụng cơ chế lưu nháp tức thì vào Local Storage trên trình duyệt của bạn. Khi bạn vô tình tải lại trang hoặc tắt tab, toàn bộ nội dung văn bản bạn đang soạn thảo sẽ được phục hồi nguyên vẹn mà không sợ mất dữ liệu.",
+      },
+      {
+        question: "Tôi có thể xuất nội dung từ trình soạn thảo sang file .md hoặc HTML không?",
+        answer:
+          "Bạn có thể sao chép trực tiếp văn bản Markdown hoặc mã HTML đã xuất ra chỉ với 1 cú click vào nút Sao chép ở thanh công cụ phía trên.",
+      },
+    ],
+  },
+
+  // 4. Regex Tester & Debugger
+  "regex-tester": {
+    toolName: "Kiểm tra & Gỡ lỗi biểu thức chính quy (Regex Tester & Debugger)",
+    category: "Nhóm Văn bản (Text)",
+    overview:
+      "Biểu thức chính quy (Regular Expression - Regex) là công cụ cực kỳ mạnh mẽ để tìm kiếm mẫu (pattern matching), trích xuất dữ liệu và xác thực định dạng chuỗi (Validation) trong hầu hết các ngôn ngữ lập trình hiện đại. Tiện ích Regex Tester của DevForge cho phép lập trình viên thử nghiệm các mẫu RegExp theo chuẩn ECMAScript/JavaScript trong thời gian thực, trực quan hóa vị trí match, trích xuất từng nhóm bắt giữ (Capture Groups) và thử nghiệm tính năng thay thế văn bản (Replacement) với các biến tham chiếu ($1, $2) cùng thư viện mẫu thực tế tích hợp sẵn.",
+    features: [
+      {
+        title: "Tô màu kết quả khớp theo thời gian thực",
+        description:
+          "Highlight trực tiếp từng vị trí khớp trên văn bản mẫu với chỉ số vị trí bắt đầu, kết thúc và độ dài chuỗi khớp chính xác.",
+      },
+      {
+        title: "Trích xuất nhóm bắt giữ (Capture Groups)",
+        description:
+          "Hiển thị chi tiết từng group có tên (Named Groups) và group theo thứ tự, cho phép sao chép nhanh kết quả của từng group riêng biệt.",
+      },
+      {
+        title: "Hỗ trợ đầy đủ cờ tùy chọn (Flags)",
+        description:
+          "Bật tắt trực quan các cờ: g (Global), i (Case-insensitive), m (Multiline), s (DotAll - dấu chấm khớp cả ký tự xuống dòng), u (Unicode).",
+      },
+    ],
+    cheatsheet: {
+      title: "Bảng tra cứu các ký tự đặc biệt & Tokens trong Regular Expressions",
+      description:
+        "Cẩm nang ghi nhớ nhanh các cú pháp Regex từ cơ bản đến nâng cao cho lập trình viên:",
+      headers: ["Nhóm Token", "Cú pháp ví dụ", "Ý nghĩa chức năng", "Ví dụ khớp thành công"],
+      rows: [
+        [
+          "Lớp ký tự (Character Classes)",
+          "\\d, \\w, \\s, [a-z], [^0-9]",
+          "\\d = số (0-9), \\w = chữ + số + _, \\s = khoảng trắng. [^...] = phủ định.",
+          "\\d+ khớp với '2026', \\w+ khớp với 'dev_forge'",
+        ],
+        [
+          "Số lượng (Quantifiers)",
+          "*, +, ?, {n}, {n,m}, *?",
+          "* = 0 hoặc nhiều, + = 1 hoặc nhiều, ? = 0 hoặc 1, *? = chế độ lười biếng (lazy).",
+          "a{2,4} khớp với 'aa', 'aaa', 'aaaa'",
+        ],
+        [
+          "Neo vị trí (Anchors)",
+          "^, $, \\b, \\B",
+          "^ = đầu dòng, $ = cuối dòng, \\b = ranh giới từ (word boundary).",
+          "^https: khớp nếu chuỗi bắt đầu bằng 'https:'",
+        ],
+        [
+          "Nhìn trước / sau (Lookaround)",
+          "(?=...), (?!...), (?<=...), (?<!...)",
+          "Khớp điều kiện phía trước hoặc phía sau mà không tiêu thụ ký tự vào kết quả.",
+          "\\d+(?=USD) khớp số đứng trước chữ USD",
+        ],
+        [
+          "Nhóm bắt giữ (Groups)",
+          "(abc), (?<name>abc), (?:abc)",
+          "(...) = capture group, (?<name>...) = đặt tên group, (?:...) = non-capturing group.",
+          "(?<year>\\d{4}) tạo group có tên 'year'",
+        ],
+      ],
+    },
+    faqs: [
+      {
+        question: "Greedy Matching (Tham lam) và Lazy Matching (Lười biếng) khác nhau như thế nào?",
+        answer:
+          "Theo mặc định, các lượng từ (*, +, {n,m}) hoạt động ở chế độ Greedy — chúng sẽ cố gắng khớp chuỗi dài nhất có thể. Khi thêm dấu hỏi chấm '?' phía sau (ví dụ: *? hoặc +?), lượng từ chuyển sang chế độ Lazy — nó sẽ dừng lại ngay khi tìm thấy kết quả khớp ngắn nhất đầu tiên. Ví dụ: Với chuỗi '<div>test</div>', mẫu /<.*>/ khớp toàn bộ, nhưng /<.*?>/ chỉ khớp '<div>'.",
+      },
+      {
+        question: "Lookahead và Lookbehind assertions hoạt động như thế nào?",
+        answer:
+          "Lookaround là các khẳng định vị trí có độ rộng bằng 0 (zero-width assertions). Positive Lookahead (?=...) kiểm tra xem phía sau có chuỗi con chỉ định không. Negative Lookahead (?!...) kiểm tra xem phía sau KHÔNG có chuỗi con đó. Tương tự, Positive Lookbehind (?<=...) và Negative Lookbehind (?<!...) kiểm tra phía trước. Chúng không 'tiêu thụ' ký tự vào kết quả match, rất hữu ích khi bóc tách giá trị số hoặc kiểm tra mật khẩu mạnh.",
+      },
+      {
+        question: "Lỗ hổng ReDoS (Regular Expression Denial of Service) là gì?",
+        answer:
+          "ReDoS xảy ra khi một biểu thức Regex có độ phức tạp hàm mũ (thường do lồng các lượng từ lặp vô hạn như (a+)+), gặp phải một chuỗi đầu vào gần khớp khiến thuật toán quay lui (backtracking) của regex engine phải thử nghiệm hàng triệu nhánh. Điều này làm nghẽn CPU máy chủ. DevForge chạy regex trực tiếp trong Web Worker trên trình duyệt của bạn nên an toàn và không gây treo giao diện chính.",
+      },
+      {
+        question: "Ý nghĩa của cờ 'm' (multiline) và 's' (dotAll) là gì?",
+        answer:
+          "Cờ 'm' khiến ký tự neo ^ và $ khớp tại đầu và cuối của mỗi dòng văn bản (dấu ngắt dòng \\n), thay vì chỉ ở đầu và cuối toàn bộ chuỗi. Cờ 's' (dotAll) cho phép dấu chấm (.) khớp với tất cả ký tự bao gồm cả dấu xuống dòng \\n, điều mà dấu chấm mặc định không làm được.",
+      },
+    ],
+  },
+
+  // 5. Text Diff Checker
+  "text-diff-checker": {
+    toolName: "So sánh văn bản & Tìm khác biệt (Text Diff Checker)",
+    category: "Nhóm Văn bản (Text)",
+    overview:
+      "So sánh hai phiên bản văn bản (Text Diff) là nghiệp vụ cốt lõi trong kiểm soát phiên bản (Version Control - Git), đánh giá mã nguồn (Code Review) và đối soát tài liệu pháp lý. Tiện ích Text Diff Checker của DevForge được xây dựng dựa trên thuật toán Eugene Myers Diff (thuật toán nền tảng của lệnh 'git diff'), cho phép bạn so sánh hai đoạn văn bản hoặc mã nguồn với độ chính xác tuyệt đối. Hỗ trợ hiển thị dạng phân chia hai cột (Split View) hoặc dạng hợp nhất (Unified View), cùng 3 mức độ chi tiết (so sánh theo dòng, theo từ hoặc theo từng ký tự).",
+    features: [
+      {
+        title: "Thuật toán Myers Diff chuẩn xác",
+        description:
+          "Tìm kiếm tập hợp chỉnh sửa ngắn nhất (Shortest Edit Script), phát hiện tối ưu các đoạn thêm mới (ins), xóa bỏ (del) và thay đổi nội dung.",
+      },
+      {
+        title: "3 Mức độ chi tiết (Granularity)",
+        description:
+          "Tùy chọn so sánh theo từng dòng (Lines - tối ưu cho code), theo từng từ (Words - tối ưu cho văn bản/bài viết) hoặc từng ký tự (Characters - tìm lỗi chính tả/dấu câu).",
+      },
+      {
+        title: "Bộ lọc thông minh & Xuất Patch",
+        description:
+          "Bật tắt bỏ qua khoảng trắng (Ignore Whitespace) và phân biệt hoa/thường, hỗ trợ sao chép định dạng Unified Diff chuẩn để áp dụng với lệnh git apply.",
+      },
+    ],
+    cheatsheet: {
+      title: "Bảng so sánh các định dạng hiển thị Diff & Ứng dụng thực tế",
+      description:
+        "Hướng dẫn lựa chọn chế độ hiển thị phù hợp với từng tác vụ phân tích văn bản:",
+      headers: ["Chế độ hiển thị", "Đặc điểm nhận diện", "Trường hợp sử dụng tối ưu", "Ưu điểm kỹ thuật"],
+      rows: [
+        [
+          "Split View (Song song 2 cột)",
+          "Bản gốc ở cột trái, bản sửa đổi ở cột phải với số dòng đối sánh.",
+          "Code Review, đối chiếu văn bản hợp đồng pháp lý, kiểm tra cấu trúc.",
+          "Trực quan, dễ so sánh dòng tương ứng mà không bị đứt đoạn mạch đọc.",
+        ],
+        [
+          "Unified View (Gộp chung)",
+          "Hiển thị chung trong 1 cột, dòng xóa có dấu (-) đỏ, dòng thêm có dấu (+) xanh.",
+          "Kiểm tra nhanh trên màn hình di động, xuất patch file cho Git.",
+          "Tiết kiệm diện tích màn hình, tương thích chuẩn patch format của Linux/Git.",
+        ],
+        [
+          "So sánh theo Dòng (Lines)",
+          "Đánh dấu thay đổi nếu toàn bộ dòng có sự khác biệt.",
+          "Mã nguồn phần mềm (Java, C#, TS, Python), cấu hình YAML, JSON.",
+          "Chuẩn hóa theo logic dòng lệnh của các công cụ quản lý mã nguồn Git/SVN.",
+        ],
+        [
+          "So sánh theo Từ/Ký tự (Words/Chars)",
+          "Tô màu chính xác chỉ những từ hoặc ký tự bị thay đổi bên trong dòng.",
+          "Biên tập tài liệu văn bản, sửa lỗi chính tả, kiểm tra thay đổi chuỗi hash/token.",
+          "Chỉ ra chính xác vị trí thay đổi vi mô mà không cần quét lại cả câu dài.",
+        ],
+      ],
+    },
+    faqs: [
+      {
+        question: "Thuật toán Eugene Myers Diff hoạt động như thế nào?",
+        answer:
+          "Được công bố năm 1986 bởi Eugene W. Myers, thuật toán biến bài toán so sánh hai chuỗi ký tự thành bài toán tìm đường đi ngắn nhất (Shortest Path) trên một lưới đồ thị biên tập (Edit Graph). Mỗi bước di chuyển sang ngang tương ứng với thao tác xóa (delete), di chuyển xuống dưới tương ứng với thao tác chèn (insert), và di chuyển chéo tương ứng với hai phần tử giống nhau. Thuật toán có độ phức tạp thời gian O(ND), tối ưu vượt trội cho các tệp tin có mức độ tương đồng cao.",
+      },
+      {
+        question: "Tùy chọn 'Bỏ qua khoảng trắng' (Ignore Whitespace) có tác dụng gì?",
+        answer:
+          "Khi một dự án chạy công cụ tự động format code (như Prettier hoặc ESLint), hàng trăm dòng code có thể bị thay đổi khoảng cách thụt lề (indentation 2 spaces vs 4 spaces) mà không thay đổi logic phần mềm. Tính năng 'Bỏ qua khoảng trắng' loại trừ các thay đổi về khoảng trắng/tab, giúp bạn chỉ tập trung vào những thay đổi logic thực sự của code.",
+      },
+      {
+        question: "Đoạn Unified Diff sao chép từ DevForge có áp dụng được vào Git không?",
+        answer:
+          "Có. Định dạng Unified Diff sao chép từ công cụ tuân thủ chặt chẽ định dạng patch tiêu chuẩn. Bạn có thể lưu đoạn diff vào một tệp tin `changes.patch` và chạy lệnh `git apply changes.patch` trong terminal để áp dụng trực tiếp các thay đổi vào dự án.",
+      },
+      {
+        question: "Dữ liệu hai đoạn văn bản của tôi có được lưu trên máy chủ không?",
+        answer:
+          "Không. Quá trình tính toán diff được thực thi 100% bằng thư viện JavaScript thuần trong trình duyệt của bạn. Không có bất kỳ dòng chữ nào được gửi lên mạng, đảm bảo an toàn tuyệt đối cho tài liệu nội bộ và mã nguồn thương mại bí mật.",
+      },
+    ],
+  },
+
+  // 6. JWT Decoder & Inspector
+  "jwt-decoder": {
+    toolName: "Giải mã & Kiểm tra Token JWT (JSON Web Token Inspector)",
+    category: "Nhóm Mã hóa (Encoding)",
+    overview:
+      "JSON Web Token (JWT - chuẩn RFC 7519) là định dạng token mở, gọn nhẹ và khép kín (self-contained) được sử dụng rộng rãi để truyền tải thông tin an toàn giữa các bên dưới dạng đối tượng JSON. JWT thường được sử dụng trong xác thực người dùng (Authentication) và ủy quyền phân quyền (Authorization) trong các hệ thống OAuth 2.0 và OpenID Connect (OIDC). Tiện ích JWT Decoder của DevForge cho phép bạn phân tách tức thì 3 phần của token (Header, Payload, Signature), phân tích trạng thái hết hạn (Expiration), giải thích chi tiết các Registered Claims và hỗ trợ xác thực chữ ký (Signature Verification) bằng khóa bí mật HMAC SHA-256 hoàn toàn an toàn ngay trên trình duyệt.",
+    features: [
+      {
+        title: "Phân tách trực quan 3 thành phần",
+        description:
+          "Tô màu phân biệt rõ ràng: Header (Màu đỏ/hồng), Payload (Màu tím/xanh), và Chữ ký số Signature (Màu lục/lam).",
+      },
+      {
+        title: "Kiểm tra hạn sử dụng thời gian thực",
+        description:
+          "Tự động chuyển đổi Unix Timestamp của các claim exp (hết hạn), iat (thời điểm cấp), nbf (chưa có hiệu lực) sang ngày giờ địa phương và hiển thị countdown còn bao lâu thì hết hạn.",
+      },
+      {
+        title: "Xác thực chữ ký cục bộ bằng Web Crypto API",
+        description:
+          "Hỗ trợ nhập Secret Key để xác thực chữ ký HMAC-SHA256 (HS256) trực tiếp bằng API mật mã học của trình duyệt mà không gửi token ra ngoài internet.",
+      },
+    ],
+    cheatsheet: {
+      title: "Cấu trúc giải phẫu JWT & Bảng các Registered Claims tiêu chuẩn",
+      description:
+        "Chi tiết các thuộc tính chuẩn RFC 7519 thường gặp trong Payload của Token JWT:",
+      headers: ["Claim Key", "Tên đầy đủ (RFC 7519)", "Ý nghĩa kỹ thuật", "Ví dụ thực tế"],
+      rows: [
+        ["iss", "Issuer", "Đơn vị/Server phát hành token", '"https://auth.devforge.dev"'],
+        ["sub", "Subject", "Mã định danh duy nhất của người dùng (User ID)", '"usr_9a8b7c6d5e"'],
+        ["aud", "Audience", "Đối tượng mà token này hướng tới (API Resource)", '"https://api.devforge.dev/v1"'],
+        ["exp", "Expiration Time", "Thời điểm token hết hiệu lực (Unix Timestamp)", "1790850000 (01/10/2026)"],
+        ["nbf", "Not Before", "Thời điểm bắt đầu có hiệu lực (Token bị từ chối trước mốc này)", "1790840000"],
+        ["iat", "Issued At", "Thời điểm token được sinh ra", "1790840000"],
+        ["jti", "JWT ID", "Định danh duy nhất của token, chống tấn công phát lại (Replay Attack)", '"jwt_unique_id_12345"'],
+      ],
+    },
+    faqs: [
+      {
+        question: "Dán Token JWT vào DevForge có làm lộ dữ liệu mật khẩu hay token không?",
+        answer:
+          "Tuyệt đối an toàn. Các công cụ giải mã JWT trực tuyến thông thường (như jwt.io) có thể ghi log token của bạn về máy chủ phân tích của họ. Tại DevForge, việc giải mã chỉ đơn thuần là phân tách chuỗi bằng dấu chấm '.' và giải mã Base64URL trong bộ nhớ RAM trình duyệt. Không có bất kỳ dữ liệu nào rời khỏi thiết bị của bạn.",
+      },
+      {
+        question: "Tại sao không bao giờ nên lưu trữ mật khẩu hoặc số thẻ tín dụng trong JWT Payload?",
+        answer:
+          "JWT chỉ được mã hóa biểu diễn (Base64URL encoded) và ký số chống giả mạo (Signed), chứ KHÔNG hề được mã hóa bí mật (Encrypted - trừ khi dùng JWE). Bất kỳ ai chặn được gói tin hoặc xem qua DevTools đều có thể giải mã đọc toàn bộ nội dung Payload trong 1 giây. Vì vậy, JWT chỉ nên chứa các thông tin định danh công khai (User ID, Role, Permissions).",
+      },
+      {
+        question: "Lỗ hổng 'Algorithm Confusion Attack' (alg: none) là gì?",
+        answer:
+          "Đây là lỗ hổng nghiêm trọng xảy ra khi backend chấp nhận header `{\"alg\": \"none\"}` từ phía client và bỏ qua bước kiểm tra chữ ký số. Kẻ tấn công có thể sửa đổi payload thành `{\"role\": \"admin\"}` rồi gửi lên máy chủ mà không cần chữ ký. Để phòng chống, hệ thống backend phải luôn kiểm tra và chỉ định rõ thuật toán xác thực (ví dụ: chỉ cho phép HS256 hoặc RS256).",
+      },
+      {
+        question: "Sự khác biệt giữa Access Token và Refresh Token là gì?",
+        answer:
+          "Access Token (thường là JWT) có thời gian sống rất ngắn (5 đến 15 phút) dùng để xác thực nhanh tại các API Gateway mà không cần truy vấn Database. Refresh Token có thời gian sống dài (nhiều tuần/tháng), được lưu trữ an toàn trong HttpOnly Cookie để yêu cầu máy chủ cấp một Access Token mới khi cái cũ hết hạn.",
+      },
+    ],
+  },
+
+  // 7. JSON to Code Converter
+  "json-to-code": {
+    toolName: "Chuyển JSON sang Code (JSON to TypeScript, C#, Java, Dart Converter)",
+    category: "Nhóm Dữ liệu (Data)",
+    overview:
+      "Trong quy trình phát triển phần mềm hiện đại, việc viết các lớp mô hình dữ liệu (Data Transfer Objects - DTO, Models, Interfaces) từ các phản hồi API dạng JSON tiêu tốn rất nhiều thời gian và dễ phát sinh lỗi đánh máy sai tên thuộc tính. Tiện ích JSON to Code của DevForge sử dụng bộ máy chuyển đổi kiểu dữ liệu tĩnh mạnh mẽ (quicktype-core engine chạy trực tiếp trên trình duyệt), giúp tự động suy luận kiểu dữ liệu, quan hệ lồng nhau và sinh mã nguồn chuẩn convention cho 4 ngôn ngữ phổ biến nhất: TypeScript, C# (.NET), Java và Dart (Flutter).",
+    features: [
+      {
+        title: "Tự động suy luận kiểu thông minh",
+        description:
+          "Tự động phát hiện cấu trúc lồng nhau (Nested Objects), mảng đối tượng, kiểu kết hợp (Union Types) và nhận diện các trường có thể null (Optional/Nullable).",
+      },
+      {
+        title: "Chuẩn hóa quy ước đặt tên (Case Conventions)",
+        description:
+          "Chuyển đổi linh hoạt tên thuộc tính từ snake_case của JSON sang camelCase cho TypeScript/Dart hoặc PascalCase cho C#, tự động gán thuộc tính mapping (JsonPropertyName/JsonProperty).",
+      },
+      {
+        title: "Hỗ trợ các tính năng ngôn ngữ mới nhất",
+        description:
+          "Hỗ trợ C# 10+ Records, Dart 3 Sound Null-Safety với hàm fromJson/toJson, Java POJO với Jackson Annotations và TypeScript Interfaces hoặc Type Aliases.",
+      },
+    ],
+    cheatsheet: {
+      title: "Bảng đối sánh cú pháp & Annotation xuất Code theo từng ngôn ngữ",
+      description:
+        "Cách engine ánh xạ các thuộc tính JSON sang cú pháp chuẩn thành ngữ của từng ngôn ngữ:",
+      headers: ["Ngôn ngữ mục tiêu", "Cấu trúc sinh ra", "Thuộc tính Mapping JSON", "Cơ chế Serialization khuyên dùng"],
+      rows: [
+        [
+          "TypeScript",
+          "export interface User { id: number; name?: string; }",
+          "Giữ nguyên tên hoặc dùng decorators",
+          "JSON.parse(text) as User hoặc Zod Schema",
+        ],
+        [
+          "C# (.NET)",
+          "public record User([property: JsonPropertyName(\"id\")] long Id);",
+          "[JsonPropertyName(\"id\")] hoặc [JsonProperty(\"id\")]",
+          "System.Text.Json.JsonSerializer.Deserialize<User>(json)",
+        ],
+        [
+          "Java (Spring / Android)",
+          "public class User { @JsonProperty(\"id\") private Long id; }",
+          '@JsonProperty("id") hoặc Lombok @Data',
+          "Jackson ObjectMapper hoặc Google Gson",
+        ],
+        [
+          "Dart (Flutter)",
+          "class User { final int id; factory User.fromJson(...) }",
+          "Map<String, dynamic> mapping",
+          "dart:convert jsonDecode() hoặc json_serializable",
+        ],
+      ],
+    },
+    faqs: [
+      {
+        question: "Trong TypeScript, khi nào nên dùng 'interface' và khi nào nên dùng 'type alias'?",
+        answer:
+          "Cả hai đều định nghĩa cấu trúc dữ liệu tương tự nhau. Tuy nhiên, `interface` được khuyến nghị cho DTOs và Models hướng đối tượng nhờ khả năng mở rộng (extends) và cơ chế Declaration Merging của TypeScript. `type alias` phù hợp hơn khi bạn cần định nghĩa các kiểu Union (A | B), Tuples hoặc Primitive Type Aliases.",
+      },
+      {
+        question: "Tại sao trong C# nên sử dụng 'record' thay vì 'class' cho mô hình DTO?",
+        answer:
+          "C# Record (giới thiệu từ C# 9) được thiết kế đặc thù cho dữ liệu bất biến (immutable data-centric). Record cung cấp sẵn tính năng so sánh theo giá trị (Value Equality), hàm ToString() in định dạng rõ ràng, và cú pháp khai báo ngắn gọn (Positional Record) với hiệu năng bộ nhớ cao hơn Class truyền thống.",
+      },
+      {
+        question: "Công cụ xử lý thế nào nếu trường JSON lúc là số, lúc là chuỗi (hoặc null)?",
+        answer:
+          "Bộ máy phân tích của DevForge sẽ tự động suy luận kiểu hợp nhất (Union Type trong TypeScript như `string | number`, hoặc `object` / `dynamic` trong C# và Dart). Nếu một thuộc tính xuất hiện trong một object nhưng vắng mặt trong object khác, nó sẽ được tự động đánh dấu là tùy chọn (Optional `?`).",
+      },
+      {
+        question: "Mã nguồn sinh ra có an toàn để đưa vào dự án Production thương mại không?",
+        answer:
+          "Có. Mã nguồn sinh ra là mã TypeScript/C#/Java/Dart hoàn toàn trong sạch, không chứa bất kỳ dependency phụ thuộc nào vào DevForge. Toàn bộ bản quyền của mã nguồn được tạo ra thuộc về bạn 100%.",
+      },
+    ],
+  },
+
+  // 8. cURL to Code Converter
+  "curl-to-code": {
+    toolName: "Chuyển lệnh cURL sang Code (cURL to Fetch, Axios, HttpClient, Dio, Requests)",
+    category: "Nhóm Dữ liệu (Data)",
+    overview:
+      "Lệnh cURL (Client URL) là tiêu chuẩn toàn cầu để mô tả các yêu cầu mạng HTTP trong tài liệu API và là định dạng mặc định khi bạn click 'Copy as cURL' từ tab Network của Chrome/Firefox DevTools hoặc Postman. Tiện ích cURL to Code của DevForge chuyển hóa tức thì câu lệnh cURL phức tạp (chứa headers, authorization token, cookies, query parameters, multipart form-data) thành các đoạn mã gọi API chuẩn thành ngữ cho 6 ngôn ngữ & thư viện phổ biến: JavaScript/TypeScript (Fetch API & Axios), C# (.NET HttpClient), Dart/Flutter (Dio & Http), và Python (Requests).",
+    features: [
+      {
+        title: "Bóc tách cURL thông minh",
+        description:
+          "Tự động phân tách và làm nổi bật: Phương thức HTTP (GET, POST, PUT, DELETE), URL đích, Query Parameters, Headers và Request Body.",
+      },
+      {
+        title: "Bảo vệ thông tin nhạy cảm (Token Masking)",
+        description:
+          "Tích hợp toggle ẩn/hiện Bearer Token và API Key, tiện lợi cho việc quay video màn hình, livestream hoặc chia sẻ mã nguồn mà không sợ lộ mật khẩu.",
+      },
+      {
+        title: "Trình chỉnh sửa Query Params trực tiếp",
+        description:
+          "Cho phép dev bật/tắt hoặc chỉnh sửa nhanh các query parameter trong bảng tóm tắt và cập nhật code tương ứng theo thời gian thực.",
+      },
+    ],
+    cheatsheet: {
+      title: "Bảng ánh xạ các cờ lệnh cURL (Flags) sang mã nguồn lập trình",
+      description:
+        "Quy chuẩn đối chiếu giữa các tùy chọn cURL phổ biến và cách biểu diễn trong code:",
+      headers: ["Cờ lệnh cURL", "Tên đầy đủ", "Ý nghĩa chức năng", "Biểu diễn trong Code (Fetch / Axios / Python)"],
+      rows: [
+        ["-X, --request", "HTTP Method", "Xác định phương thức gọi API", 'method: "POST" / requests.post()'],
+        ["-H, --header", "HTTP Header", "Thêm header (Content-Type, Auth...)", 'headers: { "Authorization": "Bearer ..." }'],
+        ["-d, --data", "Request Body", "Gửi dữ liệu POST (JSON, urlencoded)", 'body: JSON.stringify(data) / json=data'],
+        ["-F, --form", "Multipart Form", "Gửi dữ liệu kèm tệp tin (File Upload)", "FormData() / files={'file': open(...)}"],
+        ["-u, --user", "Basic Auth", "Gửi username và password xác thực", 'headers: { "Authorization": "Basic " + btoa(...) }'],
+        ["-k, --insecure", "Allow Insecure", "Bỏ qua kiểm tra chứng chỉ SSL/TLS", "rejectUnauthorized: false / verify=False"],
+      ],
+    },
+    faqs: [
+      {
+        question: "Tại sao lệnh cURL chạy thành công trong Terminal nhưng chuyển sang Fetch trong web lại bị lỗi CORS?",
+        answer:
+          "cURL là một công cụ chạy ở tầng hệ điều hành (Terminal) nên không bị ràng buộc bởi chính sách Same-Origin Policy (SOP) của trình duyệt. Trái lại, khi mã `fetch()` chạy trong trình duyệt, trình duyệt sẽ gửi một yêu cầu kiểm tra sơ bộ (CORS Preflight OPTIONS request). Nếu máy chủ API không trả về header `Access-Control-Allow-Origin: *`, trình duyệt sẽ chặn phản hồi để bảo vệ người dùng.",
+      },
+      {
+        question: "Làm cách nào để sao chép nhanh lệnh cURL từ trình duyệt Chrome?",
+        answer:
+          "Nhấn F12 mở Chrome DevTools -> Chuyển sang tab **Network** -> Thực hiện một hành động trên trang web để kích hoạt API -> Click chuột phải vào request API muốn lấy -> Chọn **Copy** -> Chọn **Copy as cURL (bash)**. Sau đó dán trực tiếp vào DevForge để lấy code.",
+      },
+      {
+        question: "Sự khác biệt giữa --data, --data-raw và --data-binary trong cURL là gì?",
+        answer:
+          "`--data` (hoặc `-d`) gửi dữ liệu và tự động loại bỏ các ký tự xuống dòng. `--data-raw` gửi chuỗi nguyên bản không xử lý ký tự '@' đặc biệt. `--data-binary` giữ nguyên vẹn 100% từng byte dữ liệu bao gồm cả ký tự nhị phân và ngắt dòng, rất quan trọng khi gửi payload JSON nhiều dòng hoặc tệp tin.",
+      },
+      {
+        question: "Tại sao trong C# lại khuyến nghị sử dụng IHttpClientFactory thay vì new HttpClient()?",
+        answer:
+          "Khởi tạo `new HttpClient()` cho mỗi yêu cầu có thể dẫn đến tình trạng cạn kiệt socket mạng (Socket Exhaustion) dưới tải cao vì socket ở trạng thái TIME_WAIT chưa kịp giải phóng. `IHttpClientFactory` quản lý vòng đời của các `HttpMessageHandler`, tái sử dụng kết nối hiệu quả và ngăn ngừa lỗi cạn kiệt cổng mạng.",
+      },
+    ],
+  },
+
+  // 9. UUID / ULID & Hash Generator
+  "uuid-hash-generator": {
+    toolName: "Trình tạo UUID / ULID & Tính mã băm (UUID/ULID & Hash Generator)",
+    category: "Nhóm Dữ liệu (Data)",
+    overview:
+      "Khóa chính (Primary Keys), mã định danh duy nhất (Unique Identifiers) và mã băm toàn vẹn (Cryptographic Hashes) là nền tảng cốt lõi trong thiết kế cơ sở dữ liệu, bảo mật mật khẩu và kiểm tra tính toàn vẹn tệp tin. Tiện ích này của DevForge cung cấp bộ công cụ tất cả trong một: sinh hàng loạt UUID v4 (ngẫu nhiên), UUID v7 (sắp xếp theo thời gian tối ưu cho cơ sở dữ liệu B-Tree), ULID (26 ký tự Crockford Base32), cùng bộ tính mã băm tức thì (MD5, SHA-1, SHA-256, SHA-384, SHA-512) cho cả văn bản và tệp tin kéo thả trực tiếp bằng Web Crypto API nguyên bản.",
+    features: [
+      {
+        title: "Hỗ trợ UUID v7 mới nhất (RFC 9562)",
+        description:
+          "Kết hợp 48 bit timestamp Unix mili-giây với 74 bit ngẫu nhiên, giúp khóa chính có thứ tự thời gian tự nhiên, giảm tới 50% phân mảnh chỉ mục B-Tree trong MySQL và PostgreSQL.",
+      },
+      {
+        title: "Tính mã băm tệp tin 100% Client-Side",
+        description:
+          "Kéo thả tệp tin bất kỳ để tính checksum SHA-256/MD5 ngay trên trình duyệt mà không cần tải file lên mạng, đảm bảo an toàn tuyệt đối cho file tài liệu mật.",
+      },
+      {
+        title: "Tạo hàng loạt (Bulk Generation lên tới 500 IDs)",
+        description:
+          "Tùy chọn định dạng linh hoạt: chữ hoa/thường, có/không dấu gạch ngang, bọc ngoặc nhọn `{...}`, hoặc mã hóa Base64 cho định danh.",
+      },
+    ],
+    cheatsheet: {
+      title: "Bảng đối sánh chuyên sâu: UUID v4 vs UUID v7 vs ULID vs Hashing",
+      description:
+        "Cẩm nang lựa chọn kiểu định danh và thuật toán mã băm phù hợp cho kiến trúc hệ thống:",
+      headers: ["Định danh / Thuật toán", "Độ dài", "Cơ chế sắp xếp (Sortable)", "Ưu thế kỹ thuật chính", "Ngữ cảnh ứng dụng khuyến nghị"],
+      rows: [
+        [
+          "UUID v4 (RFC 4122)",
+          "128 bit (36 ký tự hex)",
+          "Không (Hoàn toàn ngẫu nhiên)",
+          "Đơn giản, hỗ trợ mặc định trên mọi ngôn ngữ.",
+          "Mã token ngẫu nhiên, ID phiên giao dịch tạm thời.",
+        ],
+        [
+          "UUID v7 (RFC 9562)",
+          "128 bit (36 ký tự hex)",
+          "Có (Sắp xếp theo mili-giây)",
+          "Tối ưu B-Tree Index, hạn chế tối đa Page Split.",
+          "Primary Key trong PostgreSQL, MySQL, CockroachDB.",
+        ],
+        [
+          "ULID (Crockford Base32)",
+          "128 bit (26 ký tự ASCII)",
+          "Có (Sắp xếp theo mili-giây)",
+          "Ngắn gọn hơn UUID, không có dấu gạch ngang, an toàn URL.",
+          "Định danh bài viết, URL công khai, hệ thống phân tán.",
+        ],
+        [
+          "SHA-256 (Web Crypto)",
+          "256 bit (64 ký tự hex)",
+          "Không áp dụng (Hàm băm)",
+          "Bảo mật mật mã học, kháng va chạm tuyệt đối (NIST).",
+          "Kiểm tra checksum file, chữ ký số, blockchain hash.",
+        ],
+        [
+          "MD5 (Legacy Checksum)",
+          "128 bit (32 ký tự hex)",
+          "Không áp dụng (Hàm băm)",
+          "Tốc độ tính toán siêu nhanh, nhưng đã bị bẻ khóa.",
+          "Chỉ dùng đối soát toàn vẹn file tải về, cấm dùng cho mật khẩu.",
+        ],
+      ],
+    },
+    faqs: [
+      {
+        question: "Tại sao UUID v7 lại vượt trội hơn UUID v4 khi làm Primary Key trong Cơ sở dữ liệu?",
+        answer:
+          "UUID v4 hoàn toàn ngẫu nhiên. Khi ghi dữ liệu liên tục vào cơ sở dữ liệu có chỉ mục B-Tree (như InnoDB trong MySQL hay B-Tree trong PostgreSQL), các giá trị ngẫu nhiên sẽ phân tán rải rác trên toàn bộ cây chỉ mục. Điều này gây ra hiện tượng phân mảnh dữ liệu (Index Fragmentation) và chia nhỏ trang (B-Tree Page Split) liên tục, làm giảm tốc độ ghi tới 30-50%. UUID v7 mang tiền tố thời gian (timestamp-first) nên các bản ghi mới luôn được chèn tuần tự vào cuối cây chỉ mục, tối ưu hóa tốc độ ghi và dung lượng bộ nhớ đệm cache.",
+      },
+      {
+        question: "Xác suất xảy ra trùng lặp (Collision) của UUID v4 trong thực tế là bao nhiêu?",
+        answer:
+          "UUID v4 có 122 bit ngẫu nhiên (tổng cộng 2^122 khả năng, tương đương khoảng 5.3 x 10^36 giá trị). Để có 50% xác suất xảy ra ít nhất một vụ trùng lặp, hệ thống của bạn phải sinh ra khoảng 2.71 tỷ tỷ (2.71 x 10^18) UUID. Nói cách khác, ngay cả khi bạn sinh 1 tỷ UUID mỗi giây liên tục trong 85 năm, xác suất xảy ra 1 va chạm duy nhất vẫn chỉ là một phần tỷ.",
+      },
+      {
+        question: "Tính mã băm tệp tin (File Checksum) dung lượng lớn trên trình duyệt có an toàn và tốn RAM không?",
+        answer:
+          "DevForge sử dụng API HTML5 FileReader đọc dữ liệu tệp tin dưới dạng mảng byte cục bộ (ArrayBuffer) và truyền thẳng vào Web Crypto API của trình duyệt. Tệp tin không bao giờ được upload lên internet. Quá trình xử lý diễn ra tức thì và giải phóng bộ nhớ ngay sau khi băm xong.",
+      },
+      {
+        question: "Hàm băm (Hash Function) khác thuật toán mã hóa (Encryption) như thế nào?",
+        answer:
+          "Hàm băm là thuật toán một chiều (One-way Function): bạn có thể dễ dàng chuyển văn bản thành mã băm, nhưng về mặt toán học không thể dịch ngược mã băm về lại văn bản gốc. Mã hóa là thuật toán hai chiều (Two-way Function): dữ liệu được mã hóa bằng khóa bí mật và có thể giải mã nguyên vẹn bằng khóa tương ứng.",
+      },
+    ],
+  },
+};
