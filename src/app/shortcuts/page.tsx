@@ -20,8 +20,8 @@ import { toolsRegistry, type ToolId } from "@/lib/tools-registry";
 import { dictionaries } from "@/lib/i18n/translations";
 
 function shortcutLabel(id: ToolId): string {
-  const tool = toolsRegistry.find((t) => t.id === id)!;
-  return `⌘${tool.shortcut.toUpperCase()}`;
+  const tool = toolsRegistry.find((t) => t.id === id);
+  return tool?.shortcut ? `⌘${tool.shortcut.toUpperCase()}` : "";
 }
 
 export const metadata: Metadata = {
@@ -148,31 +148,33 @@ export default function ShortcutsPage() {
       <section className="space-y-4">
         <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
           <Command className="size-5 text-emerald-600 dark:text-emerald-400" />
-          Mở nhanh {toolsRegistry.length} công cụ (⌘ + số / chữ)
+          Mở nhanh công cụ bằng phím tắt số (⌘1 – ⌘0)
         </h2>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {toolsRegistry.map((tool) => {
-            const Icon = tool.icon;
-            return (
-              <div
-                key={tool.id}
-                className="group flex items-center gap-3 rounded-xl border border-border/70 bg-card/60 p-3.5 hover:border-emerald-500/30 hover:bg-emerald-500/5 transition-all"
-              >
-                <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                  <Icon className="size-4" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs font-medium text-foreground/90">
-                    {dictionaries.vi.tools[tool.id].title}
-                  </p>
-                  <div className="mt-1 flex items-center gap-1">
-                    <Kbd>⌘</Kbd>
-                    <Kbd>{tool.shortcut.toUpperCase()}</Kbd>
+          {toolsRegistry
+            .filter((tool) => tool.shortcut)
+            .map((tool) => {
+              const Icon = tool.icon;
+              return (
+                <div
+                  key={tool.id}
+                  className="group flex items-center gap-3 rounded-xl border border-border/70 bg-card/60 p-3.5 hover:border-emerald-500/30 hover:bg-emerald-500/5 transition-all"
+                >
+                  <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                    <Icon className="size-4" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-xs font-medium text-foreground/90">
+                      {dictionaries.vi.tools[tool.id].title}
+                    </p>
+                    <div className="mt-1 flex items-center gap-1">
+                      <Kbd>⌘</Kbd>
+                      <Kbd>{(tool.shortcut || "").toUpperCase()}</Kbd>
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
         </div>
       </section>
 

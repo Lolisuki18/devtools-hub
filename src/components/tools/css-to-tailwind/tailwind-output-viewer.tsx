@@ -16,7 +16,11 @@ interface TailwindOutputViewerProps {
   onSelectFormat: (format: OutputFormat) => void;
 }
 
-export function TailwindOutputViewer({ classes, format, onSelectFormat }: TailwindOutputViewerProps) {
+export function TailwindOutputViewer({
+  classes,
+  format,
+  onSelectFormat,
+}: TailwindOutputViewerProps) {
   const { language } = useLanguage();
   const [copied, setCopied] = useState(false);
 
@@ -28,12 +32,18 @@ export function TailwindOutputViewer({ classes, format, onSelectFormat }: Tailwi
     try {
       return hljs.highlight(code, { language: highlightLang }).value;
     } catch {
-      return code.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return code
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
     }
   }, [code, highlightLang]);
 
   const FORMATS: Array<{ id: OutputFormat; label: string }> = [
-    { id: "classString", label: language === "vi" ? "Chuỗi class" : "Class string" },
+    {
+      id: "classString",
+      label: language === "vi" ? "Chuỗi class" : "Class string",
+    },
     { id: "htmlElement", label: "HTML" },
     { id: "jsxElement", label: "JSX" },
   ];
@@ -44,7 +54,11 @@ export function TailwindOutputViewer({ classes, format, onSelectFormat }: Tailwi
       await navigator.clipboard.writeText(code);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-      toast.success(language === "vi" ? "Đã sao chép class Tailwind" : "Copied Tailwind classes");
+      toast.success(
+        language === "vi"
+          ? "Đã sao chép class Tailwind"
+          : "Copied Tailwind classes",
+      );
     } catch {
       toast.error(language === "vi" ? "Không thể sao chép" : "Failed to copy");
     }
@@ -65,7 +79,7 @@ export function TailwindOutputViewer({ classes, format, onSelectFormat }: Tailwi
                   "rounded-md px-2.5 py-1 font-semibold transition-colors cursor-pointer text-xs",
                   isActive
                     ? "bg-card text-emerald-700 dark:text-emerald-400 shadow-xs border border-border/80"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/40",
                 )}
               >
                 {item.label}
@@ -86,7 +100,15 @@ export function TailwindOutputViewer({ classes, format, onSelectFormat }: Tailwi
           ) : (
             <Copy className="size-3" />
           )}
-          <span>{copied ? (language === "vi" ? "Đã chép" : "Copied") : (language === "vi" ? "Sao chép" : "Copy")}</span>
+          <span>
+            {copied
+              ? language === "vi"
+                ? "Đã chép"
+                : "Copied"
+              : language === "vi"
+                ? "Sao chép"
+                : "Copy"}
+          </span>
         </Button>
       </div>
 

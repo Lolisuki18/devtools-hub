@@ -87,9 +87,15 @@ export function ToolCard({ tool }: ToolCardProps) {
           <span className="font-mono text-[10px] text-muted-foreground/70 uppercase tracking-wider">
             {tool.category}
           </span>
-          <span className="inline-flex items-center gap-1 rounded border border-border/70 bg-muted/30 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors group-hover:border-emerald-500/30 group-hover:text-foreground">
-            ⌘{tool.shortcut}
-          </span>
+          {tool.shortcut ? (
+            <span className="inline-flex items-center gap-1 rounded border border-border/70 bg-muted/30 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors group-hover:border-emerald-500/30 group-hover:text-foreground">
+              ⌘{tool.shortcut}
+            </span>
+          ) : (
+            <span className="font-mono text-[10px] text-muted-foreground/50">
+              DevForge
+            </span>
+          )}
         </div>
       </div>
     </Link>

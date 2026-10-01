@@ -42,13 +42,13 @@ export interface ToolDefinition {
   href: string;
   icon: LucideIcon;
   category: ToolCategory;
-  /** Digit shown as a ⌘-prefixed shortcut hint; also wired to a global Cmd/Ctrl+<digit> navigation shortcut. */
-  shortcut: string;
+  /** Digit shown as a ⌘-prefixed shortcut hint (1-9, 0); also wired to a global Cmd/Ctrl+<digit> navigation shortcut. */
+  shortcut?: string;
   isNew?: boolean;
 }
 
 export const toolsRegistry: ToolDefinition[] = [
-  // 1. Nhóm Dữ liệu (Data - 4 công cụ)
+  // 1. Nhóm Dữ liệu (Data - 5 công cụ)
   {
     id: "json-formatter",
     href: "/json-formatter",
@@ -94,7 +94,6 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/cron-visualizer",
     icon: Clock,
     category: "Data",
-    shortcut: "k",
     isNew: true,
   },
 
@@ -142,7 +141,6 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/open-graph-previewer",
     icon: Share2,
     category: "Text",
-    shortcut: "o",
     isNew: true,
   },
 
@@ -152,7 +150,6 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/shadcn-theme-builder",
     icon: Palette,
     category: "Design",
-    shortcut: "t",
     isNew: true,
   },
   {
@@ -160,7 +157,6 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/framer-motion-visualizer",
     icon: Activity,
     category: "Design",
-    shortcut: "m",
     isNew: true,
   },
   {
@@ -168,7 +164,6 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/css-to-tailwind",
     icon: Paintbrush,
     category: "Design",
-    shortcut: "c",
     isNew: true,
   },
   {
@@ -176,7 +171,6 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/svg-to-tsx",
     icon: Image,
     category: "Design",
-    shortcut: "s",
     isNew: true,
   },
 ];

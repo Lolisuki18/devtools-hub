@@ -119,11 +119,11 @@ export function AppSidebar() {
                               {dict.common.new}
                             </Badge>
                           </SidebarMenuBadge>
-                        ) : (
+                        ) : tool.shortcut ? (
                           <SidebarMenuBadge className="font-mono text-[10px] text-muted-foreground/80">
                             ⌘{tool.shortcut}
                           </SidebarMenuBadge>
-                        )}
+                        ) : null}
                       </SidebarMenuItem>
                     );
                   })}

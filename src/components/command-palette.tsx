@@ -44,9 +44,26 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
     function handleKeyDown(event: KeyboardEvent) {
       if (!(event.metaKey || event.ctrlKey)) return;
 
-      if (event.key === "k") {
+      if (event.key.toLowerCase() === "k") {
         event.preventDefault();
         setOpen((value) => !value);
+        return;
+      }
+
+      // Do NOT intercept when focused in inputs, textareas, or contentEditable
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      // ONLY allow digit keys 0-9 for navigation to prevent breaking
+      // universal shortcuts (Ctrl+C copy, Ctrl+V paste, Ctrl+A, Ctrl+S, etc.)
+      if (!/^[0-9]$/.test(event.key)) {
         return;
       }
 
@@ -83,6 +100,7 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
             {toolCategories.map((category) => {
               const tools = toolsRegistry.filter((t) => t.category === category);
               if (tools.length === 0) return null;
+
               return (
                 <React.Fragment key={category}>
                   <CommandSeparator />
@@ -91,7 +109,9 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
                       <CommandItem key={tool.id} onSelect={() => navigate(tool.href)}>
                         <tool.icon />
                         <span>{dict.tools[tool.id].title}</span>
-                        <CommandShortcut>⌘{tool.shortcut}</CommandShortcut>
+                        {tool.shortcut && (
+                          <CommandShortcut>⌘{tool.shortcut}</CommandShortcut>
+                        )}
                       </CommandItem>
                     ))}
                   </CommandGroup>
