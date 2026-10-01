@@ -16,6 +16,9 @@ export interface Dictionary {
     empty: string;
     copiedToast: string;
     copyErrorToast: string;
+    about: string;
+    privacy: string;
+    terms: string;
   };
   categories: {
     All: string;
@@ -212,6 +215,9 @@ const vi: Dictionary = {
     empty: "Trống",
     copiedToast: "Đã sao chép vào clipboard",
     copyErrorToast: "Không thể sao chép vào clipboard",
+    about: "Giới thiệu",
+    privacy: "Chính sách bảo mật",
+    terms: "Điều khoản dịch vụ",
   },
   categories: {
     All: "Tất cả",
@@ -446,6 +452,9 @@ const en: Dictionary = {
     empty: "Empty",
     copiedToast: "Copied to clipboard",
     copyErrorToast: "Could not copy to clipboard",
+    about: "About",
+    privacy: "Privacy Policy",
+    terms: "Terms of Service",
   },
   categories: {
     All: "All",

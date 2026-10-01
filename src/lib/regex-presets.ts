@@ -31,7 +31,7 @@ export const REGEX_PRESETS: RegexPreset[] = [
     descriptionEn: "Match http/https web URLs",
     pattern: "https?:\\/\\/[^\\s/$.?#].[^\\s]*",
     flags: "gi",
-    sampleText: `Truy cập https://github.com/Lolisuki18/devtools-hub hoặc https://nextjs.org để xem tài liệu.
+    sampleText: `Truy cập https://github.com/Lolisuki18 hoặc https://nextjs.org để xem tài liệu.
 Môi trường dev: http://localhost:3000/regex-tester.`,
     replacePattern: '<a href="$&">Link</a>',
   },

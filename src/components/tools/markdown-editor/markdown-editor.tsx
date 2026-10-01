@@ -39,7 +39,7 @@ function greet(name: string): string {
 }
 \`\`\`
 
-Learn more at [devtools-hub on GitHub](https://github.com/Lolisuki18/devtools-hub).
+Learn more at [devtools-hub on GitHub](https://github.com/Lolisuki18).
 `;
 
 interface MarkdownEditorProps {
@@ -53,7 +53,7 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
 
   const wordCount = useMemo(
     () => (input.trim() ? input.trim().split(/\s+/).length : 0),
-    [input]
+    [input],
   );
   const charCount = input.length;
 
@@ -88,7 +88,12 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
             <ClipboardCopy className="size-3.5" />
             {dict.common.copy}
           </Button>
-          <Button variant="ghost" size="sm" onClick={handleClear} className="gap-1.5">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleClear}
+            className="gap-1.5"
+          >
             <Eraser className="size-3.5" />
             {dict.common.clear}
           </Button>
@@ -109,7 +114,9 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
         {/* Editor column */}
         <div className="flex h-full min-h-0 flex-1 flex-col gap-2">
           <div className="flex shrink-0 items-center justify-between">
-            <h2 className="text-sm font-medium text-muted-foreground">{t.editor}</h2>
+            <h2 className="text-sm font-medium text-muted-foreground">
+              {t.editor}
+            </h2>
           </div>
           <div className="relative min-h-[350px] lg:min-h-0 flex-1">
             <Textarea
@@ -125,7 +132,9 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
         {/* Preview column */}
         <div className="flex h-full min-h-0 flex-1 flex-col gap-2">
           <div className="flex shrink-0 items-center justify-between">
-            <h2 className="text-sm font-medium text-muted-foreground">{t.preview}</h2>
+            <h2 className="text-sm font-medium text-muted-foreground">
+              {t.preview}
+            </h2>
           </div>
           <div className="relative min-h-[350px] lg:min-h-0 flex-1">
             <div className="absolute inset-0 overflow-y-auto rounded-lg border border-input bg-card/40 p-4">

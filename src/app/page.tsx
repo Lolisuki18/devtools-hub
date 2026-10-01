@@ -13,6 +13,7 @@ import { toolsRegistry } from "@/lib/tools-registry";
 import { ToolExplorer } from "@/components/home/tool-explorer";
 import { useLanguage } from "@/components/language-provider";
 import { BrandLogo } from "@/components/layout/brand-logo";
+import { SiteFooter } from "@/components/layout/site-footer";
 
 export default function Home() {
   const { dict } = useLanguage();
@@ -143,6 +144,9 @@ export default function Home() {
       <main>
         <ToolExplorer />
       </main>
+
+      {/* Footer */}
+      <SiteFooter />
     </div>
   );
 }

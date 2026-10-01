@@ -29,7 +29,7 @@ import { BrandLogo } from "@/components/layout/brand-logo";
 export function AppSidebar() {
   const pathname = usePathname();
   const { setOpen } = useCommandPalette();
-  const { dict } = useLanguage();
+  const { dict, language } = useLanguage();
 
   return (
     <Sidebar collapsible="icon">
@@ -42,7 +42,9 @@ export function AppSidebar() {
                 <span className="font-bold text-[15px] tracking-tight text-foreground">
                   Dev<span className="text-gradient-brand">Forge</span>
                 </span>
-                <span className="text-[10px] font-mono text-muted-foreground">v1.0.0</span>
+                <span className="text-[10px] font-mono text-muted-foreground">
+                  v1.0.0
+                </span>
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -80,7 +82,7 @@ export function AppSidebar() {
                           className={cn(
                             "border-l-2 border-transparent pr-8 transition-colors",
                             isActive &&
-                              "border-primary bg-gradient-to-r from-primary/10 to-transparent font-medium"
+                              "border-primary bg-gradient-to-r from-primary/10 to-transparent font-medium",
                           )}
                         >
                           <tool.icon className="size-4 shrink-0" />
@@ -110,17 +112,41 @@ export function AppSidebar() {
       </SidebarContent>
       <SidebarFooter>
         <SidebarSeparator className="mb-1" />
-        <div className="flex items-center justify-between px-1 group-data-[collapsible=icon]:hidden">
-          <a
-            href="https://github.com/Lolisuki18/devtools-hub"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ExternalLink className="size-3.5" />
-            {dict.common.github}
-          </a>
-          <span className="text-xs text-muted-foreground">v0.1.0</span>
+        <div className="flex flex-col gap-1.5 px-1 py-1 text-[11px] text-muted-foreground group-data-[collapsible=icon]:hidden">
+          <div className="flex items-center justify-between">
+            <a
+              href="https://github.com/Lolisuki18"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1.5 transition-colors hover:text-foreground"
+            >
+              <ExternalLink className="size-3.5" />
+              <span>{dict.common.github}</span>
+            </a>
+            <span className="font-mono text-[10px]">v0.1.0</span>
+          </div>
+          <div className="flex items-center justify-between pt-1.5 pb-2 border-t border-border/40 text-[10.5px] text-muted-foreground/80">
+            <Link
+              href="/about"
+              className="hover:text-foreground transition-colors hover:underline underline-offset-2"
+            >
+              {language === "vi" ? "Giới thiệu" : "About"}
+            </Link>
+            <span className="text-border/60">•</span>
+            <Link
+              href="/privacy-policy"
+              className="hover:text-foreground transition-colors hover:underline underline-offset-2"
+            >
+              {language === "vi" ? "Bảo mật" : "Privacy"}
+            </Link>
+            <span className="text-border/60">•</span>
+            <Link
+              href="/terms"
+              className="hover:text-foreground transition-colors"
+            >
+              {language === "vi" ? "Điều khoản" : "Terms"}
+            </Link>
+          </div>
         </div>
       </SidebarFooter>
     </Sidebar>
