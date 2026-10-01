@@ -55,7 +55,8 @@ export interface Dictionary {
     | "uuid-hash-generator"
     | "json-to-zod"
     | "shadcn-theme"
-    | "framer-spring",
+    | "framer-spring"
+    | "css-to-tailwind",
     { title: string; description: string }
   >;
   pagination: {
@@ -306,6 +307,11 @@ const vi: Dictionary = {
       title: "Trình xem vật lý Spring (Framer Motion)",
       description:
         "Tinh chỉnh trực quan stiffness, damping, mass của spring animation và sao chép ngay mã React chính xác.",
+    },
+    "css-to-tailwind": {
+      title: "Chuyển đổi CSS sang Tailwind",
+      description:
+        "Dán CSS thuần, nhận ngay class Tailwind CSS tương ứng — xử lý hoàn toàn trên trình duyệt.",
     },
   },
   pagination: {
@@ -560,6 +566,11 @@ const en: Dictionary = {
       title: "Framer Motion Spring Visualizer",
       description:
         "Visually tune spring stiffness, damping, and mass, then copy the exact React code.",
+    },
+    "css-to-tailwind": {
+      title: "CSS to Tailwind Converter",
+      description:
+        "Paste raw CSS and instantly get the equivalent Tailwind utility classes — fully client-side.",
     },
   },
   pagination: {
