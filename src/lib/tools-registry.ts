@@ -49,7 +49,8 @@ export type ToolId =
   | "embeddings-similarity"
   | "ai-tokenizer"
   | "image-ocr"
-  | "sql-explain-visualizer";
+  | "sql-explain-visualizer"
+  | "jwt-security-audit";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -214,6 +215,13 @@ export const toolsRegistry: ToolDefinition[] = [
     id: "csp-builder",
     href: "/csp-builder",
     icon: ShieldAlert,
+    category: "Security",
+    isNew: true,
+  },
+  {
+    id: "jwt-security-audit",
+    href: "/jwt-security-audit",
+    icon: ShieldCheck,
     category: "Security",
     isNew: true,
   },

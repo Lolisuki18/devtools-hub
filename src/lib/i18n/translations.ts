@@ -68,7 +68,8 @@ export interface Dictionary {
     | "embeddings-similarity"
     | "ai-tokenizer"
     | "image-ocr"
-    | "sql-explain-visualizer",
+    | "sql-explain-visualizer"
+    | "jwt-security-audit",
     { title: string; description: string }
   >;
   pagination: {
@@ -376,6 +377,11 @@ const vi: Dictionary = {
       title: "Trực quan hóa PostgreSQL EXPLAIN",
       description:
         "Phân tích kế hoạch thực thi EXPLAIN (JSON/Text) của PostgreSQL, vẽ sơ đồ cây phân cấp, cảnh báo điểm nghẽn và đưa ra gợi ý tối ưu hóa chỉ mục.",
+    },
+    "jwt-security-audit": {
+      title: "Kiểm toán bảo mật JWT & Chữ ký số",
+      description:
+        "Kiểm toán cấu hình JSON Web Token phòng thủ, phát hiện lỗ hổng alg: none, kiểm tra hạn dùng, rò rỉ dữ liệu và xác thực chữ ký HMAC-SHA256 với Web Crypto API.",
     },
   },
   pagination: {
@@ -687,6 +693,11 @@ const en: Dictionary = {
       title: "PostgreSQL EXPLAIN Visualizer",
       description:
         "Visualize PostgreSQL EXPLAIN ANALYZE execution plans, highlight query bottlenecks, inspect buffer cache hits, and get actionable index advice.",
+    },
+    "jwt-security-audit": {
+      title: "JWT Security Audit & Signature",
+      description:
+        "Defensive auditing tool for JSON Web Tokens: detect alg: none, inspect expiration, scan for sensitive data leaks, and verify HMAC-SHA256 signatures via Web Crypto API.",
     },
   },
   pagination: {
