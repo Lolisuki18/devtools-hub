@@ -1,7 +1,7 @@
 "use client";
 
 import { STRINGS } from "./crypto-size-matrix.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState } from "react";
 import {
 Layers,
@@ -168,9 +168,7 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
                 </span>
               </CardTitle>
               <p className="text-xs text-muted-foreground mt-0.5">
-                {isVi
-                  ? `Đang mô phỏng giao thức truyền tải cho: ${selectedAlgo.name} (Tổng kích thước bắt tay: ${totalTransmissionBytes.toLocaleString("en-US")} bytes)`
-                  : `Simulating transport packetization for: ${selectedAlgo.name} (Handshake payload: ${totalTransmissionBytes.toLocaleString("en-US")} bytes)`}
+                {fmt(ui.simulatingTransportPacketizationForHandshake, { name: selectedAlgo.name, uS: totalTransmissionBytes.toLocaleString("en-US") })}
               </p>
             </div>
 
@@ -244,7 +242,7 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
                 >
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-bold text-foreground">
-                      {isVi ? `Gói TCP #${pkt.packetNumber}` : `TCP Packet #${pkt.packetNumber}`}
+                      {fmt(ui.tcpPacket, { packetNumber: pkt.packetNumber })}
                     </span>
                     <Badge variant={pkt.isSpillover ? "outline" : "secondary"} className="text-[10px]">
                       {pkt.isSpillover ? (ui.spillover) : "Initial Packet"}
@@ -266,12 +264,8 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
 
                   <p className="text-[11px] text-muted-foreground">
                     {pkt.packetNumber === 1
-                      ? isVi
-                        ? `Bao gồm ${tlsOverhead}B header TLS 1.3 và ${pkt.filledBytes - tlsOverhead}B dữ liệu mật mã.`
-                        : `Contains ${tlsOverhead}B TLS overhead + ${pkt.filledBytes - tlsOverhead}B crypto payload.`
-                      : isVi
-                      ? `Gói tin bổ sung do kích thước khóa PQC vượt ngưỡng TCP MSS ${tcpMss}B.`
-                      : `Extra segment required because PQC exceeds TCP MSS ${tcpMss}B.`}
+                      ? fmt(ui.containsBTlsOverheadB, { tlsOverhead, tlsOverhead2: pkt.filledBytes - tlsOverhead })
+                      : fmt(ui.extraSegmentRequiredBecausePqc, { tcpMss })}
                   </p>
                 </div>
               ))}
@@ -288,15 +282,11 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
             </div>
             {selectedAlgo.family.includes("Post-Quantum") ? (
               <p>
-                {isVi
-                  ? `Với ${selectedAlgo.name}, quá trình bắt tay TLS 1.3 ClientHello bị tràn qua ${fragmentationModel.packetCount} gói TCP (vượt ngưỡng MTU 1,500 bytes tiêu chuẩn). Điều này làm tăng độ trễ mạng do phải chờ thêm 1 vòng RTT (Round Trip Time) để nhận đủ các gói tin, đồng thời gây rủi ro packet loss trên giao thức UDP/QUIC (HTTP/3) hoặc bị tường lửa (Middleboxes) chặn do các gói IP bị phân mảnh.`
-                  : `With ${selectedAlgo.name}, the handshake payload spills across ${fragmentationModel.packetCount} TCP packets (exceeding standard 1,500B MTU). This introduces additional latency from extra RTT roundtrips, risks packet loss on UDP/QUIC (HTTP/3), and causes connection failures if middleboxes drop fragmented IP packets.`}
+                {fmt(ui.withTheHandshakePayloadSpills, { name: selectedAlgo.name, packetCount: fragmentationModel.packetCount })}
               </p>
             ) : (
               <p>
-                {isVi
-                  ? `Với các thuật toán cổ điển (${selectedAlgo.name}), toàn bộ khóa công khai và chữ ký chỉ chiếm vài chục tới vài trăm bytes, dễ dàng nằm trọn vẹn trong 1 gói tin TCP đơn lẻ mà còn trống tới ${100 - fragmentationModel.packets[0].percent}% dung lượng.`
-                  : `Classical cryptography (${selectedAlgo.name}) is lightweight (64 - 256 bytes) and fits comfortably in a single packet with ${100 - fragmentationModel.packets[0].percent}% headroom remaining.`}
+                {fmt(ui.classicalCryptographyIsLightweight64, { name: selectedAlgo.name, percent: 100 - fragmentationModel.packets[0].percent })}
               </p>
             )}
           </div>

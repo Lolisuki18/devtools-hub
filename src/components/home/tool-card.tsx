@@ -51,14 +51,6 @@ export function ToolCard({ tool }: ToolCardProps) {
             </div>
 
             <div className="flex items-center gap-1.5">
-              {tool.isNew && (
-                <Badge
-                  variant="default"
-                  className="h-5 rounded-md border-transparent bg-emerald-500/15 px-1.5 text-[10px] font-semibold text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-300"
-                >
-                  {dict.common.new}
-                </Badge>
-              )}
               <Badge
                 variant="outline"
                 className="h-5 rounded-md border-border/70 bg-muted/40 px-1.5 text-[10px] font-normal text-muted-foreground"

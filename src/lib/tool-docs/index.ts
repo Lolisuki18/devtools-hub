@@ -37,6 +37,10 @@ import { doc as jsonDiff } from "./json-diff";
 import { doc as unitConverter } from "./unit-converter";
 import { doc as cronGenerator } from "./cron-generator";
 import { doc as chmodCalculator } from "./chmod-calculator";
+import { doc as imageBase64 } from "./image-base64";
+import { doc as sqlFormatter } from "./sql-formatter";
+import { doc as passwordGenerator } from "./password-generator";
+import { doc as jsonSchemaValidator } from "./json-schema-validator";
 // @new-tool-import
 
 /**
@@ -81,5 +85,9 @@ export const TOOL_DOCUMENTATION_MAP: Record<ToolId, Omit<ToolDocumentationProps,
   "unit-converter": unitConverter,
   "cron-generator": cronGenerator,
   "chmod-calculator": chmodCalculator,
+  "image-base64": imageBase64,
+  "sql-formatter": sqlFormatter,
+  "password-generator": passwordGenerator,
+  "json-schema-validator": jsonSchemaValidator,
   // @new-tool-doc
 };

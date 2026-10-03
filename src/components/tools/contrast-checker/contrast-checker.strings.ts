@@ -17,6 +17,7 @@ export const STRINGS = defineToolStrings(
     sampleLarge: "Tiêu đề lớn mẫu",
     sampleBody: "Đây là đoạn văn bản mẫu để bạn cảm nhận độ dễ đọc của cặp màu này trên giao diện thực tế.",
     applied: "Đã áp dụng màu gợi ý",
+    fail: "Không đạt",
   },
   {
     title: "WCAG Contrast Checker",
@@ -34,5 +35,6 @@ export const STRINGS = defineToolStrings(
     sampleLarge: "Large heading sample",
     sampleBody: "This is a sample paragraph so you can judge how readable this colour pair is in a real interface.",
     applied: "Suggested colour applied",
+    fail: "Fail",
   }
 );

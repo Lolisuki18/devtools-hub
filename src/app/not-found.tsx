@@ -18,6 +18,8 @@ import {
   XCircle,
 } from "lucide-react";
 import { BrandLogo } from "@/components/layout/brand-logo";
+import { STRINGS } from "./not-found.strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 
 const POPULAR_TOOLS = [
   { label: "JSON Formatter", href: "/json-formatter", icon: FileJson },
@@ -33,6 +35,7 @@ const POPULAR_TOOLS = [
 
 export default function NotFoundPage() {
   const router = useRouter();
+  const ui = useToolStrings(STRINGS);
   const [query, setQuery] = useState("");
 
   const filtered = query.trim()
@@ -115,12 +118,9 @@ export default function NotFoundPage() {
             style={{ backgroundImage: "var(--gradient-brand)" }}>
             404
           </p>
-          <p className="text-lg font-semibold text-foreground">
-            Trang không tồn tại
-          </p>
+          <p className="text-lg font-semibold text-foreground">{ui.title}</p>
           <p className="text-sm text-muted-foreground max-w-sm">
-            Đường dẫn bạn yêu cầu không tìm thấy. Hãy thử tìm kiếm công cụ
-            hoặc quay về trang chủ.
+            {ui.body}
           </p>
         </div>
 
@@ -132,7 +132,7 @@ export default function NotFoundPage() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tìm công cụ (JSON, Regex, JWT…)"
+            placeholder={ui.placeholder}
             className="w-full rounded-xl border border-border/80 bg-background py-3 pl-10 pr-4 text-sm placeholder:text-muted-foreground/60 focus:border-emerald-500/60 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all"
           />
         </form>
@@ -141,10 +141,10 @@ export default function NotFoundPage() {
         <div>
           <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {query.trim() && filtered.length > 0
-              ? `${filtered.length} kết quả`
+              ? fmt(ui.results, { count: filtered.length })
               : query.trim()
-              ? "Không tìm thấy"
-              : "Công cụ phổ biến"}
+              ? ui.noResults
+              : ui.popular}
           </p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {filtered.map((tool) => {
@@ -170,14 +170,14 @@ export default function NotFoundPage() {
             className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-emerald-500 transition-colors sm:w-auto"
           >
             <BrandLogo size={16} withGlow={false} className="brightness-0 invert" />
-            <span>Quay về Trang chủ DevForge</span>
+            <span>{ui.home}</span>
           </Link>
           <button
             onClick={() => router.back()}
             className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border/80 px-6 py-3 text-sm font-semibold text-foreground hover:border-emerald-500/40 hover:text-emerald-600 transition-colors sm:w-auto"
           >
             <ArrowLeft className="size-4" />
-            <span>Trang trước</span>
+            <span>{ui.back}</span>
           </button>
         </div>
       </div>

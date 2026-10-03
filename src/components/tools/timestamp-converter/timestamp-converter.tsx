@@ -68,18 +68,18 @@ export function TimestampConverter({ icon }: TimestampConverterProps) {
   const t = useToolStrings(STRINGS);
 
   const unitNames: Record<string, string> = {
-    seconds: isVi ? "giây" : "seconds",
-    milliseconds: isVi ? "mili giây" : "milliseconds",
-    microseconds: isVi ? "micro giây" : "microseconds",
-    nanoseconds: isVi ? "nano giây" : "nanoseconds",
-    text: isVi ? "chuỗi ngày giờ" : "date string",
+    seconds: t.seconds2,
+    milliseconds: t.milliseconds2,
+    microseconds: t.microseconds,
+    nanoseconds: t.nanoseconds,
+    text: t.dateString,
   };
 
   const errorText =
     !parsed.ok && parsed.error !== "empty"
       ? parsed.error === "outOfRange"
-        ? isVi ? "Giá trị nằm ngoài phạm vi ngày giờ hợp lệ" : "Value is outside the valid date range"
-        : isVi ? "Không nhận dạng được timestamp hoặc ngày giờ" : "Could not recognise this timestamp or date"
+        ? t.valueIsOutsideTheValid
+        : t.couldNotRecogniseThisTimestamp
       : null;
 
   function fillWithNow() {

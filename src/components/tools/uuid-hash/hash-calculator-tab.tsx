@@ -1,7 +1,7 @@
 "use client";
 
 import { STRINGS } from "./hash-calculator-tab.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useEffect,useRef,useCallback } from "react";
 import {
 Check,Copy,
@@ -20,13 +20,11 @@ type HashResult,
 computeAllHashes
 } from "@/lib/uuid-hash-utils";
 import { cn } from "@/lib/utils";
-import { useLanguage } from "@/components/language-provider";
 import { useCopy } from "@/lib/use-copy";
 
 export function HashCalculatorTab() {
   const ui = useToolStrings(STRINGS);
   const { copy } = useCopy();
-  const { language } = useLanguage();
 
   const [inputMode, setInputMode] = useState<"text" | "file">("text");
   const [rawText, setRawText] = useState("DevForge secure cryptographic workspace");
@@ -85,9 +83,7 @@ export function HashCalculatorTab() {
   // Copy handler
   const handleCopyHash = async (hashVal: string, keyName: string) => {
     const textToCopy = uppercase ? hashVal.toUpperCase() : hashVal.toLowerCase();
-    if (await copy(textToCopy, undefined, language === "vi"
-          ? `Đã sao chép mã ${keyName} vào clipboard`
-          : `Copied ${keyName} hash to clipboard`)) {
+    if (await copy(textToCopy, undefined, fmt(ui.copiedHashToClipboard, { keyName }))) {
       setCopiedKey(keyName);
       setTimeout(() => setCopiedKey(null), 1500);
     }
@@ -341,7 +337,7 @@ export function HashCalculatorTab() {
                         size="xs"
                         onClick={() => handleCopyHash(displayHex, item.algorithm)}
                         className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground cursor-pointer"
-                        title={language === "vi" ? `Sao chép mã ${item.algorithm}` : `Copy ${item.algorithm} hash`}
+                        title={fmt(ui.copyHash, { algorithm: item.algorithm })}
                       >
                         {copiedKey === item.algorithm ? (
                           <Check className="size-3 text-emerald-700 dark:text-emerald-400" />

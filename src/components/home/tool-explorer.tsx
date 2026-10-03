@@ -154,7 +154,7 @@ export function ToolExplorer() {
                 </button>
               ) : (
                 <kbd
-                  title="Nhấn phím / để tìm kiếm nhanh"
+                  title={dict.home.searchShortcutHint}
                   className="pointer-events-none hidden sm:inline-flex items-center gap-0.5 rounded-md border border-border/80 bg-muted/60 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground shadow-xs"
                 >
                   /

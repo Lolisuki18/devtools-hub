@@ -36,6 +36,8 @@ export const STRINGS = defineToolStrings(
     bloatMultiplier: "Tỷ lệ vs BIGINT",
     pageSplitRisk: "Nguy cơ Page Split",
     best: "Tối ưu",
+    onlyStorageSecure: "Chỉ +{sizeRatioVsBigint}% dung lượng, không rò rỉ ID",
+    bloatedXVsBigintBaseline: "Phình gấp {sizeRatioVsBigint}x lần so với BIGINT",
   },
   {
     primaryKeyBTreeStorage: "Primary Key & B-Tree Storage Calculator",
@@ -72,5 +74,7 @@ export const STRINGS = defineToolStrings(
     bloatMultiplier: "Bloat Multiplier",
     pageSplitRisk: "Page Split Risk",
     best: "Best",
+    onlyStorageSecure: "Only +{sizeRatioVsBigint}% storage, secure",
+    bloatedXVsBigintBaseline: "Bloated {sizeRatioVsBigint}x vs BIGINT baseline",
   }
 );

@@ -15,6 +15,7 @@ export const STRINGS = defineToolStrings(
     theseTwoTextsShareStrong: "Hai văn bản này rất phù hợp để làm tài liệu đối sánh ngữ nghĩa trong hệ thống tìm kiếm Vector Search hoặc RAG (Retrieval-Augmented Generation).",
     theTextsAreWellSeparated: "Hai văn bản có sự phân hóa rõ rệt về mặt ngữ nghĩa trong không gian vector đa chiều.",
     text384DimensionalDenseVectors: "Không gian Vector 384 chiều (Dense Vectors)",
+    copiedVectorArray384Float: "Đã sao chép mảng Vector {which} (384 số thực)",
   },
   {
     copiedSimilarityReport: "Copied similarity report!",
@@ -30,5 +31,6 @@ export const STRINGS = defineToolStrings(
     theseTwoTextsShareStrong: "These two texts share strong contextual semantics, making them high-confidence matches in Vector Search or RAG pipelines.",
     theTextsAreWellSeparated: "The texts are well-separated in the 384-dimensional embedding space.",
     text384DimensionalDenseVectors: "384-Dimensional Dense Vectors",
+    copiedVectorArray384Float: "Copied Vector {which} array (384 float dimensions)",
   }
 );

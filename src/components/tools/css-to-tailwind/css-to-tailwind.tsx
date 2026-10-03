@@ -1,5 +1,6 @@
 "use client";
 
+import { useTextFileDrop } from "@/lib/use-file-drop";
 import { useMemo, useRef, useState } from "react";
 import { AlertTriangle, Braces, Eraser, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
@@ -56,7 +57,7 @@ export function CssToTailwind({ icon }: CssToTailwindProps) {
       const text = await navigator.clipboard.readText();
       if (text) {
         setRawCss(text);
-        toast.success(language === "vi" ? "Đã dán CSS từ clipboard" : "Pasted CSS from clipboard");
+        toast.success(t.pastedCssFromClipboard);
       }
     } catch {
       toast.error(dict.common.copyErrorToast);
@@ -69,6 +70,8 @@ export function CssToTailwind({ icon }: CssToTailwindProps) {
   }
 
   const t = useToolStrings(STRINGS);
+
+  const fileDrop = useTextFileDrop((text) => setRawCss(text));
 
   return (
     <ToolLayout
@@ -98,10 +101,10 @@ export function CssToTailwind({ icon }: CssToTailwindProps) {
       statusBar={
         <>
           <span className="font-mono">
-            {result.declarationCount} {language === "vi" ? "thuộc tính" : "properties"}
+            {result.declarationCount} {t.properties}
           </span>
           <span className="font-mono">
-            → {result.classes.length} {language === "vi" ? "class" : "classes"}
+            → {result.classes.length} {t.classes}
           </span>
           {result.warnings.length > 0 && (
             <span className="flex items-center gap-1 text-amber-700 dark:text-amber-400">
@@ -145,7 +148,7 @@ export function CssToTailwind({ icon }: CssToTailwindProps) {
                   ))}
                 </div>
 
-                <textarea
+                <textarea {...fileDrop}
                   ref={textareaRef}
                   value={rawCss}
                   onChange={(e) => setRawCss(e.target.value)}

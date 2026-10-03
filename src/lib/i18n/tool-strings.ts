@@ -17,3 +17,8 @@ export function useToolStrings<T extends Record<string, string>>(strings: ToolSt
   const { language } = useLanguage();
   return language === "vi" ? strings.vi : strings.en;
 }
+
+/** Fills `{name}` placeholders in a dictionary string, e.g. fmt("Downloaded {filename}", { filename }). */
+export function fmt(template: string, vars: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (match, name: string) => (name in vars ? String(vars[name]) : match));
+}

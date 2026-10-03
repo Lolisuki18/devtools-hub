@@ -1,11 +1,12 @@
 "use client";
 
+import { useTextFileDrop } from "@/lib/use-file-drop";
 import { useMemo, useRef, useState } from "react";
 import { Eraser, FileUp, Image as ImageIcon, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 
 import { STRINGS } from "./svg-to-tsx.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
@@ -51,15 +52,15 @@ export function SvgToTsx({ icon }: SvgToTsxProps) {
 
   function loadSvgFile(file: File) {
     if (!file.name.toLowerCase().endsWith(".svg") && file.type !== "image/svg+xml") {
-      toast.error(language === "vi" ? "Chỉ hỗ trợ tệp .svg" : "Only .svg files are supported");
+      toast.error(t.onlySvgFilesAreSupported);
       return;
     }
     const reader = new FileReader();
     reader.onload = () => {
       setRawSvg(String(reader.result ?? ""));
-      toast.success(language === "vi" ? `Đã tải ${file.name}` : `Loaded ${file.name}`);
+      toast.success(fmt(t.loaded, { name: file.name }));
     };
-    reader.onerror = () => toast.error(language === "vi" ? "Không thể đọc tệp" : "Failed to read file");
+    reader.onerror = () => toast.error(t.failedToReadFile);
     reader.readAsText(file);
   }
 
@@ -75,7 +76,7 @@ export function SvgToTsx({ icon }: SvgToTsxProps) {
       const text = await navigator.clipboard.readText();
       if (text) {
         setRawSvg(text);
-        toast.success(language === "vi" ? "Đã dán SVG từ clipboard" : "Pasted SVG from clipboard");
+        toast.success(t.pastedSvgFromClipboard);
       }
     } catch {
       toast.error(dict.common.copyErrorToast);
@@ -88,6 +89,8 @@ export function SvgToTsx({ icon }: SvgToTsxProps) {
   }
 
   const t = useToolStrings(STRINGS);
+
+  const fileDrop = useTextFileDrop((text) => setRawSvg(text));
 
   return (
     <ToolLayout
@@ -116,12 +119,12 @@ export function SvgToTsx({ icon }: SvgToTsxProps) {
       }
       statusBar={
         <>
-          <span className="font-mono">{inputLines.length} {language === "vi" ? "dòng" : "lines"}</span>
+          <span className="font-mono">{inputLines.length} {t.lines}</span>
           {result.error ? (
-            <span className="text-destructive font-medium">{language === "vi" ? "Lỗi cú pháp" : "Syntax error"}</span>
+            <span className="text-destructive font-medium">{t.syntaxError}</span>
           ) : result.code ? (
             <span className="text-emerald-700 dark:text-emerald-400 font-medium">
-              {language === "vi" ? "Đã chuyển đổi" : "Converted"}
+              {t.converted}
             </span>
           ) : null}
         </>
@@ -207,7 +210,7 @@ export function SvgToTsx({ icon }: SvgToTsxProps) {
                   ))}
                 </div>
 
-                <textarea
+                <textarea {...fileDrop}
                   ref={textareaRef}
                   value={rawSvg}
                   onChange={(e) => setRawSvg(e.target.value)}

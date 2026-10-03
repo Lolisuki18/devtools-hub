@@ -1,7 +1,7 @@
 "use client";
 
 import { STRINGS } from "./kem-sandbox.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState } from "react";
 import {
 Key,
@@ -29,11 +29,7 @@ type KemKeyPair,
 type KemEncapsulationResult,
 } from "@/lib/pqc-utils";
 
-interface KemSandboxProps {
-  isVi: boolean;
-}
-
-export function KemSandbox({ isVi }: KemSandboxProps) {
+export function KemSandbox() {
   const ui = useToolStrings(STRINGS);
   const [format, setFormat] = useState<"hex" | "base64">("hex");
   const [keyPair, setKeyPair] = useState<KemKeyPair | null>(null);
@@ -45,7 +41,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
   const { copy, copiedKey } = useCopy(2000);
 
   const copyToClipboard = (text: string, label: string) => {
-    void copy(text, label, isVi ? `Đã sao chép ${label}` : `Copied ${label} to clipboard`);
+    void copy(text, label, fmt(ui.copiedToClipboard, { label }));
   };
 
   // Step 1: Alice generates Keypair

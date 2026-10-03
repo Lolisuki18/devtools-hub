@@ -1,5 +1,6 @@
 "use client";
 
+import { useTextFileDrop } from "@/lib/use-file-drop";
 import { STRINGS } from "./text-diff-checker.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo,useRef,useCallback } from "react";
@@ -156,6 +157,10 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
       setActiveTab("diff");
     }
   };
+
+  const fileDrop2 = useTextFileDrop((text) => setModifiedText(text));
+
+  const fileDrop = useTextFileDrop((text) => setOriginalText(text));
 
   return (
     <ToolLayout
@@ -441,7 +446,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                   </div>
 
                   <div className="relative flex-1 min-h-0">
-                    <textarea
+                    <textarea {...fileDrop}
                       ref={originalTextareaRef}
                       value={originalText}
                       onChange={(e) => setOriginalText(e.target.value)}
@@ -484,7 +489,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                   </div>
 
                   <div className="relative flex-1 min-h-0">
-                    <textarea
+                    <textarea {...fileDrop2}
                       ref={modifiedTextareaRef}
                       value={modifiedText}
                       onChange={(e) => setModifiedText(e.target.value)}

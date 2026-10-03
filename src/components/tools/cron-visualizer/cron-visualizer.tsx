@@ -87,7 +87,7 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
           />
           <Button variant="outline" size="sm" onClick={handleCopy} className="gap-1.5">
             <Copy className="size-3.5" />
-            <span className="hidden sm:inline">{language === "vi" ? "Sao chép" : "Copy"}</span>
+            <span className="hidden sm:inline">{t.copy}</span>
           </Button>
         </>
       }
@@ -96,12 +96,12 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
           {result.isValid ? (
             <span className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
               <span className="size-2 rounded-full bg-emerald-500" />
-              {language === "vi" ? "Hợp lệ" : "Valid"}
+              {t.valid}
             </span>
           ) : (
             <span className="flex items-center gap-1.5 text-rose-700 dark:text-rose-400 font-medium">
               <span className="size-2 rounded-full bg-rose-500" />
-              {language === "vi" ? "Không hợp lệ" : "Invalid"}
+              {t.invalid}
             </span>
           )}
           <span className="flex items-center gap-1.5 font-mono">

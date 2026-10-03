@@ -16,6 +16,8 @@ export const STRINGS = defineToolStrings(
     pasteTextToAnalyzeTokens: "Dán văn bản để phân tích Token và ước tính chi phí",
     interactiveBpeVisualTokenizerWith: "Hỗ trợ tách từ BPE trực quan, bảng giá theo thời gian thực của GPT-4o, Claude 3.5 và Gemini 1.5.",
     eachColoredBlockRepresentsAn: "Mỗi khối màu đại diện cho 1 Token riêng biệt (Nhấp để chép ID):",
+    arrayOfIntegerTokenIds: "Mảng {tokens} số nguyên Token IDs (JSON Format):",
+    costComparisonForThisExact: "Bảng so sánh chi phí cho cùng đoạn văn bản này ({uS} tokens) trên các mô hình AI phổ biến nhất hiện nay:",
   },
   {
     copiedTokenIdsArray: "Copied Token IDs array!",
@@ -32,5 +34,7 @@ export const STRINGS = defineToolStrings(
     pasteTextToAnalyzeTokens: "Paste text to analyze tokens and estimate API costs",
     interactiveBpeVisualTokenizerWith: "Interactive BPE visual tokenizer with real-time pricing for GPT-4o, Claude 3.5, and Gemini 1.5.",
     eachColoredBlockRepresentsAn: "Each colored block represents an individual Token (Click to copy ID):",
+    arrayOfIntegerTokenIds: "Array of {tokens} integer Token IDs (JSON Format):",
+    costComparisonForThisExact: "Cost comparison for this exact prompt ({uS} tokens) across major AI models:",
   }
 );

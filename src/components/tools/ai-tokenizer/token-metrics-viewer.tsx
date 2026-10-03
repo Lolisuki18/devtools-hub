@@ -1,7 +1,7 @@
 "use client";
 
 import { STRINGS } from "./token-metrics-viewer.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState } from "react";
 import {
 Coins,Copy,
@@ -10,7 +10,6 @@ Check,Sparkles,TrendingDown
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { useLanguage } from "@/components/language-provider";
 import { useCopy } from "@/lib/use-copy";
 import {
 type TokenizeResult,
@@ -26,7 +25,6 @@ interface TokenMetricsViewerProps {
 export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
   const ui = useToolStrings(STRINGS);
   const { copy } = useCopy();
-  const { language } = useLanguage();
   const [activeTab, setActiveTab] = useState<"visual" | "raw" | "comparison" | "table">("visual");
   const [copiedTokens, setCopiedTokens] = useState(false);
   const [hoveredToken, setHoveredToken] = useState<number | null>(null);
@@ -288,9 +286,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
           <div className="space-y-3">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>
-                {language === "vi"
-                  ? `Mảng ${tokens.length} số nguyên Token IDs (JSON Format):`
-                  : `Array of ${tokens.length} integer Token IDs (JSON Format):`}
+                {fmt(ui.arrayOfIntegerTokenIds, { tokens: tokens.length })}
               </span>
               <Button
                 variant="outline"
@@ -312,9 +308,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
             <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/20 p-3 text-xs text-emerald-800 dark:text-emerald-200 flex items-start gap-2">
               <TrendingDown className="size-4 shrink-0 mt-0.5 text-emerald-700 dark:text-emerald-400" />
               <p>
-                {language === "vi"
-                  ? `Bảng so sánh chi phí cho cùng đoạn văn bản này (${tokenCount.toLocaleString("en-US")} tokens) trên các mô hình AI phổ biến nhất hiện nay:`
-                  : `Cost comparison for this exact prompt (${tokenCount.toLocaleString("en-US")} tokens) across major AI models:`}
+                {fmt(ui.costComparisonForThisExact, { uS: tokenCount.toLocaleString("en-US") })}
               </p>
             </div>
 

@@ -15,6 +15,7 @@ export const STRINGS = defineToolStrings(
     edit: "Sửa văn bản",
     unifiedDiff: "Chế độ hợp nhất (Unified Diff)",
     rows: "dòng hiển thị",
+    bothFilesContainIdenticalLines: "Cả hai văn bản đều có {originalLines} dòng giống hệt nhau, không có bất kỳ ký tự nào bị thay đổi.",
   },
   {
     noTextToCompare: "No text to compare",
@@ -30,5 +31,6 @@ export const STRINGS = defineToolStrings(
     edit: "Edit",
     unifiedDiff: "Unified Diff",
     rows: "rows",
+    bothFilesContainIdenticalLines: "Both files contain {originalLines} identical lines with zero modifications.",
   }
 );

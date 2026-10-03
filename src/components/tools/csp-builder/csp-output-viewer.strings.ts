@@ -13,6 +13,7 @@ export const STRINGS = defineToolStrings(
     warnings2: "Cần lưu ý / Cảnh báo:",
     recommendations: "Khuyến nghị cải thiện:",
     passedChecks: "Điểm mạnh đã cấu hình:",
+    downloaded: "Đã tải về {filename}",
   },
   {
     cannotDownloadFile: "Cannot download file.",
@@ -26,5 +27,6 @@ export const STRINGS = defineToolStrings(
     warnings2: "Warnings:",
     recommendations: "Recommendations:",
     passedChecks: "Passed checks:",
+    downloaded: "Downloaded {filename}",
   }
 );

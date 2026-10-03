@@ -11,6 +11,7 @@ export const STRINGS = defineToolStrings(
     copy: "Sao chép",
     cannotConvertDockerCommand: "Không thể chuyển đổi lệnh Docker",
     pasteADockerRunCommand: "Dán lệnh 'docker run' vào khung bên trái để tự động tạo file docker-compose.yml.",
+    downloaded: "Đã tải về {filename}",
   },
   {
     cannotDownloadFile: "Cannot download file.",
@@ -22,5 +23,6 @@ export const STRINGS = defineToolStrings(
     copy: "Copy",
     cannotConvertDockerCommand: "Cannot convert Docker command",
     pasteADockerRunCommand: "Paste a 'docker run' command on the left to generate docker-compose.yml.",
+    downloaded: "Downloaded {filename}",
   }
 );

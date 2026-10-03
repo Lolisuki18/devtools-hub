@@ -9,7 +9,6 @@ import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
-import { useLanguage } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
 import {
   evaluateContrast,
@@ -77,8 +76,6 @@ function Badge({ pass, label }: { pass: boolean; label: string }) {
 }
 
 export function ContrastChecker({ icon }: ContrastCheckerProps) {
-  const { language } = useLanguage();
-  const isVi = language === "vi";
 
   const [foreground, setForeground] = useState("#374151");
   const [background, setBackground] = useState("#ffffff");
@@ -135,7 +132,7 @@ export function ContrastChecker({ icon }: ContrastCheckerProps) {
             ) : result.normalAA ? (
               <span className="font-medium text-emerald-700 dark:text-emerald-400">AA</span>
             ) : (
-              <span className="font-medium text-rose-700 dark:text-rose-400">{isVi ? "Không đạt" : "Fail"}</span>
+              <span className="font-medium text-rose-700 dark:text-rose-400">{t.fail}</span>
             ))}
         </>
       }

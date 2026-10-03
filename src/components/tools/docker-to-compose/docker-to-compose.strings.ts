@@ -23,6 +23,8 @@ export const STRINGS = defineToolStrings(
     paste: "Dán",
     supports: "Hỗ trợ:",
     multiCommand: "Nhiều lệnh cùng lúc",
+    downloaded: "Đã tải về {filename}",
+    validServices: "Hợp lệ ({servicesCount} dịch vụ)",
   },
   {
     pastedCommandFromClipboard: "Pasted command from clipboard",
@@ -46,5 +48,7 @@ export const STRINGS = defineToolStrings(
     paste: "Paste",
     supports: "Supports:",
     multiCommand: "Multi-command",
+    downloaded: "Downloaded {filename}",
+    validServices: "Valid ({servicesCount} services)",
   }
 );

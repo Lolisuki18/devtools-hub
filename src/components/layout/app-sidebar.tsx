@@ -1,11 +1,13 @@
 "use client";
 
+import { STRINGS } from "./app-sidebar.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Download, Eraser, Mail, Search, Star, Upload } from "lucide-react";
 import { toast } from "sonner";
-import { clearPersistedToolState } from "@/components/share-button";
+import { clearPersistedToolState } from "@/lib/persist-state";
 
 import {
   Sidebar,
@@ -23,7 +25,6 @@ import {
   SidebarSeparator,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { Badge } from "@/components/ui/badge";
 import { toolCategories, toolsRegistry } from "@/lib/tools-registry";
 import { useCommandPalette } from "@/components/command-palette";
 import { useLanguage } from "@/components/language-provider";
@@ -38,9 +39,10 @@ import { cn } from "@/lib/utils";
 import { BrandLogo } from "@/components/layout/brand-logo";
 
 export function AppSidebar() {
+  const ui = useToolStrings(STRINGS);
   const pathname = usePathname();
   const { setOpen: setCommandOpen } = useCommandPalette();
-  const { dict, language } = useLanguage();
+  const { dict } = useLanguage();
   const { setOpen: setSidebarOpen, setOpenMobile } = useSidebar();
   const prevPathnameRef = useRef<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -79,10 +81,10 @@ export function AppSidebar() {
     if (!file) return;
     const ok = applySettingsImport(await file.text(), new Set(toolsRegistry.map((t) => t.id)));
     if (ok) {
-      toast.success(language === "vi" ? "Đã nhập cài đặt" : "Settings imported");
+      toast.success(ui.settingsImported);
       setTimeout(() => window.location.reload(), 600);
     } else {
-      toast.error(language === "vi" ? "Tệp cài đặt không hợp lệ" : "Invalid settings file");
+      toast.error(ui.invalidSettingsFile);
     }
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
@@ -112,20 +114,14 @@ export function AppSidebar() {
           onClick={() => toggleFavorite(tool.id)}
           aria-label={
             isFavorite
-              ? language === "vi" ? "Bỏ yêu thích" : "Remove from favorites"
-              : language === "vi" ? "Thêm vào yêu thích" : "Add to favorites"
+              ? ui.removeFromFavorites
+              : ui.addToFavorites
           }
           aria-pressed={isFavorite}
         >
           <Star className={cn(isFavorite && "fill-amber-400 text-amber-400")} />
         </SidebarMenuAction>
-        {tool.isNew ? (
-          <SidebarMenuBadge className={cn("group-hover/menu-item:opacity-0", isFavorite && "opacity-0")}>
-            <Badge className="h-4 rounded-sm border-transparent bg-emerald-500/15 px-1 text-[10px] font-semibold text-emerald-800 leading-none dark:bg-emerald-500/25 dark:text-emerald-300">
-              {dict.common.new}
-            </Badge>
-          </SidebarMenuBadge>
-        ) : tool.shortcut ? (
+        {tool.shortcut ? (
           <SidebarMenuBadge
             className={cn(
               "font-mono text-[10px] text-muted-foreground group-hover/menu-item:opacity-0",
@@ -173,7 +169,7 @@ export function AppSidebar() {
       <SidebarContent>
         {favoriteTools.length > 0 && (
           <SidebarGroup>
-            <SidebarGroupLabel>{language === "vi" ? "Yêu thích" : "Favorites"}</SidebarGroupLabel>
+            <SidebarGroupLabel>{ui.favorites}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>{favoriteTools.map((tool) => renderTool(tool, "fav"))}</SidebarMenu>
             </SidebarGroupContent>
@@ -202,7 +198,7 @@ export function AppSidebar() {
             <a
               href="mailto:leninh2004@gmail.com"
               className="flex items-center gap-1.5 transition-colors hover:text-foreground truncate"
-              title="Liên hệ: leninh2004@gmail.com"
+              title={ui.contactTitle}
             >
               <Mail className="size-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
               <span className="truncate">leninh2004@gmail.com</span>
@@ -216,7 +212,7 @@ export function AppSidebar() {
               className="flex items-center gap-1 transition-colors hover:text-foreground"
             >
               <Download className="size-3" />
-              {language === "vi" ? "Xuất cài đặt" : "Export settings"}
+              {ui.exportSettings}
             </button>
             <button
               type="button"
@@ -224,18 +220,18 @@ export function AppSidebar() {
               className="flex items-center gap-1 transition-colors hover:text-foreground"
             >
               <Upload className="size-3" />
-              {language === "vi" ? "Nhập" : "Import"}
+              {ui.import}
             </button>
             <button
               type="button"
               onClick={() => {
                 clearPersistedToolState();
-                toast.success(language === "vi" ? "Đã xóa dữ liệu công cụ đã lưu" : "Saved tool data cleared");
+                toast.success(ui.savedToolDataCleared);
               }}
               className="flex items-center gap-1 transition-colors hover:text-foreground"
             >
               <Eraser className="size-3" />
-              {language === "vi" ? "Xóa dữ liệu lưu" : "Clear saved data"}
+              {ui.clearSavedData}
             </button>
             <input
               ref={fileInputRef}
@@ -251,7 +247,7 @@ export function AppSidebar() {
               onClick={handleLegalNavClick}
               className="hover:text-foreground transition-colors hover:underline underline-offset-2"
             >
-              {language === "vi" ? "Giới thiệu" : "About"}
+              {ui.about}
             </Link>
             <span className="text-border/60">•</span>
             <Link
@@ -267,7 +263,7 @@ export function AppSidebar() {
               onClick={handleLegalNavClick}
               className="hover:text-foreground transition-colors hover:underline underline-offset-2"
             >
-              {language === "vi" ? "Phím tắt" : "Shortcuts"}
+              {ui.shortcuts}
             </Link>
             <span className="text-border/60">•</span>
             <Link
@@ -275,7 +271,7 @@ export function AppSidebar() {
               onClick={handleLegalNavClick}
               className="hover:text-foreground transition-colors hover:underline underline-offset-2"
             >
-              {language === "vi" ? "Bảo mật" : "Privacy"}
+              {ui.privacy}
             </Link>
           </div>
         </div>

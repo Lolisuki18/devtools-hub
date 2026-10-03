@@ -1,12 +1,13 @@
 "use client";
 
+import { STRINGS } from "./share-button.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useEffect,useRef } from "react";
 import { Link2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { useLanguage } from "@/components/language-provider";
-import { validateShareState } from "@/lib/share-schemas";
+import { readPersisted, writePersisted } from "@/lib/persist-state";
 import { useCopy } from "@/lib/use-copy";
 
 // "z" = deflate-compressed state, "s" = legacy uncompressed state (still decoded for old links).
@@ -77,41 +78,9 @@ interface ShareButtonProps<T> {
   persistKey: string;
 }
 
-export const PERSIST_PREFIX = "devtools-hub-state:";
-const MAX_PERSISTED_CHARS = 200_000;
-
-function readPersisted<T>(key: string): T | undefined {
-  try {
-    const raw = localStorage.getItem(PERSIST_PREFIX + key);
-    return raw ? (JSON.parse(raw) as T) : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-function writePersisted(key: string, value: unknown) {
-  try {
-    const raw = JSON.stringify(value);
-    if (raw.length <= MAX_PERSISTED_CHARS) localStorage.setItem(PERSIST_PREFIX + key, raw);
-  } catch {
-    // storage unavailable or full — persistence is best-effort
-  }
-}
-
-/** Removes every remembered tool state from this browser. */
-export function clearPersistedToolState() {
-  try {
-    Object.keys(localStorage)
-      .filter((k) => k.startsWith(PERSIST_PREFIX))
-      .forEach((k) => localStorage.removeItem(k));
-  } catch {
-    // ignore
-  }
-}
-
 /** Copies a link whose #hash carries the (compressed) tool state — client-side only, nothing is uploaded. */
 export function ShareButton<T>({ value, apply, persistKey }: ShareButtonProps<T>) {
-  const { language } = useLanguage();
+  const ui = useToolStrings(STRINGS);
   const { copy } = useCopy();
   const applyRef = useRef(apply);
   const restoredRef = useRef(false);
@@ -124,7 +93,8 @@ export function ShareButton<T>({ value, apply, persistKey }: ShareButtonProps<T>
     let cancelled = false;
     // Async, so restoring state is never a synchronous setState inside the effect body.
     // A share link in the URL always wins over locally remembered state.
-    decodeShareState<T>(window.location.hash).then((shared) => {
+    // The zod schemas are loaded on demand so they stay out of every page's initial bundle.
+    Promise.all([decodeShareState<T>(window.location.hash), import("@/lib/share-schemas")]).then(([shared, { validateShareState }]) => {
       if (cancelled) return;
       const restored = validateShareState<T>(persistKey, shared ?? readPersisted<unknown>(persistKey));
       if (restored !== undefined) applyRef.current(restored);
@@ -145,11 +115,11 @@ export function ShareButton<T>({ value, apply, persistKey }: ShareButtonProps<T>
   async function handleShare() {
     const hash = await encodeShareState(value);
     if (hash.length > MAX_ENCODED_LENGTH) {
-      toast.error(language === "vi" ? "Dữ liệu quá lớn để chia sẻ qua liên kết" : "Content is too large to share as a link");
+      toast.error(ui.contentIsTooLargeTo);
       return;
     }
     const url = `${window.location.origin}${window.location.pathname}#${hash}`;
-    await copy(url, undefined, language === "vi" ? "Đã sao chép liên kết chia sẻ" : "Share link copied");
+    await copy(url, undefined, ui.shareLinkCopied);
   }
 
   return (
@@ -160,7 +130,7 @@ export function ShareButton<T>({ value, apply, persistKey }: ShareButtonProps<T>
       className="gap-1.5 text-muted-foreground hover:text-foreground"
     >
       <Link2 className="size-3.5" />
-      <span className="hidden sm:inline">{language === "vi" ? "Chia sẻ" : "Share"}</span>
+      <span className="hidden sm:inline">{ui.share}</span>
     </Button>
   );
 }

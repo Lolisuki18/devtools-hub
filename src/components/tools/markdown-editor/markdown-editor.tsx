@@ -1,5 +1,7 @@
 "use client";
 
+import { DownloadButton } from "@/components/shared/download-button";
+import { useTextFileDrop } from "@/lib/use-file-drop";
 import { useMemo,useState } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -91,6 +93,8 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
     </div>
   );
 
+  const fileDrop = useTextFileDrop((text) => setInput(text));
+
   return (
     <ToolLayout
       title={dict.tools["markdown-editor"].title}
@@ -114,6 +118,7 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
             <ClipboardCopy className="size-3.5" />
             <span className="hidden sm:inline">{dict.common.copy}</span>
           </Button>
+          <DownloadButton content={input} filename="document.md" mime="text/markdown" />
           <Button
             variant="ghost"
             size="sm"
@@ -177,7 +182,7 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
             <h2 className="text-sm font-medium text-muted-foreground">{t.editor}</h2>
           </div>
           <div className="relative min-h-[320px] flex-1 lg:min-h-0">
-            <Textarea
+            <Textarea {...fileDrop}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               spellCheck={false}

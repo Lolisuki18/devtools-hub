@@ -33,6 +33,8 @@ import {
   ShieldCheck,
   Terminal,
   Timer,
+  FileImage,
+  AlignLeft,
   type LucideIcon,
 } from "lucide-react";
 
@@ -75,6 +77,10 @@ export const TOOL_IDS = [
   "unit-converter",
   "cron-generator",
   "chmod-calculator",
+  "image-base64",
+  "sql-formatter",
+  "password-generator",
+  "json-schema-validator",
   // @new-tool-id
 ] as const;
 
@@ -87,7 +93,6 @@ export interface ToolDefinition {
   category: ToolCategory;
   /** Digit shown as a ⌘-prefixed shortcut hint (1-9, 0); also wired to a global Cmd/Ctrl+<digit> navigation shortcut. */
   shortcut?: string;
-  isNew?: boolean;
 }
 
 export const toolsRegistry: ToolDefinition[] = [
@@ -98,7 +103,6 @@ export const toolsRegistry: ToolDefinition[] = [
     icon: FileJson2,
     category: "Data",
     shortcut: "1",
-    isNew: true,
   },
   {
     id: "json-to-code",
@@ -106,7 +110,6 @@ export const toolsRegistry: ToolDefinition[] = [
     icon: Code2,
     category: "Data",
     shortcut: "2",
-    isNew: true,
   },
   {
     id: "curl-to-code",
@@ -114,7 +117,6 @@ export const toolsRegistry: ToolDefinition[] = [
     icon: Terminal,
     category: "Data",
     shortcut: "3",
-    isNew: true,
   },
   {
     id: "uuid-hash-generator",
@@ -122,7 +124,6 @@ export const toolsRegistry: ToolDefinition[] = [
     icon: Fingerprint,
     category: "Data",
     shortcut: "4",
-    isNew: true,
   },
   {
     id: "json-to-zod",
@@ -130,42 +131,36 @@ export const toolsRegistry: ToolDefinition[] = [
     icon: ShieldCheck,
     category: "Data",
     shortcut: "5",
-    isNew: true,
   },
   {
     id: "cron-visualizer",
     href: "/cron-visualizer",
     icon: Clock,
     category: "Data",
-    isNew: true,
   },
   {
     id: "docker-to-compose",
     href: "/docker-run-to-compose",
     icon: Container,
     category: "Data",
-    isNew: true,
   },
   {
     id: "ef-core-to-sql",
     href: "/ef-core-to-sql",
     icon: Database,
     category: "Data",
-    isNew: true,
   },
   {
     id: "sql-explain-visualizer",
     href: "/sql-explain-visualizer",
     icon: Network,
     category: "Data",
-    isNew: true,
   },
   {
     id: "db-pk-calculator",
     href: "/db-pk-calculator",
     icon: Database,
     category: "Data",
-    isNew: true,
   },
 
   // 2. Nhóm Mã hóa (Encoding - 2 công cụ)
@@ -182,7 +177,6 @@ export const toolsRegistry: ToolDefinition[] = [
     icon: KeyRound,
     category: "Encoding",
     shortcut: "7",
-    isNew: true,
   },
 
   // 3. Nhóm Văn bản (Text - 4 công cụ)
@@ -212,7 +206,6 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/open-graph-previewer",
     icon: Share2,
     category: "Text",
-    isNew: true,
   },
 
   // 4. Nhóm Thiết kế (Design - 4 công cụ)
@@ -221,28 +214,24 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/shadcn-theme-builder",
     icon: Palette,
     category: "Design",
-    isNew: true,
   },
   {
     id: "framer-spring",
     href: "/framer-motion-visualizer",
     icon: Activity,
     category: "Design",
-    isNew: true,
   },
   {
     id: "css-to-tailwind",
     href: "/css-to-tailwind",
     icon: Paintbrush,
     category: "Design",
-    isNew: true,
   },
   {
     id: "svg-to-tsx",
     href: "/svg-to-tsx",
     icon: Image,
     category: "Design",
-    isNew: true,
   },
 
   // 5. Nhóm Bảo mật (Security - 1 công cụ)
@@ -251,21 +240,18 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/csp-builder",
     icon: ShieldAlert,
     category: "Security",
-    isNew: true,
   },
   {
     id: "jwt-security-audit",
     href: "/jwt-security-audit",
     icon: ShieldCheck,
     category: "Security",
-    isNew: true,
   },
   {
     id: "pqc-playground",
     href: "/pqc-playground",
     icon: Atom,
     category: "Security",
-    isNew: true,
   },
 
   // 6. Nhóm Trí tuệ nhân tạo (AI - 2 công cụ)
@@ -274,21 +260,18 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/embeddings-similarity",
     icon: BrainCircuit,
     category: "AI",
-    isNew: true,
   },
   {
     id: "ai-tokenizer",
     href: "/ai-tokenizer",
     icon: Calculator,
     category: "AI",
-    isNew: true,
   },
   {
     id: "image-ocr",
     href: "/image-ocr",
     icon: ScanText,
     category: "AI",
-    isNew: true,
   },
 
   // Bổ sung v1.2.0
@@ -297,70 +280,84 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/timestamp-converter",
     icon: Timer,
     category: "Data",
-    isNew: true,
   },
   {
     id: "data-format-converter",
     href: "/data-format-converter",
     icon: ArrowRightLeft,
     category: "Data",
-    isNew: true,
   },
   {
     id: "http-reference",
     href: "/http-reference",
     icon: Globe,
     category: "Data",
-    isNew: true,
   },
   {
     id: "contrast-checker",
     href: "/contrast-checker",
     icon: Contrast,
     category: "Design",
-    isNew: true,
   },
   {
     id: "image-compressor",
     href: "/image-compressor",
     icon: ImageDown,
     category: "Design",
-    isNew: true,
   },
   {
     id: "json-diff",
     href: "/json-diff",
     icon: FileDiff,
     category: "Data",
-    isNew: true,
   },
   {
     id: "unit-converter",
     href: "/unit-converter",
     icon: Ruler,
     category: "Data",
-    isNew: true,
   },
   {
     id: "cron-generator",
     href: "/cron-generator",
     icon: CalendarCog,
     category: "Data",
-    isNew: true,
   },
   {
     id: "url-parser",
     href: "/url-parser",
     icon: Link,
     category: "Text",
-    isNew: true,
   },
   {
     id: "chmod-calculator",
     href: "/chmod-calculator",
     icon: FileLock,
     category: "Security",
-    isNew: true,
+  },
+  {
+    id: "image-base64",
+    href: "/image-base64",
+    icon: FileImage,
+    category: "Encoding",
+  },
+  {
+    id: "sql-formatter",
+    href: "/sql-formatter",
+    icon: AlignLeft,
+    category: "Data",
+  },
+  {
+    id: "password-generator",
+    href: "/password-generator",
+    icon: KeyRound,
+    category: "Security",
+  },
+  {
+    id: "json-schema-validator",
+    href: "/json-schema-validator",
+    icon: ShieldCheck,
+    category: "Data",
   },
   // @new-tool-entry
 ];

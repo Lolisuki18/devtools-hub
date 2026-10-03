@@ -205,7 +205,7 @@ insertBefore("src/lib/tools-registry.ts", "// @new-tool-id", `  ${q(id)},\n`);
 insertBefore(
   "src/lib/tools-registry.ts",
   "// @new-tool-entry",
-  `  {\n    id: ${q(id)},\n    href: ${q("/" + id)},\n    icon: ${icon},\n    category: ${q(category)},\n    isNew: true,\n  },\n`
+  `  {\n    id: ${q(id)},\n    href: ${q("/" + id)},\n    icon: ${icon},\n    category: ${q(category)},\n  },\n`
 );
 let reg = read("src/lib/tools-registry.ts");
 const importMatch = reg.match(/import \{([\s\S]*?)\} from "lucide-react";/);

@@ -1,7 +1,7 @@
 "use client";
 
 import { STRINGS } from "./csp-output-viewer.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { useMemo,useState } from "react";
 import hljs from "@/lib/highlight";
 import {
@@ -131,7 +131,7 @@ export function CspOutputViewer({ state }: CspOutputViewerProps) {
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
       toast.success(
-        language === "vi" ? `Đã tải về ${filename}` : `Downloaded ${filename}`
+        fmt(ui.downloaded, { filename })
       );
     } catch {
       toast.error(

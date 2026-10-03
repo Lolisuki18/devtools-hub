@@ -1,7 +1,7 @@
 "use client";
 
 import { STRINGS } from "./image-ocr.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import React,{ useState,useRef,useEffect,useCallback } from "react";
 import {
 ScanText,
@@ -284,9 +284,7 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
       });
 
       toast.success(
-        language === "vi"
-          ? `Nhận dạng thành công trong ${(executionTimeMs / 1000).toFixed(1)}s!`
-          : `Recognized successfully in ${(executionTimeMs / 1000).toFixed(1)}s!`
+        fmt(ui.recognizedSuccessfullyInS, { executionTimeMs: (executionTimeMs / 1000).toFixed(1) })
       );
     } catch (caught) {
       const err = caught as Error | undefined;

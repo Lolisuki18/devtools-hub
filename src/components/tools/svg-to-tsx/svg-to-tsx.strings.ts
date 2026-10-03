@@ -11,6 +11,13 @@ export const STRINGS = defineToolStrings(
     reactNative: "React Native (react-native-svg)",
     stripXmlns: "Xóa XML namespace (xmlns)",
     componentName: "Tên Component",
+    onlySvgFilesAreSupported: "Chỉ hỗ trợ tệp .svg",
+    failedToReadFile: "Không thể đọc tệp",
+    pastedSvgFromClipboard: "Đã dán SVG từ clipboard",
+    lines: "dòng",
+    syntaxError: "Lỗi cú pháp",
+    converted: "Đã chuyển đổi",
+    loaded: "Đã tải {name}",
   },
   {
     title: "SVG to React Component",
@@ -22,5 +29,12 @@ export const STRINGS = defineToolStrings(
     reactNative: "React Native (react-native-svg)",
     stripXmlns: "Strip XML namespace (xmlns)",
     componentName: "Component name",
+    onlySvgFilesAreSupported: "Only .svg files are supported",
+    failedToReadFile: "Failed to read file",
+    pastedSvgFromClipboard: "Pasted SVG from clipboard",
+    lines: "lines",
+    syntaxError: "Syntax error",
+    converted: "Converted",
+    loaded: "Loaded {name}",
   }
 );

@@ -17,6 +17,7 @@ export const STRINGS = defineToolStrings(
     qualityNa: "PNG không mất dữ liệu nên không dùng thanh chất lượng",
     smaller: "nhỏ hơn",
     larger: "lớn hơn",
+    thisBrowserCannotEncodeThe: "Trình duyệt này không mã hóa được {requested}, kết quả đã tự chuyển sang PNG. Hãy thử WebP hoặc JPEG.",
   },
   {
     title: "WebP / AVIF Image Compressor",
@@ -34,5 +35,6 @@ export const STRINGS = defineToolStrings(
     qualityNa: "PNG is lossless, so quality doesn't apply",
     smaller: "smaller",
     larger: "larger",
+    thisBrowserCannotEncodeThe: "This browser cannot encode {requested}; the output fell back to PNG. Try WebP or JPEG.",
   }
 );

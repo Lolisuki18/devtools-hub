@@ -1,5 +1,6 @@
 "use client";
 
+import { useTextFileDrop } from "@/lib/use-file-drop";
 import { STRINGS } from "./json-to-code.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo,useRef,useEffect,useCallback } from "react";
@@ -180,6 +181,8 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
 
   const langDisplayName = getLanguageDisplayName(options.targetLanguage);
   const ext = getLanguageFileExtension(options.targetLanguage);
+
+  const fileDrop = useTextFileDrop((text) => setRawJson(text));
 
   return (
     <ToolLayout
@@ -377,7 +380,7 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
                 </div>
 
                 {/* Textarea input */}
-                <textarea
+                <textarea {...fileDrop}
                   ref={textareaRef}
                   value={rawJson}
                   onChange={(e) => setRawJson(e.target.value)}

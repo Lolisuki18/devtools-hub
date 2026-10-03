@@ -16,6 +16,13 @@ export const STRINGS = defineToolStrings(
     inTz: "Theo múi giờ đã chọn",
     relative: "Tương đối",
     wallLabel: "Chọn ngày giờ (theo múi giờ đã chọn)",
+    seconds2: "giây",
+    milliseconds2: "mili giây",
+    microseconds: "micro giây",
+    nanoseconds: "nano giây",
+    dateString: "chuỗi ngày giờ",
+    valueIsOutsideTheValid: "Giá trị nằm ngoài phạm vi ngày giờ hợp lệ",
+    couldNotRecogniseThisTimestamp: "Không nhận dạng được timestamp hoặc ngày giờ",
   },
   {
     title: "Unix Timestamp Converter",
@@ -32,5 +39,12 @@ export const STRINGS = defineToolStrings(
     inTz: "In selected timezone",
     relative: "Relative",
     wallLabel: "Pick date & time (in selected timezone)",
+    seconds2: "seconds",
+    milliseconds2: "milliseconds",
+    microseconds: "microseconds",
+    nanoseconds: "nanoseconds",
+    dateString: "date string",
+    valueIsOutsideTheValid: "Value is outside the valid date range",
+    couldNotRecogniseThisTimestamp: "Could not recognise this timestamp or date",
   }
 );

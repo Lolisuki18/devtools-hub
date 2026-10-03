@@ -1,5 +1,6 @@
 "use client";
 
+import { useTextFileDrop } from "@/lib/use-file-drop";
 import { useMemo, useState } from "react";
 import { AlertCircle, Copy, Eraser, Plus, Trash2, type LucideIcon } from "lucide-react";
 
@@ -20,8 +21,7 @@ interface UrlParserProps {
 const SAMPLE_URL = "https://user:secret@api.example.com:8443/v1/search/ti%E1%BA%BFng-vi%E1%BB%87t?q=hello+world&page=2&tags=a&tags=b#results";
 
 export function UrlParser({ icon }: UrlParserProps) {
-  const { dict, language } = useLanguage();
-  const isVi = language === "vi";
+  const { dict } = useLanguage();
 
   const [url, setUrl] = useState(SAMPLE_URL);
   const [codecInput, setCodecInput] = useState("");
@@ -49,6 +49,10 @@ export function UrlParser({ icon }: UrlParserProps) {
         { label: "Hash", value: parsed.parts.hash },
       ].filter((r) => r.value !== "")
     : [];
+
+  const fileDrop2 = useTextFileDrop((text) => setCodecInput(text));
+
+  const fileDrop = useTextFileDrop((text) => setUrl(text));
 
   return (
     <ToolLayout
@@ -82,13 +86,13 @@ export function UrlParser({ icon }: UrlParserProps) {
       statusBar={
         <>
           {parsed.ok ? (
-            <span className="font-medium text-emerald-700 dark:text-emerald-400">{isVi ? "Hợp lệ" : "Valid"}</span>
+            <span className="font-medium text-emerald-700 dark:text-emerald-400">{t.valid}</span>
           ) : url.trim() ? (
-            <span className="font-medium text-destructive">{isVi ? "Không hợp lệ" : "Invalid"}</span>
+            <span className="font-medium text-destructive">{t.invalid2}</span>
           ) : null}
           {parsed.ok && (
             <span className="font-mono">
-              {parsed.params.length} {isVi ? "tham số" : "params"}
+              {parsed.params.length} {t.params2}
             </span>
           )}
         </>
@@ -99,7 +103,7 @@ export function UrlParser({ icon }: UrlParserProps) {
           <label htmlFor="url-input" className="text-xs font-semibold text-foreground">
             {t.urlLabel}
           </label>
-          <textarea
+          <textarea {...fileDrop}
             id="url-input"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
@@ -191,7 +195,7 @@ export function UrlParser({ icon }: UrlParserProps) {
                     <button
                       type="button"
                       onClick={() => updateParams(parsed.params.filter((_, j) => j !== i))}
-                      aria-label={isVi ? "Xóa tham số" : "Remove parameter"}
+                      aria-label={t.removeParameter}
                       className="shrink-0 rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
                     >
                       <Trash2 className="size-3.5" />
@@ -205,7 +209,7 @@ export function UrlParser({ icon }: UrlParserProps) {
 
         <section className="flex shrink-0 flex-col gap-2 rounded-xl border border-border bg-card/40 p-3">
           <h3 className="text-xs font-semibold text-foreground">{t.codec}</h3>
-          <textarea
+          <textarea {...fileDrop2}
             value={codecInput}
             onChange={(e) => setCodecInput(e.target.value)}
             spellCheck={false}

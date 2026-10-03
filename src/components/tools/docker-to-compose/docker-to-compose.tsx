@@ -1,7 +1,8 @@
 "use client";
 
+import { useTextFileDrop } from "@/lib/use-file-drop";
 import { STRINGS } from "./docker-to-compose.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo,useEffect,useCallback,useRef } from "react";
 import {
 Terminal,
@@ -140,7 +141,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
       toast.success(
-        language === "vi" ? `Đã tải về ${filename}` : `Downloaded ${filename}`
+        fmt(ui.downloaded, { filename })
       );
     } catch {
       toast.error(
@@ -170,6 +171,8 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
   };
 
   const isValidCommand = result.servicesCount > 0 && result.errors.length === 0;
+
+  const fileDrop = useTextFileDrop((text) => setRawCommand(text));
 
   return (
     <ToolLayout
@@ -268,9 +271,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
               <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
                 <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>
-                  {language === "vi"
-                    ? `Hợp lệ (${result.servicesCount} dịch vụ)`
-                    : `Valid (${result.servicesCount} services)`}
+                  {fmt(ui.validServices, { servicesCount: result.servicesCount })}
                 </span>
               </div>
             ) : (
@@ -449,7 +450,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
                   ))}
                 </div>
                 {/* Textarea */}
-                <textarea
+                <textarea {...fileDrop}
                   ref={textareaRef}
                   value={rawCommand}
                   onChange={(e) => setRawCommand(e.target.value)}

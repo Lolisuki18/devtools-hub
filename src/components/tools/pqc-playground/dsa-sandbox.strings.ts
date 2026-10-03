@@ -19,6 +19,8 @@ export const STRINGS = defineToolStrings(
     messageIntegrityIsProvenAnd: "Thông điệp hoàn toàn nguyên vẹn và được xác thực chắc chắn ký bởi chủ sở hữu Public Key ML-DSA-65.",
     alertInvalidSignatureDetected: "CẢNH BÁO: Chữ ký Không Hợp lệ! (Tampering Detected)",
     messageOrSignatureHasBeen: "Phát hiện nội dung thông điệp hoặc chữ ký đã bị chỉnh sửa, hoặc người ký không sở hữu Secret Key tương ứng.",
+    copiedToClipboard: "Đã sao chép {label}",
+    sample: "Mẫu {i}",
   },
   {
     tamperedMessageWithExtraBytes: "Tampered message with extra bytes!",
@@ -38,5 +40,7 @@ export const STRINGS = defineToolStrings(
     messageIntegrityIsProvenAnd: "Message integrity is proven and authenticated by the ML-DSA-65 public key owner.",
     alertInvalidSignatureDetected: "ALERT: Invalid Signature Detected!",
     messageOrSignatureHasBeen: "Message or signature has been modified, or signer does not hold the matching private key.",
+    copiedToClipboard: "Copied {label} to clipboard",
+    sample: "Sample {i}",
   }
 );

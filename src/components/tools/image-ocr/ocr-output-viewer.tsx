@@ -1,7 +1,7 @@
 "use client";
 
 import { STRINGS } from "./ocr-output-viewer.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import {
 FileText,
 Copy,
@@ -14,7 +14,6 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { useLanguage } from "@/components/language-provider";
 import { useCopy } from "@/lib/use-copy";
 import type { OCRProgress,OCRResult } from "@/lib/image-ocr-utils";
 
@@ -32,7 +31,6 @@ export function OCROutputViewer({
   onTextChange,
 }: OCROutputViewerProps) {
   const ui = useToolStrings(STRINGS);
-  const { language } = useLanguage();
   const { copy, copiedKey } = useCopy(2000);
   const copied = copiedKey === "main";
 
@@ -55,7 +53,7 @@ export function OCROutputViewer({
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
       toast.success(
-        language === "vi" ? `Đã tải về ${filename}` : `Downloaded ${filename}`
+        fmt(ui.downloaded, { filename })
       );
     } catch {
       toast.error(

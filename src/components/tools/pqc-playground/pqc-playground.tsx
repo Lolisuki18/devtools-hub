@@ -127,8 +127,8 @@ export function PqcPlayground({ icon: Icon = Atom }: PqcPlaygroundProps) {
           </div>
 
           {/* Active Tab View */}
-          {activeTab === "kem" && <KemSandbox isVi={isVi} />}
-          {activeTab === "dsa" && <DsaSandbox isVi={isVi} />}
+          {activeTab === "kem" && <KemSandbox />}
+          {activeTab === "dsa" && <DsaSandbox />}
           {activeTab === "matrix" && <CryptoSizeMatrix isVi={isVi} />}
           {activeTab === "threat" && <QuantumThreatCard isVi={isVi} />}
         </div>

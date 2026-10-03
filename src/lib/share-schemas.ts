@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { SQL_DIALECTS } from "./sql-formatter-utils";
+
 /**
  * Runtime schemas for the state a tool puts in a share link / localStorage, keyed by the tool's `persistKey`.
  * Anything arriving from a URL hash or storage is untrusted, so ShareButton validates it against the matching
@@ -96,6 +98,39 @@ export const SHARE_SCHEMAS: Record<string, z.ZodType<unknown>> = {
     colorInput: short,
   }),
   "url-parser": partial({ url: z.string().max(20_000), codecInput: z.string().max(20_000) }),
+  // Only the pasted Base64 (decode direction) is shared; images picked from disk never are.
+  "image-base64": partial({ mode: z.enum(["encode", "decode"]), text }),
+  "sql-formatter": partial({
+    input: text,
+    mode: z.enum(["beautify", "minify"]),
+    options: partial({
+      dialect: z.enum(SQL_DIALECTS.map((d) => d.id) as [string, ...string[]]),
+      keywordCase: z.enum(["upper", "lower", "preserve"]),
+      indent: z.union([z.literal(2), z.literal(4), z.literal("tab")]),
+      linesBetweenQueries: z.number().int().min(0).max(5),
+      expressionWidth: z.number().int().min(10).max(200),
+    }),
+  }),
+  // Only settings are shared or remembered — generated secrets are never put in a link or in storage.
+  "password-generator": partial({
+    mode: z.enum(["password", "passphrase"]),
+    pw: partial({
+      length: z.number().int().min(4).max(128),
+      lower: bool,
+      upper: bool,
+      digits: bool,
+      symbols: bool,
+      excludeAmbiguous: bool,
+    }),
+    pp: partial({
+      words: z.number().int().min(3).max(12),
+      separator: z.enum(["-", " ", ".", ""]),
+      capitalize: bool,
+      includeNumber: bool,
+    }),
+    count: z.union([z.literal(1), z.literal(5), z.literal(10)]),
+  }),
+  "json-schema-validator": partial({ schema: text, data: text }),
   // @new-tool-schema
 };
 

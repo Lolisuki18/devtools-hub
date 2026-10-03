@@ -1,5 +1,7 @@
 "use client";
 
+import { DownloadButton } from "@/components/shared/download-button";
+import { useTextFileDrop } from "@/lib/use-file-drop";
 import { useMemo,useState } from "react";
 import { ArrowLeftRight,ClipboardCopy,Eraser,type LucideIcon } from "lucide-react";
 
@@ -55,6 +57,8 @@ export function Base64UrlEncoder({ icon }: Base64UrlEncoderProps) {
 
   const charCount = input.length;
 
+  const fileDrop = useTextFileDrop((text) => setInput(text));
+
   return (
     <ToolLayout
       title={dict.tools["base64-url-encoder"].title}
@@ -84,6 +88,7 @@ export function Base64UrlEncoder({ icon }: Base64UrlEncoderProps) {
             <ClipboardCopy className="size-3.5" />
             {dict.common.copy}
           </Button>
+          <DownloadButton content={result?.success ? result.data : null} filename={`${mode}-${direction}d.txt`} />
           <Button variant="ghost" size="sm" onClick={handleClear} className="gap-1.5">
             <Eraser className="size-3.5" />
             {dict.common.clear}
@@ -149,7 +154,7 @@ export function Base64UrlEncoder({ icon }: Base64UrlEncoderProps) {
               <h2 className="text-sm font-medium text-muted-foreground">{dict.common.input}</h2>
             </div>
             <div className="relative min-h-[350px] lg:min-h-0 flex-1">
-              <Textarea
+              <Textarea {...fileDrop}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 spellCheck={false}

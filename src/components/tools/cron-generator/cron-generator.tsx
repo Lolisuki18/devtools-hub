@@ -47,6 +47,7 @@ const PRESET_EXPRESSIONS: { label: [string, string]; expression: string }[] = [
 
 export function CronGenerator({ icon }: CronGeneratorProps) {
   const { dict, language } = useLanguage();
+  const t = useToolStrings(STRINGS);
   const isVi = language === "vi";
 
   const [specs, setSpecs] = useState<Record<CronFieldId, FieldSpec>>(defaultSpecs);
@@ -62,20 +63,19 @@ export function CronGenerator({ icon }: CronGeneratorProps) {
   );
 
   const fieldLabels: Record<CronFieldId, string> = {
-    minute: isVi ? "Phút" : "Minute",
-    hour: isVi ? "Giờ" : "Hour",
-    dayOfMonth: isVi ? "Ngày trong tháng" : "Day of month",
-    month: isVi ? "Tháng" : "Month",
-    dayOfWeek: isVi ? "Thứ trong tuần" : "Day of week",
+    minute: t.minute,
+    hour: t.hour,
+    dayOfMonth: t.dayOfMonth,
+    month: t.month,
+    dayOfWeek: t.dayOfWeek,
   };
   const modeLabels: Record<FieldMode, string> = {
-    every: isVi ? "Mọi giá trị" : "Every",
-    step: isVi ? "Mỗi N" : "Every N",
-    values: isVi ? "Giá trị cụ thể" : "Specific",
-    range: isVi ? "Khoảng" : "Range",
+    every: t.every,
+    step: t.everyN,
+    values: t.specific,
+    range: t.range,
   };
 
-  const t = useToolStrings(STRINGS);
 
   const { copy } = useCopy();
 
@@ -145,9 +145,9 @@ export function CronGenerator({ icon }: CronGeneratorProps) {
         <>
           <span className="font-mono">{expression}</span>
           {description.isValid ? (
-            <span className="font-medium text-emerald-700 dark:text-emerald-400">{isVi ? "Hợp lệ" : "Valid"}</span>
+            <span className="font-medium text-emerald-700 dark:text-emerald-400">{t.valid}</span>
           ) : (
-            <span className="font-medium text-destructive">{isVi ? "Không hợp lệ" : "Invalid"}</span>
+            <span className="font-medium text-destructive">{t.invalid}</span>
           )}
         </>
       }

@@ -38,6 +38,7 @@ const KIND_FILTERS: (HttpHeader["kind"] | "all")[] = ["all", "request", "respons
 
 export function HttpReference({ icon }: HttpReferenceProps) {
   const { dict, language } = useLanguage();
+  const ui = useToolStrings(STRINGS);
   const isVi = language === "vi";
 
   const [tab, setTab] = useState<Tab>("status");
@@ -49,7 +50,7 @@ export function HttpReference({ icon }: HttpReferenceProps) {
   const headers = useMemo(() => filterHeaders(query, kind), [query, kind]);
 
   const t = {
-    ...useToolStrings(STRINGS),
+    ...ui,
     request: "Request",
     response: "Response",
   };
@@ -74,7 +75,7 @@ export function HttpReference({ icon }: HttpReferenceProps) {
       }
       statusBar={
         <span className="font-mono">
-          {tab === "status" ? statuses.length : headers.length} {isVi ? "kết quả" : "results"}
+          {tab === "status" ? statuses.length : headers.length} {ui.results}
         </span>
       }
     >

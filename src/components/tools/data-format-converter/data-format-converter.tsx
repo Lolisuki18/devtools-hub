@@ -1,5 +1,6 @@
 "use client";
 
+import { useTextFileDrop } from "@/lib/use-file-drop";
 import { useMemo, useState } from "react";
 import { AlertCircle, ArrowLeftRight, Copy, Download, Eraser, FileCode2, type LucideIcon } from "lucide-react";
 
@@ -44,8 +45,7 @@ function sampleFor(format: DataFormat): string {
 }
 
 export function DataFormatConverter({ icon }: DataFormatConverterProps) {
-  const { dict, language } = useLanguage();
-  const isVi = language === "vi";
+  const { dict } = useLanguage();
 
   const [from, setFrom] = useState<DataFormat>("json");
   const [to, setTo] = useState<DataFormat>("yaml");
@@ -77,6 +77,8 @@ export function DataFormatConverter({ icon }: DataFormatConverterProps) {
     a.click();
     URL.revokeObjectURL(url);
   }
+
+  const fileDrop = useTextFileDrop((text) => setInput(text));
 
   return (
     <ToolLayout
@@ -116,7 +118,7 @@ export function DataFormatConverter({ icon }: DataFormatConverterProps) {
           </span>
           {input.trim() &&
             (result.ok ? (
-              <span className="font-medium text-emerald-700 dark:text-emerald-400">{isVi ? "Hợp lệ" : "Valid"}</span>
+              <span className="font-medium text-emerald-700 dark:text-emerald-400">{t.valid}</span>
             ) : (
               <span className="font-medium text-destructive">{t.parseError}</span>
             ))}
@@ -171,7 +173,7 @@ export function DataFormatConverter({ icon }: DataFormatConverterProps) {
                 {t.sample}
               </Button>
             </div>
-            <textarea
+            <textarea {...fileDrop}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               spellCheck={false}

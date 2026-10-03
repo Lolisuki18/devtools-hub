@@ -1,7 +1,8 @@
 "use client";
 
+import { useTextFileDrop } from "@/lib/use-file-drop";
 import { STRINGS } from "./json-to-zod.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo,useEffect,useCallback,useRef } from "react";
 import {
 AlertCircle,
@@ -179,7 +180,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
       toast.success(
-        language === "vi" ? `Đã tải về ${filename}` : `Downloaded ${filename}`
+        fmt(ui.downloaded, { filename })
       );
     } catch {
       toast.error(
@@ -187,6 +188,8 @@ export function JsonToZod({ icon }: JsonToZodProps) {
       );
     }
   };
+
+  const fileDrop = useTextFileDrop((text) => setRawJson(text));
 
   return (
     <ToolLayout
@@ -446,7 +449,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
                   ))}
                 </div>
                 {/* Textarea */}
-                <textarea
+                <textarea {...fileDrop}
                   ref={textareaRef}
                   value={rawJson}
                   onChange={(e) => setRawJson(e.target.value)}

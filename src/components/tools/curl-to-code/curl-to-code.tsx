@@ -1,5 +1,6 @@
 "use client";
 
+import { useTextFileDrop } from "@/lib/use-file-drop";
 import { STRINGS } from "./curl-to-code.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo,useRef,useCallback } from "react";
@@ -142,6 +143,8 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
   );
 
   const meta = getTargetLanguageMetadata(targetLang);
+
+  const fileDrop = useTextFileDrop((text) => setRawCurl(text));
 
   return (
     <ToolLayout
@@ -323,7 +326,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
                 </div>
 
                 {/* Textarea input */}
-                <textarea
+                <textarea {...fileDrop}
                   ref={textareaRef}
                   value={rawCurl}
                   onChange={(e) => setRawCurl(e.target.value)}

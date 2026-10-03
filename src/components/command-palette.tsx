@@ -1,28 +1,19 @@
-﻿"use client";
+"use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard } from "lucide-react";
 
-import {
-  Command,
-  CommandDialog,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  CommandSeparator,
-  CommandShortcut,
-} from "@/components/ui/command";
-import { toolCategories, toolsRegistry } from "@/lib/tools-registry";
-import { useLanguage } from "@/components/language-provider";
-import { trackToolVisit, useFavorites, useRecents } from "@/lib/tool-preferences";
+import { toolsRegistry } from "@/lib/tools-registry";
+import { trackToolVisit } from "@/lib/tool-preferences";
 
 interface CommandPaletteContextValue {
   open: boolean;
   setOpen: (open: boolean) => void;
 }
+
+// Loaded the first time the palette opens, so cmdk and the dialog stay out of the initial bundle.
+const CommandPaletteDialog = dynamic(() => import("@/components/command-palette-dialog"), { ssr: false });
 
 const CommandPaletteContext = React.createContext<CommandPaletteContextValue | null>(
   null
@@ -38,11 +29,12 @@ export function useCommandPalette() {
 
 export function CommandPaletteProvider({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = React.useState(false);
+  const [mounted, setMounted] = React.useState(false);
+
+  // Adjusting state during render (not in an effect): the dialog bundle is requested the first time it opens.
+  if (open && !mounted) setMounted(true);
   const router = useRouter();
-  const { dict, language } = useLanguage();
   const pathname = usePathname();
-  const favorites = useFavorites();
-  const recents = useRecents();
 
   React.useEffect(() => {
     const visited = toolsRegistry.find((t) => t.href === pathname);
@@ -50,7 +42,19 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
   }, [pathname]);
 
   React.useEffect(() => {
+    function isTyping(target: HTMLElement | null) {
+      return !!target && (["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName) || target.isContentEditable);
+    }
+
     function handleKeyDown(event: KeyboardEvent) {
+      // "/" opens the palette from any page (the home page uses it to focus its own search box instead).
+      if (event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey && pathname !== "/") {
+        if (!isTyping(event.target as HTMLElement | null) && !document.querySelector("[role=dialog]")) {
+          event.preventDefault();
+          setOpen(true);
+        }
+        return;
+      }
       if (!(event.metaKey || event.ctrlKey)) return;
 
       if (event.key.toLowerCase() === "k") {
@@ -60,15 +64,7 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
       }
 
       // Do NOT intercept when focused in inputs, textareas, or contentEditable
-      const target = event.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.isContentEditable)
-      ) {
-        return;
-      }
+      if (isTyping(event.target as HTMLElement | null)) return;
 
       // ONLY allow digit keys 0-9 for navigation to prevent breaking
       // universal shortcuts (Ctrl+C copy, Ctrl+V paste, Ctrl+A, Ctrl+S, etc.)
@@ -85,80 +81,12 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [router]);
-
-  function toolItem(prefix: string, tool: (typeof toolsRegistry)[number]) {
-    const title = dict.tools[tool.id].title;
-    return (
-      <CommandItem
-        key={`${prefix}-${tool.id}`}
-        value={`${prefix}-${tool.id}`}
-        keywords={[title, tool.id, dict.tools[tool.id].description, dict.categories[tool.category], tool.href.slice(1)]}
-        onSelect={() => navigate(tool.href)}
-      >
-        <tool.icon />
-        <span>{title}</span>
-        {tool.shortcut && <CommandShortcut>⌘{tool.shortcut}</CommandShortcut>}
-      </CommandItem>
-    );
-  }
-
-  const favoriteTools = favorites.flatMap((id) => toolsRegistry.find((t) => t.id === id) ?? []);
-  const recentTools = recents
-    .filter((id) => !favorites.includes(id))
-    .flatMap((id) => toolsRegistry.find((t) => t.id === id) ?? []);
-
-  function navigate(href: string) {
-    setOpen(false);
-    router.push(href);
-  }
+  }, [router, pathname]);
 
   return (
     <CommandPaletteContext.Provider value={{ open, setOpen }}>
       {children}
-      <CommandDialog open={open} onOpenChange={setOpen}>
-        <Command>
-          <CommandInput placeholder={dict.commandPalette.inputPlaceholder} />
-          <CommandList>
-            <CommandEmpty>{dict.commandPalette.empty}</CommandEmpty>
-            <CommandGroup heading={dict.commandPalette.navigate}>
-              <CommandItem onSelect={() => navigate("/")}>
-                <LayoutDashboard />
-                <span>{dict.common.dashboard}</span>
-              </CommandItem>
-            </CommandGroup>
-            {favoriteTools.length > 0 && (
-              <>
-                <CommandSeparator />
-                <CommandGroup heading={language === "vi" ? "Yêu thích" : "Favorites"}>
-                  {favoriteTools.map((tool) => toolItem("fav", tool))}
-                </CommandGroup>
-              </>
-            )}
-            {recentTools.length > 0 && (
-              <>
-                <CommandSeparator />
-                <CommandGroup heading={language === "vi" ? "Gần đây" : "Recent"}>
-                  {recentTools.map((tool) => toolItem("recent", tool))}
-                </CommandGroup>
-              </>
-            )}
-            {toolCategories.map((category) => {
-              const tools = toolsRegistry.filter((t) => t.category === category);
-              if (tools.length === 0) return null;
-
-              return (
-                <React.Fragment key={category}>
-                  <CommandSeparator />
-                  <CommandGroup heading={dict.categories[category]}>
-                    {tools.map((tool) => toolItem("tool", tool))}
-                  </CommandGroup>
-                </React.Fragment>
-              );
-            })}
-          </CommandList>
-        </Command>
-      </CommandDialog>
+      {mounted && <CommandPaletteDialog open={open} onOpenChange={setOpen} />}
     </CommandPaletteContext.Provider>
   );
 }

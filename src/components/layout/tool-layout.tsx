@@ -1,5 +1,9 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { BookOpen, type LucideIcon } from "lucide-react";
+
+import { useLanguage } from "@/components/language-provider";
 
 interface ToolLayoutProps {
   title: string;
@@ -18,6 +22,7 @@ export function ToolLayout({
   statusBar,
   children,
 }: ToolLayoutProps) {
+  const { dict } = useLanguage();
   return (
     <div className="flex h-full min-h-0 flex-1 flex-col overflow-hidden">
       {/* Tool header — wraps on very small screens */}
@@ -55,7 +60,7 @@ export function ToolLayout({
             className="ml-auto flex shrink-0 items-center gap-1.5 text-[11px] text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
           >
             <BookOpen className="size-3 text-emerald-700 dark:text-emerald-400 shrink-0" />
-            <span><span className="hidden sm:inline">Tài liệu &amp; </span>FAQ</span>
+            <span><span className="hidden sm:inline">{dict.common.docsPrefix} </span>FAQ</span>
           </a>
         </div>
       )}

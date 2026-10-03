@@ -1,5 +1,6 @@
 "use client";
 
+import { useTextFileDrop } from "@/lib/use-file-drop";
 import { STRINGS } from "./regex-tester.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo,useRef } from "react";
@@ -154,6 +155,8 @@ export function RegexTester({ icon }: RegexTesterProps) {
       setReplacement(defaultPreset.replacePattern);
     }
   };
+
+  const fileDrop = useTextFileDrop((text) => setTestString(text));
 
   return (
     <ToolLayout
@@ -365,7 +368,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
               </div>
 
               {/* Layer 2 (On Top): Transparent interactive Textarea */}
-              <textarea
+              <textarea {...fileDrop}
                 ref={textareaRef}
                 value={testString}
                 onChange={(e) => setTestString(e.target.value)}

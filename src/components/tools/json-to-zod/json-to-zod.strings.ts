@@ -23,6 +23,7 @@ export const STRINGS = defineToolStrings(
     rawJsonInput: "Dữ liệu JSON đầu vào",
     paste: "Dán",
     id1EmailUserExample: '{"id": 1, "email": "user@example.com", "isActive": true}',
+    downloaded: "Đã tải về {filename}",
   },
   {
     formattedJson: "Formatted JSON",
@@ -46,5 +47,6 @@ export const STRINGS = defineToolStrings(
     rawJsonInput: "Raw JSON Input",
     paste: "Paste",
     id1EmailUserExample: '{"id": 1, "email": "user@example.com", "isActive": true}',
+    downloaded: "Downloaded {filename}",
   }
 );

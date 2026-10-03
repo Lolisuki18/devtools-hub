@@ -17,6 +17,7 @@ export const STRINGS = defineToolStrings(
     aliceRunDecapsulate: "Alice: Thực hiện Mở gói (Decapsulate)",
     text100IdenticalSharedSecretEstablished: "Xác thực Khóa Bí mật Trùng khớp 100%! (Key Agreement Proven)",
     aliceBobNowHoldIdentical: "Alice và Bob đã thiết lập thành công khóa đối xứng 256-bit kháng lượng tử (AES-256-GCM) mà không bao giờ gửi khóa này qua đường truyền công khai.",
+    copiedToClipboard: "Đã sao chép {label}",
   },
   {
     nistStandardizedPostQuantumKey: "NIST-standardized post-quantum key encapsulation replacing RSA and ECDH in modern TLS 1.3 handshakes",
@@ -34,5 +35,6 @@ export const STRINGS = defineToolStrings(
     aliceRunDecapsulate: "Alice: Run Decapsulate()",
     text100IdenticalSharedSecretEstablished: "100% Identical Shared Secret Established!",
     aliceBobNowHoldIdentical: "Alice & Bob now hold identical 256-bit symmetric keys for AES-256-GCM without exposing the key on the wire.",
+    copiedToClipboard: "Copied {label} to clipboard",
   }
 );

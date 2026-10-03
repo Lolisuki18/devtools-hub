@@ -27,6 +27,7 @@ export const STRINGS = defineToolStrings(
     copy: "Sao chép",
     pasteCPocoClassCode: "Dán mã lớp C# Entity vào đây (ví dụ: public class User { [Key] public int Id { get; set; } })...",
     detectedTables: "Bảng phát hiện:",
+    downloaded: "Đã tải về {filename}",
   },
   {
     pastedCodeFromClipboard: "Pasted code from clipboard",
@@ -54,5 +55,6 @@ export const STRINGS = defineToolStrings(
     copy: "Copy",
     pasteCPocoClassCode: "Paste C# POCO class code here (e.g. public class User { [Key] public int Id { get; set; } })...",
     detectedTables: "Detected Tables:",
+    downloaded: "Downloaded {filename}",
   }
 );

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTextFileDrop } from "@/lib/use-file-drop";
 import { STRINGS } from "./jwt-security-audit.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo } from "react";
@@ -147,6 +148,11 @@ export function JwtSecurityAudit({
     return items;
   }, [decoded, language, ui]);
 
+  const fileDrop = useTextFileDrop((text) => {
+    setRawToken(text.trim());
+    setActivePreset("");
+  });
+
   return (
     <ToolLayout
       title={
@@ -281,6 +287,7 @@ export function JwtSecurityAudit({
                 </div>
 
                 <textarea
+                  {...fileDrop}
                   value={rawToken}
                   onChange={(e) => {
                     setRawToken(e.target.value);

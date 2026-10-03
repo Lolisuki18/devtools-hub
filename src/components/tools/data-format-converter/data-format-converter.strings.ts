@@ -15,6 +15,7 @@ export const STRINGS = defineToolStrings(
     download: "Tải xuống",
     parseError: "Lỗi phân tích cú pháp",
     sameFormat: "Định dạng nguồn và đích giống nhau — nội dung chỉ được định dạng lại.",
+    valid: "Hợp lệ",
   },
   {
     title: "JSON ↔ YAML ↔ TOML Converter",
@@ -30,5 +31,6 @@ export const STRINGS = defineToolStrings(
     download: "Download",
     parseError: "Parse error",
     sameFormat: "Source and target are the same — content is just re-formatted.",
+    valid: "Valid",
   }
 );

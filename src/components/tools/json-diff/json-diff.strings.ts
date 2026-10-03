@@ -17,6 +17,7 @@ export const STRINGS = defineToolStrings(
     leftError: "JSON bên trái không hợp lệ",
     rightError: "JSON bên phải không hợp lệ",
     differences: "Khác biệt",
+    invalidJson: "JSON không hợp lệ",
   },
   {
     title: "Structural JSON Diff",
@@ -34,5 +35,6 @@ export const STRINGS = defineToolStrings(
     leftError: "Left JSON is invalid",
     rightError: "Right JSON is invalid",
     differences: "Differences",
+    invalidJson: "Invalid JSON",
   }
 );

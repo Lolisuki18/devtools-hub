@@ -1,7 +1,7 @@
 "use client";
 
 import { STRINGS } from "./diff-viewer.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { CheckCircle2,FileQuestion,PencilLine,Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type {
@@ -10,7 +10,6 @@ SplitDiffRow,
 UnifiedDiffLine,
 DiffStats,
 } from "@/lib/diff-utils";
-import { useLanguage } from "@/components/language-provider";
 import { Button } from "@/components/ui/button";
 
 interface DiffViewerProps {
@@ -31,7 +30,6 @@ export function DiffViewer({
   onSwitchToEdit,
 }: DiffViewerProps) {
   const ui = useToolStrings(STRINGS);
-  const { language } = useLanguage();
 
   // 1. Empty state (no input on either side)
   if (stats.isEmpty) {
@@ -83,9 +81,7 @@ export function DiffViewer({
           {ui.textsAreCompletelyIdentical}
         </h3>
         <p className="mt-1.5 max-w-md text-xs text-muted-foreground leading-relaxed">
-          {language === "vi"
-            ? `Cả hai văn bản đều có ${stats.originalLines} dòng giống hệt nhau, không có bất kỳ ký tự nào bị thay đổi.`
-            : `Both files contain ${stats.originalLines} identical lines with zero modifications.`}
+          {fmt(ui.bothFilesContainIdenticalLines, { originalLines: stats.originalLines })}
         </p>
         {onSwitchToEdit && (
           <Button

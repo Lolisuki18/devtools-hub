@@ -1,5 +1,6 @@
 "use client";
 
+import { useTextFileDrop } from "@/lib/use-file-drop";
 import { STRINGS } from "./embeddings-similarity.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useEffect,useRef } from "react";
@@ -189,6 +190,10 @@ export function EmbeddingsSimilarity({
     toast.info(ui.clearedText);
   };
 
+  const fileDrop2 = useTextFileDrop((text) => setTextB(text));
+
+  const fileDrop = useTextFileDrop((text) => setTextA(text));
+
   return (
     <ToolLayout
       title={
@@ -349,7 +354,7 @@ export function EmbeddingsSimilarity({
                     {textA.length} {ui.chars}
                   </span>
                 </div>
-                <textarea
+                <textarea {...fileDrop}
                   value={textA}
                   onChange={(e) => setTextA(e.target.value)}
                   placeholder={
@@ -371,7 +376,7 @@ export function EmbeddingsSimilarity({
                     {textB.length} {ui.chars}
                   </span>
                 </div>
-                <textarea
+                <textarea {...fileDrop2}
                   value={textB}
                   onChange={(e) => setTextB(e.target.value)}
                   placeholder={

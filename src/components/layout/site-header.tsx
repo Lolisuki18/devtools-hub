@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./site-header.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, Search } from "lucide-react";
@@ -21,6 +23,7 @@ const INFO_PAGES: Record<string, { vi: string; en: string }> = {
 };
 
 export function SiteHeader() {
+  const ui = useToolStrings(STRINGS);
   const pathname = usePathname();
   const { setOpen } = useCommandPalette();
   const { dict, language } = useLanguage();
@@ -44,7 +47,7 @@ export function SiteHeader() {
             >
               <ArrowLeft className="size-3.5" />
               <span className="hidden sm:inline">
-                {language === "vi" ? "Về trang chủ" : "Home"}
+                {ui.home}
               </span>
             </Link>
             <span className="shrink-0 text-muted-foreground/50">/</span>

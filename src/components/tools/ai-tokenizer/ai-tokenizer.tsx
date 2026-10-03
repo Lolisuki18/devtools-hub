@@ -1,5 +1,6 @@
 "use client";
 
+import { useTextFileDrop } from "@/lib/use-file-drop";
 import { STRINGS } from "./ai-tokenizer.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo,useRef,useEffect } from "react";
@@ -120,6 +121,8 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
     if (!inputText) return;
     await copy(inputText, undefined, ui.copiedInputTextToClipboard);
   };
+
+  const fileDrop = useTextFileDrop((text) => setInputText(text));
 
   return (
     <ToolLayout
@@ -329,7 +332,7 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
             </div>
 
             {/* Textarea */}
-            <textarea
+            <textarea {...fileDrop}
               ref={textareaRef}
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}

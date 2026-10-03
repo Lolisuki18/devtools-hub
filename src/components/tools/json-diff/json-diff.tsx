@@ -1,5 +1,7 @@
 "use client";
 
+import { DownloadButton } from "@/components/shared/download-button";
+import { useTextFileDrop } from "@/lib/use-file-drop";
 import { useMemo, useState } from "react";
 import { AlertCircle, ArrowLeftRight, Check, Eraser, type LucideIcon } from "lucide-react";
 
@@ -39,8 +41,7 @@ const KIND_STYLE: Record<DiffKind, { badge: string; sign: string }> = {
 };
 
 export function JsonDiff({ icon }: JsonDiffProps) {
-  const { dict, language } = useLanguage();
-  const isVi = language === "vi";
+  const { dict } = useLanguage();
 
   const [left, setLeft] = useState(SAMPLE_LEFT);
   const [right, setRight] = useState(SAMPLE_RIGHT);
@@ -51,6 +52,9 @@ export function JsonDiff({ icon }: JsonDiffProps) {
   const t = useToolStrings(STRINGS);
 
   const kindLabel: Record<DiffKind, string> = { added: t.added, removed: t.removed, changed: t.changed };
+
+  const dropLeft = useTextFileDrop((text) => setLeft(text));
+  const dropRight = useTextFileDrop((text) => setRight(text));
 
   return (
     <ToolLayout
@@ -80,6 +84,7 @@ export function JsonDiff({ icon }: JsonDiffProps) {
             <ArrowLeftRight className="size-3.5" />
             <span className="hidden sm:inline">{t.swap}</span>
           </Button>
+          <DownloadButton content={outcome.ok ? JSON.stringify(outcome.result.changes, null, 2) : null} filename="json-diff.json" mime="application/json" />
           <Button
             variant="ghost"
             size="sm"
@@ -102,7 +107,7 @@ export function JsonDiff({ icon }: JsonDiffProps) {
             <span className="font-mono text-amber-700 dark:text-amber-400">~{outcome.result.counts.changed}</span>
           </>
         ) : (
-          <span className="font-medium text-destructive">{isVi ? "JSON không hợp lệ" : "Invalid JSON"}</span>
+          <span className="font-medium text-destructive">{t.invalidJson}</span>
         )
       }
     >
@@ -137,6 +142,7 @@ export function JsonDiff({ icon }: JsonDiffProps) {
                 {pane.label}
               </label>
               <textarea
+                {...(pane.id === "left" ? dropLeft : dropRight)}
                 id={`diff-${pane.id}`}
                 value={pane.value}
                 onChange={(e) => pane.set(e.target.value)}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTextFileDrop } from "@/lib/use-file-drop";
 import { STRINGS } from "./sql-explain.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo } from "react";
@@ -138,6 +139,11 @@ export function SqlExplainVisualizer({
     await copy(rawInput, "main", ui.copiedToClipboard);
 };
 
+  const fileDrop = useTextFileDrop((text) => {
+    setRawInput(text);
+    setActivePreset("");
+  });
+
   return (
     <ToolLayout
       title={
@@ -269,7 +275,7 @@ export function SqlExplainVisualizer({
 
             {/* Textarea container */}
             <div className="flex min-h-0 flex-1 flex-col p-3 overflow-y-auto">
-              <textarea
+              <textarea {...fileDrop}
                 value={rawInput}
                 onChange={(e) => {
                   setRawInput(e.target.value);

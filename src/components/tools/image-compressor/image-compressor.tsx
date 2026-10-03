@@ -5,11 +5,10 @@ import { AlertCircle, Download, Eraser, FileUp, Loader2, type LucideIcon } from 
 import { toast } from "sonner";
 
 import { STRINGS } from "./image-compressor.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
-import { useLanguage } from "@/components/language-provider";
 import { SegmentedControl } from "@/components/shared/segmented-control";
 import { cn } from "@/lib/utils";
 import {
@@ -35,8 +34,6 @@ interface Job {
 }
 
 export function ImageCompressor({ icon }: ImageCompressorProps) {
-  const { language } = useLanguage();
-  const isVi = language === "vi";
 
   const [job, setJob] = useState<Job | null>(null);
   const [options, setOptions] = useState<CompressOptions>({ mime: "image/webp", quality: 80, maxDimension: 0 });
@@ -91,12 +88,11 @@ export function ImageCompressor({ icon }: ImageCompressorProps) {
     [resultUrl]
   );
 
+  const strings = useToolStrings(STRINGS);
   const t = {
-    ...useToolStrings(STRINGS),
+    ...strings,
     fallback: (requested: string) =>
-      isVi
-        ? `Trình duyệt này không mã hóa được ${requested}, kết quả đã tự chuyển sang PNG. Hãy thử WebP hoặc JPEG.`
-        : `This browser cannot encode ${requested}; the output fell back to PNG. Try WebP or JPEG.`,
+      fmt(strings.thisBrowserCannotEncodeThe, { requested }),
   };
 
   function loadFile(file: File | undefined) {

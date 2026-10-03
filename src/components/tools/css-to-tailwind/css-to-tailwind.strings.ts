@@ -8,6 +8,9 @@ export const STRINGS = defineToolStrings(
     paste: "Dán từ clipboard",
     placeholder: "Dán CSS vào đây (ví dụ: display: flex; padding: 16px;)...",
     warningsTitle: "Một số thuộc tính dùng arbitrary value",
+    pastedCssFromClipboard: "Đã dán CSS từ clipboard",
+    properties: "thuộc tính",
+    classes: "class",
   },
   {
     title: "CSS to Tailwind Converter",
@@ -16,5 +19,8 @@ export const STRINGS = defineToolStrings(
     paste: "Paste from clipboard",
     placeholder: "Paste CSS here (e.g. display: flex; padding: 16px;)...",
     warningsTitle: "Some properties fell back to arbitrary values",
+    pastedCssFromClipboard: "Pasted CSS from clipboard",
+    properties: "properties",
+    classes: "classes",
   }
 );

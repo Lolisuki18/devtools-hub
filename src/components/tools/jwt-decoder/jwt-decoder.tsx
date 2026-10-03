@@ -1,5 +1,6 @@
 "use client";
 
+import { useTextFileDrop } from "@/lib/use-file-drop";
 import { STRINGS } from "./jwt-decoder.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo,useRef,useEffect,useSyncExternalStore } from "react";
@@ -207,6 +208,10 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
     };
   }, [rawToken]);
 
+  const fileDrop2 = useTextFileDrop((text) => setSecret(text));
+
+  const fileDrop = useTextFileDrop((text) => setRawToken(text));
+
   return (
     <ToolLayout
       title={dict.tools["jwt-decoder"].title}
@@ -410,7 +415,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                 </div>
 
                 {/* Layer 2: Interactive Transparent Textarea */}
-                <textarea
+                <textarea {...fileDrop}
                   ref={textareaRef}
                   value={rawToken}
                   onChange={(e) => setRawToken(e.target.value)}
@@ -486,7 +491,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                       </Button>
                     )}
                   </div>
-                  <textarea
+                  <textarea {...fileDrop2}
                     value={secret}
                     onChange={(e) => setSecret(e.target.value)}
                     placeholder={`-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA...\n-----END PUBLIC KEY-----`}

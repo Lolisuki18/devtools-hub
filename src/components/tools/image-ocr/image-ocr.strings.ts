@@ -24,6 +24,7 @@ export const STRINGS = defineToolStrings(
     browseFromDevice: "Chọn ảnh từ máy",
     recognizingTextWasm: "Đang nhận dạng văn bản (WASM)...",
     startTextExtractionRunOcr: "Bắt đầu quét văn bản (Run OCR)",
+    recognizedSuccessfullyInS: "Nhận dạng thành công trong {executionTimeMs}s!",
   },
   {
     pleaseSelectOrPasteA: "Please select or paste a valid image file (PNG, JPG, WebP, BMP...)",
@@ -48,5 +49,6 @@ export const STRINGS = defineToolStrings(
     browseFromDevice: "Browse from device",
     recognizingTextWasm: "Recognizing text (WASM)...",
     startTextExtractionRunOcr: "Start Text Extraction (Run OCR)",
+    recognizedSuccessfullyInS: "Recognized successfully in {executionTimeMs}s!",
   }
 );

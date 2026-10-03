@@ -9,7 +9,6 @@ export interface Dictionary {
     search: string;
     github: string;
     comingSoon: string;
-    new: string;
     input: string;
     output: string;
     copy: string;
@@ -18,6 +17,14 @@ export interface Dictionary {
     empty: string;
     copiedToast: string;
     copyErrorToast: string;
+    download: string;
+    downloaded: string;
+    downloadErrorToast: string;
+    fileLoaded: string;
+    fileNotText: string;
+    fileTooLarge: string;
+    dropFile: string;
+    docsPrefix: string;
     about: string;
     privacy: string;
     terms: string;
@@ -42,10 +49,12 @@ export interface Dictionary {
     allTools: string;
     showingCount: (count: number, total: number) => string;
     clearSearch: string;
+    searchShortcutHint: string;
     quickStatsTitle: string;
     quickStatsLocal: string;
     quickStatsPrivacy: string;
     quickStatsShortcut: string;
+    quickStatsShortcutHint: string;
   };
   tools: Record<ToolId, { title: string; description: string }>;
   pagination: {
@@ -200,7 +209,6 @@ const vi: Dictionary = {
     search: "Tìm kiếm",
     github: "GitHub",
     comingSoon: "Sắp ra mắt",
-    new: "Mới",
     input: "Đầu vào",
     output: "Đầu ra",
     copy: "Sao chép",
@@ -209,6 +217,14 @@ const vi: Dictionary = {
     empty: "Trống",
     copiedToast: "Đã sao chép vào clipboard",
     copyErrorToast: "Không thể sao chép vào clipboard",
+    download: "Tải về",
+    downloaded: "Đã tải về",
+    downloadErrorToast: "Không thể tải tệp xuống",
+    fileLoaded: "Đã nạp tệp",
+    fileNotText: "Tệp này không phải văn bản",
+    fileTooLarge: "Tệp quá lớn (tối đa 5 MB)",
+    dropFile: "Thả tệp để nạp nội dung",
+    docsPrefix: "Tài liệu &",
     about: "Giới thiệu",
     privacy: "Chính sách bảo mật",
     terms: "Điều khoản dịch vụ",
@@ -234,10 +250,12 @@ const vi: Dictionary = {
     allTools: "Tất cả công cụ",
     showingCount: (count: number, total: number) => `Hiển thị ${count}/${total} công cụ`,
     clearSearch: "Xóa bộ lọc",
+    searchShortcutHint: "Nhấn phím / để tìm kiếm nhanh",
     quickStatsTitle: "Môi trường bảo mật",
     quickStatsLocal: "Chạy 100% trên trình duyệt",
     quickStatsPrivacy: "Không gửi dữ liệu ra ngoài",
     quickStatsShortcut: "Nhấn ⌘K để mở menu lệnh",
+    quickStatsShortcutHint: "Phím tắt ⌘1–0 hoặc ⌘K để mở nhanh công cụ",
   },
   tools: {
     "json-formatter": {
@@ -419,6 +437,26 @@ const vi: Dictionary = {
       description:
         "Chọn quyền bằng ô tick, đổi qua lại giữa số bát phân (755) và ký hiệu (rwxr-xr-x), sinh sẵn lệnh chmod.",
     },
+    "image-base64": {
+      title: "Ảnh ↔ Base64",
+      description:
+        "Chuyển ảnh sang Base64/Data URI và ngược lại, ngay trong trình duyệt",
+    },
+    "sql-formatter": {
+      title: "Định dạng SQL",
+      description:
+        "Làm đẹp hoặc nén câu lệnh SQL cho nhiều hệ quản trị CSDL",
+    },
+    "password-generator": {
+      title: "Tạo mật khẩu & passphrase",
+      description:
+        "Sinh mật khẩu mạnh bằng bộ sinh số ngẫu nhiên mật mã của trình duyệt",
+    },
+    "json-schema-validator": {
+      title: "Kiểm tra JSON Schema",
+      description:
+        "Kiểm tra dữ liệu JSON theo JSON Schema và chỉ ra từng lỗi kèm đường dẫn",
+    },
     // @new-tool-vi
   },
   pagination: {
@@ -576,7 +614,6 @@ const en: Dictionary = {
     search: "Search",
     github: "GitHub",
     comingSoon: "Coming soon",
-    new: "New",
     input: "Input",
     output: "Output",
     copy: "Copy",
@@ -585,6 +622,14 @@ const en: Dictionary = {
     empty: "Empty",
     copiedToast: "Copied to clipboard",
     copyErrorToast: "Could not copy to clipboard",
+    download: "Download",
+    downloaded: "Downloaded",
+    downloadErrorToast: "Could not download the file",
+    fileLoaded: "Loaded file",
+    fileNotText: "This file is not text",
+    fileTooLarge: "File too large (5 MB max)",
+    dropFile: "Drop a file to load its content",
+    docsPrefix: "Docs &",
     about: "About",
     privacy: "Privacy Policy",
     terms: "Terms of Service",
@@ -610,10 +655,12 @@ const en: Dictionary = {
     allTools: "All Tools",
     showingCount: (count: number, total: number) => `Showing ${count} of ${total} tools`,
     clearSearch: "Clear filter",
+    searchShortcutHint: "Press / to search quickly",
     quickStatsTitle: "Secure Environment",
     quickStatsLocal: "Runs 100% locally in browser",
     quickStatsPrivacy: "Zero external network telemetry",
     quickStatsShortcut: "Press ⌘K for instant command menu",
+    quickStatsShortcutHint: "Shortcuts ⌘1–0 or ⌘K to quick launch",
   },
   tools: {
     "json-formatter": {
@@ -795,6 +842,26 @@ const en: Dictionary = {
       title: "chmod Permission Calculator",
       description:
         "Tick permissions, convert between octal (755) and symbolic (rwxr-xr-x), and get a ready-to-run chmod command.",
+    },
+    "image-base64": {
+      title: "Image ↔ Base64",
+      description:
+        "Convert images to Base64 / data URIs and back, entirely in your browser",
+    },
+    "sql-formatter": {
+      title: "SQL Formatter",
+      description:
+        "Beautify or minify SQL for many database dialects",
+    },
+    "password-generator": {
+      title: "Password & Passphrase Generator",
+      description:
+        "Generate strong passwords with the browser's cryptographic random generator",
+    },
+    "json-schema-validator": {
+      title: "JSON Schema Validator",
+      description:
+        "Validate JSON data against a JSON Schema and list every error with its path",
     },
     // @new-tool-en
   },

@@ -14,6 +14,7 @@ export const STRINGS = defineToolStrings(
     noExtractedTextYet: "Chưa có văn bản trích xuất",
     dragDropAnImageUpload: "Kéo thả ảnh, tải lên file hoặc nhấn Ctrl+V để dán ảnh chụp màn hình trực tiếp từ clipboard.",
     extractedTextWillAppearHere: "Văn bản trích xuất sẽ hiển thị tại đây...",
+    downloaded: "Đã tải về {filename}",
   },
   {
     copiedExtractedTextToClipboard: "Copied extracted text to clipboard",
@@ -28,5 +29,6 @@ export const STRINGS = defineToolStrings(
     noExtractedTextYet: "No Extracted Text Yet",
     dragDropAnImageUpload: "Drag & drop an image, upload a file, or press Ctrl+V to paste a screenshot directly from clipboard.",
     extractedTextWillAppearHere: "Extracted text will appear here...",
+    downloaded: "Downloaded {filename}",
   }
 );

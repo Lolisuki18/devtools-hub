@@ -1,14 +1,13 @@
 "use client";
 
 import { STRINGS } from "./tsx-output-viewer.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { useMemo } from "react";
 import hljs from "@/lib/highlight";
 import { AlertCircle,Check,Copy,Download,FileCode2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { useLanguage } from "@/components/language-provider";
 import { useCopy } from "@/lib/use-copy";
 
 interface TsxOutputViewerProps {
@@ -19,7 +18,6 @@ interface TsxOutputViewerProps {
 
 export function TsxOutputViewer({ code, error, componentName }: TsxOutputViewerProps) {
   const ui = useToolStrings(STRINGS);
-  const { language } = useLanguage();
   const { copy, copiedKey } = useCopy(2000);
   const copied = copiedKey === "main";
 
@@ -52,7 +50,7 @@ export function TsxOutputViewer({ code, error, componentName }: TsxOutputViewerP
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      toast.success(language === "vi" ? `Đã tải về ${filename}` : `Downloaded ${filename}`);
+      toast.success(fmt(ui.downloaded, { filename }));
     } catch {
       toast.error(ui.failedToDownload);
     }

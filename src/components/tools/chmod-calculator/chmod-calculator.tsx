@@ -42,6 +42,7 @@ const PRESETS: { octal: string; vi: string; en: string }[] = [
 
 export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
   const { dict, language } = useLanguage();
+  const ui = useToolStrings(STRINGS);
   const isVi = language === "vi";
 
   const [perms, setPerms] = useState<Permissions>(() => fromOctal("644") ?? emptyPermissions());
@@ -57,24 +58,24 @@ export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
   const command = `chmod ${recursive ? "-R " : ""}${octal} ${safePath || "file"}`;
 
   const whoLabels: Record<Who, string> = {
-    owner: isVi ? "Chủ sở hữu (u)" : "Owner (u)",
-    group: isVi ? "Nhóm (g)" : "Group (g)",
-    others: isVi ? "Người khác (o)" : "Others (o)",
+    owner: ui.ownerU,
+    group: ui.groupG,
+    others: ui.othersO,
   };
   const bitLabels: Record<Bit, string> = {
-    read: isVi ? "Đọc (r) 4" : "Read (r) 4",
-    write: isVi ? "Ghi (w) 2" : "Write (w) 2",
-    execute: isVi ? "Thực thi (x) 1" : "Execute (x) 1",
+    read: ui.readR4,
+    write: ui.writeW2,
+    execute: ui.executeX1,
   };
   const noteText: Record<PermissionNote["key"], string> = {
-    worldWritable: isVi ? "Người khác có quyền ghi — bất kỳ ai trên máy cũng sửa được tệp này." : "Others can write — anyone on the system can modify this file.",
-    setuid: isVi ? "setuid/setgid chạy chương trình với quyền của chủ sở hữu/nhóm — chỉ dùng khi thật sự cần." : "setuid/setgid runs the program with the owner's/group's privileges — only use when truly needed.",
-    noOwnerRead: isVi ? "Chủ sở hữu không đọc được nhưng nhóm/người khác thì được — cấu hình bất thường." : "The owner can't read but group/others can — an unusual setup.",
-    stickyDir: isVi ? "Sticky bit trên thư mục: chỉ chủ tệp mới xóa/đổi tên được tệp của mình (như /tmp)." : "Sticky bit on a directory: only a file's owner can delete or rename it (like /tmp).",
+    worldWritable: ui.othersCanWriteAnyoneOn,
+    setuid: ui.setuidSetgidRunsTheProgram,
+    noOwnerRead: ui.theOwnerCanTRead,
+    stickyDir: ui.stickyBitOnADirectory,
   };
 
   const t = {
-    ...useToolStrings(STRINGS),
+    ...ui,
     setuid: "setuid (4)",
     setgid: "setgid (2)",
     sticky: "sticky (1)",

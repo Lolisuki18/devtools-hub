@@ -12,6 +12,8 @@ export const STRINGS = defineToolStrings(
     checksumCalculatedEntirelyInBrowser: "Tính checksum 100% trong bộ nhớ trình duyệt, không tải tệp lên máy chủ.",
     hmacModeKeyedHash: "Chế độ HMAC (Mã xác thực có khóa bí mật)",
     cryptographicHashes: "Kết quả mã băm (Cryptographic Hashes)",
+    copiedHashToClipboard: "Đã sao chép mã {keyName} vào clipboard",
+    copyHash: "Sao chép mã {algorithm}",
   },
   {
     textString: "Text String",
@@ -24,5 +26,7 @@ export const STRINGS = defineToolStrings(
     checksumCalculatedEntirelyInBrowser: "Checksum calculated entirely in-browser memory without server upload.",
     hmacModeKeyedHash: "HMAC Mode (Keyed-Hash)",
     cryptographicHashes: "Cryptographic Hashes",
+    copiedHashToClipboard: "Copied {keyName} hash to clipboard",
+    copyHash: "Copy {algorithm} hash",
   }
 );

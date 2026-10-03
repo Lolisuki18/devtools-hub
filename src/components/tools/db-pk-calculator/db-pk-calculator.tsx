@@ -1,7 +1,7 @@
 "use client";
 
 import { STRINGS } from "./db-pk-calculator.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo } from "react";
 import {
 Database,
@@ -182,7 +182,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                     : `${uuidv7Result.totalStorageMb} MB`}
                 </div>
                 <p className="mt-1 text-[11px] text-emerald-700 dark:text-emerald-400">
-                  {isVi ? `Chỉ +${Math.round((uuidv7Result.sizeRatioVsBigint - 1) * 100)}% dung lượng, không rò rỉ ID` : `Only +${Math.round((uuidv7Result.sizeRatioVsBigint - 1) * 100)}% storage, secure`}
+                  {fmt(ui.onlyStorageSecure, { sizeRatioVsBigint: Math.round((uuidv7Result.sizeRatioVsBigint - 1) * 100) })}
                 </p>
               </CardContent>
             </Card>
@@ -202,9 +202,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                     : `${worstCaseResult.totalStorageMb} MB`}
                 </div>
                 <p className="mt-1 text-[11px] text-rose-700 dark:text-rose-400 font-medium">
-                  {isVi
-                    ? `Phình gấp ${worstCaseResult.sizeRatioVsBigint}x lần so với BIGINT`
-                    : `Bloated ${worstCaseResult.sizeRatioVsBigint}x vs BIGINT baseline`}
+                  {fmt(ui.bloatedXVsBigintBaseline, { sizeRatioVsBigint: worstCaseResult.sizeRatioVsBigint })}
                 </p>
               </CardContent>
             </Card>

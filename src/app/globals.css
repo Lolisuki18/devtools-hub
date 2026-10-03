@@ -302,3 +302,9 @@ html, body {
 .prose pre .hljs-tag {
   color: oklch(0.8 0.13 300);
 }
+
+/* Highlight a text field while a file is dragged over it (see useTextFileDrop). */
+textarea[data-dragging="true"] {
+  border-color: var(--color-emerald-500);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-emerald-500) 30%, transparent);
+}

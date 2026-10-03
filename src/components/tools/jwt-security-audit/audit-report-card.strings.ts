@@ -13,6 +13,7 @@ export const STRINGS = defineToolStrings(
     warnings: "Cảnh báo",
     passed: "Đạt chuẩn",
     action: "Khuyến nghị: ",
+    foundCriticalVulnerabilitiesToFix: "Phát hiện {criticalCount} vấn đề nghiêm trọng cần khắc phục ngay.",
   },
   {
     secureStandard: "Secure Standard",
@@ -26,5 +27,6 @@ export const STRINGS = defineToolStrings(
     warnings: "Warnings",
     passed: "Passed",
     action: "Action: ",
+    foundCriticalVulnerabilitiesToFix: "Found {criticalCount} critical vulnerabilities to fix immediately.",
   }
 );

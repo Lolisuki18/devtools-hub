@@ -1,8 +1,9 @@
 "use client";
 
+import { STRINGS } from "./site-footer.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import Link from "next/link";
 import { BrandLogo } from "@/components/layout/brand-logo";
-import { useLanguage } from "@/components/language-provider";
 import { Mail,ShieldCheck } from "lucide-react";
 import { useSidebar } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
@@ -12,7 +13,7 @@ interface SiteFooterProps {
 }
 
 export function SiteFooter({ className }: SiteFooterProps) {
-  const { language } = useLanguage();
+  const ui = useToolStrings(STRINGS);
   const { setOpen, setOpenMobile } = useSidebar();
 
   const handleLegalClick = () => {
@@ -41,9 +42,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
               </span>
             </Link>
             <p className="text-xs text-muted-foreground max-w-sm leading-relaxed">
-              {language === "vi"
-                ? "Bộ công cụ lập trình viên 100% Client-Side. Bảo mật, riêng tư và xử lý trực tiếp trên trình duyệt."
-                : "100% client-side developer utilities. Private, lightning-fast, and running entirely in your browser."}
+              {ui.text100ClientSideDeveloperUtilities}
             </p>
           </div>
 
@@ -57,7 +56,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
               onClick={handleLegalClick}
               className="hover:text-foreground transition-colors hover:underline underline-offset-4"
             >
-              {language === "vi" ? "Giới thiệu" : "About"}
+              {ui.about}
             </Link>
             <Link
               href="/changelog"
@@ -71,26 +70,26 @@ export function SiteFooter({ className }: SiteFooterProps) {
               onClick={handleLegalClick}
               className="hover:text-foreground transition-colors hover:underline underline-offset-4"
             >
-              {language === "vi" ? "Phím tắt" : "Shortcuts"}
+              {ui.shortcuts}
             </Link>
             <Link
               href="/privacy-policy"
               onClick={handleLegalClick}
               className="hover:text-foreground transition-colors hover:underline underline-offset-4"
             >
-              {language === "vi" ? "Chính sách bảo mật" : "Privacy Policy"}
+              {ui.privacyPolicy}
             </Link>
             <Link
               href="/terms"
               onClick={handleLegalClick}
               className="hover:text-foreground transition-colors hover:underline underline-offset-4"
             >
-              {language === "vi" ? "Điều khoản dịch vụ" : "Terms of Service"}
+              {ui.termsOfService}
             </Link>
             <a
               href="mailto:leninh2004@gmail.com"
               className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors text-emerald-700 dark:text-emerald-400 font-medium"
-              title="Gửi email cho nhà phát triển"
+              title={ui.emailDeveloper}
             >
               <Mail className="size-3" />
               <span>leninh2004@gmail.com</span>
@@ -106,9 +105,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
           <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
             <ShieldCheck className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             <span>
-              {language === "vi"
-                ? "Dữ liệu nhập vào của bạn không bao giờ rời khỏi thiết bị."
-                : "Your input data never leaves your local device."}
+              {ui.yourInputDataNeverLeaves}
             </span>
           </div>
         </div>

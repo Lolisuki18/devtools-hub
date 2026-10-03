@@ -1,7 +1,7 @@
 "use client";
 
 import { STRINGS } from "./similarity-output-viewer.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState } from "react";
 import {
 BrainCircuit,
@@ -45,9 +45,7 @@ export function SimilarityOutputViewer({
   const percentage = result ? Math.max(0, Math.min(100, Math.round(result.similarity * 1000) / 10)) : 0;
 
   const handleCopyVector = async (vector: number[], which: "A" | "B") => {
-    if (await copy(JSON.stringify(vector, null, 2), undefined, language === "vi"
-          ? `Đã sao chép mảng Vector ${which} (384 số thực)`
-          : `Copied Vector ${which} array (384 float dimensions)`)) {
+    if (await copy(JSON.stringify(vector, null, 2), undefined, fmt(ui.copiedVectorArray384Float, { which }))) {
       if (which === "A") {
         setCopiedA(true);
         setTimeout(() => setCopiedA(false), 2000);

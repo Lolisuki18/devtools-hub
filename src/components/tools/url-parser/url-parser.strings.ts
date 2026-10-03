@@ -18,6 +18,10 @@ export const STRINGS = defineToolStrings(
     decodedLabel: "Đã giải mã",
     decodeFail: "Chuỗi %XX không hợp lệ",
     copy: "Sao chép",
+    valid: "Hợp lệ",
+    invalid2: "Không hợp lệ",
+    params2: "tham số",
+    removeParameter: "Xóa tham số",
   },
   {
     title: "URL Parser & Builder",
@@ -36,5 +40,9 @@ export const STRINGS = defineToolStrings(
     decodedLabel: "Decoded",
     decodeFail: "Malformed %XX sequence",
     copy: "Copy",
+    valid: "Valid",
+    invalid2: "Invalid",
+    params2: "params",
+    removeParameter: "Remove parameter",
   }
 );

@@ -11,6 +11,7 @@ export const STRINGS = defineToolStrings(
     both: "Request & Response",
     empty: "Không có kết quả phù hợp.",
     example: "Ví dụ",
+    results: "kết quả",
   },
   {
     title: "HTTP Status & Header Reference",
@@ -22,5 +23,6 @@ export const STRINGS = defineToolStrings(
     both: "Request & Response",
     empty: "No matching results.",
     example: "Example",
+    results: "results",
   }
 );

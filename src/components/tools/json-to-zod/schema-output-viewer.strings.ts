@@ -11,6 +11,7 @@ export const STRINGS = defineToolStrings(
     copy: "Sao chép",
     cannotGenerateSchema: "Không thể tạo schema",
     pasteJsonOnTheLeft: "Dán JSON vào khung bên trái để tự động tạo schema validation.",
+    downloaded: "Đã tải về {filename}",
   },
   {
     cannotDownloadFile: "Cannot download file.",
@@ -22,5 +23,6 @@ export const STRINGS = defineToolStrings(
     copy: "Copy",
     cannotGenerateSchema: "Cannot generate schema",
     pasteJsonOnTheLeft: "Paste JSON on the left to automatically generate a validation schema.",
+    downloaded: "Downloaded {filename}",
   }
 );

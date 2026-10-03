@@ -12,6 +12,9 @@ export const STRINGS = defineToolStrings(
     timezoneLabel: "Múi giờ hiển thị",
     waiting: "Nhập biểu thức hợp lệ để xem lịch chạy",
     next: "Kế tiếp",
+    copy: "Sao chép",
+    valid: "Hợp lệ",
+    invalid: "Không hợp lệ",
   },
   {
     title: "Cron Expression Visualizer",
@@ -24,5 +27,8 @@ export const STRINGS = defineToolStrings(
     timezoneLabel: "Display timezone",
     waiting: "Enter a valid expression to see the schedule",
     next: "Next",
+    copy: "Copy",
+    valid: "Valid",
+    invalid: "Invalid",
   }
 );

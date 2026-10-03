@@ -8,6 +8,7 @@ export const STRINGS = defineToolStrings(
     copied: "Đã chép",
     copy: "Sao chép",
     pasteSvgMarkupOnThe: "Dán mã SVG vào khung bên trái để sinh component React.",
+    downloaded: "Đã tải về {filename}",
   },
   {
     copiedTsxCode: "Copied TSX code",
@@ -16,5 +17,6 @@ export const STRINGS = defineToolStrings(
     copied: "Copied",
     copy: "Copy",
     pasteSvgMarkupOnThe: "Paste SVG markup on the left to generate a React component.",
+    downloaded: "Downloaded {filename}",
   }
 );

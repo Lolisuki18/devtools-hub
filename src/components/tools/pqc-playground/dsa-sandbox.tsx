@@ -1,7 +1,7 @@
 "use client";
 
 import { STRINGS } from "./dsa-sandbox.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState } from "react";
 import {
 FileSignature,
@@ -31,17 +31,13 @@ type DsaKeyPair,
 type DsaSignatureResult,
 } from "@/lib/pqc-utils";
 
-interface DsaSandboxProps {
-  isVi: boolean;
-}
-
 const PRESET_MESSAGES = [
   "Ủy nhiệm chi chuyển khoản $500,000 tới tài khoản Post-Quantum #VN-9821",
   "Bản phát hành phần mềm Firmware v2.4.0 (SHA-256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855)",
   "TLS 1.3 Server Certificate Verification Token - Valid until 2030",
 ];
 
-export function DsaSandbox({ isVi }: DsaSandboxProps) {
+export function DsaSandbox() {
   const ui = useToolStrings(STRINGS);
   const [format, setFormat] = useState<"hex" | "base64">("hex");
   const [keyPair, setKeyPair] = useState<DsaKeyPair | null>(null);
@@ -54,7 +50,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
   const { copy, copiedKey } = useCopy(2000);
 
   const copyToClipboard = (text: string, label: string) => {
-    void copy(text, label, isVi ? `Đã sao chép ${label}` : `Copied ${label} to clipboard`);
+    void copy(text, label, fmt(ui.copiedToClipboard, { label }));
   };
 
   const handleGenerateKeypair = () => {
@@ -281,7 +277,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
                         }}
                         className="h-6 text-[10px]"
                       >
-                        {isVi ? `Mẫu ${i + 1}` : `Sample ${i + 1}`}
+                        {fmt(ui.sample, { i: i + 1 })}
                       </Button>
                     ))}
                   </div>

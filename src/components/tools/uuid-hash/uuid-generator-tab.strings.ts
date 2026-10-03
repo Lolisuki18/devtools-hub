@@ -18,6 +18,7 @@ export const STRINGS = defineToolStrings(
     copyAll: "Sao chép tất cả",
     downloadTxt: "Tải .txt",
     copyThisIdentifier: "Sao chép mã này",
+    copiedIdentifiersToClipboard: "Đã sao chép {identifiers} định danh vào clipboard",
   },
   {
     copiedIdentifier: "Copied identifier",
@@ -36,5 +37,6 @@ export const STRINGS = defineToolStrings(
     copyAll: "Copy All",
     downloadTxt: "Download .txt",
     copyThisIdentifier: "Copy this identifier",
+    copiedIdentifiersToClipboard: "Copied {identifiers} identifiers to clipboard",
   }
 );

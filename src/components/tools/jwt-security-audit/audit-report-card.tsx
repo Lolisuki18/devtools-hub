@@ -1,7 +1,7 @@
 "use client";
 
 import { STRINGS } from "./audit-report-card.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState } from "react";
 import {
 Flame,
@@ -75,9 +75,7 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
             </div>
             <p className="text-xs text-muted-foreground mt-0.5">
               {report.criticalCount > 0
-                ? language === "vi"
-                  ? `Phát hiện ${report.criticalCount} vấn đề nghiêm trọng cần khắc phục ngay.`
-                  : `Found ${report.criticalCount} critical vulnerabilities to fix immediately.`
+                ? fmt(ui.foundCriticalVulnerabilitiesToFix, { criticalCount: report.criticalCount })
                 : ui.noCriticalVulnerabilitiesDetected}
             </p>
           </div>

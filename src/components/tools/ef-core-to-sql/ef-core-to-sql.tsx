@@ -1,7 +1,8 @@
 "use client";
 
+import { useTextFileDrop } from "@/lib/use-file-drop";
 import { STRINGS } from "./ef-core-to-sql.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo,useEffect,useCallback,useRef } from "react";
 import {
 Sparkles,
@@ -172,7 +173,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
       toast.success(
-        language === "vi" ? `Đã tải về ${filename}` : `Downloaded ${filename}`
+        fmt(ui.downloaded, { filename })
       );
     } catch {
       toast.error(
@@ -180,6 +181,8 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
       );
     }
   };
+
+  const fileDrop = useTextFileDrop((text) => setRawCode(text));
 
   return (
     <ToolLayout
@@ -523,7 +526,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
               </div>
 
               {/* Textarea */}
-              <textarea
+              <textarea {...fileDrop}
                 ref={textareaRef}
                 value={rawCode}
                 onChange={(e) => setRawCode(e.target.value)}

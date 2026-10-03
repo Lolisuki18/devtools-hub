@@ -1,7 +1,7 @@
 "use client";
 
 import { STRINGS } from "./uuid-generator-tab.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useCallback,useEffect } from "react";
 import {
 Check,
@@ -19,7 +19,6 @@ type UuidFormatOptions,
 generateBatchIdentifiers,
 } from "@/lib/uuid-hash-utils";
 import { cn } from "@/lib/utils";
-import { useLanguage } from "@/components/language-provider";
 import { useCopy } from "@/lib/use-copy";
 
 const QUICK_COUNTS = [1, 5, 10, 25, 50, 100];
@@ -27,7 +26,6 @@ const QUICK_COUNTS = [1, 5, 10, 25, 50, 100];
 export function UuidGeneratorTab() {
   const ui = useToolStrings(STRINGS);
   const { copy } = useCopy();
-  const { language } = useLanguage();
 
   const [version, setVersion] = useState<UuidVersion>("v4");
   const [count, setCount] = useState<number>(5);
@@ -65,9 +63,7 @@ export function UuidGeneratorTab() {
   // Copy all items
   const handleCopyAll = async () => {
     if (identifiers.length === 0) return;
-    if (await copy(identifiers.join("\n"), undefined, language === "vi"
-          ? `Đã sao chép ${identifiers.length} định danh vào clipboard`
-          : `Copied ${identifiers.length} identifiers to clipboard`)) {
+    if (await copy(identifiers.join("\n"), undefined, fmt(ui.copiedIdentifiersToClipboard, { identifiers: identifiers.length }))) {
       setCopiedAll(true);
       setTimeout(() => setCopiedAll(false), 2000);
     }
