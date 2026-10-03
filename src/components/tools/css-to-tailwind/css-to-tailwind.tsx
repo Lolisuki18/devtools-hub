@@ -4,6 +4,8 @@ import { useMemo, useRef, useState } from "react";
 import { AlertTriangle, Braces, Eraser, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 
+import { STRINGS } from "./css-to-tailwind.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { Button } from "@/components/ui/button";
 import { ShareButton } from "@/components/share-button";
@@ -66,21 +68,7 @@ export function CssToTailwind({ icon }: CssToTailwindProps) {
     toast.info(dict.common.clear);
   }
 
-  const t = {
-    title: language === "vi" ? "Chuyển đổi CSS sang Tailwind" : "CSS to Tailwind Converter",
-    description:
-      language === "vi"
-        ? "Dán CSS thuần, nhận ngay class Tailwind CSS tương ứng — xử lý hoàn toàn trên trình duyệt."
-        : "Paste raw CSS and instantly get the equivalent Tailwind utility classes — fully processed in your browser.",
-    inputLabel: language === "vi" ? "CSS đầu vào" : "Raw CSS input",
-    paste: language === "vi" ? "Dán từ clipboard" : "Paste from clipboard",
-    placeholder:
-      language === "vi"
-        ? "Dán CSS vào đây (ví dụ: display: flex; padding: 16px;)..."
-        : "Paste CSS here (e.g. display: flex; padding: 16px;)...",
-    warningsTitle:
-      language === "vi" ? "Một số thuộc tính dùng arbitrary value" : "Some properties fell back to arbitrary values",
-  };
+  const t = useToolStrings(STRINGS);
 
   return (
     <ToolLayout
@@ -116,7 +104,7 @@ export function CssToTailwind({ icon }: CssToTailwindProps) {
             → {result.classes.length} {language === "vi" ? "class" : "classes"}
           </span>
           {result.warnings.length > 0 && (
-            <span className="flex items-center gap-1 text-amber-600 dark:text-amber-400">
+            <span className="flex items-center gap-1 text-amber-700 dark:text-amber-400">
               <AlertTriangle className="size-3" />
               {result.warnings.length} arbitrary
             </span>
@@ -130,7 +118,7 @@ export function CssToTailwind({ icon }: CssToTailwindProps) {
           <div className="flex h-full min-h-0 flex-1 flex-col gap-2 rounded-xl border border-input bg-card/50 p-3 shadow-xs">
             <div className="flex shrink-0 items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2">
-                <Braces className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <Braces className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <h3 className="text-xs font-semibold text-foreground">{t.inputLabel}</h3>
               </div>
               <Button
@@ -148,7 +136,7 @@ export function CssToTailwind({ icon }: CssToTailwindProps) {
                 <div
                   ref={lineNumbersRef}
                   aria-hidden="true"
-                  className="select-none shrink-0 py-3 pl-3 pr-2.5 text-right text-muted-foreground/35 border-r border-border/40 font-mono bg-muted/15 text-xs overflow-hidden"
+                  className="select-none shrink-0 py-3 pl-3 pr-2.5 text-right text-muted-foreground border-r border-border/40 font-mono bg-muted/15 text-xs overflow-hidden"
                 >
                   {inputLines.map((num) => (
                     <div key={num} className="leading-relaxed">

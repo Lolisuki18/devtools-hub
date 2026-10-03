@@ -1,19 +1,12 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState,useMemo } from "react";
 import {
-  ShieldAlert,
-  ShieldCheck,
-  Sparkles,
-  RotateCcw,
-  Plus,
-  X,
-  ChevronDown,
-  Globe,
-  Lock,
-  Layers,
-  FileCode2,
-  type LucideIcon,
+Sparkles,
+RotateCcw,
+Plus,
+X,
+ChevronDown,type LucideIcon
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -23,24 +16,24 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
 import {
-  DIRECTIVES_METADATA,
-  CSP_PRESETS,
-  createInitialCspState,
-  createEmptyDirectiveSetting,
-  buildDirectiveString,
-  type CspDirectiveKey,
-  type CspState,
-  type DirectiveSetting,
-  type CspPreset,
+DIRECTIVES_METADATA,
+CSP_PRESETS,
+createInitialCspState,
+createEmptyDirectiveSetting,
+buildDirectiveString,
+type CspDirectiveKey,
+type CspState,
+type DirectiveSetting,
+type CspPreset,
 } from "@/lib/csp-builder-utils";
 import { CspOutputViewer } from "@/components/tools/csp-builder/csp-output-viewer";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
+DropdownMenu,
+DropdownMenuContent,
+DropdownMenuItem,
+DropdownMenuLabel,
+DropdownMenuSeparator,
+DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
 interface CspBuilderProps {
@@ -212,7 +205,7 @@ export function CspBuilder({ icon }: CspBuilderProps) {
             <DropdownMenuTrigger
               render={<Button variant="outline" size="sm" className="gap-1.5" />}
             >
-              <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>{language === "vi" ? "Cấu hình mẫu" : "Presets"}</span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
@@ -269,7 +262,7 @@ export function CspBuilder({ icon }: CspBuilderProps) {
       statusBar={
         <div className="flex w-full flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
+            <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
               <span className="size-2 rounded-full bg-emerald-500" />
               <span>
                 {stats.activeDirectivesCount} / {DIRECTIVES_METADATA.length}{" "}

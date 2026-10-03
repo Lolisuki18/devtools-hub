@@ -43,7 +43,7 @@ export function ToolCard({ tool }: ToolCardProps) {
             <div
               className={cn(
                 "flex size-10 items-center justify-center rounded-xl",
-                "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+                "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
                 "transition-all duration-200 group-hover:scale-105 group-hover:bg-emerald-500/20"
               )}
             >
@@ -84,7 +84,7 @@ export function ToolCard({ tool }: ToolCardProps) {
 
         {/* Card Footer: Category tag & Shortcut hint */}
         <div className="mt-5 flex items-center justify-between border-t border-border/40 pt-3 text-[11px] text-muted-foreground">
-          <span className="font-mono text-[10px] text-muted-foreground/70 uppercase tracking-wider">
+          <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider">
             {tool.category}
           </span>
           {tool.shortcut ? (

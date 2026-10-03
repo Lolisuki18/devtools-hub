@@ -112,7 +112,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
         <div className="overflow-hidden rounded-2xl border border-red-500/30 bg-card shadow-lg">
           {/* Header */}
           <div className="flex items-center gap-3 border-b border-border/60 bg-red-500/5 px-5 py-4">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-red-500/15 text-red-500">
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-red-500/15 text-red-700 dark:text-red-400">
               <AlertTriangle className="size-5" />
             </div>
             <div>
@@ -153,17 +153,17 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                 )}
               </button>
               {showDetails && (
-                <div className="border-t border-border/40 px-4 py-3 font-mono text-[11px] text-red-500 dark:text-red-400 break-all leading-relaxed bg-background/50">
+                <div className="border-t border-border/40 px-4 py-3 font-mono text-[11px] text-red-700 dark:text-red-400 break-all leading-relaxed bg-background/50">
                   <p className="font-bold mb-1">{error.name || "Error"}</p>
                   <p className="text-muted-foreground whitespace-pre-wrap">
                     {error.message || "An unknown error occurred."}
                   </p>
                   {error.stack && (
                     <details className="mt-2">
-                      <summary className="cursor-pointer text-muted-foreground/70 hover:text-muted-foreground">
+                      <summary className="cursor-pointer text-muted-foreground hover:text-muted-foreground">
                         Stack trace
                       </summary>
-                      <pre className="mt-1 overflow-x-auto text-[10px] text-muted-foreground/60 whitespace-pre-wrap">
+                      <pre className="mt-1 overflow-x-auto text-[10px] text-muted-foreground whitespace-pre-wrap">
                         {error.stack}
                       </pre>
                     </details>
@@ -177,7 +177,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
               <button
                 type="button"
                 onClick={() => reset()}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500 transition-colors cursor-pointer"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500 transition-colors cursor-pointer"
               >
                 <RefreshCw className="size-4" />
                 <span>Thử lại (Reset)</span>
@@ -196,7 +196,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                 onClick={() => setShowReportModal(true)}
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-border/80 px-4 py-2.5 text-sm font-semibold text-foreground hover:border-red-500/40 hover:text-red-500 transition-colors cursor-pointer"
               >
-                <Mail className="size-3.5 text-red-500" />
+                <Mail className="size-3.5 text-red-700 dark:text-red-400" />
                 <span>Báo lỗi</span>
               </button>
             </div>
@@ -204,7 +204,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
         </div>
 
         {/* Privacy note */}
-        <p className="text-center text-[11px] text-muted-foreground/70">
+        <p className="text-center text-[11px] text-muted-foreground">
           Thông tin lỗi chỉ hiển thị cục bộ trên trình duyệt của bạn và không
           được gửi lên bất kỳ máy chủ nào của DevForge.
         </p>
@@ -221,7 +221,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-border/70 bg-muted/40 px-5 py-3.5">
               <div className="flex items-center gap-2.5">
-                <div className="flex size-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                <div className="flex size-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
                   <Mail className="size-4" />
                 </div>
                 <div>
@@ -249,7 +249,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/70 bg-muted/20 px-3.5 py-2.5 text-xs">
                 <div className="flex items-center gap-1.5 text-muted-foreground">
                   <span className="font-semibold text-foreground">Gửi tới:</span>
-                  <code className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">
+                  <code className="font-mono text-emerald-700 dark:text-emerald-400 font-bold">
                     {SUPPORT_EMAIL}
                   </code>
                 </div>
@@ -260,7 +260,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                 >
                   {copiedEmail ? (
                     <>
-                      <Check className="size-3 text-emerald-600" />
+                      <Check className="size-3 text-emerald-700 dark:text-emerald-400" />
                       <span>Đã sao chép</span>
                     </>
                   ) : (
@@ -325,7 +325,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                 >
                   {copiedTemplate ? (
                     <>
-                      <Check className="size-3.5 text-emerald-600" />
+                      <Check className="size-3.5 text-emerald-700 dark:text-emerald-400" />
                       <span>Đã sao chép mẫu!</span>
                     </>
                   ) : (
@@ -338,7 +338,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
 
                 <a
                   href={mailtoLink}
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-emerald-500 transition-colors"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-emerald-500 transition-colors"
                 >
                   <Send className="size-3.5" />
                   <span>Mở ứng dụng Email</span>

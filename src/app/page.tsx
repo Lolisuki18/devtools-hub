@@ -63,7 +63,7 @@ export default function Home() {
           {/* Inline Glassmorphism Status Bar / Pill Badges */}
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
             <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-3.5 py-1.5 text-xs text-muted-foreground shadow-xs backdrop-blur-md transition-colors hover:border-emerald-500/30">
-              <Terminal className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Terminal className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span className="font-semibold text-foreground">
                 {toolsRegistry.length}
               </span>
@@ -71,13 +71,13 @@ export default function Home() {
             </div>
 
             <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-3.5 py-1.5 text-xs text-muted-foreground shadow-xs backdrop-blur-md transition-colors hover:border-emerald-500/30">
-              <ShieldCheck className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              <ShieldCheck className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span className="font-semibold text-foreground">100%</span>
               <span>{dict.home.statsOffline}</span>
             </div>
 
             <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-3.5 py-1.5 text-xs text-muted-foreground shadow-xs backdrop-blur-md transition-colors hover:border-emerald-500/30">
-              <Code2 className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Code2 className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span className="font-semibold text-foreground">TypeScript</span>
               <span>{dict.home.statsTypeSafe}</span>
             </div>
@@ -90,7 +90,7 @@ export default function Home() {
             {/* Header */}
             <div className="flex items-center justify-between border-b border-border/50 pb-3">
               <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-                <Lock className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                <Lock className="size-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>{dict.home.quickStatsTitle}</span>
               </div>
               <span className="inline-flex items-center rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
@@ -113,7 +113,7 @@ export default function Home() {
               </div>
 
               <div className="flex items-start gap-2.5 text-xs">
-                <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-emerald-700 dark:text-emerald-400" />
                 <div className="flex-1">
                   <span className="font-medium text-foreground">
                     {dict.home.quickStatsPrivacy}

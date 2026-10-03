@@ -102,7 +102,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-card/60 p-4">
         <div>
           <div className="flex items-center gap-2">
-            <Badge className="bg-emerald-600 text-white dark:bg-emerald-500 text-xs">
+            <Badge className="bg-emerald-700 text-white dark:bg-emerald-700 text-xs">
               NIST FIPS 204
             </Badge>
             <h3 className="text-base font-bold text-foreground">
@@ -141,7 +141,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
           <Button
             onClick={handleGenerateKeypair}
             size="sm"
-            className="gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white"
+            className="gap-1.5 bg-emerald-700 hover:bg-emerald-700 text-white"
           >
             <RefreshCw className="size-3.5" />
             <span>{isVi ? "Tạo cặp khóa mới (KeyGen)" : "Generate Keypair"}</span>
@@ -151,7 +151,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
 
       {!keyPair ? (
         <div className="flex flex-col items-center justify-center rounded-xl border border-dashed p-12 text-center">
-          <div className="flex size-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-4">
+          <div className="flex size-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 mb-4">
             <FileSignature className="size-7" />
           </div>
           <h4 className="text-base font-semibold text-foreground">
@@ -162,7 +162,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
               ? "Bấm vào 'Tạo cặp khóa mới' để khởi tạo cặp khóa ML-DSA-65 (1,952 bytes Public Key và 4,032 bytes Secret Key) hoàn toàn trong RAM trình duyệt."
               : "Click 'Generate Keypair' to compute an ML-DSA-65 keypair (1,952 bytes Public Key and 4,032 bytes Secret Key) in browser RAM."}
           </p>
-          <Button onClick={handleGenerateKeypair} className="mt-4 gap-2 bg-emerald-600 hover:bg-emerald-700 text-white">
+          <Button onClick={handleGenerateKeypair} className="mt-4 gap-2 bg-emerald-700 hover:bg-emerald-700 text-white">
             <Sparkles className="size-4" />
             <span>{isVi ? "Bắt đầu KeyGen" : "Start KeyGen"}</span>
           </Button>
@@ -174,14 +174,14 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                  <div className="flex size-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold text-xs">
+                  <div className="flex size-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-bold text-xs">
                     1
                   </div>
                   <span>{isVi ? "Cặp khóa ML-DSA-65 của Người ký (Signer)" : "ML-DSA-65 Signer Keypair"}</span>
                 </CardTitle>
                 {keyGenTimeMs !== null && (
                   <Badge variant="outline" className="font-mono text-[11px] gap-1">
-                    <Cpu className="size-3 text-emerald-500" />
+                    <Cpu className="size-3 text-emerald-700 dark:text-emerald-400" />
                     <span>{keyGenTimeMs} ms</span>
                   </Badge>
                 )}
@@ -193,7 +193,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
                 <div className="flex flex-col gap-1.5 rounded-lg border bg-muted/20 p-3">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-foreground flex items-center gap-1.5">
-                      <Unlock className="size-3.5 text-emerald-500" />
+                      <Unlock className="size-3.5 text-emerald-700 dark:text-emerald-400" />
                       <span>Public Key (1,952 bytes)</span>
                     </span>
                     <Button
@@ -208,7 +208,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
                       className="h-6 w-6 p-0"
                     >
                       {copiedKey === "ML-DSA Public Key" ? (
-                        <Check className="size-3 text-emerald-500" />
+                        <Check className="size-3 text-emerald-700 dark:text-emerald-400" />
                       ) : (
                         <Copy className="size-3" />
                       )}
@@ -223,7 +223,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
                 <div className="flex flex-col gap-1.5 rounded-lg border bg-muted/20 p-3">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-foreground flex items-center gap-1.5">
-                      <Lock className="size-3.5 text-rose-500" />
+                      <Lock className="size-3.5 text-rose-700 dark:text-rose-400" />
                       <span>Secret Key (4,032 bytes)</span>
                     </span>
                     <Button
@@ -233,7 +233,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
                       className="h-6 w-6 p-0"
                     >
                       {copiedKey === "ML-DSA Secret Key" ? (
-                        <Check className="size-3 text-emerald-500" />
+                        <Check className="size-3 text-emerald-700 dark:text-emerald-400" />
                       ) : (
                         <Copy className="size-3" />
                       )}
@@ -252,14 +252,14 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                  <div className="flex size-6 items-center justify-center rounded-full bg-sky-500/20 text-sky-600 dark:text-sky-400 font-bold text-xs">
+                  <div className="flex size-6 items-center justify-center rounded-full bg-sky-500/20 text-sky-700 dark:text-sky-400 font-bold text-xs">
                     2
                   </div>
                   <span>{isVi ? "Ký Thông điệp (Message Signing)" : "Sign Message"}</span>
                 </CardTitle>
                 {signTimeMs !== null && (
                   <Badge variant="outline" className="font-mono text-[11px] gap-1">
-                    <Cpu className="size-3 text-sky-500" />
+                    <Cpu className="size-3 text-sky-700 dark:text-sky-400" />
                     <span>{signTimeMs} ms</span>
                   </Badge>
                 )}
@@ -318,7 +318,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
                 <div className="flex flex-col gap-1.5 rounded-lg border bg-muted/20 p-3">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-foreground flex items-center gap-1.5">
-                      <Layers className="size-3.5 text-sky-500" />
+                      <Layers className="size-3.5 text-sky-700 dark:text-sky-400" />
                       <span>Post-Quantum Signature (sig)</span>
                     </span>
                     <Button
@@ -333,7 +333,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
                       className="h-6 w-6 p-0"
                     >
                       {copiedKey === "ML-DSA Signature" ? (
-                        <Check className="size-3 text-emerald-500" />
+                        <Check className="size-3 text-emerald-700 dark:text-emerald-400" />
                       ) : (
                         <Copy className="size-3" />
                       )}
@@ -353,14 +353,14 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                    <div className="flex size-6 items-center justify-center rounded-full bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-bold text-xs">
+                    <div className="flex size-6 items-center justify-center rounded-full bg-indigo-500/20 text-indigo-700 dark:text-indigo-400 font-bold text-xs">
                       3
                     </div>
                     <span>{isVi ? "Xác minh Chữ ký & Thử nghiệm Tấn công Giả mạo" : "Verify & Tamper Attack Test"}</span>
                   </CardTitle>
                   {verifyTimeMs !== null && (
                     <Badge variant="outline" className="font-mono text-[11px] gap-1">
-                      <Cpu className="size-3 text-indigo-500" />
+                      <Cpu className="size-3 text-indigo-700 dark:text-indigo-400" />
                       <span>{verifyTimeMs} ms</span>
                     </Badge>
                   )}
@@ -376,7 +376,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
                   <Button
                     variant="outline"
                     onClick={handleTamperMessage}
-                    className="gap-1.5 border-rose-500/40 text-rose-600 hover:bg-rose-500/10 hover:text-rose-700 dark:text-rose-400"
+                    className="gap-1.5 border-rose-500/40 text-rose-700 hover:bg-rose-500/10 hover:text-rose-700 dark:text-rose-400"
                   >
                     <AlertTriangle className="size-3.5" />
                     <span>{isVi ? "Mô phỏng Giả mạo Nội dung (Tamper)" : "Simulate Tampering Attack"}</span>

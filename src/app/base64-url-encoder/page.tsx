@@ -2,12 +2,11 @@
 
 import { Base64UrlEncoder } from "@/components/tools/base64-url-encoder/base64-url-encoder";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/base64-url-encoder";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const tool = toolsRegistry.find((t) => t.id === "base64-url-encoder")!;
-const doc = TOOL_DOCUMENTATION_MAP["base64-url-encoder"];
 
 export default function Base64UrlEncoderPage() {
   return (

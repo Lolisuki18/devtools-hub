@@ -101,7 +101,7 @@ export function AccordionTrigger({
       onClick={() => context.toggleItem(itemValue)}
       className={cn(
         "flex w-full items-center justify-between px-4 py-3.5 text-left text-sm font-semibold text-foreground transition-all hover:bg-muted/40",
-        isOpen && "text-emerald-600 dark:text-emerald-400 bg-muted/20",
+        isOpen && "text-emerald-700 dark:text-emerald-400 bg-muted/20",
         className
       )}
       {...props}
@@ -110,7 +110,7 @@ export function AccordionTrigger({
       <ChevronDown
         className={cn(
           "size-4 shrink-0 text-muted-foreground transition-transform duration-200",
-          isOpen && "rotate-180 text-emerald-600 dark:text-emerald-400"
+          isOpen && "rotate-180 text-emerald-700 dark:text-emerald-400"
         )}
       />
     </button>

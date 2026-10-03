@@ -1,21 +1,19 @@
 "use client";
 
-import { useState, useMemo, useRef, useCallback } from "react";
+import { useState,useMemo,useRef,useCallback } from "react";
 import {
-  ArrowLeftRight,
-  Check,
-  ChevronDown,
-  Columns2,
-  Copy,
-  Eraser,
-  FileCode,
-  FileJson,
-  FileText,
-  GitCompare,
-  PencilLine,
-  Rows3,
-  Sparkles,
-  type LucideIcon,
+ArrowLeftRight,ChevronDown,
+Columns2,
+Copy,
+Eraser,
+FileCode,
+FileJson,
+FileText,
+GitCompare,
+PencilLine,
+Rows3,
+Sparkles,
+type LucideIcon
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -26,22 +24,22 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/language-provider";
 import {
-  calculateDiff,
-  DIFF_PRESETS,
-  type DiffGranularity,
-  type DiffOptions,
-  type DiffPreset,
-  type DiffViewMode,
+calculateDiff,
+DIFF_PRESETS,
+type DiffGranularity,
+type DiffOptions,
+type DiffPreset,
+type DiffViewMode,
 } from "@/lib/diff-utils";
 import { DiffStatsBadge } from "./diff-stats";
 import { DiffViewer } from "./diff-viewer";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
+DropdownMenu,
+DropdownMenuContent,
+DropdownMenuItem,
+DropdownMenuLabel,
+DropdownMenuSeparator,
+DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
 interface TextDiffCheckerProps {
@@ -196,7 +194,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
             <DropdownMenuTrigger
               render={<Button variant="outline" size="sm" className="gap-1.5" />}
             >
-              <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>{t.loadSample}</span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
@@ -220,7 +218,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                     className="flex flex-col items-start gap-1 py-2 cursor-pointer"
                   >
                     <div className="flex items-center gap-2 font-medium text-xs text-foreground">
-                      <IconComponent className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <IconComponent className="size-3.5 text-emerald-700 dark:text-emerald-400" />
                       <span>{language === "vi" ? preset.titleVi : preset.titleEn}</span>
                     </div>
                     <span className="text-[11px] text-muted-foreground line-clamp-1 pl-5.5">
@@ -266,7 +264,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] text-muted-foreground/70">
+            <span className="font-mono text-[11px] text-muted-foreground">
               {granularity === "lines"
                 ? language === "vi"
                   ? "Từng dòng"
@@ -394,7 +392,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                 type="checkbox"
                 checked={ignoreWhitespace}
                 onChange={(e) => setIgnoreWhitespace(e.target.checked)}
-                className="size-3.5 rounded border-input text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
+                className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
               />
               <span>{t.ignoreWhitespace}</span>
             </label>
@@ -405,7 +403,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                 type="checkbox"
                 checked={caseSensitive}
                 onChange={(e) => setCaseSensitive(e.target.checked)}
-                className="size-3.5 rounded border-input text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
+                className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
               />
               <span>{t.caseSensitive}</span>
             </label>
@@ -522,7 +520,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                       : `Found ${diffResult.stats.totalChanges} changes (+${diffResult.stats.added} / -${diffResult.stats.removed}).`}
                   </span>
                   <span className="hidden sm:inline text-muted-foreground/50">•</span>
-                  <span className="hidden sm:inline text-muted-foreground/70">
+                  <span className="hidden sm:inline text-muted-foreground">
                     {language === "vi" ? "Phím tắt:" : "Shortcut:"}{" "}
                     <kbd className="rounded border border-border/80 bg-muted px-1.5 py-0.5 font-mono text-[10px] font-semibold text-foreground">
                       Ctrl + Enter
@@ -533,7 +531,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                 <Button
                   size="sm"
                   onClick={() => setActiveTab("diff")}
-                  className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-xs cursor-pointer px-4 h-8 transition-transform active:scale-95"
+                  className="gap-2 bg-emerald-700 hover:bg-emerald-700 text-white font-semibold shadow-xs cursor-pointer px-4 h-8 transition-transform active:scale-95"
                 >
                   <GitCompare className="size-3.5" />
                   <span>{language === "vi" ? "Xem kết quả so sánh" : "View Comparison"}</span>

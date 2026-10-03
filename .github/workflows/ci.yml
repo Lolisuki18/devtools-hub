@@ -1,4 +1,4 @@
-﻿name: CI
+name: CI
 
 on:
   push:
@@ -22,7 +22,9 @@ jobs:
       - name: Type check
         run: npx tsc --noEmit
       - name: Lint
-        run: npm run lint -- --quiet
+        run: npm run lint -- --max-warnings 0
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
       - name: Unit tests
         run: npm test
       - name: Build

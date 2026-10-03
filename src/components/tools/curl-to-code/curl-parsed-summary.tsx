@@ -176,7 +176,7 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
             </span>
           )}
           {parsed.body && (
-            <span className="text-[10px] text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded font-mono">
+            <span className="text-[10px] text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded font-mono">
               Body
             </span>
           )}
@@ -200,7 +200,7 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
           {parsed.auth && (
             <div className="flex items-center justify-between gap-2 rounded bg-amber-500/10 border border-amber-500/20 px-2.5 py-1.5 text-[11px] text-amber-900 dark:text-amber-300">
               <div className="flex items-center gap-2 overflow-hidden flex-1 min-w-0">
-                <KeyRound className="size-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                <KeyRound className="size-3.5 shrink-0 text-amber-700 dark:text-amber-400" />
                 <span className="font-semibold uppercase tracking-wider text-[10px] shrink-0">
                   Auth ({parsed.auth.type}):
                 </span>
@@ -268,7 +268,7 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
           <div className="flex flex-col gap-1.5 pt-1 border-t border-border/40">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5 text-[11px] font-semibold text-muted-foreground">
-                <ListFilter className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                <ListFilter className="size-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>Query Parameters:</span>
                 <span className="font-mono text-[10px] text-muted-foreground bg-muted px-1.5 py-0.2 rounded font-normal">
                   {activeParamsCount} đang bật
@@ -287,7 +287,7 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
             </div>
 
             {queryParamsList.length === 0 ? (
-              <p className="text-[11px] text-muted-foreground/60 italic pl-1">
+              <p className="text-[11px] text-muted-foreground italic pl-1">
                 Không có query parameters. Nhấn &quot;Thêm param&quot; để bổ sung tham số URL.
               </p>
             ) : (
@@ -307,7 +307,7 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
                       type="checkbox"
                       checked={param.enabled}
                       onChange={() => handleToggleParam(idx)}
-                      className="size-3.5 rounded border-input text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600 shrink-0"
+                      className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600 shrink-0"
                       title={param.enabled ? "Tắt param này" : "Bật param này"}
                     />
 

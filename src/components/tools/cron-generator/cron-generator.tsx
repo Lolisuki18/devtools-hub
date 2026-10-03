@@ -4,10 +4,13 @@ import { useMemo, useState } from "react";
 import { AlertCircle, CalendarCog, Check, Copy, Eraser, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 
+import { STRINGS } from "./cron-generator.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
 import { useIsClient } from "@/lib/use-is-client";
 import {
@@ -72,30 +75,9 @@ export function CronGenerator({ icon }: CronGeneratorProps) {
     range: isVi ? "Khoảng" : "Range",
   };
 
-  const t = {
-    title: isVi ? "Tạo biểu thức Cron" : "Cron Expression Generator",
-    description: isVi
-      ? "Chọn lịch chạy bằng giao diện trực quan — nhận biểu thức Cron, diễn giải và các lần chạy kế tiếp."
-      : "Pick a schedule visually — get the cron expression, a plain-language summary and the next runs.",
-    presets: isVi ? "Mẫu nhanh" : "Quick presets",
-    result: isVi ? "Biểu thức Cron" : "Cron expression",
-    fromExpr: isVi ? "Hoặc dán biểu thức để chỉnh sửa" : "Or paste an expression to edit",
-    applyExpr: isVi ? "Áp dụng" : "Apply",
-    badExpr: isVi ? "Cần đúng 5 trường (phút giờ ngày tháng thứ)" : "Needs exactly 5 fields (min hour dom month dow)",
-    unsupported: isVi ? "Chỉ nhận mẫu *, */N, a-b, a,b,c" : "Only *, */N, a-b and a,b,c patterns are supported",
-    next: isVi ? "5 lần chạy tiếp theo (UTC)" : "Next 5 runs (UTC)",
-    copy: isVi ? "Sao chép" : "Copy",
-    step: isVi ? "Mỗi" : "Every",
-    from: isVi ? "Từ" : "From",
-    to: isVi ? "đến" : "to",
-  };
+  const t = useToolStrings(STRINGS);
 
-  function copy(text: string) {
-    navigator.clipboard
-      .writeText(text)
-      .then(() => toast.success(dict.common.copiedToast))
-      .catch(() => toast.error(dict.common.copyErrorToast));
-  }
+  const { copy } = useCopy();
 
   function update(id: CronFieldId, patch: Partial<FieldSpec>) {
     setSpecs((prev) => ({ ...prev, [id]: { ...prev[id], ...patch } }));
@@ -163,7 +145,7 @@ export function CronGenerator({ icon }: CronGeneratorProps) {
         <>
           <span className="font-mono">{expression}</span>
           {description.isValid ? (
-            <span className="font-medium text-emerald-600 dark:text-emerald-400">{isVi ? "Hợp lệ" : "Valid"}</span>
+            <span className="font-medium text-emerald-700 dark:text-emerald-400">{isVi ? "Hợp lệ" : "Valid"}</span>
           ) : (
             <span className="font-medium text-destructive">{isVi ? "Không hợp lệ" : "Invalid"}</span>
           )}
@@ -187,7 +169,7 @@ export function CronGenerator({ icon }: CronGeneratorProps) {
           </div>
           <p className="mt-1 flex items-start gap-2 text-sm font-medium text-foreground">
             {description.isValid ? (
-              <Check className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              <Check className="mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
             ) : (
               <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
             )}
@@ -198,7 +180,7 @@ export function CronGenerator({ icon }: CronGeneratorProps) {
         {/* Presets */}
         <div className="flex shrink-0 flex-wrap items-center gap-1.5">
           <span className="mr-1 flex items-center gap-1 text-[11px] text-muted-foreground">
-            <CalendarCog className="size-3 text-emerald-600 dark:text-emerald-400" />
+            <CalendarCog className="size-3 text-emerald-700 dark:text-emerald-400" />
             {t.presets}
           </span>
           {PRESET_EXPRESSIONS.map((p) => (
@@ -318,7 +300,7 @@ export function CronGenerator({ icon }: CronGeneratorProps) {
             <ol className="divide-y divide-border/40 rounded-lg border border-border/60">
               {nextRuns.map((run, i) => (
                 <li key={run.isoUtc} className="flex items-center gap-3 px-3 py-1.5 font-mono text-xs">
-                  <span className="w-5 text-muted-foreground/60">{i + 1}</span>
+                  <span className="w-5 text-muted-foreground">{i + 1}</span>
                   {formatExecutionDate(run.date, "UTC", language)}
                 </li>
               ))}

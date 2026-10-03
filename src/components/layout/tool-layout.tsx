@@ -52,9 +52,9 @@ export function ToolLayout({
           <div className="flex items-center gap-4">{statusBar}</div>
           <a
             href="#documentation"
-            className="ml-auto flex shrink-0 items-center gap-1.5 text-[11px] text-muted-foreground/70 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+            className="ml-auto flex shrink-0 items-center gap-1.5 text-[11px] text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
           >
-            <BookOpen className="size-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <BookOpen className="size-3 text-emerald-700 dark:text-emerald-400 shrink-0" />
             <span><span className="hidden sm:inline">Tài liệu &amp; </span>FAQ</span>
           </a>
         </div>

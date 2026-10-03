@@ -37,43 +37,48 @@ import {
 } from "lucide-react";
 
 export type ToolCategory = "Data" | "Encoding" | "Text" | "Design" | "Security" | "AI";
-export type ToolId =
-  | "json-formatter"
-  | "base64-url-encoder"
-  | "markdown-editor"
-  | "regex-tester"
-  | "text-diff-checker"
-  | "jwt-decoder"
-  | "json-to-code"
-  | "curl-to-code"
-  | "uuid-hash-generator"
-  | "json-to-zod"
-  | "shadcn-theme"
-  | "framer-spring"
-  | "css-to-tailwind"
-  | "cron-visualizer"
-  | "svg-to-tsx"
-  | "open-graph-previewer"
-  | "docker-to-compose"
-  | "csp-builder"
-  | "ef-core-to-sql"
-  | "embeddings-similarity"
-  | "ai-tokenizer"
-  | "image-ocr"
-  | "sql-explain-visualizer"
-  | "jwt-security-audit"
-  | "db-pk-calculator"
-  | "pqc-playground"
-  | "timestamp-converter"
-  | "contrast-checker"
-  | "data-format-converter"
-  | "image-compressor"
-  | "http-reference"
-  | "url-parser"
-  | "json-diff"
-  | "unit-converter"
-  | "cron-generator"
-  | "chmod-calculator";
+/** Every tool id. Add new tools here (the `new-tool` script does it for you) — ToolId is derived from this list. */
+export const TOOL_IDS = [
+  "json-formatter",
+  "base64-url-encoder",
+  "markdown-editor",
+  "regex-tester",
+  "text-diff-checker",
+  "jwt-decoder",
+  "json-to-code",
+  "curl-to-code",
+  "uuid-hash-generator",
+  "json-to-zod",
+  "shadcn-theme",
+  "framer-spring",
+  "css-to-tailwind",
+  "cron-visualizer",
+  "svg-to-tsx",
+  "open-graph-previewer",
+  "docker-to-compose",
+  "csp-builder",
+  "ef-core-to-sql",
+  "embeddings-similarity",
+  "ai-tokenizer",
+  "image-ocr",
+  "sql-explain-visualizer",
+  "jwt-security-audit",
+  "db-pk-calculator",
+  "pqc-playground",
+  "timestamp-converter",
+  "contrast-checker",
+  "data-format-converter",
+  "image-compressor",
+  "http-reference",
+  "url-parser",
+  "json-diff",
+  "unit-converter",
+  "cron-generator",
+  "chmod-calculator",
+  // @new-tool-id
+] as const;
+
+export type ToolId = (typeof TOOL_IDS)[number];
 
 export interface ToolDefinition {
   id: ToolId;
@@ -357,6 +362,7 @@ export const toolsRegistry: ToolDefinition[] = [
     category: "Security",
     isNew: true,
   },
+  // @new-tool-entry
 ];
 
 export const toolCategories: ToolCategory[] = ["Data", "Encoding", "Text", "Design", "Security", "AI"];

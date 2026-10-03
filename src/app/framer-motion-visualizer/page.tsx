@@ -2,12 +2,11 @@
 
 import { FramerMotionVisualizer } from "@/components/tools/framer-motion-visualizer/framer-motion-visualizer";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/framer-spring";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const tool = toolsRegistry.find((t) => t.id === "framer-spring")!;
-const doc = TOOL_DOCUMENTATION_MAP["framer-spring"];
 
 export default function FramerMotionVisualizerPage() {
   return (

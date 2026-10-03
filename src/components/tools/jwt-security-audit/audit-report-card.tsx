@@ -1,24 +1,17 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import {
-  Shield,
-  ShieldCheck,
-  ShieldAlert,
-  Flame,
-  AlertTriangle,
-  CheckCircle2,
-  Info,
-  Clock,
-  KeyRound,
-  Filter,
+Flame,
+AlertTriangle,
+CheckCircle2,
+Info,
+Clock
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
 import {
-  type JwtAuditReport,
-  type AuditFinding,
-  type AuditSeverity,
+type JwtAuditReport,type AuditSeverity
 } from "@/lib/jwt-audit-utils";
 
 interface AuditReportCardProps {
@@ -35,9 +28,9 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
   });
 
   const getScoreColor = (score: number) => {
-    if (score >= 80) return "text-emerald-500 border-emerald-500/40 bg-emerald-500/10";
-    if (score >= 50) return "text-amber-500 border-amber-500/40 bg-amber-500/10";
-    return "text-red-500 border-red-500/40 bg-red-500/10";
+    if (score >= 80) return "text-emerald-700 dark:text-emerald-400 border-emerald-500/40 bg-emerald-500/10";
+    if (score >= 50) return "text-amber-700 dark:text-amber-400 border-amber-500/40 bg-amber-500/10";
+    return "text-red-700 dark:text-red-400 border-red-500/40 bg-red-500/10";
   };
 
   const getScoreLabel = (score: number) => {
@@ -129,7 +122,7 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
             className={`px-2.5 py-1 rounded-lg font-medium flex items-center gap-1 transition-colors ${
               filterSeverity === "critical"
                 ? "bg-red-500 text-white font-semibold shadow-xs"
-                : "text-red-500 hover:bg-red-500/10"
+                : "text-red-700 dark:text-red-400 hover:bg-red-500/10"
             }`}
           >
             <Flame className="size-3 fill-current" />
@@ -144,7 +137,7 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
             className={`px-2.5 py-1 rounded-lg font-medium flex items-center gap-1 transition-colors ${
               filterSeverity === "warning"
                 ? "bg-amber-500 text-white font-semibold shadow-xs"
-                : "text-amber-500 hover:bg-amber-500/10"
+                : "text-amber-700 dark:text-amber-400 hover:bg-amber-500/10"
             }`}
           >
             <AlertTriangle className="size-3" />
@@ -158,7 +151,7 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
           className={`px-2.5 py-1 rounded-lg font-medium flex items-center gap-1 transition-colors ${
             filterSeverity === "pass"
               ? "bg-emerald-500 text-white font-semibold shadow-xs"
-              : "text-emerald-500 hover:bg-emerald-500/10"
+              : "text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10"
           }`}
         >
           <CheckCircle2 className="size-3" />
@@ -167,7 +160,7 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
       </div>
 
       {/* Findings List */}
-      <div className="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+      <div className="space-y-2.5 max-h-[380px] overflow-y-auto pr-1" tabIndex={0}>
         {filteredFindings.map((finding) => {
           const isCrit = finding.severity === "critical";
           const isWarn = finding.severity === "warning";
@@ -189,11 +182,11 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 font-bold text-foreground">
                   {isCrit ? (
-                    <Flame className="size-4 text-red-500 fill-current shrink-0" />
+                    <Flame className="size-4 text-red-700 dark:text-red-400 fill-current shrink-0" />
                   ) : isWarn ? (
-                    <AlertTriangle className="size-4 text-amber-500 shrink-0" />
+                    <AlertTriangle className="size-4 text-amber-700 dark:text-amber-400 shrink-0" />
                   ) : isPass ? (
-                    <CheckCircle2 className="size-4 text-emerald-500 shrink-0" />
+                    <CheckCircle2 className="size-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   ) : (
                     <Info className="size-4 text-primary shrink-0" />
                   )}
@@ -204,10 +197,10 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
                   variant="outline"
                   className={`text-[9px] font-mono uppercase h-4 px-1 ${
                     isCrit
-                      ? "border-red-500/40 text-red-500"
+                      ? "border-red-500/40 text-red-700 dark:text-red-400"
                       : isWarn
-                      ? "border-amber-500/40 text-amber-500"
-                      : "border-emerald-500/40 text-emerald-500"
+                      ? "border-amber-500/40 text-amber-700 dark:text-amber-400"
+                      : "border-emerald-500/40 text-emerald-700 dark:text-emerald-400"
                   }`}
                 >
                   {finding.category}

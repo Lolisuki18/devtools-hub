@@ -2,11 +2,14 @@
 
 import { useMemo, useState } from "react";
 import { Copy, Globe, Search, type LucideIcon } from "lucide-react";
-import { toast } from "sonner";
 
+import { STRINGS } from "./http-reference.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
+import { SegmentedControl } from "@/components/shared/segmented-control";
 import { cn } from "@/lib/utils";
 import {
   filterHeaders,
@@ -46,27 +49,12 @@ export function HttpReference({ icon }: HttpReferenceProps) {
   const headers = useMemo(() => filterHeaders(query, kind), [query, kind]);
 
   const t = {
-    title: isVi ? "Tra cứu HTTP Status & Header" : "HTTP Status & Header Reference",
-    description: isVi
-      ? "Tra cứu nhanh ý nghĩa mã trạng thái HTTP và các header thường gặp — hoạt động offline."
-      : "Quickly look up HTTP status codes and common headers — works offline.",
-    statusTab: isVi ? "Mã trạng thái" : "Status codes",
-    headersTab: isVi ? "Header" : "Headers",
-    search: isVi ? "Tìm theo mã, tên hoặc mô tả..." : "Search by code, name or description...",
-    all: isVi ? "Tất cả" : "All",
+    ...useToolStrings(STRINGS),
     request: "Request",
     response: "Response",
-    both: isVi ? "Request & Response" : "Request & Response",
-    empty: isVi ? "Không có kết quả phù hợp." : "No matching results.",
-    example: isVi ? "Ví dụ" : "Example",
   };
 
-  function copy(text: string) {
-    navigator.clipboard
-      .writeText(text)
-      .then(() => toast.success(dict.common.copiedToast))
-      .catch(() => toast.error(dict.common.copyErrorToast));
-  }
+  const { copy } = useCopy();
 
   const kindLabel = (k: HttpHeader["kind"]) => (k === "request" ? t.request : k === "response" ? t.response : t.both);
 
@@ -92,25 +80,7 @@ export function HttpReference({ icon }: HttpReferenceProps) {
     >
       <div className="flex h-full min-h-0 flex-1 flex-col gap-3 overflow-hidden p-4">
         <div className="flex shrink-0 flex-wrap items-center gap-3">
-          <div role="tablist" className="flex gap-1 rounded-lg border border-border bg-muted/30 p-0.5">
-            {(["status", "headers"] as const).map((id) => (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                aria-selected={tab === id}
-                onClick={() => setTab(id)}
-                className={cn(
-                  "rounded-md px-3 py-1 text-xs font-semibold transition-colors",
-                  tab === id
-                    ? "bg-background text-emerald-700 shadow-xs dark:text-emerald-400"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                {id === "status" ? t.statusTab : t.headersTab}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl value={tab} onChange={setTab} label={t.title} options={[{ value: "status", label: t.statusTab }, { value: "headers", label: t.headersTab }]} />
 
           <div className="relative min-w-[220px] flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
@@ -192,7 +162,7 @@ export function HttpReference({ icon }: HttpReferenceProps) {
             <ul className="divide-y divide-border/50">
               {headers.map((h) => (
                 <li key={h.name} className="group flex items-start gap-3 px-4 py-3">
-                  <Globe className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                  <Globe className="mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
                   <div className="min-w-0 flex-1">
                     <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-foreground">
                       <span className="font-mono">{h.name}</span>
@@ -201,7 +171,7 @@ export function HttpReference({ icon }: HttpReferenceProps) {
                       </span>
                     </p>
                     <p className="text-xs leading-relaxed text-muted-foreground">{isVi ? h.vi : h.en}</p>
-                    <p className="mt-1 truncate font-mono text-[11px] text-muted-foreground/80" title={h.example}>
+                    <p className="mt-1 truncate font-mono text-[11px] text-muted-foreground" title={h.example}>
                       {t.example}: {h.name}: {h.example}
                     </p>
                   </div>

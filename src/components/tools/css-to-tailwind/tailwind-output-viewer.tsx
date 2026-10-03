@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import hljs from "highlight.js";
+import hljs from "@/lib/highlight";
 import { Check, Copy, Paintbrush } from "lucide-react";
 import { toast } from "sonner";
 
@@ -96,7 +96,7 @@ export function TailwindOutputViewer({
           className="h-7 gap-1 text-xs"
         >
           {copied ? (
-            <Check className="size-3 text-emerald-600 dark:text-emerald-400" />
+            <Check className="size-3 text-emerald-700 dark:text-emerald-400" />
           ) : (
             <Copy className="size-3" />
           )}

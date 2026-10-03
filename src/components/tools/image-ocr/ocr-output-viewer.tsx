@@ -1,22 +1,20 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import {
-  FileText,
-  Copy,
-  Check,
-  Download,
-  Activity,
-  ScanText,
-  CheckCircle2,
-  Sparkles,
+FileText,
+Copy,
+Check,
+Download,
+Activity,
+ScanText
 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
-import type { OCRProgress, OCRResult } from "@/lib/image-ocr-utils";
+import type { OCRProgress,OCRResult } from "@/lib/image-ocr-utils";
 
 interface OCROutputViewerProps {
   result: OCRResult | null;
@@ -33,11 +31,6 @@ export function OCROutputViewer({
 }: OCROutputViewerProps) {
   const { language } = useLanguage();
   const [copied, setCopied] = useState(false);
-
-  const linesCount = useMemo(() => {
-    if (!result?.text) return 0;
-    return result.text.split("\n").length;
-  }, [result?.text]);
 
   const handleCopy = async () => {
     if (!result?.text) return;
@@ -104,7 +97,7 @@ export function OCROutputViewer({
       {/* Header */}
       <div className="flex shrink-0 items-center justify-between border-b border-border/70 bg-muted/40 px-3.5 py-2">
         <div className="flex items-center gap-2">
-          <FileText className="size-4 text-emerald-600 dark:text-emerald-400" />
+          <FileText className="size-4 text-emerald-700 dark:text-emerald-400" />
           <span className="font-mono text-xs font-bold text-foreground">
             {language === "vi" ? "Văn bản trích xuất" : "Extracted Text"}
           </span>
@@ -152,7 +145,7 @@ export function OCROutputViewer({
             className="h-7 text-xs gap-1.5 font-medium border-emerald-500/40 hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400"
           >
             {copied ? (
-              <Check className="size-3.5 text-emerald-600" />
+              <Check className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             ) : (
               <Copy className="size-3.5" />
             )}
@@ -174,7 +167,7 @@ export function OCROutputViewer({
         <div className="shrink-0 bg-emerald-500/10 border-b border-emerald-500/20 px-3.5 py-2.5 space-y-1.5 text-xs text-emerald-800 dark:text-emerald-200">
           <div className="flex items-center justify-between font-medium">
             <span className="flex items-center gap-2">
-              <Activity className="size-3.5 animate-spin text-emerald-600 dark:text-emerald-400" />
+              <Activity className="size-3.5 animate-spin text-emerald-700 dark:text-emerald-400" />
               <span>
                 {progress.status === "loading tesseract core"
                   ? "Đang tải nhân Tesseract WebAssembly..."
@@ -193,7 +186,7 @@ export function OCROutputViewer({
           </div>
           <div className="w-full h-1.5 bg-emerald-500/20 rounded-full overflow-hidden">
             <div
-              className="h-full bg-emerald-600 dark:bg-emerald-400 rounded-full transition-all duration-300"
+              className="h-full bg-emerald-700 dark:bg-emerald-400 rounded-full transition-all duration-300"
               style={{ width: `${Math.max(5, Math.round(progress.progress * 100))}%` }}
             />
           </div>
@@ -204,7 +197,7 @@ export function OCROutputViewer({
       <div className="relative min-h-0 flex-1 overflow-hidden bg-background/50 flex">
         {isProcessing && !result?.text ? (
           <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-            <div className="size-12 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3 animate-pulse">
+            <div className="size-12 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mb-3 animate-pulse">
               <ScanText className="size-6 animate-pulse" />
             </div>
             <h4 className="text-sm font-semibold text-foreground">
@@ -221,7 +214,7 @@ export function OCROutputViewer({
         ) : !result?.text ? (
           <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center text-muted-foreground">
             <div className="size-12 rounded-full bg-muted flex items-center justify-center mb-3">
-              <ScanText className="size-6 text-muted-foreground/60" />
+              <ScanText className="size-6 text-muted-foreground" />
             </div>
             <h4 className="text-sm font-semibold text-foreground">
               {language === "vi" ? "Chưa có văn bản trích xuất" : "No Extracted Text Yet"}

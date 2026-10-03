@@ -135,7 +135,6 @@ function analyzeNode(
 
   // 3. Stale Statistics (Actual Rows vastly different from Planned Rows)
   if (node.isStaleStats && node.actualRows !== undefined && node.planRows > 0) {
-    const isUnder = node.actualRows > node.planRows;
     const _titleVi3 = "Số liệu thống kê cũ (Stale Statistics / Bad Estimation)";
     const _titleEn3 = "Stale Statistics / Bad Row Estimation";
     const _descVi3 = `Bộ lập lịch ước lượng ${node.planRows.toLocaleString("en-US")} dòng nhưng thực tế trả về ${node.actualRows!.toLocaleString("en-US")} dòng (chênh lệch ${node.estimationFactor.toFixed(1)}x).`;

@@ -2,12 +2,11 @@
 
 import { UnitConverter } from "@/components/tools/unit-converter/unit-converter";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/unit-converter";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const tool = toolsRegistry.find((t) => t.id === "unit-converter")!;
-const doc = TOOL_DOCUMENTATION_MAP["unit-converter"];
 
 export default function UnitConverterPage() {
   return (

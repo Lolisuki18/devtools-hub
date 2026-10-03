@@ -1,0 +1,85 @@
+import type { ToolDocumentationProps } from "@/components/shared/tool-documentation";
+import type { ToolId } from "@/lib/tools-registry";
+
+import { doc as jsonFormatter } from "./json-formatter";
+import { doc as base64UrlEncoder } from "./base64-url-encoder";
+import { doc as markdownEditor } from "./markdown-editor";
+import { doc as regexTester } from "./regex-tester";
+import { doc as textDiffChecker } from "./text-diff-checker";
+import { doc as jwtDecoder } from "./jwt-decoder";
+import { doc as jsonToCode } from "./json-to-code";
+import { doc as curlToCode } from "./curl-to-code";
+import { doc as uuidHashGenerator } from "./uuid-hash-generator";
+import { doc as jsonToZod } from "./json-to-zod";
+import { doc as shadcnTheme } from "./shadcn-theme";
+import { doc as framerSpring } from "./framer-spring";
+import { doc as cssToTailwind } from "./css-to-tailwind";
+import { doc as cronVisualizer } from "./cron-visualizer";
+import { doc as svgToTsx } from "./svg-to-tsx";
+import { doc as openGraphPreviewer } from "./open-graph-previewer";
+import { doc as dockerToCompose } from "./docker-to-compose";
+import { doc as cspBuilder } from "./csp-builder";
+import { doc as efCoreToSql } from "./ef-core-to-sql";
+import { doc as embeddingsSimilarity } from "./embeddings-similarity";
+import { doc as aiTokenizer } from "./ai-tokenizer";
+import { doc as imageOcr } from "./image-ocr";
+import { doc as sqlExplainVisualizer } from "./sql-explain-visualizer";
+import { doc as jwtSecurityAudit } from "./jwt-security-audit";
+import { doc as dbPkCalculator } from "./db-pk-calculator";
+import { doc as pqcPlayground } from "./pqc-playground";
+import { doc as timestampConverter } from "./timestamp-converter";
+import { doc as contrastChecker } from "./contrast-checker";
+import { doc as dataFormatConverter } from "./data-format-converter";
+import { doc as imageCompressor } from "./image-compressor";
+import { doc as httpReference } from "./http-reference";
+import { doc as urlParser } from "./url-parser";
+import { doc as jsonDiff } from "./json-diff";
+import { doc as unitConverter } from "./unit-converter";
+import { doc as cronGenerator } from "./cron-generator";
+import { doc as chmodCalculator } from "./chmod-calculator";
+// @new-tool-import
+
+/**
+ * Every tool's documentation. Pages import their own `@/lib/tool-docs/<id>` module directly so a page only
+ * ships its own text; this aggregate exists for tests and tooling that need the full set.
+ */
+
+export const TOOL_DOCUMENTATION_MAP: Record<ToolId, Omit<ToolDocumentationProps, "toolId">> = {
+  "json-formatter": jsonFormatter,
+  "base64-url-encoder": base64UrlEncoder,
+  "markdown-editor": markdownEditor,
+  "regex-tester": regexTester,
+  "text-diff-checker": textDiffChecker,
+  "jwt-decoder": jwtDecoder,
+  "json-to-code": jsonToCode,
+  "curl-to-code": curlToCode,
+  "uuid-hash-generator": uuidHashGenerator,
+  "json-to-zod": jsonToZod,
+  "shadcn-theme": shadcnTheme,
+  "framer-spring": framerSpring,
+  "css-to-tailwind": cssToTailwind,
+  "cron-visualizer": cronVisualizer,
+  "svg-to-tsx": svgToTsx,
+  "open-graph-previewer": openGraphPreviewer,
+  "docker-to-compose": dockerToCompose,
+  "csp-builder": cspBuilder,
+  "ef-core-to-sql": efCoreToSql,
+  "embeddings-similarity": embeddingsSimilarity,
+  "ai-tokenizer": aiTokenizer,
+  "image-ocr": imageOcr,
+  "sql-explain-visualizer": sqlExplainVisualizer,
+  "jwt-security-audit": jwtSecurityAudit,
+  "db-pk-calculator": dbPkCalculator,
+  "pqc-playground": pqcPlayground,
+  "timestamp-converter": timestampConverter,
+  "contrast-checker": contrastChecker,
+  "data-format-converter": dataFormatConverter,
+  "image-compressor": imageCompressor,
+  "http-reference": httpReference,
+  "url-parser": urlParser,
+  "json-diff": jsonDiff,
+  "unit-converter": unitConverter,
+  "cron-generator": cronGenerator,
+  "chmod-calculator": chmodCalculator,
+  // @new-tool-doc
+};

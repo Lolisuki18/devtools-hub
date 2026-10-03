@@ -1,18 +1,13 @@
 "use client";
 
-import React from "react";
 import {
-  Sparkles,
-  AlertOctagon,
-  ShieldCheck,
-  Server,
-  Zap,
-  Info,
-  CheckCircle,
-  XCircle,
-  Database,
+Sparkles,
+AlertOctagon,
+ShieldCheck,
+Server,
+Zap,Database
 } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card,CardContent,CardHeader,CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 interface PkRecommendationCardProps {
@@ -30,7 +25,7 @@ export function PkRecommendationCard({ engine, isVi }: PkRecommendationCardProps
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="flex size-7 items-center justify-center rounded-md bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">
+              <div className="flex size-7 items-center justify-center rounded-md bg-emerald-500/20 text-emerald-700 dark:text-emerald-400">
                 <Sparkles className="size-4" />
               </div>
               <CardTitle className="text-base font-bold text-foreground">
@@ -39,14 +34,14 @@ export function PkRecommendationCard({ engine, isVi }: PkRecommendationCardProps
                   : "Architectural Recommendation: Why UUID v7 is the Gold Standard"}
               </CardTitle>
             </div>
-            <Badge className="bg-emerald-600 text-white dark:bg-emerald-500 text-xs">RFC 9562 (2024)</Badge>
+            <Badge className="bg-emerald-700 text-white dark:bg-emerald-700 text-xs">RFC 9562 (2024)</Badge>
           </div>
         </CardHeader>
         <CardContent className="space-y-4 text-xs sm:text-sm text-muted-foreground leading-relaxed">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div className="rounded-lg border bg-background/60 p-3">
               <div className="flex items-center gap-1.5 font-semibold text-foreground mb-1">
-                <Zap className="size-4 text-emerald-500" />
+                <Zap className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <span>{isVi ? "Sắp xếp theo thời gian" : "Time-Locality (Monotonic)"}</span>
               </div>
               <p className="text-xs">
@@ -58,7 +53,7 @@ export function PkRecommendationCard({ engine, isVi }: PkRecommendationCardProps
 
             <div className="rounded-lg border bg-background/60 p-3">
               <div className="flex items-center gap-1.5 font-semibold text-foreground mb-1">
-                <ShieldCheck className="size-4 text-sky-500" />
+                <ShieldCheck className="size-4 text-sky-700 dark:text-sky-400" />
                 <span>{isVi ? "Chống tấn công Enumeration" : "Enumeration Attack Immune"}</span>
               </div>
               <p className="text-xs">
@@ -70,7 +65,7 @@ export function PkRecommendationCard({ engine, isVi }: PkRecommendationCardProps
 
             <div className="rounded-lg border bg-background/60 p-3">
               <div className="flex items-center gap-1.5 font-semibold text-foreground mb-1">
-                <Server className="size-4 text-indigo-500" />
+                <Server className="size-4 text-indigo-700 dark:text-indigo-400" />
                 <span>{isVi ? "Phân tán không cần Lock" : "Zero-Lock Distributed Gen"}</span>
               </div>
               <p className="text-xs">
@@ -87,7 +82,7 @@ export function PkRecommendationCard({ engine, isVi }: PkRecommendationCardProps
       <Card className={isPostgres ? "border-sky-500/30 bg-sky-500/5" : "border-rose-500/30 bg-rose-500/5"}>
         <CardHeader className="pb-2">
           <div className="flex items-center gap-2">
-            <div className={`flex size-7 items-center justify-center rounded-md ${isPostgres ? "bg-sky-500/20 text-sky-600 dark:text-sky-400" : "bg-rose-500/20 text-rose-600 dark:text-rose-400"}`}>
+            <div className={`flex size-7 items-center justify-center rounded-md ${isPostgres ? "bg-sky-500/20 text-sky-700 dark:text-sky-400" : "bg-rose-500/20 text-rose-700 dark:text-rose-400"}`}>
               {isPostgres ? <Database className="size-4" /> : <AlertOctagon className="size-4" />}
             </div>
             <CardTitle className="text-sm font-semibold text-foreground">
@@ -134,42 +129,42 @@ export function PkRecommendationCard({ engine, isVi }: PkRecommendationCardProps
             <tr>
               <td className="py-2 font-medium">BIGINT</td>
               <td className="py-2 font-mono">8 bytes</td>
-              <td className="py-2 text-emerald-600 dark:text-emerald-400 font-semibold">{isVi ? "100% Tuần tự" : "100% Seq"}</td>
-              <td className="py-2 text-rose-500 font-medium">{isVi ? "Không (Rò rỉ ID)" : "No (Leaks count)"}</td>
-              <td className="py-2 text-amber-500">{isVi ? "Khó (Cần lock/sequence)" : "Hard (Lock needed)"}</td>
+              <td className="py-2 text-emerald-700 dark:text-emerald-400 font-semibold">{isVi ? "100% Tuần tự" : "100% Seq"}</td>
+              <td className="py-2 text-rose-700 dark:text-rose-400 font-medium">{isVi ? "Không (Rò rỉ ID)" : "No (Leaks count)"}</td>
+              <td className="py-2 text-amber-700 dark:text-amber-400">{isVi ? "Khó (Cần lock/sequence)" : "Hard (Lock needed)"}</td>
               <td className="py-2 text-muted-foreground">{isVi ? "Bảng nội bộ, logs, analytics, micro-app" : "Internal tables, logs, analytics"}</td>
             </tr>
             <tr className="bg-emerald-500/5">
-              <td className="py-2 font-bold text-emerald-600 dark:text-emerald-400">UUID v7</td>
+              <td className="py-2 font-bold text-emerald-700 dark:text-emerald-400">UUID v7</td>
               <td className="py-2 font-mono font-semibold">16 bytes</td>
-              <td className="py-2 text-emerald-600 dark:text-emerald-400 font-semibold">{isVi ? "Tuần tự ms" : "Monotonic ms"}</td>
-              <td className="py-2 text-emerald-600 dark:text-emerald-400 font-semibold">{isVi ? "Bảo vệ tuyệt đối" : "Protected (74b)"}</td>
-              <td className="py-2 text-emerald-600 dark:text-emerald-400 font-semibold">{isVi ? "Hoàn hảo (Zero-lock)" : "Perfect (Zero-lock)"}</td>
-              <td className="py-2 font-medium text-emerald-600 dark:text-emerald-400">{isVi ? "Chuẩn mực mặc định cho SaaS, API, E-commerce" : "Default standard for SaaS, APIs, E-commerce"}</td>
+              <td className="py-2 text-emerald-700 dark:text-emerald-400 font-semibold">{isVi ? "Tuần tự ms" : "Monotonic ms"}</td>
+              <td className="py-2 text-emerald-700 dark:text-emerald-400 font-semibold">{isVi ? "Bảo vệ tuyệt đối" : "Protected (74b)"}</td>
+              <td className="py-2 text-emerald-700 dark:text-emerald-400 font-semibold">{isVi ? "Hoàn hảo (Zero-lock)" : "Perfect (Zero-lock)"}</td>
+              <td className="py-2 font-medium text-emerald-700 dark:text-emerald-400">{isVi ? "Chuẩn mực mặc định cho SaaS, API, E-commerce" : "Default standard for SaaS, APIs, E-commerce"}</td>
             </tr>
             <tr>
               <td className="py-2 font-medium">ULID</td>
               <td className="py-2 font-mono">16B / 26 chars</td>
-              <td className="py-2 text-emerald-600 dark:text-emerald-400 font-semibold">{isVi ? "Tuần tự ms" : "Monotonic ms"}</td>
-              <td className="py-2 text-emerald-600 dark:text-emerald-400 font-semibold">{isVi ? "Bảo vệ tốt" : "Protected"}</td>
-              <td className="py-2 text-emerald-600 dark:text-emerald-400 font-semibold">{isVi ? "Rất tốt" : "Great"}</td>
+              <td className="py-2 text-emerald-700 dark:text-emerald-400 font-semibold">{isVi ? "Tuần tự ms" : "Monotonic ms"}</td>
+              <td className="py-2 text-emerald-700 dark:text-emerald-400 font-semibold">{isVi ? "Bảo vệ tốt" : "Protected"}</td>
+              <td className="py-2 text-emerald-700 dark:text-emerald-400 font-semibold">{isVi ? "Rất tốt" : "Great"}</td>
               <td className="py-2 text-muted-foreground">{isVi ? "Hệ thống cần ID thân thiện URL (Base32)" : "Systems needing URL-safe IDs (Base32)"}</td>
             </tr>
             <tr className="bg-rose-500/5">
-              <td className="py-2 font-medium text-rose-500">UUID v4 (Binary)</td>
+              <td className="py-2 font-medium text-rose-700 dark:text-rose-400">UUID v4 (Binary)</td>
               <td className="py-2 font-mono">16 bytes</td>
-              <td className="py-2 text-rose-500 font-semibold">{isVi ? "Ngẫu nhiên (Split 50%)" : "Random (Severe split)"}</td>
-              <td className="py-2 text-emerald-600 dark:text-emerald-400">{isVi ? "Bảo vệ tốt" : "Protected"}</td>
-              <td className="py-2 text-emerald-600 dark:text-emerald-400">{isVi ? "Rất tốt" : "Great"}</td>
-              <td className="py-2 text-rose-500 text-[11px]">{isVi ? "Chỉ dùng khi bảng dưới 500k dòng" : "Only acceptable for small tables (<500k)"}</td>
+              <td className="py-2 text-rose-700 dark:text-rose-400 font-semibold">{isVi ? "Ngẫu nhiên (Split 50%)" : "Random (Severe split)"}</td>
+              <td className="py-2 text-emerald-700 dark:text-emerald-400">{isVi ? "Bảo vệ tốt" : "Protected"}</td>
+              <td className="py-2 text-emerald-700 dark:text-emerald-400">{isVi ? "Rất tốt" : "Great"}</td>
+              <td className="py-2 text-rose-700 dark:text-rose-400 text-[11px]">{isVi ? "Chỉ dùng khi bảng dưới 500k dòng" : "Only acceptable for small tables (<500k)"}</td>
             </tr>
             <tr className="bg-rose-500/10">
-              <td className="py-2 font-medium text-rose-600 dark:text-rose-400">UUID v4 (Text 36B)</td>
-              <td className="py-2 font-mono text-rose-600 dark:text-rose-400 font-bold">36 bytes</td>
-              <td className="py-2 text-rose-600 dark:text-rose-400 font-semibold">{isVi ? "Ngẫu nhiên (Tồi tệ nhất)" : "Random (Worst)"}</td>
-              <td className="py-2 text-emerald-600 dark:text-emerald-400">{isVi ? "Bảo vệ tốt" : "Protected"}</td>
-              <td className="py-2 text-emerald-600 dark:text-emerald-400">{isVi ? "Rất tốt" : "Great"}</td>
-              <td className="py-2 text-rose-600 dark:text-rose-400 font-bold text-[11px]">{isVi ? "Anti-pattern! Cần refactor gấp" : "Anti-pattern! Migrate immediately"}</td>
+              <td className="py-2 font-medium text-rose-700 dark:text-rose-400">UUID v4 (Text 36B)</td>
+              <td className="py-2 font-mono text-rose-700 dark:text-rose-400 font-bold">36 bytes</td>
+              <td className="py-2 text-rose-700 dark:text-rose-400 font-semibold">{isVi ? "Ngẫu nhiên (Tồi tệ nhất)" : "Random (Worst)"}</td>
+              <td className="py-2 text-emerald-700 dark:text-emerald-400">{isVi ? "Bảo vệ tốt" : "Protected"}</td>
+              <td className="py-2 text-emerald-700 dark:text-emerald-400">{isVi ? "Rất tốt" : "Great"}</td>
+              <td className="py-2 text-rose-700 dark:text-rose-400 font-bold text-[11px]">{isVi ? "Anti-pattern! Cần refactor gấp" : "Anti-pattern! Migrate immediately"}</td>
             </tr>
           </tbody>
         </table>

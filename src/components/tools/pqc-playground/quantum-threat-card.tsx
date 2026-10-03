@@ -1,18 +1,11 @@
 "use client";
 
-import React from "react";
 import {
-  ShieldAlert,
-  Clock,
-  Sparkles,
-  Lock,
-  Cpu,
-  Database,
-  ArrowRight,
-  AlertOctagon,
-  CheckCircle2,
+ShieldAlert,
+Clock,
+Sparkles,Cpu
 } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card,CardContent,CardHeader,CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 interface QuantumThreatCardProps {
@@ -27,7 +20,7 @@ export function QuantumThreatCard({ isVi }: QuantumThreatCardProps) {
         <CardHeader className="pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <div className="flex size-7 items-center justify-center rounded-md bg-rose-500/20 text-rose-600 dark:text-rose-400">
+              <div className="flex size-7 items-center justify-center rounded-md bg-rose-500/20 text-rose-700 dark:text-rose-400">
                 <ShieldAlert className="size-4" />
               </div>
               <CardTitle className="text-base font-bold text-foreground">
@@ -51,7 +44,7 @@ export function QuantumThreatCard({ isVi }: QuantumThreatCardProps) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
             <div className="rounded-lg border bg-background/60 p-3">
               <div className="flex items-center gap-1.5 font-semibold text-foreground mb-1">
-                <Clock className="size-4 text-amber-500" />
+                <Clock className="size-4 text-amber-700 dark:text-amber-400" />
                 <span>{isVi ? "Thời hạn Bí mật (Shelf Life)" : "Information Shelf Life"}</span>
               </div>
               <p className="text-xs">
@@ -63,7 +56,7 @@ export function QuantumThreatCard({ isVi }: QuantumThreatCardProps) {
 
             <div className="rounded-lg border bg-background/60 p-3">
               <div className="flex items-center gap-1.5 font-semibold text-foreground mb-1">
-                <Cpu className="size-4 text-rose-500" />
+                <Cpu className="size-4 text-rose-700 dark:text-rose-400" />
                 <span>{isVi ? "Thuật toán Shor (1994)" : "Shor's Algorithm (1994)"}</span>
               </div>
               <p className="text-xs">
@@ -75,7 +68,7 @@ export function QuantumThreatCard({ isVi }: QuantumThreatCardProps) {
 
             <div className="rounded-lg border bg-background/60 p-3">
               <div className="flex items-center gap-1.5 font-semibold text-foreground mb-1">
-                <Sparkles className="size-4 text-emerald-500" />
+                <Sparkles className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <span>{isVi ? "Thuật toán Grover (1996)" : "Grover's Algorithm (1996)"}</span>
               </div>
               <p className="text-xs">

@@ -1,13 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AlertCircle, Copy, Eraser, type LucideIcon } from "lucide-react";
-import { toast } from "sonner";
+import { AlertCircle, Eraser, type LucideIcon } from "lucide-react";
 
+import { STRINGS } from "./unit-converter.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
+import { CopyRow } from "@/components/shared/copy-row";
+import { SegmentedControl } from "@/components/shared/segmented-control";
+import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
 import {
   BYTE_UNITS,
@@ -26,28 +30,8 @@ interface UnitConverterProps {
 
 type Tab = "number" | "bytes" | "color";
 
-function CopyRow({ label, value, onCopy, copyLabel }: { label: string; value: string; onCopy: (v: string) => void; copyLabel: string }) {
-  return (
-    <div className="flex items-center justify-between gap-3 border-b border-border/40 px-3 py-2 last:border-0">
-      <div className="min-w-0">
-        <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{label}</p>
-        <p className="break-all font-mono text-xs text-foreground">{value}</p>
-      </div>
-      <button
-        type="button"
-        onClick={() => onCopy(value)}
-        aria-label={copyLabel}
-        className="shrink-0 rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-      >
-        <Copy className="size-3.5" />
-      </button>
-    </div>
-  );
-}
-
 export function UnitConverter({ icon }: UnitConverterProps) {
-  const { dict, language } = useLanguage();
-  const isVi = language === "vi";
+  const { dict } = useLanguage();
 
   const [tab, setTab] = useState<Tab>("number");
   const [numberInput, setNumberInput] = useState("255");
@@ -60,33 +44,9 @@ export function UnitConverter({ icon }: UnitConverterProps) {
   const bytes = useMemo(() => convertBytes(byteAmount, byteUnit), [byteAmount, byteUnit]);
   const color = useMemo(() => convertColor(colorInput), [colorInput]);
 
-  const t = {
-    title: isVi ? "Đổi số, dung lượng & màu" : "Number, Byte & Colour Converter",
-    description: isVi
-      ? "Đổi hệ cơ số (BIN/OCT/DEC/HEX), dung lượng (KB↔KiB…) và màu (HEX/RGB/HSL/OKLCH) tức thì."
-      : "Convert number bases (BIN/OCT/DEC/HEX), byte sizes (KB↔KiB…) and colours (HEX/RGB/HSL/OKLCH) instantly.",
-    number: isVi ? "Hệ cơ số" : "Number bases",
-    bytes: isVi ? "Dung lượng" : "Byte sizes",
-    color: isVi ? "Màu sắc" : "Colour",
-    inputAs: isVi ? "Nhập theo hệ" : "Input base",
-    invalidNumber: isVi ? "Số không hợp lệ cho hệ cơ số này" : "Not a valid number for this base",
-    bits: isVi ? "Độ dài bit" : "Bit length",
-    amount: isVi ? "Giá trị" : "Amount",
-    unit: isVi ? "Đơn vị" : "Unit",
-    decimal: isVi ? "Hệ thập phân (SI): 1 KB = 1000 B" : "Decimal (SI): 1 KB = 1000 B",
-    binary: isVi ? "Hệ nhị phân (IEC): 1 KiB = 1024 B" : "Binary (IEC): 1 KiB = 1024 B",
-    invalidAmount: isVi ? "Nhập một số không âm" : "Enter a non-negative number",
-    colorHint: isVi ? "Chấp nhận #hex, rgb(), hsl(), oklch() hoặc tên màu CSS" : "Accepts #hex, rgb(), hsl(), oklch() or a CSS colour name",
-    invalidColor: isVi ? "Màu không hợp lệ" : "Invalid colour",
-    copy: isVi ? "Sao chép" : "Copy",
-  };
+  const t = useToolStrings(STRINGS);
 
-  function copy(text: string) {
-    navigator.clipboard
-      .writeText(text)
-      .then(() => toast.success(dict.common.copiedToast))
-      .catch(() => toast.error(dict.common.copyErrorToast));
-  }
+  const { copy } = useCopy();
 
   const tabs: { id: Tab; label: string }[] = [
     { id: "number", label: t.number },
@@ -131,25 +91,7 @@ export function UnitConverter({ icon }: UnitConverterProps) {
       statusBar={<span className="font-mono">{tabs.find((x) => x.id === tab)?.label}</span>}
     >
       <div className="flex h-full min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
-        <div role="tablist" className="flex w-fit shrink-0 gap-1 rounded-lg border border-border bg-muted/30 p-0.5">
-          {tabs.map((x) => (
-            <button
-              key={x.id}
-              type="button"
-              role="tab"
-              aria-selected={tab === x.id}
-              onClick={() => setTab(x.id)}
-              className={cn(
-                "rounded-md px-4 py-1.5 text-xs font-semibold transition-colors",
-                tab === x.id
-                  ? "bg-background text-emerald-700 shadow-xs dark:text-emerald-400"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-            >
-              {x.label}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl value={tab} onChange={setTab} label={t.title} options={tabs.map((x) => ({ value: x.id, label: x.label }))} className="shrink-0" />
 
         {tab === "number" && (
           <section className="flex flex-col gap-3">
@@ -200,10 +142,10 @@ export function UnitConverter({ icon }: UnitConverterProps) {
                     label={`${b.label} (${b.base})`}
                     value={`${b.prefix}${formatInteger(integer, b.base)}`}
                     onCopy={copy}
-                    copyLabel={t.copy}
+                   
                   />
                 ))}
-                <CopyRow label={t.bits} value={`${bitLength(integer)} bit`} onCopy={copy} copyLabel={t.copy} />
+                <CopyRow label={t.bits} value={`${bitLength(integer)} bit`} onCopy={copy} />
               </div>
             )}
           </section>
@@ -260,7 +202,7 @@ export function UnitConverter({ icon }: UnitConverterProps) {
                   <div key={group.title} className="rounded-xl border border-border bg-card/40">
                     <p className="border-b border-border/40 px-3 py-2 text-[11px] font-semibold text-muted-foreground">{group.title}</p>
                     {BYTE_UNITS.filter((u) => u.binary === group.binary || u.id === "B").map((u) => (
-                      <CopyRow key={u.id} label={u.label} value={bytes[u.id]} onCopy={copy} copyLabel={t.copy} />
+                      <CopyRow key={u.id} label={u.label} value={bytes[u.id]} onCopy={copy} />
                     ))}
                   </div>
                 ))}
@@ -299,10 +241,10 @@ export function UnitConverter({ icon }: UnitConverterProps) {
             )}
             {color && (
               <div className="rounded-xl border border-border bg-card/40">
-                <CopyRow label="HEX" value={color.hex} onCopy={copy} copyLabel={t.copy} />
-                <CopyRow label="RGB" value={color.rgb} onCopy={copy} copyLabel={t.copy} />
-                <CopyRow label="HSL" value={color.hsl} onCopy={copy} copyLabel={t.copy} />
-                <CopyRow label="OKLCH" value={color.oklch} onCopy={copy} copyLabel={t.copy} />
+                <CopyRow label="HEX" value={color.hex} onCopy={copy} />
+                <CopyRow label="RGB" value={color.rgb} onCopy={copy} />
+                <CopyRow label="HSL" value={color.hsl} onCopy={copy} />
+                <CopyRow label="OKLCH" value={color.oklch} onCopy={copy} />
               </div>
             )}
           </section>

@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
+import { STRINGS } from "./cron-visualizer.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { Button } from "@/components/ui/button";
 import { ShareButton } from "@/components/share-button";
@@ -67,21 +69,7 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
       .catch(() => toast.error(dict.common.copyErrorToast));
   }
 
-  const t = {
-    title: language === "vi" ? "Trình mô phỏng lịch Cron" : "Cron Expression Visualizer",
-    description:
-      language === "vi"
-        ? "Dịch biểu thức Cron sang ngôn ngữ tự nhiên và tính thời điểm chạy kế tiếp — không nhầm lẫn múi giờ."
-        : "Translate cron expressions to plain language and compute upcoming run times — without timezone confusion.",
-    inputLabel: language === "vi" ? "Biểu thức Cron" : "Cron expression",
-    presets: language === "vi" ? "Mẫu nhanh" : "Quick presets",
-    translationLabel: language === "vi" ? "Diễn giải" : "Translation",
-    invalidTitle: language === "vi" ? "Biểu thức Cron không hợp lệ" : "Invalid cron expression",
-    nextRunsLabel: language === "vi" ? "Các lần chạy tiếp theo" : "Next executions",
-    timezoneLabel: language === "vi" ? "Múi giờ hiển thị" : "Display timezone",
-    waiting: language === "vi" ? "Nhập biểu thức hợp lệ để xem lịch chạy" : "Enter a valid expression to see the schedule",
-    next: language === "vi" ? "Kế tiếp" : "Next",
-  };
+  const t = useToolStrings(STRINGS);
 
   return (
     <ToolLayout
@@ -106,12 +94,12 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
       statusBar={
         <>
           {result.isValid ? (
-            <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
+            <span className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
               <span className="size-2 rounded-full bg-emerald-500" />
               {language === "vi" ? "Hợp lệ" : "Valid"}
             </span>
           ) : (
-            <span className="flex items-center gap-1.5 text-rose-600 dark:text-rose-400 font-medium">
+            <span className="flex items-center gap-1.5 text-rose-700 dark:text-rose-400 font-medium">
               <span className="size-2 rounded-full bg-rose-500" />
               {language === "vi" ? "Không hợp lệ" : "Invalid"}
             </span>
@@ -143,7 +131,7 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
 
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="flex items-center gap-1 text-[11px] text-muted-foreground mr-1">
-              <Sparkles className="size-3 text-emerald-600 dark:text-emerald-400" />
+              <Sparkles className="size-3 text-emerald-700 dark:text-emerald-400" />
               {t.presets}
             </span>
             {CRON_PRESETS.map((preset) => (
@@ -174,7 +162,7 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
           )}
         >
           {result.isValid ? (
-            <Check className="size-5 shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5" />
+            <Check className="size-5 shrink-0 text-emerald-700 dark:text-emerald-400 mt-0.5" />
           ) : (
             <AlertCircle className="size-5 shrink-0 text-destructive mt-0.5" />
           )}
@@ -197,7 +185,7 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
         <div className="flex min-h-0 flex-1 flex-col gap-2 rounded-xl border border-border bg-card/40 p-3">
           <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <CalendarClock className="size-4 text-emerald-600 dark:text-emerald-400" />
+              <CalendarClock className="size-4 text-emerald-700 dark:text-emerald-400" />
               <h3 className="text-xs font-semibold text-foreground">{t.nextRunsLabel}</h3>
             </div>
 
@@ -207,7 +195,7 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
                 {t.timezoneLabel}
               </span>
               <Select value={selectedTz} onValueChange={(value) => value && setSelectedTz(value)}>
-                <SelectTrigger size="sm" className="min-w-[220px] font-mono text-xs">
+                <SelectTrigger size="sm" aria-label={t.timezoneLabel} className="min-w-[220px] font-mono text-xs">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -237,7 +225,7 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
                         i === 0 && "bg-emerald-500/5"
                       )}
                     >
-                      <td className="w-10 px-3 py-2 font-mono text-muted-foreground/60">{i + 1}</td>
+                      <td className="w-10 px-3 py-2 font-mono text-muted-foreground">{i + 1}</td>
                       <td className="px-3 py-2 font-mono text-foreground">
                         {formatExecutionDate(exec.date, selectedTz, language)}
                       </td>

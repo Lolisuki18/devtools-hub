@@ -147,7 +147,7 @@ export function ToolExplorer() {
                 <button
                   type="button"
                   onClick={() => setQuery("")}
-                  className="rounded-md p-1 text-muted-foreground/70 hover:bg-muted hover:text-foreground transition-colors"
+                  className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
                   aria-label={dict.home.clearSearch}
                 >
                   <X className="size-3.5" />
@@ -211,8 +211,8 @@ export function ToolExplorer() {
                   className={cn(
                     "size-3.5 shrink-0 transition-colors",
                     isSelected
-                      ? "text-emerald-600 dark:text-emerald-400"
-                      : "text-muted-foreground/70 group-hover:text-foreground"
+                      ? "text-emerald-700 dark:text-emerald-400"
+                      : "text-muted-foreground group-hover:text-foreground"
                   )}
                 />
                 <span>{label}</span>
@@ -221,7 +221,7 @@ export function ToolExplorer() {
                     "rounded-full px-1.5 py-0.5 font-mono text-[10px] leading-none transition-colors",
                     isSelected
                       ? "bg-emerald-500/20 text-emerald-800 dark:bg-emerald-400/20 dark:text-emerald-200 font-bold"
-                      : "bg-muted/70 text-muted-foreground/80 group-hover:bg-muted group-hover:text-foreground"
+                      : "bg-muted/70 text-muted-foreground group-hover:bg-muted group-hover:text-foreground"
                   )}
                 >
                   {count}
@@ -276,7 +276,7 @@ export function ToolExplorer() {
             <div className="flex flex-wrap items-center gap-2">
               {/* Page size toggle */}
               <div className="flex items-center gap-1 rounded-lg border border-border/60 bg-card/40 p-0.5 text-xs text-muted-foreground">
-                <span className="px-2 text-[11px] text-muted-foreground/70 hidden sm:inline">
+                <span className="px-2 text-[11px] text-muted-foreground hidden sm:inline">
                   {dict.pagination.itemsPerPage}:
                 </span>
                 {([9, 18, "all"] as const).map((size) => {

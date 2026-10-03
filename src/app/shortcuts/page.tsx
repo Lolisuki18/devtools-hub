@@ -147,7 +147,7 @@ export default function ShortcutsPage() {
       {/* Quick launch grid — visual highlight */}
       <section className="space-y-4">
         <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
-          <Command className="size-5 text-emerald-600 dark:text-emerald-400" />
+          <Command className="size-5 text-emerald-700 dark:text-emerald-400" />
           Mở nhanh công cụ bằng phím tắt số (⌘1 – ⌘0)
         </h2>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -160,7 +160,7 @@ export default function ShortcutsPage() {
                   key={tool.id}
                   className="group flex items-center gap-3 rounded-xl border border-border/70 bg-card/60 p-3.5 hover:border-emerald-500/30 hover:bg-emerald-500/5 transition-all"
                 >
-                  <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                  <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
                     <Icon className="size-4" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -188,7 +188,7 @@ export default function ShortcutsPage() {
               className="space-y-3 rounded-xl border border-border/70 bg-card/50 p-5"
             >
               <h2 className="flex items-center gap-2 text-sm font-bold text-foreground">
-                <Icon className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <Icon className="size-4 text-emerald-700 dark:text-emerald-400" />
                 {section.title}
               </h2>
               <ul className="space-y-2.5">
@@ -213,30 +213,30 @@ export default function ShortcutsPage() {
       {/* Tips */}
       <section className="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/5 via-card/80 to-background p-5 sm:p-6 space-y-3">
         <h2 className="text-sm font-bold text-foreground flex items-center gap-2">
-          <Slash className="size-4 text-emerald-600 dark:text-emerald-400" />
+          <Slash className="size-4 text-emerald-700 dark:text-emerald-400" />
           Mẹo sử dụng hiệu quả
         </h2>
         <ul className="space-y-2 text-xs text-muted-foreground leading-relaxed">
           <li className="flex items-start gap-2">
-            <CornerDownLeft className="mt-0.5 size-3.5 shrink-0 text-emerald-500" />
+            <CornerDownLeft className="mt-0.5 size-3.5 shrink-0 text-emerald-700 dark:text-emerald-400" />
             <span>
               Nhấn <Kbd>⌘K</Kbd> để mở <strong className="text-foreground">Command Palette</strong> — cách nhanh nhất để tìm bất kỳ công cụ nào chỉ bằng từ khóa.
             </span>
           </li>
           <li className="flex items-start gap-2">
-            <ChevronDown className="mt-0.5 size-3.5 shrink-0 text-emerald-500" />
+            <ChevronDown className="mt-0.5 size-3.5 shrink-0 text-emerald-700 dark:text-emerald-400" />
             <span>
               Khi ở trong Command Palette, dùng <Kbd>↑</Kbd> <Kbd>↓</Kbd> để điều hướng, <Kbd>Enter</Kbd> để mở công cụ.
             </span>
           </li>
           <li className="flex items-start gap-2">
-            <Sun className="mt-0.5 size-3.5 shrink-0 text-emerald-500" />
+            <Sun className="mt-0.5 size-3.5 shrink-0 text-emerald-700 dark:text-emerald-400" />
             <span>
               Đổi theme nhanh bằng <Kbd>⌘</Kbd><Kbd>Shift</Kbd><Kbd>L</Kbd> — DevForge ghi nhớ lựa chọn của bạn vào localStorage.
             </span>
           </li>
           <li className="flex items-start gap-2">
-            <Globe2 className="mt-0.5 size-3.5 shrink-0 text-emerald-500" />
+            <Globe2 className="mt-0.5 size-3.5 shrink-0 text-emerald-700 dark:text-emerald-400" />
             <span>
               Chuyển ngôn ngữ <Kbd>⌘</Kbd><Kbd>Shift</Kbd><Kbd>V</Kbd> để xem giao diện bằng Tiếng Việt hoặc English.
             </span>
@@ -248,7 +248,7 @@ export default function ShortcutsPage() {
       <div className="flex items-center justify-between border-t border-border/60 pt-6 text-xs text-muted-foreground">
         <Link
           href="/"
-          className="text-emerald-600 dark:text-emerald-400 hover:underline font-medium"
+          className="text-emerald-700 dark:text-emerald-400 hover:underline font-medium"
         >
           ← Quay lại Bảng điều khiển
         </Link>

@@ -1,8 +1,4 @@
-import {
-  quicktype,
-  InputData,
-  jsonInputForTargetLanguage,
-} from "quicktype-core";
+// quicktype-core is ~600 KB gzipped, so it is loaded with a dynamic import the first time a conversion runs.
 
 export type TargetLanguageId = "typescript" | "csharp" | "java" | "dart";
 
@@ -136,6 +132,7 @@ export async function convertJsonToCode(
   const typeName = (options.typeName || "Root").trim().replace(/[^a-zA-Z0-9_]/g, "") || "Root";
 
   try {
+    const { quicktype, InputData, jsonInputForTargetLanguage } = await import("quicktype-core");
     const jsonInput = jsonInputForTargetLanguage(options.targetLanguage);
     await jsonInput.addSource({
       name: typeName,

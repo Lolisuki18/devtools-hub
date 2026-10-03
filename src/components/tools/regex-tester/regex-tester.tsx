@@ -211,11 +211,11 @@ export function RegexTester({ icon }: RegexTesterProps) {
             <span className="font-mono text-foreground font-semibold">
               /{pattern}/{flags}
             </span>
-            <span className="text-muted-foreground/60">•</span>
+            <span className="text-muted-foreground">•</span>
             <span className="text-muted-foreground" suppressHydrationWarning>
               {testString.length.toLocaleString("en-US")} {dict.common.chars}
             </span>
-            <span className="text-muted-foreground/60">•</span>
+            <span className="text-muted-foreground">•</span>
             <span className="text-muted-foreground">
               {testString.split("\n").length} {language === "vi" ? "dòng" : "lines"}
             </span>
@@ -228,7 +228,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
                 {t.invalidRegex}
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
+              <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
                 <CheckCircle2 className="size-3.5" />
                 {t.matchCount(parseResult.matches.length)}
               </span>
@@ -257,7 +257,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
               <span className="font-mono text-base font-bold text-muted-foreground select-none px-1">
                 /
               </span>
-              <span className="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400 select-none pl-0.5">
+              <span className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400 select-none pl-0.5">
                 {flags}
               </span>
             </div>
@@ -289,7 +289,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
           {parseResult.isValid && !flags.includes("g") && (
             <div className="flex items-center justify-between gap-2 rounded-md bg-amber-500/10 border border-amber-500/25 px-3 py-1.5 text-xs text-amber-800 dark:text-amber-200">
               <div className="flex items-center gap-1.5 min-w-0">
-                <AlertCircle className="size-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                <AlertCircle className="size-3.5 shrink-0 text-amber-700 dark:text-amber-400" />
                 <span className="truncate">
                   {language === "vi"
                     ? "Cờ g (Global) đang tắt — Regex chỉ dừng lại ở kết quả đầu tiên."
@@ -491,7 +491,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
                     {parseResult.matches.length > 0 && !flags.includes("g") && (
                       <div className="flex items-center justify-between gap-2 rounded-lg bg-amber-500/10 border border-amber-500/25 p-2.5 text-xs text-amber-800 dark:text-amber-200">
                         <div className="flex items-center gap-2 min-w-0">
-                          <AlertCircle className="size-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                          <AlertCircle className="size-4 shrink-0 text-amber-700 dark:text-amber-400" />
                           <span className="truncate">
                             {language === "vi"
                               ? "Cờ g (Global) chưa bật: Biểu thức chỉ tìm 1 kết quả đầu tiên."
@@ -512,7 +512,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
                       <div className="flex h-full flex-col items-center justify-center py-16 text-center text-sm text-muted-foreground">
                         <Layers className="size-8 opacity-40 mb-2" />
                         <p>{t.noMatches}</p>
-                        <p className="text-xs text-muted-foreground/70 mt-1">
+                        <p className="text-xs text-muted-foreground mt-1">
                           Hãy kiểm tra lại biểu thức hoặc cờ /flags của bạn.
                         </p>
                       </div>
@@ -546,14 +546,14 @@ export function RegexTester({ icon }: RegexTesterProps) {
                                 className="flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                               >
                                 {copiedGroupKey === `match-${idx}` ? (
-                                  <Check className="size-3 text-emerald-600" />
+                                  <Check className="size-3 text-emerald-700 dark:text-emerald-400" />
                                 ) : (
                                   <Copy className="size-3" />
                                 )}
                                 <span>{copiedGroupKey === `match-${idx}` ? "Đã chép" : "Chép"}</span>
                               </button>
                             </div>
-                            <div className="font-mono text-sm break-all font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/5 dark:bg-emerald-500/10 p-2.5 rounded-md border border-emerald-500/20">
+                            <div className="font-mono text-sm break-all font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/5 dark:bg-emerald-500/10 p-2.5 rounded-md border border-emerald-500/20">
                               {item.match}
                             </div>
                           </div>
@@ -586,7 +586,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
                                           {grp.name ? `$<${grp.name}>` : `$${grp.number}`}
                                         </Badge>
                                         <span className="truncate font-medium text-foreground">
-                                          {grp.value ? grp.value : <em className="text-muted-foreground/60">rỗng (&quot;&quot;)</em>}
+                                          {grp.value ? grp.value : <em className="text-muted-foreground">rỗng (&quot;&quot;)</em>}
                                         </span>
                                       </div>
 
@@ -602,7 +602,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
                                           className="p-1 rounded text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors cursor-pointer"
                                         >
                                           {copiedGroupKey === groupKey ? (
-                                            <Check className="size-3 text-emerald-600" />
+                                            <Check className="size-3 text-emerald-700 dark:text-emerald-400" />
                                           ) : (
                                             <Copy className="size-3" />
                                           )}
@@ -681,7 +681,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
                                     {language === "vi" ? item.titleVi : item.titleEn}
                                   </span>
                                 </div>
-                                <span className="text-[10px] font-medium text-muted-foreground/80 shrink-0 bg-muted/40 px-2 py-0.5 rounded-full border border-border/40">
+                                <span className="text-[10px] font-medium text-muted-foreground shrink-0 bg-muted/40 px-2 py-0.5 rounded-full border border-border/40">
                                   {language === "vi" ? categoryLabels[item.category]?.vi : categoryLabels[item.category]?.en}
                                 </span>
                               </div>

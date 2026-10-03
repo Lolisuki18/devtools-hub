@@ -1,18 +1,10 @@
 "use client";
 
-import { useState, useMemo, useRef, useEffect, useCallback } from "react";
+import { useState,useMemo,useRef,useEffect,useCallback } from "react";
 import {
-  AlertCircle,
-  Braces,
-  Check,
-  ChevronDown,
-  Code2,
-  Copy,
-  Download,
-  Eraser,
-  FileCode2,
-  Sparkles,
-  type LucideIcon,
+AlertCircle,
+Braces,ChevronDown,Copy,Eraser,Sparkles,
+type LucideIcon
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -22,23 +14,23 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
 import {
-  convertJsonToCode,
-  DEFAULT_CONVERTER_OPTIONS,
-  JSON_CODE_PRESETS,
-  type JsonCodePreset,
-  type JsonToCodeOptions,
-  getLanguageDisplayName,
-  getLanguageFileExtension,
+convertJsonToCode,
+DEFAULT_CONVERTER_OPTIONS,
+JSON_CODE_PRESETS,
+type JsonCodePreset,
+type JsonToCodeOptions,
+getLanguageDisplayName,
+getLanguageFileExtension,
 } from "@/lib/json-to-code-utils";
 import { ConverterOptions } from "@/components/tools/json-to-code/converter-options";
 import { CodeOutputViewer } from "@/components/tools/json-to-code/code-output-viewer";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
+DropdownMenu,
+DropdownMenuContent,
+DropdownMenuItem,
+DropdownMenuLabel,
+DropdownMenuSeparator,
+DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
 interface JsonToCodeProps {
@@ -220,7 +212,7 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
             <DropdownMenuTrigger
               render={<Button variant="outline" size="sm" className="gap-1.5" />}
             >
-              <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>
                 {language === "vi" ? "Chèn JSON mẫu" : "Load Sample"}
               </span>
@@ -256,7 +248,7 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
             disabled={!generatedCode || !!conversionError}
             className="gap-1.5"
           >
-            <Copy className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+            <Copy className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             <span className="hidden sm:inline">
               {language === "vi" ? "Sao chép mã" : "Copy Code"}
             </span>
@@ -283,14 +275,14 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
                 {language === "vi" ? "Chờ nhập dữ liệu JSON..." : "Waiting for JSON..."}
               </span>
             ) : jsonValidation.isValid ? (
-              <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
+              <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
                 <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>
                   {language === "vi" ? "JSON hợp lệ" : "Valid JSON"}
                 </span>
               </div>
             ) : (
-              <div className="flex items-center gap-1.5 text-rose-600 dark:text-rose-400 font-medium">
+              <div className="flex items-center gap-1.5 text-rose-700 dark:text-rose-400 font-medium">
                 <span className="size-2 rounded-full bg-rose-500 animate-pulse" />
                 <span>
                   {language === "vi" ? "Lỗi cú pháp JSON" : "Invalid JSON"}
@@ -327,7 +319,7 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
             {/* Input Header & Root Model Name Config */}
             <div className="flex shrink-0 items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2">
-                <Braces className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <Braces className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <h3 className="text-xs font-semibold text-foreground">
                   {language === "vi" ? "Dữ liệu JSON đầu vào" : "Raw JSON Input"}
                 </h3>
@@ -383,7 +375,7 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
                 <div
                   ref={lineNumbersRef}
                   aria-hidden="true"
-                  className="select-none shrink-0 py-3 pl-3 pr-2.5 text-right text-muted-foreground/35 border-r border-border/40 font-mono bg-muted/15 text-xs overflow-hidden"
+                  className="select-none shrink-0 py-3 pl-3 pr-2.5 text-right text-muted-foreground border-r border-border/40 font-mono bg-muted/15 text-xs overflow-hidden"
                 >
                   {inputLines.map((num) => (
                     <div key={num} className="leading-relaxed">

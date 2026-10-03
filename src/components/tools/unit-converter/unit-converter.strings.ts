@@ -1,0 +1,40 @@
+import { defineToolStrings } from "@/lib/i18n/tool-strings";
+
+export const STRINGS = defineToolStrings(
+  {
+    title: "Đổi số, dung lượng & màu",
+    description: "Đổi hệ cơ số (BIN/OCT/DEC/HEX), dung lượng (KB↔KiB…) và màu (HEX/RGB/HSL/OKLCH) tức thì.",
+    number: "Hệ cơ số",
+    bytes: "Dung lượng",
+    color: "Màu sắc",
+    inputAs: "Nhập theo hệ",
+    invalidNumber: "Số không hợp lệ cho hệ cơ số này",
+    bits: "Độ dài bit",
+    amount: "Giá trị",
+    unit: "Đơn vị",
+    decimal: "Hệ thập phân (SI): 1 KB = 1000 B",
+    binary: "Hệ nhị phân (IEC): 1 KiB = 1024 B",
+    invalidAmount: "Nhập một số không âm",
+    colorHint: "Chấp nhận #hex, rgb(), hsl(), oklch() hoặc tên màu CSS",
+    invalidColor: "Màu không hợp lệ",
+    copy: "Sao chép",
+  },
+  {
+    title: "Number, Byte & Colour Converter",
+    description: "Convert number bases (BIN/OCT/DEC/HEX), byte sizes (KB↔KiB…) and colours (HEX/RGB/HSL/OKLCH) instantly.",
+    number: "Number bases",
+    bytes: "Byte sizes",
+    color: "Colour",
+    inputAs: "Input base",
+    invalidNumber: "Not a valid number for this base",
+    bits: "Bit length",
+    amount: "Amount",
+    unit: "Unit",
+    decimal: "Decimal (SI): 1 KB = 1000 B",
+    binary: "Binary (IEC): 1 KiB = 1024 B",
+    invalidAmount: "Enter a non-negative number",
+    colorHint: "Accepts #hex, rgb(), hsl(), oklch() or a CSS colour name",
+    invalidColor: "Invalid colour",
+    copy: "Copy",
+  }
+);

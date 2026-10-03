@@ -1,21 +1,16 @@
 "use client";
 
-import { useState, useMemo, useEffect, useCallback, useRef } from "react";
+import { useState,useMemo,useEffect,useCallback,useRef } from "react";
 import {
-  Sparkles,
-  ChevronDown,
-  Copy,
-  Download,
-  Eraser,
-  Settings2,
-  FileCode2,
-  Database,
-  Table,
-  Columns3,
-  Key,
-  ShieldCheck,
-  Check,
-  type LucideIcon,
+Sparkles,
+ChevronDown,
+Copy,
+Download,
+Eraser,
+Settings2,
+FileCode2,
+Database,
+Table,type LucideIcon
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -26,23 +21,23 @@ import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { useLanguage } from "@/components/language-provider";
 import {
-  parseEFCoreEntities,
-  DEFAULT_EF_CORE_OPTIONS,
-  EF_CORE_PRESETS,
-  type EFCoreToSqlOptions,
-  type EFCorePreset,
-  type ParseResult,
-  type NamingConvention,
-  type IdentityStyle,
+parseEFCoreEntities,
+DEFAULT_EF_CORE_OPTIONS,
+EF_CORE_PRESETS,
+type EFCoreToSqlOptions,
+type EFCorePreset,
+type ParseResult,
+type NamingConvention,
+type IdentityStyle,
 } from "@/lib/ef-core-to-sql-utils";
 import { SqlOutputViewer } from "@/components/tools/ef-core-to-sql/sql-output-viewer";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
+DropdownMenu,
+DropdownMenuContent,
+DropdownMenuItem,
+DropdownMenuLabel,
+DropdownMenuSeparator,
+DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
 interface EFCoreToSqlProps {
@@ -242,7 +237,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
             <DropdownMenuTrigger
               render={<Button variant="outline" size="sm" className="gap-1.5" />}
             >
-              <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>{language === "vi" ? "Mẫu Entity" : "Entity Presets"}</span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
@@ -277,7 +272,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
             onClick={() => setShowSettings(!showSettings)}
             className={`gap-1.5 ${
               showSettings
-                ? "bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-700"
+                ? "bg-emerald-700 text-white hover:bg-emerald-700 dark:bg-emerald-700 dark:hover:bg-emerald-700"
                 : ""
             }`}
           >
@@ -295,7 +290,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
             disabled={!result.sql || result.errors.length > 0}
             className="gap-1.5"
           >
-            <Copy className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+            <Copy className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             <span className="hidden sm:inline">
               {language === "vi" ? "Sao chép SQL" : "Copy SQL"}
             </span>
@@ -309,7 +304,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
             disabled={!result.sql || result.errors.length > 0}
             className="gap-1.5"
           >
-            <Download className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+            <Download className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             <span className="hidden sm:inline">
               {language === "vi" ? "Tải về .sql" : "Download .sql"}
             </span>
@@ -335,7 +330,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
           <div className="shrink-0 rounded-xl border border-border/80 bg-card p-3.5 shadow-xs">
             <div className="flex items-center justify-between pb-2 mb-3 border-b border-border/60">
               <div className="flex items-center gap-2">
-                <Settings2 className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <Settings2 className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <span className="text-xs font-semibold text-foreground">
                   {language === "vi"
                     ? "Cấu hình chuyển đổi DDL PostgreSQL"
@@ -402,7 +397,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-muted-foreground">IF NOT EXISTS</span>
-                  <Switch
+                  <Switch aria-label="IF NOT EXISTS"
                     size="sm"
                     checked={options.ifNotExists}
                     onCheckedChange={(val) =>
@@ -412,7 +407,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-muted-foreground">DROP TABLE IF EXISTS</span>
-                  <Switch
+                  <Switch aria-label="DROP TABLE IF EXISTS"
                     size="sm"
                     checked={options.dropTableIfExists}
                     onCheckedChange={(val) =>
@@ -484,7 +479,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
             {/* Input Header */}
             <div className="flex shrink-0 items-center justify-between border-b border-border/70 bg-muted/40 px-3.5 py-2">
               <div className="flex items-center gap-2">
-                <FileCode2 className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <FileCode2 className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <span className="font-mono text-xs font-bold text-foreground">
                   Entity.cs
                 </span>
@@ -535,7 +530,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
               <div
                 ref={lineNumbersRef}
                 aria-hidden="true"
-                className="select-none shrink-0 py-3 pl-3 pr-3 text-right text-muted-foreground/40 border-r border-border/50 font-mono bg-muted/10 text-[11px] overflow-hidden leading-relaxed"
+                className="select-none shrink-0 py-3 pl-3 pr-3 text-right text-muted-foreground border-r border-border/50 font-mono bg-muted/10 text-[11px] overflow-hidden leading-relaxed"
               >
                 {inputLines.map((num) => (
                   <div key={num}>{num}</div>
@@ -575,7 +570,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
         {result.entities.length > 0 && (
           <div className="shrink-0 flex items-center gap-2 overflow-x-auto py-1 px-1 text-xs text-muted-foreground">
             <span className="font-semibold text-foreground shrink-0 flex items-center gap-1">
-              <Table className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Table className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               {language === "vi" ? "Bảng phát hiện:" : "Detected Tables:"}
             </span>
             {result.entities.map((ent, idx) => (

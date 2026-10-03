@@ -2,12 +2,11 @@
 
 import { TimestampConverter } from "@/components/tools/timestamp-converter/timestamp-converter";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/timestamp-converter";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const tool = toolsRegistry.find((t) => t.id === "timestamp-converter")!;
-const doc = TOOL_DOCUMENTATION_MAP["timestamp-converter"];
 
 export default function TimestampConverterPage() {
   return (

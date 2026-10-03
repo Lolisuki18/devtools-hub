@@ -2,12 +2,11 @@
 
 import { UuidHashContainer } from "@/components/tools/uuid-hash/uuid-hash-container";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/uuid-hash-generator";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const tool = toolsRegistry.find((t) => t.id === "uuid-hash-generator")!;
-const doc = TOOL_DOCUMENTATION_MAP["uuid-hash-generator"];
 
 export default function UuidHashGeneratorPage() {
   return (

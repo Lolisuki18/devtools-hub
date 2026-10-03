@@ -2,12 +2,11 @@
 
 import { OpenGraphPreviewer } from "@/components/tools/open-graph-previewer/open-graph-previewer";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/open-graph-previewer";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const tool = toolsRegistry.find((t) => t.id === "open-graph-previewer")!;
-const doc = TOOL_DOCUMENTATION_MAP["open-graph-previewer"];
 
 export default function OpenGraphPreviewerPage() {
   return (

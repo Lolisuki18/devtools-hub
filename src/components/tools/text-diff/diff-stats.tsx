@@ -25,7 +25,7 @@ export function DiffStatsBadge({ stats, className, compact = false }: DiffStatsP
 
   if (stats.isIdentical) {
     return (
-      <div className={cn("flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400 font-medium", className)}>
+      <div className={cn("flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400 font-medium", className)}>
         <CheckCircle2 className="size-3.5" />
         <span>
           {language === "vi"

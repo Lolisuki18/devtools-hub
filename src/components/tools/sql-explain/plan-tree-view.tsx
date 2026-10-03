@@ -1,26 +1,19 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import {
-  ChevronRight,
-  ChevronDown,
-  Flame,
-  AlertTriangle,
-  Layers,
-  Database,
-  Search,
-  Filter,
-  ArrowRightLeft,
-  ArrowUpDown,
-  Calculator,
-  SlidersHorizontal,
-  Table,
-  Eye,
+ChevronRight,
+ChevronDown,
+Flame,
+AlertTriangle,
+Layers,
+Database,ArrowRightLeft,
+ArrowUpDown,
+Calculator,
+SlidersHorizontal
 } from "lucide-react";
 import { type ExplainNode } from "@/lib/sql-explain-utils";
 import { useLanguage } from "@/components/language-provider";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 
 interface PlanTreeViewProps {
   rootNode: ExplainNode;
@@ -54,7 +47,7 @@ function getNodeIconKind(nodeType: string): NodeIconKind {
 // Badge color by Node Type
 function getNodeBadgeColor(nodeType: string, isBottleneck: boolean) {
   if (isBottleneck) {
-    return "border-red-500/50 bg-red-500/10 text-red-600 dark:text-red-400";
+    return "border-red-500/50 bg-red-500/10 text-red-700 dark:text-red-400";
   }
   const lower = nodeType.toLowerCase();
   if (lower.includes("scan")) {
@@ -133,7 +126,10 @@ function TreeNodeItem({
                 e.stopPropagation();
                 onToggleCollapse(node.id);
               }}
-              className="size-5 rounded flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+              aria-label={isCollapsed ? "Expand" : "Collapse"}
+        aria-expanded={!isCollapsed}
+        className="size-5 rounded flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+              
             >
               {isCollapsed ? (
                 <ChevronRight className="size-3.5" />
@@ -178,21 +174,21 @@ function TreeNodeItem({
 
             {/* Warning / Bottleneck Badges */}
             {isBottleneck && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-red-500/40 bg-red-500/15 px-2 py-0.5 text-[10px] font-bold text-red-600 dark:text-red-400">
+              <span className="inline-flex items-center gap-1 rounded-full border border-red-500/40 bg-red-500/15 px-2 py-0.5 text-[10px] font-bold text-red-700 dark:text-red-400">
                 <Flame className="size-3 fill-current animate-pulse" />
                 <span>{language === "vi" ? "Điểm nghẽn" : "Bottleneck"}</span>
               </span>
             )}
 
             {criticalCount > 0 && !isBottleneck && (
-              <span className="inline-flex items-center gap-0.5 rounded-full border border-red-500/30 bg-red-500/10 px-1.5 py-0.5 text-[10px] font-medium text-red-500">
+              <span className="inline-flex items-center gap-0.5 rounded-full border border-red-500/30 bg-red-500/10 px-1.5 py-0.5 text-[10px] font-medium text-red-700 dark:text-red-400">
                 <AlertTriangle className="size-3" />
                 <span>{criticalCount}</span>
               </span>
             )}
 
             {warningCount > 0 && (
-              <span className="inline-flex items-center gap-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-500">
+              <span className="inline-flex items-center gap-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-700 dark:text-amber-400">
                 <AlertTriangle className="size-3" />
                 <span>{warningCount}</span>
               </span>
@@ -213,7 +209,7 @@ function TreeNodeItem({
                   </span>
                 )}
               </div>
-              <span className={`font-bold ${isBottleneck ? "text-red-500" : "text-foreground"}`}>
+              <span className={`font-bold ${isBottleneck ? "text-red-700 dark:text-red-400" : "text-foreground"}`}>
                 {pct.toFixed(1)}%
               </span>
             </div>
@@ -233,7 +229,7 @@ function TreeNodeItem({
               <span>
                 {language === "vi" ? "Dòng thực tế: " : "Rows: "}
                 <strong className="text-foreground">{node.actualRows.toLocaleString("en-US")}</strong>
-                <span className="opacity-70"> ({language === "vi" ? "kế hoạch" : "planned"}: {node.planRows.toLocaleString("en-US")})</span>
+                <span> ({language === "vi" ? "kế hoạch" : "planned"}: {node.planRows.toLocaleString("en-US")})</span>
               </span>
             ) : (
               <span>
@@ -245,15 +241,15 @@ function TreeNodeItem({
             {node.buffers && (
               <span>
                 Cache:{" "}
-                <strong className={node.buffers.hitRatio >= 90 ? "text-emerald-500" : "text-amber-500"}>
+                <strong className={node.buffers.hitRatio >= 90 ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400"}>
                   {node.buffers.hitRatio.toFixed(0)}%
                 </strong>
-                <span className="opacity-70"> ({node.buffers.sharedHit} hit / {node.buffers.sharedRead} read)</span>
+                <span> ({node.buffers.sharedHit} hit / {node.buffers.sharedRead} read)</span>
               </span>
             )}
 
             {node.rowsRemovedByFilter !== undefined && node.rowsRemovedByFilter > 0 && (
-              <span className="text-amber-500 font-medium">
+              <span className="text-amber-700 dark:text-amber-400 font-medium">
                 -{node.rowsRemovedByFilter.toLocaleString("en-US")} {language === "vi" ? "dòng lọc bỏ" : "filtered"}
               </span>
             )}

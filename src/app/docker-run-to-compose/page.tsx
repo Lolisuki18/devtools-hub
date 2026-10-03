@@ -2,14 +2,13 @@
 
 import { DockerToCompose } from "@/components/tools/docker-to-compose/docker-to-compose";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/docker-to-compose";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 export default function DockerRunToComposePage() {
   const tool = toolsRegistry.find((t) => t.id === "docker-to-compose")!;
-  const doc = TOOL_DOCUMENTATION_MAP["docker-to-compose"];
-
+  
   return (
     <div className="flex min-h-full flex-col">
       <div className="h-[calc(100vh-3.5rem)] min-h-[580px] shrink-0">

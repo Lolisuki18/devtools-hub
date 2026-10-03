@@ -1,17 +1,13 @@
 "use client";
 
-import React from "react";
 import {
-  Clock,
-  Zap,
-  HardDrive,
-  AlertTriangle,
-  Flame,
-  CheckCircle2,
-  CalendarClock,
-  Layers,
+Clock,
+Zap,
+HardDrive,Flame,
+CheckCircle2,
+CalendarClock
 } from "lucide-react";
-import { type ExplainSummary, type ExplainNode } from "@/lib/sql-explain-utils";
+import { type ExplainSummary,type ExplainNode } from "@/lib/sql-explain-utils";
 import { useLanguage } from "@/components/language-provider";
 import { Badge } from "@/components/ui/badge";
 
@@ -39,15 +35,15 @@ export function SummaryMetricsBar({
             {language === "vi" ? "Thời gian chạy" : "Execution Time"}
           </span>
           {isSlow ? (
-            <Badge variant="outline" className="border-red-500/30 bg-red-500/10 text-red-500 text-[10px] h-4.5 px-1.5">
+            <Badge variant="outline" className="border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400 text-[10px] h-4.5 px-1.5">
               {language === "vi" ? "Chậm" : "Slow"}
             </Badge>
           ) : isModerate ? (
-            <Badge variant="outline" className="border-amber-500/30 bg-amber-500/10 text-amber-500 text-[10px] h-4.5 px-1.5">
+            <Badge variant="outline" className="border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400 text-[10px] h-4.5 px-1.5">
               {language === "vi" ? "Trung bình" : "Medium"}
             </Badge>
           ) : (
-            <Badge variant="outline" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-500 text-[10px] h-4.5 px-1.5">
+            <Badge variant="outline" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[10px] h-4.5 px-1.5">
               {language === "vi" ? "Nhanh" : "Fast"}
             </Badge>
           )}
@@ -59,7 +55,7 @@ export function SummaryMetricsBar({
           <span className="text-xs text-muted-foreground font-mono">ms</span>
         </div>
         <div className="mt-1 text-[10px] text-muted-foreground flex items-center gap-1">
-          <CalendarClock className="w-3 h-3 text-muted-foreground/70" />
+          <CalendarClock className="w-3 h-3 text-muted-foreground" />
           <span>
             {language === "vi" ? "Lập kế hoạch: " : "Planning: "}
             <strong className="font-mono text-foreground">{summary.planningTime.toFixed(2)} ms</strong>
@@ -71,10 +67,10 @@ export function SummaryMetricsBar({
       <div className="p-3 rounded-xl border border-border/70 bg-card/60 shadow-xs flex flex-col justify-between">
         <div className="flex items-center justify-between text-xs text-muted-foreground">
           <span className="flex items-center gap-1.5 font-medium">
-            <Zap className="w-3.5 h-3.5 text-amber-500" />
+            <Zap className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
             {language === "vi" ? "Tổng chi phí (Cost)" : "Estimated Cost"}
           </span>
-          <span className="text-[10px] font-mono text-muted-foreground/70">
+          <span className="text-[10px] font-mono text-muted-foreground">
             {summary.totalNodes} {language === "vi" ? "nút" : "nodes"}
           </span>
         </div>
@@ -93,7 +89,7 @@ export function SummaryMetricsBar({
       <div className="p-3 rounded-xl border border-border/70 bg-card/60 shadow-xs flex flex-col justify-between">
         <div className="flex items-center justify-between text-xs text-muted-foreground">
           <span className="flex items-center gap-1.5 font-medium">
-            <HardDrive className="w-3.5 h-3.5 text-blue-500" />
+            <HardDrive className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" />
             {language === "vi" ? "Trúng Cache (RAM)" : "Cache Hit Ratio"}
           </span>
           <span className="text-[10px] font-mono text-muted-foreground">Buffers</span>
@@ -102,10 +98,10 @@ export function SummaryMetricsBar({
           <span
             className={`text-xl font-bold font-mono tracking-tight ${
               summary.overallCacheHitRatio >= 95
-                ? "text-emerald-500"
+                ? "text-emerald-700 dark:text-emerald-400"
                 : summary.overallCacheHitRatio >= 80
-                ? "text-amber-500"
-                : "text-red-500"
+                ? "text-amber-700 dark:text-amber-400"
+                : "text-red-700 dark:text-red-400"
             }`}
           >
             {summary.overallCacheHitRatio.toFixed(1)}%
@@ -140,12 +136,12 @@ export function SummaryMetricsBar({
         }`}
       >
         <div className="flex items-center justify-between text-xs text-muted-foreground">
-          <span className="flex items-center gap-1.5 font-medium text-red-500 dark:text-red-400">
+          <span className="flex items-center gap-1.5 font-medium text-red-700 dark:text-red-400">
             <Flame className="w-3.5 h-3.5 fill-current animate-pulse" />
             {language === "vi" ? "Điểm nghẽn lớn nhất" : "Top Bottleneck"}
           </span>
           {summary.criticalIssuesCount > 0 && (
-            <Badge variant="outline" className="border-red-500/40 bg-red-500/15 text-red-500 text-[10px] h-4 px-1 font-mono">
+            <Badge variant="outline" className="border-red-500/40 bg-red-500/15 text-red-700 dark:text-red-400 text-[10px] h-4 px-1 font-mono">
               {summary.criticalIssuesCount} {language === "vi" ? "lỗi" : "issues"}
             </Badge>
           )}
@@ -156,17 +152,17 @@ export function SummaryMetricsBar({
               {summary.primaryBottleneck.nodeType}
               {summary.primaryBottleneck.relationName ? ` (${summary.primaryBottleneck.relationName})` : ""}
             </div>
-            <div className="text-xs font-mono text-red-500 dark:text-red-400 font-medium">
+            <div className="text-xs font-mono text-red-700 dark:text-red-400 font-medium">
               {summary.primaryBottleneck.percentOfTotal.toFixed(1)}% ({summary.primaryBottleneck.exclusiveTime.toFixed(1)} ms)
             </div>
           </div>
         ) : (
-          <div className="mt-2 text-xs text-emerald-500 flex items-center gap-1 font-medium">
+          <div className="mt-2 text-xs text-emerald-700 dark:text-emerald-400 flex items-center gap-1 font-medium">
             <CheckCircle2 className="w-4 h-4" />
             <span>{language === "vi" ? "Kế hoạch tối ưu" : "No bottleneck"}</span>
           </div>
         )}
-        <div className="mt-1 text-[10px] text-muted-foreground/80">
+        <div className="mt-1 text-[10px] text-muted-foreground">
           {language === "vi" ? "Nhấp để xem gợi ý tối ưu" : "Click to view advice"}
         </div>
       </div>

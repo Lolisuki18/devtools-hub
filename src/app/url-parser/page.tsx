@@ -2,12 +2,11 @@
 
 import { UrlParser } from "@/components/tools/url-parser/url-parser";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/url-parser";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const tool = toolsRegistry.find((t) => t.id === "url-parser")!;
-const doc = TOOL_DOCUMENTATION_MAP["url-parser"];
 
 export default function UrlParserPage() {
   return (

@@ -24,9 +24,9 @@ export function JsonTree({ data, name, isLast = true, level = 0 }: JsonTreeProps
 
   const getValueColor = (val: JsonValue) => {
     if (val === null) return "text-muted-foreground";
-    if (typeof val === "string") return "text-green-600 dark:text-green-400";
-    if (typeof val === "number") return "text-orange-500 dark:text-orange-400";
-    if (typeof val === "boolean") return "text-purple-600 dark:text-purple-400";
+    if (typeof val === "string") return "text-green-700 dark:text-green-400";
+    if (typeof val === "number") return "text-orange-700 dark:text-orange-400";
+    if (typeof val === "boolean") return "text-purple-700 dark:text-purple-400";
     return "text-foreground";
   };
 
@@ -39,7 +39,7 @@ export function JsonTree({ data, name, isLast = true, level = 0 }: JsonTreeProps
   if (!isComplex) {
     return (
       <div className="font-mono text-sm leading-6 flex flex-wrap">
-        {name && <span className="text-blue-600 dark:text-blue-400 mr-1">&quot;{name}&quot;:</span>}
+        {name && <span className="text-blue-700 dark:text-blue-400 mr-1">&quot;{name}&quot;:</span>}
         <span className={getValueColor(data)}>{renderPrimitive(data)}</span>
         {!isLast && <span className="text-foreground">,</span>}
       </div>
@@ -66,7 +66,7 @@ export function JsonTree({ data, name, isLast = true, level = 0 }: JsonTreeProps
         )}
         {isEmpty && <span className="w-4 mr-1 -ml-5 inline-block" />}
 
-        {name && <span className="text-blue-600 dark:text-blue-400 mr-1">&quot;{name}&quot;:</span>}
+        {name && <span className="text-blue-700 dark:text-blue-400 mr-1">&quot;{name}&quot;:</span>}
         <span className="text-foreground">{openBracket}</span>
 
         {!isExpanded && !isEmpty && (

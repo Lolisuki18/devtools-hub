@@ -1,23 +1,21 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import { useState,useMemo } from "react";
 import {
-  Network,
-  Sparkles,
-  Play,
-  Eraser,
-  Copy,
-  Check,
-  AlertCircle,
-  FileCode2,
-  ChevronDown,
-  Layers,
-  Flame,
-  AlertTriangle,
-  Lightbulb,
-  FileText,
-  SlidersHorizontal,
-  type LucideIcon,
+Network,
+Sparkles,
+Play,
+Eraser,
+Copy,
+Check,
+AlertCircle,
+FileCode2,
+ChevronDown,
+Layers,
+Flame,
+AlertTriangle,
+Lightbulb,SlidersHorizontal,
+type LucideIcon
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -27,19 +25,19 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
+DropdownMenu,
+DropdownMenuContent,
+DropdownMenuItem,
+DropdownMenuLabel,
+DropdownMenuSeparator,
+DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
-  parseExplainPlan,
-  EXPLAIN_PRESETS,
-  type ParsedExplainResult,
-  type ExplainNode,
-  type ExplainPreset,
+parseExplainPlan,
+EXPLAIN_PRESETS,
+type ParsedExplainResult,
+type ExplainNode,
+type ExplainPreset,
 } from "@/lib/sql-explain-utils";
 import { SummaryMetricsBar } from "./summary-metrics-bar";
 import { PlanTreeView } from "./plan-tree-view";
@@ -217,7 +215,7 @@ export function SqlExplainVisualizer({
             className="h-8 px-2 text-muted-foreground hover:text-foreground"
             title={language === "vi" ? "Sao chép kế hoạch" : "Copy plan text"}
           >
-            {copied ? <Check className="size-3.5 text-emerald-500" /> : <Copy className="size-3.5" />}
+            {copied ? <Check className="size-3.5 text-emerald-700 dark:text-emerald-400" /> : <Copy className="size-3.5" />}
           </Button>
 
           {/* Clear */}
@@ -363,7 +361,7 @@ export function SqlExplainVisualizer({
                             : "text-muted-foreground hover:text-foreground"
                         }`}
                       >
-                        <AlertTriangle className="size-3.5 text-amber-500" />
+                        <AlertTriangle className="size-3.5 text-amber-700 dark:text-amber-400" />
                         <span>{language === "vi" ? "Vấn đề & Cảnh báo" : "Issues"}</span>
                         {parsedResult.summary.allIssues.length > 0 && (
                           <Badge variant="outline" className="font-mono text-[10px] h-4 px-1 ml-0.5">
@@ -428,7 +426,7 @@ export function SqlExplainVisualizer({
                       <div className="h-full overflow-y-auto space-y-3 p-1">
                         {parsedResult.summary.allIssues.length === 0 ? (
                           <div className="p-8 text-center text-muted-foreground">
-                            <Sparkles className="size-8 mx-auto text-emerald-500 opacity-60 mb-2" />
+                            <Sparkles className="size-8 mx-auto text-emerald-700 dark:text-emerald-400 opacity-60 mb-2" />
                             <p className="text-sm font-semibold text-foreground">
                               {language === "vi" ? "Kế hoạch thực thi rất tốt!" : "Excellent Execution Plan!"}
                             </p>
@@ -455,9 +453,9 @@ export function SqlExplainVisualizer({
                               <div className="flex items-center justify-between gap-2">
                                 <div className="flex items-center gap-2">
                                   {item.issue.type === "critical" ? (
-                                    <Flame className="size-4 text-red-500 fill-current shrink-0" />
+                                    <Flame className="size-4 text-red-700 dark:text-red-400 fill-current shrink-0" />
                                   ) : (
-                                    <AlertTriangle className="size-4 text-amber-500 shrink-0" />
+                                    <AlertTriangle className="size-4 text-amber-700 dark:text-amber-400 shrink-0" />
                                   )}
                                   <span className="font-semibold text-xs text-foreground">
                                     {language === "vi" ? item.issue.titleVi : item.issue.titleEn}
@@ -471,7 +469,7 @@ export function SqlExplainVisualizer({
                                 {language === "vi" ? item.issue.descriptionVi : item.issue.descriptionEn}
                               </p>
                               <div className="mt-2 text-xs font-medium text-foreground bg-muted/50 p-2 rounded-lg border border-border/50 flex items-start gap-1">
-                                <Lightbulb className="size-3.5 text-amber-500 shrink-0 mt-0.5" />
+                                <Lightbulb className="size-3.5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
                                 <span>{language === "vi" ? item.issue.recommendationVi : item.issue.recommendationEn}</span>
                               </div>
                             </div>

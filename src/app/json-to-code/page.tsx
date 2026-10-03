@@ -2,12 +2,11 @@
 
 import { JsonToCode } from "@/components/tools/json-to-code/json-to-code";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/json-to-code";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const tool = toolsRegistry.find((t) => t.id === "json-to-code")!;
-const doc = TOOL_DOCUMENTATION_MAP["json-to-code"];
 
 export default function JsonToCodePage() {
   return (

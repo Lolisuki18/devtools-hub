@@ -2,14 +2,13 @@
 
 import { EFCoreToSql } from "@/components/tools/ef-core-to-sql/ef-core-to-sql";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/ef-core-to-sql";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 export default function EFCoreToSqlPage() {
   const tool = toolsRegistry.find((t) => t.id === "ef-core-to-sql");
-  const doc = TOOL_DOCUMENTATION_MAP["ef-core-to-sql"];
-
+  
   return (
     <div className="flex min-h-full flex-col">
       <div className="h-[calc(100vh-3.5rem)] min-h-[580px] shrink-0">

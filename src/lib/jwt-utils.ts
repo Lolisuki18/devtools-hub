@@ -141,7 +141,7 @@ function formatRelativeTime(secondsDiff: number, language: "vi" | "en"): string 
     : `Expires in ${timeString}`;
 }
 
-function formatDate(date: Date, _language: "vi" | "en"): string {
+function formatDate(date: Date): string {
   try {
     const y = date.getUTCFullYear();
     const m = String(date.getUTCMonth() + 1).padStart(2, "0");
@@ -403,7 +403,7 @@ export function decodeJwt(rawToken: string, language: "vi" | "en" = "vi"): JwtDe
             : NaN;
 
       if ((key === "exp" || key === "iat" || key === "nbf") && !isNaN(numVal) && numVal > 0) {
-        formattedDate = formatDate(new Date(numVal * 1000), language);
+        formattedDate = formatDate(new Date(numVal * 1000));
       }
 
       if (meta) {
@@ -597,7 +597,7 @@ export async function verifyJwtSignature(
         messageVi: `Chữ ký ${alg} không hợp lệ! Public Key không khớp hoặc token đã bị sửa đổi.`,
         messageEn: `Invalid ${alg} signature! RSA Public Key does not match.`,
       };
-    } catch (err) {
+    } catch {
       return {
         status: "invalid",
         messageVi: "Định dạng Public Key không hợp lệ. Vui lòng dán đúng chuẩn PEM (-----BEGIN PUBLIC KEY-----).",

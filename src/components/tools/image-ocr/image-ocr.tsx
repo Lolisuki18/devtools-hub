@@ -376,7 +376,7 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
           <div className="flex items-center gap-2">
             <Badge
               variant="outline"
-              className="border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-[10px] font-bold"
+              className="border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-mono text-[10px] font-bold"
             >
               100% Client-Side WASM
             </Badge>
@@ -417,6 +417,7 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
 
               <select
                 id="ocr-lang-select"
+                aria-label={language === "vi" ? "Ngôn ngữ nhận dạng" : "OCR language"}
                 value={selectedLang}
                 onChange={(e) => setSelectedLang(e.target.value)}
                 disabled={isLoading}
@@ -489,6 +490,7 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
                   /* Uploaded Image Preview */
                   <div className="flex h-full w-full flex-col items-center justify-between gap-3">
                     <div className="relative flex max-h-[300px] w-full flex-1 items-center justify-center overflow-hidden rounded-lg bg-black/25 p-1 border border-border/40">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- local blob/data URL preview */}
                       <img
                         src={imageSrc}
                         alt="OCR Preview"

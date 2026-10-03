@@ -2,12 +2,11 @@
 
 import { CurlToCode } from "@/components/tools/curl-to-code/curl-to-code";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/curl-to-code";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const tool = toolsRegistry.find((t) => t.id === "curl-to-code")!;
-const doc = TOOL_DOCUMENTATION_MAP["curl-to-code"];
 
 export default function CurlToCodePage() {
   return (

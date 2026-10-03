@@ -2,12 +2,14 @@
 
 import { useMemo, useState } from "react";
 import { AlertCircle, Copy, Eraser, Plus, Trash2, type LucideIcon } from "lucide-react";
-import { toast } from "sonner";
 
+import { STRINGS } from "./url-parser.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
 import { decodeComponent, encodeComponent, parseUrl, withQueryParams, type QueryParam } from "@/lib/url-utils";
 
@@ -27,33 +29,9 @@ export function UrlParser({ icon }: UrlParserProps) {
   const parsed = useMemo(() => parseUrl(url), [url]);
   const decoded = useMemo(() => (codecInput ? decodeComponent(codecInput) : null), [codecInput]);
 
-  const t = {
-    title: isVi ? "Phân tích & tạo URL" : "URL Parser & Builder",
-    description: isVi
-      ? "Tách URL thành các thành phần, chỉnh sửa query string bằng bảng và mã hóa/giải mã chuỗi."
-      : "Break a URL into parts, edit its query string in a table, and encode/decode strings.",
-    urlLabel: isVi ? "URL" : "URL",
-    parts: isVi ? "Thành phần" : "Components",
-    params: isVi ? "Tham số truy vấn (Query)" : "Query parameters",
-    addParam: isVi ? "Thêm tham số" : "Add parameter",
-    key: isVi ? "Khóa" : "Key",
-    value: isVi ? "Giá trị" : "Value",
-    invalid: isVi ? "Không phải URL hợp lệ" : "Not a valid URL",
-    noParams: isVi ? "URL không có tham số truy vấn." : "This URL has no query parameters.",
-    codec: isVi ? "Mã hóa / Giải mã" : "Encode / Decode",
-    codecPlaceholder: isVi ? "Nhập chuỗi để mã hóa hoặc dán chuỗi %XX để giải mã" : "Type text to encode, or paste a %XX string to decode",
-    encoded: isVi ? "Đã mã hóa (encodeURIComponent)" : "Encoded (encodeURIComponent)",
-    decodedLabel: isVi ? "Đã giải mã" : "Decoded",
-    decodeFail: isVi ? "Chuỗi %XX không hợp lệ" : "Malformed %XX sequence",
-    copy: isVi ? "Sao chép" : "Copy",
-  };
+  const t = useToolStrings(STRINGS);
 
-  function copy(text: string) {
-    navigator.clipboard
-      .writeText(text)
-      .then(() => toast.success(dict.common.copiedToast))
-      .catch(() => toast.error(dict.common.copyErrorToast));
-  }
+  const { copy } = useCopy();
 
   function updateParams(next: QueryParam[]) {
     setUrl(withQueryParams(url, next));
@@ -104,7 +82,7 @@ export function UrlParser({ icon }: UrlParserProps) {
       statusBar={
         <>
           {parsed.ok ? (
-            <span className="font-medium text-emerald-600 dark:text-emerald-400">{isVi ? "Hợp lệ" : "Valid"}</span>
+            <span className="font-medium text-emerald-700 dark:text-emerald-400">{isVi ? "Hợp lệ" : "Valid"}</span>
           ) : url.trim() ? (
             <span className="font-medium text-destructive">{isVi ? "Không hợp lệ" : "Invalid"}</span>
           ) : null}
@@ -148,14 +126,14 @@ export function UrlParser({ icon }: UrlParserProps) {
             {partRows.length === 0 ? (
               <p className="p-4 text-center text-xs text-muted-foreground">—</p>
             ) : (
-              <dl className="divide-y divide-border/40 rounded-lg border border-border/60">
+              <ul className="divide-y divide-border/40 rounded-lg border border-border/60">
                 {partRows.map((row) => (
-                  <div key={row.label} className="flex items-center justify-between gap-3 px-3 py-2">
+                  <li key={row.label} className="flex items-center justify-between gap-3 px-3 py-2">
                     <div className="min-w-0">
-                      <dt className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{row.label}</dt>
-                      <dd className="truncate font-mono text-xs text-foreground" title={row.value}>
+                      <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{row.label}</p>
+                      <p className="truncate font-mono text-xs text-foreground" title={row.value}>
                         {row.value}
-                      </dd>
+                      </p>
                     </div>
                     <button
                       type="button"
@@ -165,9 +143,9 @@ export function UrlParser({ icon }: UrlParserProps) {
                     >
                       <Copy className="size-3.5" />
                     </button>
-                  </div>
+                  </li>
                 ))}
-              </dl>
+              </ul>
             )}
           </section>
 

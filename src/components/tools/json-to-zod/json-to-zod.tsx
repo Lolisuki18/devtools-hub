@@ -1,16 +1,14 @@
 "use client";
 
-import { useState, useMemo, useEffect, useCallback, useRef } from "react";
+import { useState,useMemo,useEffect,useCallback,useRef } from "react";
 import {
-  AlertCircle,
-  Braces,
-  ChevronDown,
-  Copy,
-  Download,
-  Eraser,
-  ShieldCheck,
-  Sparkles,
-  type LucideIcon,
+AlertCircle,
+Braces,
+ChevronDown,
+Copy,
+Download,
+Eraser,Sparkles,
+type LucideIcon
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -20,20 +18,20 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
 import {
-  generateSchemas,
-  DEFAULT_OPTIONS,
-  JSON_TO_ZOD_PRESETS,
-  type JsonToZodOptions,
-  type JsonToZodPreset,
+generateSchemas,
+DEFAULT_OPTIONS,
+JSON_TO_ZOD_PRESETS,
+type JsonToZodOptions,
+type JsonToZodPreset,
 } from "@/lib/json-to-zod-utils";
 import { SchemaOutputViewer } from "@/components/tools/json-to-zod/schema-output-viewer";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
+DropdownMenu,
+DropdownMenuContent,
+DropdownMenuItem,
+DropdownMenuLabel,
+DropdownMenuSeparator,
+DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 
@@ -220,7 +218,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
             <DropdownMenuTrigger
               render={<Button variant="outline" size="sm" className="gap-1.5" />}
             >
-              <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>{language === "vi" ? "JSON mẫu" : "Load Sample"}</span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
@@ -254,7 +252,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
             disabled={!activeCode || !!genError}
             className="gap-1.5"
           >
-            <Copy className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+            <Copy className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             <span className="hidden sm:inline">
               {language === "vi" ? "Sao chép Schema" : "Copy Schema"}
             </span>
@@ -268,7 +266,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
             disabled={!activeCode || !!genError}
             className="gap-1.5"
           >
-            <Download className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+            <Download className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             <span className="hidden sm:inline">
               {language === "vi" ? "Tải về" : "Download"}
             </span>
@@ -294,12 +292,12 @@ export function JsonToZod({ icon }: JsonToZodProps) {
                 {language === "vi" ? "Chờ nhập dữ liệu JSON..." : "Waiting for JSON..."}
               </span>
             ) : jsonValidation.isValid ? (
-              <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
+              <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
                 <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>{language === "vi" ? "JSON hợp lệ" : "Valid JSON"}</span>
               </div>
             ) : (
-              <div className="flex items-center gap-1.5 text-rose-600 dark:text-rose-400 font-medium">
+              <div className="flex items-center gap-1.5 text-rose-700 dark:text-rose-400 font-medium">
                 <span className="size-2 rounded-full bg-rose-500 animate-pulse" />
                 <span>{language === "vi" ? "Lỗi cú pháp JSON" : "Invalid JSON"}</span>
               </div>
@@ -410,7 +408,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
             {/* Header */}
             <div className="flex shrink-0 items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2">
-                <Braces className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <Braces className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <h3 className="text-xs font-semibold text-foreground">
                   {language === "vi" ? "Dữ liệu JSON đầu vào" : "Raw JSON Input"}
                 </h3>
@@ -445,7 +443,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
                 <div
                   ref={lineNumbersRef}
                   aria-hidden="true"
-                  className="select-none shrink-0 py-3 pl-3 pr-2.5 text-right text-muted-foreground/35 border-r border-border/40 font-mono bg-muted/15 text-xs overflow-hidden"
+                  className="select-none shrink-0 py-3 pl-3 pr-2.5 text-right text-muted-foreground border-r border-border/40 font-mono bg-muted/15 text-xs overflow-hidden"
                 >
                   {inputLines.map((num) => (
                     <div key={num} className="leading-relaxed">
@@ -486,10 +484,10 @@ export function JsonToZod({ icon }: JsonToZodProps) {
                 <span className="text-[10px] text-muted-foreground">Smart infer:</span>
                 {(
                   [
-                    { label: "@", desc: ".email()", color: "text-rose-500" },
-                    { label: "http", desc: ".url()", color: "text-sky-500" },
-                    { label: "ISO", desc: ".datetime()", color: "text-amber-500" },
-                    { label: "UUID", desc: ".uuid()", color: "text-violet-500" },
+                    { label: "@", desc: ".email()", color: "text-rose-700 dark:text-rose-400" },
+                    { label: "http", desc: ".url()", color: "text-sky-700 dark:text-sky-400" },
+                    { label: "ISO", desc: ".datetime()", color: "text-amber-700 dark:text-amber-400" },
+                    { label: "UUID", desc: ".uuid()", color: "text-violet-700 dark:text-violet-400" },
                   ] as const
                 ).map((item) => (
                   <span

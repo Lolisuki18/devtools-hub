@@ -2,12 +2,11 @@
 
 import { JwtDecoder } from "@/components/tools/jwt-decoder/jwt-decoder";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/jwt-decoder";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const tool = toolsRegistry.find((t) => t.id === "jwt-decoder")!;
-const doc = TOOL_DOCUMENTATION_MAP["jwt-decoder"];
 
 export default function JwtDecoderPage() {
   return (

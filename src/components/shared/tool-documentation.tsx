@@ -2,24 +2,21 @@
 
 import { useState } from "react";
 import {
-  BookOpen,
-  ChevronDown,
-  HelpCircle,
-  Sparkles,
-  Table,
-  CheckCircle2,
-  AlertTriangle,
-  XCircle,
-  Info,
-  Code2,
-  ShieldCheck,
-  Zap,
+BookOpen,
+ChevronDown,
+HelpCircle,
+Sparkles,
+Table,
+CheckCircle2,
+AlertTriangle,
+XCircle,
+Info,ShieldCheck
 } from "lucide-react";
 import {
-  Accordion,
-  AccordionItem,
-  AccordionTrigger,
-  AccordionContent,
+Accordion,
+AccordionItem,
+AccordionTrigger,
+AccordionContent,
 } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 import { RelatedTools } from "@/components/shared/related-tools";
@@ -61,7 +58,7 @@ function renderCellContent(cell: string) {
   if (cell.startsWith("[check]") || cell.startsWith("✅")) {
     const text = cell.replace(/^(\[check\]|✅)\s*/, "");
     return (
-      <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
+      <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
         <CheckCircle2 className="size-3.5 shrink-0" />
         <span>{text}</span>
       </span>
@@ -70,7 +67,7 @@ function renderCellContent(cell: string) {
   if (cell.startsWith("[warn]") || cell.startsWith("⚠️")) {
     const text = cell.replace(/^(\[warn\]|⚠️)\s*/, "");
     return (
-      <span className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-medium">
+      <span className="inline-flex items-center gap-1.5 text-amber-700 dark:text-amber-400 font-medium">
         <AlertTriangle className="size-3.5 shrink-0" />
         <span>{text}</span>
       </span>
@@ -79,7 +76,7 @@ function renderCellContent(cell: string) {
   if (cell.startsWith("[cross]") || cell.startsWith("❌")) {
     const text = cell.replace(/^(\[cross\]|❌)\s*/, "");
     return (
-      <span className="inline-flex items-center gap-1.5 text-rose-600 dark:text-rose-400 font-medium">
+      <span className="inline-flex items-center gap-1.5 text-rose-700 dark:text-rose-400 font-medium">
         <XCircle className="size-3.5 shrink-0" />
         <span>{text}</span>
       </span>
@@ -88,7 +85,7 @@ function renderCellContent(cell: string) {
   if (cell.startsWith("[info]") || cell.startsWith("ℹ️")) {
     const text = cell.replace(/^(\[info\]|ℹ️)\s*/, "");
     return (
-      <span className="inline-flex items-center gap-1.5 text-sky-600 dark:text-sky-400 font-medium">
+      <span className="inline-flex items-center gap-1.5 text-sky-700 dark:text-sky-400 font-medium">
         <Info className="size-3.5 shrink-0" />
         <span>{text}</span>
       </span>
@@ -156,12 +153,12 @@ export function ToolDocumentation({
         {/* Section Header & Expand/Collapse Toggle */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border/50 pb-4">
           <div className="flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <div className="flex size-9 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
               <BookOpen className="size-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                   {category}
                 </span>
                 <span className="text-muted-foreground/50">•</span>
@@ -194,7 +191,7 @@ export function ToolDocumentation({
             {/* 1. Overview & Problem Definition */}
             <section className="space-y-3">
               <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
-                <Sparkles className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <Sparkles className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <span>1. Tổng quan &amp; Nguyên lý hoạt động</span>
               </h3>
               <div className="text-sm leading-relaxed text-foreground/90 space-y-3">
@@ -205,7 +202,7 @@ export function ToolDocumentation({
             {/* 2. Key Developer Features */}
             <section className="space-y-4">
               <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
-                <ShieldCheck className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <ShieldCheck className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <span>2. Ưu thế kiến trúc &amp; Tính năng nổi bật</span>
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
@@ -215,7 +212,7 @@ export function ToolDocumentation({
                     className="rounded-xl border border-border/70 bg-card/70 p-4 space-y-1.5 shadow-2xs"
                   >
                     <div className="flex items-center gap-2 font-semibold text-sm text-foreground">
-                      <CheckCircle2 className="size-4 text-emerald-500 shrink-0" />
+                      <CheckCircle2 className="size-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       <span>{feat.title}</span>
                     </div>
                     <p className="text-xs text-muted-foreground leading-relaxed">
@@ -229,7 +226,7 @@ export function ToolDocumentation({
             {/* 3. Cheatsheet / Reference Table / Code Snippet */}
             <section className="space-y-4">
               <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
-                <Table className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <Table className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <span>3. {cheatsheet.title}</span>
               </h3>
               {cheatsheet.description && (
@@ -284,7 +281,7 @@ export function ToolDocumentation({
             {/* 4. Frequently Asked Questions (FAQ) */}
             <section className="space-y-4">
               <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
-                <HelpCircle className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <HelpCircle className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <span>4. Câu hỏi thường gặp (FAQ)</span>
               </h3>
               <p className="text-xs sm:text-sm text-muted-foreground">

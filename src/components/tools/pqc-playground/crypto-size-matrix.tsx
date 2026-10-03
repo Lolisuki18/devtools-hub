@@ -1,26 +1,17 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import {
-  Layers,
-  Network,
-  AlertTriangle,
-  CheckCircle2,
-  HardDrive,
-  Cpu,
-  ArrowRight,
-  ShieldAlert,
-  ShieldCheck,
-  Server,
-  Zap,
+Layers,
+Network,ShieldAlert,
+ShieldCheck,Zap
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card,CardContent,CardHeader,CardTitle } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
 import {
-  CRYPTO_COMPARISON_SPECS,
-  calculatePacketFragmentation,
-  type CryptoAlgorithmSpec,
+CRYPTO_COMPARISON_SPECS,
+calculatePacketFragmentation
 } from "@/lib/pqc-utils";
 
 interface CryptoSizeMatrixProps {
@@ -52,7 +43,7 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <CardTitle className="text-base font-bold text-foreground flex items-center gap-2">
-                <Layers className="size-4 text-emerald-500" />
+                <Layers className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <span>
                   {isVi
                     ? "So sánh Kích thước: Mật mã Cổ điển vs Kháng Lượng tử"
@@ -93,7 +84,7 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
                       <span className="font-bold text-sm text-foreground">{algo.name}</span>
                       <Badge
                         variant={isPqc ? "default" : "secondary"}
-                        className={isPqc ? "bg-emerald-600 text-white dark:bg-emerald-500 text-[10px]" : "text-[10px]"}
+                        className={isPqc ? "bg-emerald-700 text-white dark:bg-emerald-500 text-[10px]" : "text-[10px]"}
                       >
                         {algo.standard}
                       </Badge>
@@ -104,12 +95,12 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
 
                     <div className="flex items-center gap-2">
                       {isPqc ? (
-                        <span className="flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                        <span className="flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                           <ShieldCheck className="size-3" />
                           <span>{isVi ? "Kháng Lượng tử" : "Quantum-Safe"}</span>
                         </span>
                       ) : (
-                        <span className="flex items-center gap-1 rounded bg-rose-500/10 px-2 py-0.5 text-[11px] font-medium text-rose-600 dark:text-rose-400 border border-rose-500/20">
+                        <span className="flex items-center gap-1 rounded bg-rose-500/10 px-2 py-0.5 text-[11px] font-medium text-rose-700 dark:text-rose-400 border border-rose-500/20">
                           <ShieldAlert className="size-3" />
                           <span>{isVi ? "Bị Shor bẻ gãy (0-bit)" : "Broken by Shor's"}</span>
                         </span>
@@ -172,7 +163,7 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <CardTitle className="text-base font-bold text-foreground flex items-center gap-2">
-                <Network className="size-4 text-sky-500" />
+                <Network className="size-4 text-sky-700 dark:text-sky-400" />
                 <span>
                   {isVi
                     ? "Mô phỏng Phân mảnh Gói tin TCP (MTU 1500 Bytes Limit)"
@@ -204,7 +195,7 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
                 <span>Ethernet MTU (Maximum Transmission Unit):</span>
                 <span className="font-mono font-bold text-primary">{mtuSize} bytes</span>
               </div>
-              <Slider
+              <Slider label="Ethernet MTU (bytes)"
                 value={mtuSize}
                 onValueChange={(val) => setMtuSize(val as number)}
                 min={1200}
@@ -223,7 +214,7 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
                 <span>TLS 1.3 Overhead (SNI, Extensions, ALPN):</span>
                 <span className="font-mono font-bold text-primary">{tlsOverhead} bytes</span>
               </div>
-              <Slider
+              <Slider label="TLS 1.3 overhead (bytes)"
                 value={tlsOverhead}
                 onValueChange={(val) => setTlsOverhead(val as number)}
                 min={100}
@@ -293,7 +284,7 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
           {/* Network Engineering Insights */}
           <div className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-4 text-xs text-muted-foreground leading-relaxed">
             <div className="font-semibold text-foreground flex items-center gap-1.5 mb-1.5">
-              <Zap className="size-4 text-sky-500" />
+              <Zap className="size-4 text-sky-700 dark:text-sky-400" />
               <span>
                 {isVi
                   ? "Tác động Kỹ thuật Mạng Thực tế của Mật mã Kháng Lượng tử (PQC Network Impact)"

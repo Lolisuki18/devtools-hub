@@ -121,14 +121,14 @@ export function AppSidebar() {
         </SidebarMenuAction>
         {tool.isNew ? (
           <SidebarMenuBadge className={cn("group-hover/menu-item:opacity-0", isFavorite && "opacity-0")}>
-            <Badge className="h-4 rounded-sm border-transparent bg-emerald-500/15 px-1 text-[10px] font-semibold text-emerald-700 leading-none dark:bg-emerald-500/25 dark:text-emerald-300">
+            <Badge className="h-4 rounded-sm border-transparent bg-emerald-500/15 px-1 text-[10px] font-semibold text-emerald-800 leading-none dark:bg-emerald-500/25 dark:text-emerald-300">
               {dict.common.new}
             </Badge>
           </SidebarMenuBadge>
         ) : tool.shortcut ? (
           <SidebarMenuBadge
             className={cn(
-              "font-mono text-[10px] text-muted-foreground/80 group-hover/menu-item:opacity-0",
+              "font-mono text-[10px] text-muted-foreground group-hover/menu-item:opacity-0",
               isFavorite && "opacity-0",
             )}
           >
@@ -204,12 +204,12 @@ export function AppSidebar() {
               className="flex items-center gap-1.5 transition-colors hover:text-foreground truncate"
               title="Liên hệ: leninh2004@gmail.com"
             >
-              <Mail className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <Mail className="size-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
               <span className="truncate">leninh2004@gmail.com</span>
             </a>
             <span className="font-mono text-[10px] shrink-0">v1.2.0</span>
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 text-[10.5px] text-muted-foreground/80">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 text-[10.5px] text-muted-foreground">
             <button
               type="button"
               onClick={handleExportSettings}
@@ -245,7 +245,7 @@ export function AppSidebar() {
               onChange={(e) => handleImportSettings(e.target.files?.[0])}
             />
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 pb-2 border-t border-border/40 text-[10.5px] text-muted-foreground/80">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 pb-2 border-t border-border/40 text-[10.5px] text-muted-foreground">
             <Link
               href="/about"
               onClick={handleLegalNavClick}

@@ -2,14 +2,13 @@
 
 import { CspBuilder } from "@/components/tools/csp-builder/csp-builder";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/csp-builder";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 export default function CspBuilderPage() {
   const tool = toolsRegistry.find((t) => t.id === "csp-builder")!;
-  const doc = TOOL_DOCUMENTATION_MAP["csp-builder"];
-
+  
   return (
     <div className="flex min-h-full flex-col">
       <div className="h-[calc(100vh-3.5rem)] min-h-[580px] shrink-0">

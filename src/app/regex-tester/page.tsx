@@ -2,12 +2,11 @@
 
 import { RegexTester } from "@/components/tools/regex-tester/regex-tester";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/regex-tester";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const tool = toolsRegistry.find((t) => t.id === "regex-tester")!;
-const doc = TOOL_DOCUMENTATION_MAP["regex-tester"];
 
 export default function RegexTesterPage() {
   return (

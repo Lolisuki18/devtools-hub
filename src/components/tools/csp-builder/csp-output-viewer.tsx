@@ -1,18 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import hljs from "highlight.js";
+import { useMemo,useState } from "react";
+import hljs from "@/lib/highlight";
 import {
-  Check,
-  Copy,
-  Download,
-  FileCode2,
-  ShieldCheck,
-  ShieldAlert,
-  AlertTriangle,
-  Info,
-  ChevronDown,
-  ChevronUp,
+Check,
+Copy,
+Download,ShieldCheck,AlertTriangle,
+Info,
+ChevronDown,
+ChevronUp
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -20,13 +16,13 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
 import {
-  generateRawHeader,
-  generateNextJsConfig,
-  generateNextJsMiddleware,
-  generateHtmlMeta,
-  generateNginxConfig,
-  evaluateCspSecurity,
-  type CspState,
+generateRawHeader,
+generateNextJsConfig,
+generateNextJsMiddleware,
+generateHtmlMeta,
+generateNginxConfig,
+evaluateCspSecurity,
+type CspState,
 } from "@/lib/csp-builder-utils";
 
 type OutputFormat = "raw" | "next-config" | "next-middleware" | "html-meta" | "nginx";
@@ -198,7 +194,7 @@ export function CspOutputViewer({ state }: CspOutputViewerProps) {
             className="h-7 text-xs gap-1.5 font-medium border-emerald-500/40 hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400"
           >
             {copied ? (
-              <Check className="size-3.5 text-emerald-600" />
+              <Check className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             ) : (
               <Copy className="size-3.5" />
             )}
@@ -228,7 +224,7 @@ export function CspOutputViewer({ state }: CspOutputViewerProps) {
             Grade {securityAudit.score}
           </Badge>
           {securityAudit.warnings.length > 0 && (
-            <span className="flex items-center gap-1 text-[11px] text-amber-600 dark:text-amber-400 font-medium hidden sm:flex">
+            <span className="flex items-center gap-1 text-[11px] text-amber-700 dark:text-amber-400 font-medium hidden sm:flex">
               <AlertTriangle className="size-3.5" />
               <span>
                 {securityAudit.warnings.length} {language === "vi" ? "cảnh báo" : "warnings"}
@@ -264,7 +260,7 @@ export function CspOutputViewer({ state }: CspOutputViewerProps) {
         <div className="border-b border-border/70 bg-muted/30 p-3 space-y-2 text-xs max-h-48 overflow-y-auto shrink-0">
           {securityAudit.warnings.length > 0 && (
             <div className="space-y-1">
-              <span className="font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1">
+              <span className="font-semibold text-rose-700 dark:text-rose-400 flex items-center gap-1">
                 <AlertTriangle className="size-3.5" />
                 {language === "vi" ? "Cần lưu ý / Cảnh báo:" : "Warnings:"}
               </span>
@@ -278,7 +274,7 @@ export function CspOutputViewer({ state }: CspOutputViewerProps) {
 
           {securityAudit.recommendations.length > 0 && (
             <div className="space-y-1">
-              <span className="font-semibold text-sky-600 dark:text-sky-400 flex items-center gap-1">
+              <span className="font-semibold text-sky-700 dark:text-sky-400 flex items-center gap-1">
                 <Info className="size-3.5" />
                 {language === "vi" ? "Khuyến nghị cải thiện:" : "Recommendations:"}
               </span>
@@ -291,7 +287,7 @@ export function CspOutputViewer({ state }: CspOutputViewerProps) {
           )}
 
           <div className="space-y-1">
-            <span className="font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+            <span className="font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
               <ShieldCheck className="size-3.5" />
               {language === "vi" ? "Điểm mạnh đã cấu hình:" : "Passed checks:"}
             </span>
@@ -306,11 +302,11 @@ export function CspOutputViewer({ state }: CspOutputViewerProps) {
 
       {/* Body Code Area */}
       <div className="relative min-h-0 flex-1 overflow-hidden bg-background/50">
-        <div className="absolute inset-0 overflow-auto font-mono text-xs leading-relaxed flex">
+        <div className="absolute inset-0 overflow-auto font-mono text-xs leading-relaxed flex" tabIndex={0}>
           {/* Line numbers */}
           <div
             aria-hidden="true"
-            className="select-none shrink-0 py-3 pl-3 pr-3 text-right text-muted-foreground/40 border-r border-border/50 font-mono bg-muted/10 text-[11px]"
+            className="select-none shrink-0 py-3 pl-3 pr-3 text-right text-muted-foreground border-r border-border/50 font-mono bg-muted/10 text-[11px]"
           >
             {lines.map((_, i) => (
               <div key={i} className="leading-relaxed">
@@ -320,7 +316,7 @@ export function CspOutputViewer({ state }: CspOutputViewerProps) {
           </div>
 
           {/* Highlighted code */}
-          <div className="min-w-0 flex-1 p-3 overflow-x-auto whitespace-pre font-mono text-foreground leading-relaxed">
+          <div className="min-w-0 flex-1 p-3 overflow-x-auto whitespace-pre font-mono text-foreground leading-relaxed" tabIndex={0}>
             <code
               className="hljs leading-relaxed"
               dangerouslySetInnerHTML={{ __html: highlightedHtml }}

@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ShieldCheck,
-  Lock,
-  Cookie,
-  EyeOff,
-  ExternalLink,
-  Mail,
-  AlertTriangle,
-  ServerOff,
-  ArrowLeft,
+ShieldCheck,
+Lock,
+Cookie,ExternalLink,
+Mail,ServerOff,
+ArrowLeft
 } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
 
@@ -57,7 +53,7 @@ export default function PrivacyPolicyPage() {
       {/* Core Privacy Pillar Banner */}
       <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 sm:p-5">
         <div className="flex items-start gap-3.5">
-          <ServerOff className="size-6 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+          <ServerOff className="size-6 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
           <div className="space-y-1">
             <h2 className="text-base font-bold text-foreground">
               Cam kết cốt lõi: Kiến trúc 100% Client-Side
@@ -95,7 +91,7 @@ export default function PrivacyPolicyPage() {
         {/* Section 2: Cookie và Bộ nhớ cục bộ (Local Storage) */}
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-foreground flex items-center gap-2">
-            <Cookie className="size-5 text-emerald-600 dark:text-emerald-400" />
+            <Cookie className="size-5 text-emerald-700 dark:text-emerald-400" />
             <span>2. Sử dụng Cookie và Local Storage</span>
           </h2>
           <p>
@@ -120,7 +116,7 @@ export default function PrivacyPolicyPage() {
         {/* Section 3: Google AdSense và Đối tác quảng cáo bên thứ ba */}
         <section className="space-y-3 rounded-xl border border-border/80 bg-card/40 p-5">
           <div className="flex items-center gap-2">
-            <Lock className="size-5 text-emerald-600 dark:text-emerald-400" />
+            <Lock className="size-5 text-emerald-700 dark:text-emerald-400" />
             <h2 className="text-xl font-bold text-foreground">
               3. Chính sách Google AdSense & Quảng cáo bên thứ ba
             </h2>
@@ -204,7 +200,7 @@ export default function PrivacyPolicyPage() {
         {/* Section 7: Liên hệ */}
         <section className="space-y-3 rounded-xl border border-border/80 bg-card/60 p-5">
           <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
-            <Mail className="size-4 text-emerald-600 dark:text-emerald-400" />
+            <Mail className="size-4 text-emerald-700 dark:text-emerald-400" />
             <span>7. Thông tin liên hệ về Quyền riêng tư</span>
           </h2>
           <p className="text-muted-foreground text-xs sm:text-sm">
@@ -213,7 +209,7 @@ export default function PrivacyPolicyPage() {
           <div className="pt-1">
             <a
               href="mailto:leninh2004@gmail.com"
-              className="font-mono text-sm font-semibold text-emerald-600 hover:underline dark:text-emerald-400"
+              className="font-mono text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
             >
               leninh2004@gmail.com
             </a>

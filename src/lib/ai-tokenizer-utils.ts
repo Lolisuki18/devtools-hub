@@ -1,7 +1,7 @@
 // AI Tokenizer & Cost Calculator Utilities
 // Pure client-side tokenization with js-tiktoken
 
-import { getEncoding, type Tiktoken } from "js-tiktoken";
+import { Tiktoken, type TiktokenBPE } from "js-tiktoken/lite";
 
 export type SupportedEncoding = "o200k_base" | "cl100k_base" | "p50k_base" | "r50k_base";
 
@@ -302,16 +302,27 @@ export const Counter: React.FC<CounterProps> = ({ initialValue, onIncrement }) =
   },
 ];
 
-// Cache tokenizer instances to prevent re-instantiation lag
-const encoderCache = new Map<SupportedEncoding, Tiktoken>();
+// Each vocabulary is a large table (o200k_base is ~2.5 MB gzipped), so it is code-split and only fetched when
+// a model that needs it is selected. The lite entry point avoids bundling every vocabulary up front.
+const RANK_LOADERS: Record<SupportedEncoding, () => Promise<TiktokenBPE>> = {
+  o200k_base: () => import("js-tiktoken/ranks/o200k_base").then((m) => m.default),
+  cl100k_base: () => import("js-tiktoken/ranks/cl100k_base").then((m) => m.default),
+  p50k_base: () => import("js-tiktoken/ranks/p50k_base").then((m) => m.default),
+  r50k_base: () => import("js-tiktoken/ranks/r50k_base").then((m) => m.default),
+};
 
-export function getCachedEncoder(encoding: SupportedEncoding): Tiktoken {
-  let enc = encoderCache.get(encoding);
-  if (!enc) {
-    enc = getEncoding(encoding);
-    encoderCache.set(encoding, enc);
+// Cache tokenizer instances (as promises, so concurrent callers share one download) to prevent re-instantiation lag
+const encoderCache = new Map<SupportedEncoding, Promise<Tiktoken>>();
+
+export function loadEncoder(encoding: SupportedEncoding): Promise<Tiktoken> {
+  let pending = encoderCache.get(encoding);
+  if (!pending) {
+    pending = RANK_LOADERS[encoding]().then((ranks) => new Tiktoken(ranks));
+    // A failed download must be retryable, so do not keep the rejected promise cached.
+    pending.catch(() => encoderCache.delete(encoding));
+    encoderCache.set(encoding, pending);
   }
-  return enc;
+  return pending;
 }
 
 // Convert byte array to hexadecimal string
@@ -331,15 +342,17 @@ export function formatCost(cost: number): string {
   return `$${cost.toFixed(4)}`;
 }
 
-// Core tokenization and visual mapping function
+// Core tokenization and visual mapping function. `enc` comes from loadEncoder(); until it has loaded the
+// result is the same as for empty text.
 export function tokenizeText(
   text: string,
-  model: AIModelConfig = AI_MODELS[0]
+  model: AIModelConfig = AI_MODELS[0],
+  enc?: Tiktoken
 ): TokenizeResult {
   const charCount = text.length;
   const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
 
-  if (!text) {
+  if (!text || !enc) {
     return {
       tokens: [],
       visualTokens: [],
@@ -355,7 +368,6 @@ export function tokenizeText(
     };
   }
 
-  const enc = getCachedEncoder(model.encoding);
   const tokens = enc.encode(text);
   const tokenCount = tokens.length;
   const charsPerToken = tokenCount > 0 ? Math.round((charCount / tokenCount) * 10) / 10 : 0;

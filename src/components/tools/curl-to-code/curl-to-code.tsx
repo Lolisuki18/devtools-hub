@@ -1,15 +1,13 @@
 "use client";
 
-import { useState, useMemo, useRef, useEffect, useCallback } from "react";
+import { useState,useMemo,useRef,useCallback } from "react";
 import {
-  AlertCircle,
-  Check,
-  ChevronDown,
-  Copy,
-  Eraser,
-  Sparkles,
-  Terminal,
-  type LucideIcon,
+AlertCircle,ChevronDown,
+Copy,
+Eraser,
+Sparkles,
+Terminal,
+type LucideIcon
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -19,23 +17,23 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
 import {
-  parseCurl,
-  formatCurlCommand,
-  generateCodeFromCurl,
-  CURL_PRESETS,
-  type CurlCodePreset,
-  type CurlTargetLanguage,
-  getTargetLanguageMetadata,
+parseCurl,
+formatCurlCommand,
+generateCodeFromCurl,
+CURL_PRESETS,
+type CurlCodePreset,
+type CurlTargetLanguage,
+getTargetLanguageMetadata,
 } from "@/lib/curl-to-code-utils";
 import { CurlParsedSummary } from "@/components/tools/curl-to-code/curl-parsed-summary";
 import { CurlCodeViewer } from "@/components/tools/curl-to-code/curl-code-viewer";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
+DropdownMenu,
+DropdownMenuContent,
+DropdownMenuItem,
+DropdownMenuLabel,
+DropdownMenuSeparator,
+DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
 interface CurlToCodeProps {
@@ -176,7 +174,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
             <DropdownMenuTrigger
               render={<Button variant="outline" size="sm" className="gap-1.5" />}
             >
-              <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>
                 {language === "vi" ? "Chèn cURL mẫu" : "Load Sample"}
               </span>
@@ -212,7 +210,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
             disabled={!generatedCode || !parsed.isValid}
             className="gap-1.5"
           >
-            <Copy className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+            <Copy className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             <span className="hidden sm:inline">
               {language === "vi" ? "Sao chép mã" : "Copy Code"}
             </span>
@@ -239,7 +237,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
                 {language === "vi" ? "Chờ nhập lệnh cURL..." : "Waiting for cURL command..."}
               </span>
             ) : parsed.isValid ? (
-              <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
+              <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
                 <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>
                   {language === "vi" ? "cURL hợp lệ" : "Valid cURL"}
@@ -249,7 +247,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
                 </Badge>
               </div>
             ) : (
-              <div className="flex items-center gap-1.5 text-rose-600 dark:text-rose-400 font-medium">
+              <div className="flex items-center gap-1.5 text-rose-700 dark:text-rose-400 font-medium">
                 <span className="size-2 rounded-full bg-rose-500 animate-pulse" />
                 <span>
                   {language === "vi" ? "Lỗi cú pháp cURL" : "Invalid cURL Syntax"}
@@ -286,7 +284,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
             {/* Input Header & Action Buttons */}
             <div className="flex shrink-0 items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2">
-                <Terminal className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <Terminal className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <h3 className="text-xs font-semibold text-foreground">
                   {language === "vi" ? "Lệnh cURL đầu vào" : "Raw cURL Command"}
                 </h3>
@@ -323,7 +321,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
                 <div
                   ref={lineNumbersRef}
                   aria-hidden="true"
-                  className="select-none shrink-0 py-3 pl-3 pr-2.5 text-right text-muted-foreground/35 border-r border-border/40 font-mono bg-muted/15 text-xs overflow-hidden"
+                  className="select-none shrink-0 py-3 pl-3 pr-2.5 text-right text-muted-foreground border-r border-border/40 font-mono bg-muted/15 text-xs overflow-hidden"
                 >
                   {inputLines.map((num) => (
                     <div key={num} className="leading-relaxed">

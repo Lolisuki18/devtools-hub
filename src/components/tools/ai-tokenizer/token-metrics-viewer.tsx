@@ -2,17 +2,8 @@
 
 import { useState } from "react";
 import {
-  Coins,
-  Layers,
-  Copy,
-  Check,
-  Code2,
-  TableProperties,
-  Sparkles,
-  ExternalLink,
-  Info,
-  DollarSign,
-  TrendingDown,
+Coins,Copy,
+Check,Sparkles,TrendingDown
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -20,10 +11,10 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
 import {
-  type TokenizeResult,
-  AI_MODELS,
-  TOKEN_COLOR_PALETTES,
-  formatCost,
+type TokenizeResult,
+AI_MODELS,
+TOKEN_COLOR_PALETTES,
+formatCost,
 } from "@/lib/ai-tokenizer-utils";
 
 interface TokenMetricsViewerProps {
@@ -43,8 +34,6 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
     charsPerToken,
     model,
     inputCost,
-    outputCost,
-    costPer1kRequests,
     visualTokens,
     tokens,
   } = result;
@@ -84,7 +73,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
       {/* Top Header & View Tabs */}
       <div className="flex shrink-0 flex-wrap items-center justify-between border-b border-border/70 bg-muted/40 px-3.5 py-2 gap-2">
         <div className="flex items-center gap-2">
-          <Coins className="size-4 text-emerald-600 dark:text-emerald-400" />
+          <Coins className="size-4 text-emerald-700 dark:text-emerald-400" />
           <span className="font-mono text-xs font-bold text-foreground">
             {language === "vi" ? "Chỉ số & Chi phí Token" : "Token Metrics & Cost"}
           </span>
@@ -103,7 +92,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
             onClick={() => setActiveTab("visual")}
             className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
               activeTab === "visual"
-                ? "bg-emerald-600 text-white shadow-xs"
+                ? "bg-emerald-700 text-white shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -114,7 +103,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
             onClick={() => setActiveTab("raw")}
             className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
               activeTab === "raw"
-                ? "bg-emerald-600 text-white shadow-xs"
+                ? "bg-emerald-700 text-white shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -125,7 +114,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
             onClick={() => setActiveTab("comparison")}
             className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
               activeTab === "comparison"
-                ? "bg-emerald-600 text-white shadow-xs"
+                ? "bg-emerald-700 text-white shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -136,7 +125,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
             onClick={() => setActiveTab("table")}
             className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
               activeTab === "table"
-                ? "bg-emerald-600 text-white shadow-xs"
+                ? "bg-emerald-700 text-white shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -153,7 +142,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
             {language === "vi" ? "Số lượng Tokens" : "Tokens Count"}
           </span>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-2xl font-black font-mono tracking-tight text-emerald-600 dark:text-emerald-400">
+            <span className="text-2xl font-black font-mono tracking-tight text-emerald-700 dark:text-emerald-400">
               {tokenCount.toLocaleString("en-US")}
             </span>
             <span className="text-[10px] text-muted-foreground font-mono">tokens</span>
@@ -194,7 +183,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
             {language === "vi" ? "Chi phí Input ước tính" : "Estimated Input Cost"}
           </span>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-xl font-bold font-mono tracking-tight text-emerald-600 dark:text-emerald-400">
+            <span className="text-xl font-bold font-mono tracking-tight text-emerald-700 dark:text-emerald-400">
               {formatCost(inputCost)}
             </span>
             <span className="text-[10px] text-muted-foreground font-mono">USD</span>
@@ -245,7 +234,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
           <div className="space-y-3">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span className="flex items-center gap-1.5">
-                <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
                 {language === "vi"
                   ? "Mỗi khối màu đại diện cho 1 Token riêng biệt (Nhấp để chép ID):"
                   : "Each colored block represents an individual Token (Click to copy ID):"}
@@ -256,7 +245,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                 onClick={handleCopyTokenIds}
                 className="h-6 text-[11px] gap-1"
               >
-                {copiedTokens ? <Check className="size-3 text-emerald-600" /> : <Copy className="size-3" />}
+                {copiedTokens ? <Check className="size-3 text-emerald-700 dark:text-emerald-400" /> : <Copy className="size-3" />}
                 <span>{copiedTokens ? "Đã sao chép" : "Sao chép toàn bộ ID"}</span>
               </Button>
             </div>
@@ -300,10 +289,10 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                 <span className="font-bold text-foreground">
                   Token #{visualTokens[hoveredToken].index}:
                 </span>
-                <span>ID: <strong className="text-emerald-600 dark:text-emerald-400">{visualTokens[hoveredToken].id}</strong></span>
+                <span>ID: <strong className="text-emerald-700 dark:text-emerald-400">{visualTokens[hoveredToken].id}</strong></span>
                 <span>Bytes: [{visualTokens[hoveredToken].bytes.join(", ")}]</span>
                 <span>Hex: {visualTokens[hoveredToken].hex}</span>
-                <span className="text-[11px] text-muted-foreground/80 font-sans italic ml-auto">
+                <span className="text-[11px] text-muted-foreground font-sans italic ml-auto">
                   (Nhấp chuột vào token để sao chép ID)
                 </span>
               </div>
@@ -324,7 +313,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                 onClick={handleCopyTokenIds}
                 className="h-7 text-xs gap-1.5"
               >
-                {copiedTokens ? <Check className="size-3.5 text-emerald-600" /> : <Copy className="size-3.5" />}
+                {copiedTokens ? <Check className="size-3.5 text-emerald-700 dark:text-emerald-400" /> : <Copy className="size-3.5" />}
                 <span>{copiedTokens ? "Đã sao chép!" : "Sao chép JSON"}</span>
               </Button>
             </div>
@@ -336,7 +325,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
           /* TAB 3: Multi-Model Cost Comparison Table */
           <div className="space-y-4">
             <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/20 p-3 text-xs text-emerald-800 dark:text-emerald-200 flex items-start gap-2">
-              <TrendingDown className="size-4 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
+              <TrendingDown className="size-4 shrink-0 mt-0.5 text-emerald-700 dark:text-emerald-400" />
               <p>
                 {language === "vi"
                   ? `Bảng so sánh chi phí cho cùng đoạn văn bản này (${tokenCount.toLocaleString("en-US")} tokens) trên các mô hình AI phổ biến nhất hiện nay:`
@@ -372,7 +361,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                         <td className="py-2 px-3 font-sans font-medium text-foreground flex items-center gap-1.5">
                           <span>{m.name}</span>
                           {isCurrent && (
-                            <Badge variant="outline" className="h-4 px-1 text-[9px] border-emerald-500 text-emerald-600">
+                            <Badge variant="outline" className="h-4 px-1 text-[9px] border-emerald-500 text-emerald-700 dark:text-emerald-400">
                               Đang chọn
                             </Badge>
                           )}
@@ -386,7 +375,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                         <td className="py-2 px-3 text-right font-bold text-foreground">
                           {formatCost(thisInputCost)}
                         </td>
-                        <td className="py-2 px-3 text-right text-emerald-600 dark:text-emerald-400">
+                        <td className="py-2 px-3 text-right text-emerald-700 dark:text-emerald-400">
                           {formatCost(this1kCost)}
                         </td>
                         <td className="py-2 px-3 text-right text-muted-foreground hidden sm:table-cell">
@@ -417,7 +406,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                   {visualTokens.slice(0, 300).map((t, idx) => (
                     <tr key={idx} className="hover:bg-muted/30 transition-colors">
                       <td className="py-1.5 px-3 text-muted-foreground">{t.index}</td>
-                      <td className="py-1.5 px-3 font-bold text-emerald-600 dark:text-emerald-400">
+                      <td className="py-1.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">
                         {t.id}
                       </td>
                       <td className="py-1.5 px-3 font-sans text-foreground">

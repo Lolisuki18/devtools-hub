@@ -1,3 +1,5 @@
+import type { ToolId } from "@/lib/tools-registry";
+
 export type Language = "vi" | "en";
 
 export interface Dictionary {
@@ -45,45 +47,7 @@ export interface Dictionary {
     quickStatsPrivacy: string;
     quickStatsShortcut: string;
   };
-  tools: Record<
-    | "json-formatter"
-    | "base64-url-encoder"
-    | "markdown-editor"
-    | "regex-tester"
-    | "text-diff-checker"
-    | "jwt-decoder"
-    | "json-to-code"
-    | "curl-to-code"
-    | "uuid-hash-generator"
-    | "json-to-zod"
-    | "shadcn-theme"
-    | "framer-spring"
-    | "css-to-tailwind"
-    | "cron-visualizer"
-    | "svg-to-tsx"
-    | "open-graph-previewer"
-    | "docker-to-compose"
-    | "csp-builder"
-    | "ef-core-to-sql"
-    | "embeddings-similarity"
-    | "ai-tokenizer"
-    | "image-ocr"
-    | "sql-explain-visualizer"
-    | "jwt-security-audit"
-    | "db-pk-calculator"
-    | "pqc-playground"
-    | "timestamp-converter"
-    | "contrast-checker"
-    | "data-format-converter"
-    | "image-compressor"
-    | "http-reference"
-    | "url-parser"
-    | "json-diff"
-    | "unit-converter"
-    | "cron-generator"
-    | "chmod-calculator",
-    { title: string; description: string }
-  >;
+  tools: Record<ToolId, { title: string; description: string }>;
   pagination: {
     previous: string;
     next: string;
@@ -455,6 +419,7 @@ const vi: Dictionary = {
       description:
         "Chọn quyền bằng ô tick, đổi qua lại giữa số bát phân (755) và ký hiệu (rwxr-xr-x), sinh sẵn lệnh chmod.",
     },
+    // @new-tool-vi
   },
   pagination: {
     previous: "Trước",
@@ -831,6 +796,7 @@ const en: Dictionary = {
       description:
         "Tick permissions, convert between octal (755) and symbolic (rwxr-xr-x), and get a ready-to-run chmod command.",
     },
+    // @new-tool-en
   },
   pagination: {
     previous: "Previous",

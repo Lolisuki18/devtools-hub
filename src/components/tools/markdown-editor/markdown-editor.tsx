@@ -79,6 +79,13 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
     <div className="absolute inset-0 overflow-y-auto overflow-x-hidden rounded-lg border border-input bg-card/40 p-4">
       <div className="prose prose-sm dark:prose-invert max-w-none break-words">
         <Markdown
+              components={{
+                // GFM task-list checkboxes are rendered disabled and unlabeled; give them an accessible name.
+                input: ({ node, ...props }) => {
+                  void node;
+                  return <input {...props} aria-label={props.checked ? "Completed task" : "Open task"} />;
+                },
+              }}
           remarkPlugins={[remarkGfm, remarkBreaks]}
           rehypePlugins={[rehypeHighlight]}
         >

@@ -121,7 +121,7 @@ export default function AboutPage() {
       {/* Sứ mệnh & Câu chuyện ra đời (Mission Statement) */}
       <section className="space-y-4">
         <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
-          <Layers className="size-6 text-emerald-600 dark:text-emerald-400" />
+          <Layers className="size-6 text-emerald-700 dark:text-emerald-400" />
           <span>Sứ mệnh & Triết lý sản phẩm</span>
         </h2>
         <div className="space-y-3 text-sm leading-relaxed text-foreground/90">
@@ -168,7 +168,7 @@ export default function AboutPage() {
                 key={idx}
                 className="rounded-xl border border-border/70 bg-card/70 p-5 space-y-2.5 transition-all hover:border-emerald-500/40 hover:shadow-xs"
               >
-                <div className="flex size-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
                   <Icon className="size-5" />
                 </div>
                 <h3 className="font-bold text-foreground text-base">
@@ -186,7 +186,7 @@ export default function AboutPage() {
       {/* Công nghệ xây dựng (Tech Stack) */}
       <section className="space-y-4">
         <h2 className="text-xl font-bold text-foreground flex items-center gap-2">
-          <Cpu className="size-5 text-emerald-600 dark:text-emerald-400" />
+          <Cpu className="size-5 text-emerald-700 dark:text-emerald-400" />
           <span>Kiến trúc & Công nghệ sử dụng</span>
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -202,7 +202,7 @@ export default function AboutPage() {
             >
               <div className="space-y-1">
                 <div className="font-semibold text-foreground text-sm flex items-center gap-2">
-                  <Code2 className="size-4 text-emerald-500" />
+                  <Code2 className="size-4 text-emerald-700 dark:text-emerald-400" />
                   <span>{tech.name}</span>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
@@ -231,7 +231,7 @@ export default function AboutPage() {
           </div>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-500 transition-colors"
           >
             <span>Khám phá toàn bộ công cụ</span>
             <ArrowRight className="size-3.5" />
@@ -244,7 +244,7 @@ export default function AboutPage() {
               key={tool.id}
               className="flex items-center gap-1.5 rounded-md border border-border/50 bg-background/50 px-2.5 py-1.5 text-foreground/85 font-medium"
             >
-              <CheckCircle2 className="size-3 text-emerald-500 shrink-0" />
+              <CheckCircle2 className="size-3 text-emerald-700 dark:text-emerald-400 shrink-0" />
               <span className="truncate">
                 {idx + 1}. {dictionaries.vi.tools[tool.id].title}
               </span>
@@ -256,7 +256,7 @@ export default function AboutPage() {
       {/* Liên hệ & Đóng góp ý kiến (Contact / Feedback Section) */}
       <section className="space-y-4 rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/5 via-card/80 to-background p-6 sm:p-8">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
             <Mail className="size-3.5" />
             <span>Kết nối & Phản hồi</span>
           </div>
@@ -274,7 +274,7 @@ export default function AboutPage() {
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <a
             href="mailto:leninh2004@gmail.com?subject=[DevForge%20Feedback]%20Góp%20ý%20tính%20năng"
-            className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-emerald-500 transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-emerald-500 transition-colors"
           >
             <Mail className="size-4" />
             <span>Gửi phản hồi qua Email (leninh2004@gmail.com)</span>
@@ -286,7 +286,7 @@ export default function AboutPage() {
       <div className="flex items-center justify-between border-t border-border/60 pt-6 text-xs text-muted-foreground">
         <Link
           href="/"
-          className="text-emerald-600 dark:text-emerald-400 hover:underline font-medium"
+          className="text-emerald-700 dark:text-emerald-400 hover:underline font-medium"
         >
           ← Quay lại Bảng điều khiển DevForge
         </Link>

@@ -50,7 +50,7 @@ export function DiffViewer({
             <Button
               size="sm"
               onClick={onLoadSample}
-              className="gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs"
+              className="gap-1.5 bg-emerald-700 hover:bg-emerald-700 text-white shadow-xs"
             >
               <Sparkles className="size-3.5" />
               <span>{language === "vi" ? "Chèn mẫu thử ngay" : "Load sample"}</span>
@@ -75,7 +75,7 @@ export function DiffViewer({
   if (stats.isIdentical) {
     return (
       <div className="flex size-full min-h-[350px] flex-col items-center justify-center p-8 text-center">
-        <div className="flex size-14 items-center justify-center rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 shadow-2xs mb-4">
+        <div className="flex size-14 items-center justify-center rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 shadow-2xs mb-4">
           <CheckCircle2 className="size-7" />
         </div>
         <h3 className="text-base font-semibold text-emerald-700 dark:text-emerald-300">
@@ -113,7 +113,7 @@ export function DiffViewer({
               <span className="size-2 rounded-full bg-rose-500/80" />
               <span>{language === "vi" ? "Văn bản gốc (Original)" : "Original Text"}</span>
             </span>
-            <span className="font-mono text-[10px] text-muted-foreground/70">
+            <span className="font-mono text-[10px] text-muted-foreground">
               {stats.originalLines} {language === "vi" ? "dòng" : "lines"}
             </span>
           </div>
@@ -124,7 +124,7 @@ export function DiffViewer({
               <span>{language === "vi" ? "Văn bản đã sửa (Modified)" : "Modified Text"}</span>
             </span>
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] text-muted-foreground/70">
+              <span className="font-mono text-[10px] text-muted-foreground">
                 {stats.modifiedLines} {language === "vi" ? "dòng" : "lines"}
               </span>
               {onSwitchToEdit && (
@@ -167,7 +167,7 @@ export function DiffViewer({
                   )}
                 >
                   {/* Left Line Number */}
-                  <span className="w-10 shrink-0 text-right pr-2 py-0.5 select-none font-mono text-[10px] text-muted-foreground/60 border-r border-border/30 bg-background/30">
+                  <span className="w-10 shrink-0 text-right pr-2 py-0.5 select-none font-mono text-[10px] text-muted-foreground border-r border-border/30 bg-background/30">
                     {left.lineNumber ?? ""}
                   </span>
 
@@ -175,7 +175,7 @@ export function DiffViewer({
                   <span
                     className={cn(
                       "w-5 shrink-0 text-center py-0.5 select-none font-bold text-[11px]",
-                      isLeftRemoved ? "text-rose-600 dark:text-rose-400" : "text-muted-foreground/40"
+                      isLeftRemoved ? "text-rose-700 dark:text-rose-400" : "text-muted-foreground"
                     )}
                   >
                     {isLeftRemoved ? "-" : ""}
@@ -211,7 +211,7 @@ export function DiffViewer({
                   )}
                 >
                   {/* Right Line Number */}
-                  <span className="w-10 shrink-0 text-right pr-2 py-0.5 select-none font-mono text-[10px] text-muted-foreground/60 border-r border-border/30 bg-background/30">
+                  <span className="w-10 shrink-0 text-right pr-2 py-0.5 select-none font-mono text-[10px] text-muted-foreground border-r border-border/30 bg-background/30">
                     {right.lineNumber ?? ""}
                   </span>
 
@@ -219,7 +219,7 @@ export function DiffViewer({
                   <span
                     className={cn(
                       "w-5 shrink-0 text-center py-0.5 select-none font-bold text-[11px]",
-                      isRightAdded ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground/40"
+                      isRightAdded ? "text-emerald-700 dark:text-emerald-400" : "text-muted-foreground"
                     )}
                   >
                     {isRightAdded ? "+" : ""}
@@ -269,7 +269,7 @@ export function DiffViewer({
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-[10px] text-muted-foreground/70">
+          <span className="text-[10px] text-muted-foreground">
             {unifiedLines.length} {language === "vi" ? "dòng hiển thị" : "rows"}
           </span>
           {onSwitchToEdit && (
@@ -303,12 +303,12 @@ export function DiffViewer({
               )}
             >
               {/* Old Line Number */}
-              <span className="w-10 shrink-0 text-right pr-2 py-0.5 select-none font-mono text-[10px] text-muted-foreground/60 border-r border-border/30 bg-background/30">
+              <span className="w-10 shrink-0 text-right pr-2 py-0.5 select-none font-mono text-[10px] text-muted-foreground border-r border-border/30 bg-background/30">
                 {line.oldLineNumber ?? ""}
               </span>
 
               {/* New Line Number */}
-              <span className="w-10 shrink-0 text-right pr-2 py-0.5 select-none font-mono text-[10px] text-muted-foreground/60 border-r border-border/30 bg-background/30">
+              <span className="w-10 shrink-0 text-right pr-2 py-0.5 select-none font-mono text-[10px] text-muted-foreground border-r border-border/30 bg-background/30">
                 {line.newLineNumber ?? ""}
               </span>
 
@@ -316,9 +316,9 @@ export function DiffViewer({
               <span
                 className={cn(
                   "w-6 shrink-0 text-center py-0.5 select-none font-bold text-[11px]",
-                  isAdded && "text-emerald-600 dark:text-emerald-400",
-                  isRemoved && "text-rose-600 dark:text-rose-400",
-                  !isAdded && !isRemoved && "text-muted-foreground/30"
+                  isAdded && "text-emerald-700 dark:text-emerald-400",
+                  isRemoved && "text-rose-700 dark:text-rose-400",
+                  !isAdded && !isRemoved && "text-muted-foreground"
                 )}
               >
                 {isAdded ? "+" : isRemoved ? "-" : " "}

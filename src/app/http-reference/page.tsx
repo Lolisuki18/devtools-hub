@@ -2,12 +2,11 @@
 
 import { HttpReference } from "@/components/tools/http-reference/http-reference";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/http-reference";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const tool = toolsRegistry.find((t) => t.id === "http-reference")!;
-const doc = TOOL_DOCUMENTATION_MAP["http-reference"];
 
 export default function HttpReferencePage() {
   return (

@@ -217,7 +217,7 @@ export function EmbeddingsSimilarity({
             <DropdownMenuTrigger
               render={<Button variant="outline" size="sm" className="gap-1.5" />}
             >
-              <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>{language === "vi" ? "Mẫu so sánh" : "Presets"}</span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
@@ -282,7 +282,7 @@ export function EmbeddingsSimilarity({
           <div className="shrink-0 rounded-xl border border-blue-500/30 bg-blue-500/10 p-3 text-xs text-blue-800 dark:text-blue-200 shadow-xs animate-in fade-in-0">
             <div className="flex items-center justify-between gap-3 mb-1.5">
               <div className="flex items-center gap-2 font-medium">
-                <Loader2 className="size-4 animate-spin text-blue-600 dark:text-blue-400 shrink-0" />
+                <Loader2 className="size-4 animate-spin text-blue-700 dark:text-blue-400 shrink-0" />
                 <span>
                   {language === "vi"
                     ? "Đang tải mô hình AI vào bộ nhớ trình duyệt (chỉ một lần duy nhất, ~22MB)..."
@@ -328,14 +328,14 @@ export function EmbeddingsSimilarity({
             {/* Header */}
             <div className="flex shrink-0 items-center justify-between border-b border-border/70 bg-muted/40 px-3.5 py-2">
               <div className="flex items-center gap-2">
-                <Cpu className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <Cpu className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <span className="font-mono text-xs font-bold text-foreground">
                   {language === "vi" ? "Đầu vào văn bản" : "Input Texts"}
                 </span>
               </div>
 
               {modelStatus === "ready" && (
-                <div className="flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
+                <div className="flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
                   <CheckCircle2 className="size-3" />
                   <span className="hidden sm:inline">
                     {language === "vi" ? "AI Model sẵn sàng" : "Model Ready"}
@@ -399,7 +399,7 @@ export function EmbeddingsSimilarity({
                 size="default"
                 onClick={handleRunComparison}
                 disabled={!textA.trim() || !textB.trim() || modelStatus === "computing"}
-                className="w-full shrink-0 h-10 gap-2 font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"
+                className="w-full shrink-0 h-10 gap-2 font-semibold bg-emerald-700 hover:bg-emerald-700 text-white shadow-sm"
               >
                 {modelStatus === "computing" ? (
                   <>

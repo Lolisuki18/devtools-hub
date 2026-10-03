@@ -2,12 +2,11 @@
 
 import { ImageCompressor } from "@/components/tools/image-compressor/image-compressor";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/image-compressor";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const tool = toolsRegistry.find((t) => t.id === "image-compressor")!;
-const doc = TOOL_DOCUMENTATION_MAP["image-compressor"];
 
 export default function ImageCompressorPage() {
   return (

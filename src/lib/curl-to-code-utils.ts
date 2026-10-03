@@ -765,7 +765,7 @@ export function generatePythonRequestsCode(parsed: ParsedCurl): string {
 
   if (hasBody) {
     if (isJsonBody) {
-      lines.push(`payload = ${formatPythonObject(parsed.jsonBody, 4)}`);
+      lines.push(`payload = ${formatPythonObject(parsed.jsonBody)}`);
     } else {
       lines.push(`payload = """${body}"""`);
     }
@@ -792,7 +792,7 @@ export function generatePythonRequestsCode(parsed: ParsedCurl): string {
   return lines.join("\n");
 }
 
-function formatPythonObject(obj: unknown, indent = 4): string {
+function formatPythonObject(obj: unknown): string {
   const jsonStr = JSON.stringify(obj, null, 4);
   // Convert JS boolean & null to Python True, False, None
   return jsonStr

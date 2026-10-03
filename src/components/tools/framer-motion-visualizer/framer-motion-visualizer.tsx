@@ -4,8 +4,10 @@ import { useMemo, useState } from "react";
 import { motion, useAnimationControls } from "framer-motion";
 import { Check, Copy, Play, Sparkles, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
-import hljs from "highlight.js";
+import hljs from "@/lib/highlight";
 
+import { STRINGS } from "./framer-motion-visualizer.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { Button } from "@/components/ui/button";
 import { ShareButton } from "@/components/share-button";
@@ -32,7 +34,7 @@ interface SliderFieldConfig {
 }
 
 export function FramerMotionVisualizer({ icon }: FramerMotionVisualizerProps) {
-  const { dict, language } = useLanguage();
+  const { dict } = useLanguage();
   const controls = useAnimationControls();
 
   const [config, setConfig] = useState<SpringConfig>(DEFAULT_SPRING);
@@ -76,23 +78,7 @@ export function FramerMotionVisualizer({ icon }: FramerMotionVisualizerProps) {
     }
   }
 
-  const t = {
-    title:
-      language === "vi" ? "Trình xem vật lý Spring (Framer Motion)" : "Framer Motion Spring Visualizer",
-    description:
-      language === "vi"
-        ? "Tinh chỉnh stiffness, damping, mass theo thời gian thực và sao chép ngay mã React chính xác."
-        : "Tune spring stiffness, damping, and mass in real time and copy the exact React code.",
-    physics: language === "vi" ? "Vật lý Spring" : "Spring Physics",
-    playground: language === "vi" ? "Khu vực thử nghiệm" : "Playground",
-    instruction:
-      language === "vi" ? "Nhấn hoặc di chuột vào ô để xem hoạt ảnh" : "Tap or hover the box to animate",
-    play: language === "vi" ? "Phát / Phát lại" : "Play / Replay",
-    curve: language === "vi" ? "Đường cong dao động" : "Oscillation curve",
-    code: language === "vi" ? "Mã React" : "React code",
-    copy: language === "vi" ? "Sao chép" : "Copy",
-    copied: language === "vi" ? "Đã sao chép!" : "Copied!",
-  };
+  const t = useToolStrings(STRINGS);
 
   const fields: SliderFieldConfig[] = [
     { key: "stiffness", label: "Stiffness", min: 0, max: 1000, step: 1, decimals: 0 },
@@ -135,7 +121,7 @@ export function FramerMotionVisualizer({ icon }: FramerMotionVisualizerProps) {
         {/* Physics controls */}
         <div className="flex flex-col gap-5 overflow-y-auto border-b border-border p-4 lg:border-r lg:border-b-0">
           <p className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
-            <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+            <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             {t.physics}
           </p>
 
@@ -145,6 +131,7 @@ export function FramerMotionVisualizer({ icon }: FramerMotionVisualizerProps) {
                 <label className="text-xs font-medium text-foreground">{field.label}</label>
                 <input
                   type="number"
+                  aria-label={field.label}
                   value={config[field.key]}
                   min={field.min}
                   max={field.max}
@@ -158,7 +145,7 @@ export function FramerMotionVisualizer({ icon }: FramerMotionVisualizerProps) {
                   className="h-7 w-16 shrink-0 rounded-md border border-input bg-transparent px-1.5 text-right font-mono text-xs outline-none focus:border-ring focus:ring-1 focus:ring-ring/30"
                 />
               </div>
-              <Slider
+              <Slider label={field.label}
                 value={config[field.key]}
                 onValueChange={(value) => updateField(field.key, value as number)}
                 min={field.min}
@@ -200,11 +187,11 @@ export function FramerMotionVisualizer({ icon }: FramerMotionVisualizerProps) {
               <div className="flex items-center justify-between border-b border-border/70 bg-muted/40 px-2.5 py-1.5">
                 <span className="text-[11px] font-semibold text-muted-foreground">{t.code}</span>
                 <Button variant="outline" size="xs" onClick={handleCopy} className="h-6 gap-1 text-[11px]">
-                  {copied ? <Check className="size-3 text-emerald-600" /> : <Copy className="size-3" />}
+                  {copied ? <Check className="size-3 text-emerald-700 dark:text-emerald-400" /> : <Copy className="size-3" />}
                   {copied ? t.copied : t.copy}
                 </Button>
               </div>
-              <pre className="max-h-[140px] overflow-auto px-2.5 py-2 font-mono text-[11px] leading-relaxed">
+              <pre className="max-h-[140px] overflow-auto px-2.5 py-2 font-mono text-[11px] leading-relaxed" tabIndex={0}>
                 <code className="hljs" dangerouslySetInnerHTML={{ __html: highlightedCode }} />
               </pre>
             </div>

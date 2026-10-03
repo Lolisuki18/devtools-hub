@@ -38,6 +38,7 @@ export const TOOL_RELATIONS: Partial<Record<ToolId, ToolId[]>> = {
   "unit-converter": ["contrast-checker", "db-pk-calculator", "shadcn-theme"],
   "cron-generator": ["cron-visualizer", "timestamp-converter", "docker-to-compose"],
   "chmod-calculator": ["docker-to-compose", "jwt-security-audit", "csp-builder"],
+  // @new-tool-relation
 };
 
 /** Related tools that actually exist in the registry (defensive against renamed ids). */

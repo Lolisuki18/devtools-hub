@@ -2,12 +2,15 @@
 
 import { useMemo, useState } from "react";
 import { AlertCircle, ArrowLeftRight, Copy, Download, Eraser, FileCode2, type LucideIcon } from "lucide-react";
-import { toast } from "sonner";
 
+import { STRINGS } from "./data-format-converter.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
+import { SegmentedControl } from "@/components/shared/segmented-control";
+import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
 import { convertData, DATA_FORMATS, type DataFormat } from "@/lib/data-format-utils";
 
@@ -40,36 +43,6 @@ function sampleFor(format: DataFormat): string {
   return converted.ok ? converted.output : "";
 }
 
-interface FormatTabsProps {
-  value: DataFormat;
-  onChange: (format: DataFormat) => void;
-  label: string;
-}
-
-function FormatTabs({ value, onChange, label }: FormatTabsProps) {
-  return (
-    <div role="tablist" aria-label={label} className="flex items-center gap-1 rounded-lg border border-border bg-muted/30 p-0.5">
-      {DATA_FORMATS.map((format) => (
-        <button
-          key={format}
-          type="button"
-          role="tab"
-          aria-selected={value === format}
-          onClick={() => onChange(format)}
-          className={cn(
-            "rounded-md px-3 py-1 text-xs font-semibold transition-colors",
-            value === format
-              ? "bg-background text-emerald-700 shadow-xs dark:text-emerald-400"
-              : "text-muted-foreground hover:text-foreground"
-          )}
-        >
-          {FORMAT_LABEL[format]}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 export function DataFormatConverter({ icon }: DataFormatConverterProps) {
   const { dict, language } = useLanguage();
   const isVi = language === "vi";
@@ -82,23 +55,7 @@ export function DataFormatConverter({ icon }: DataFormatConverterProps) {
   const result = useMemo(() => convertData(input, from, to, indent), [input, from, to, indent]);
   const output = result.ok ? result.output : "";
 
-  const t = {
-    title: isVi ? "Chuyển đổi JSON ↔ YAML ↔ TOML" : "JSON ↔ YAML ↔ TOML Converter",
-    description: isVi
-      ? "Chuyển đổi qua lại giữa JSON, YAML và TOML ngay trên trình duyệt — không gửi dữ liệu đi đâu."
-      : "Convert between JSON, YAML and TOML right in your browser — nothing is uploaded.",
-    from: isVi ? "Định dạng nguồn" : "Source format",
-    to: isVi ? "Định dạng đích" : "Target format",
-    input: isVi ? "Đầu vào" : "Input",
-    output: isVi ? "Kết quả" : "Output",
-    swap: isVi ? "Đổi chiều" : "Swap",
-    sample: isVi ? "Dữ liệu mẫu" : "Sample",
-    indent: isVi ? "Thụt lề" : "Indent",
-    copy: isVi ? "Sao chép" : "Copy",
-    download: isVi ? "Tải xuống" : "Download",
-    parseError: isVi ? "Lỗi phân tích cú pháp" : "Parse error",
-    sameFormat: isVi ? "Định dạng nguồn và đích giống nhau — nội dung chỉ được định dạng lại." : "Source and target are the same — content is just re-formatted.",
-  };
+  const t = useToolStrings(STRINGS);
 
   function handleSwap() {
     if (result.ok && output) setInput(output);
@@ -106,13 +63,10 @@ export function DataFormatConverter({ icon }: DataFormatConverterProps) {
     setTo(from);
   }
 
-  function handleCopy() {
-    if (!output) return;
-    navigator.clipboard
-      .writeText(output)
-      .then(() => toast.success(dict.common.copiedToast))
-      .catch(() => toast.error(dict.common.copyErrorToast));
-  }
+  const { copy } = useCopy();
+  const handleCopy = () => {
+    if (output) void copy(output);
+  };
 
   function handleDownload() {
     if (!output) return;
@@ -162,7 +116,7 @@ export function DataFormatConverter({ icon }: DataFormatConverterProps) {
           </span>
           {input.trim() &&
             (result.ok ? (
-              <span className="font-medium text-emerald-600 dark:text-emerald-400">{isVi ? "Hợp lệ" : "Valid"}</span>
+              <span className="font-medium text-emerald-700 dark:text-emerald-400">{isVi ? "Hợp lệ" : "Valid"}</span>
             ) : (
               <span className="font-medium text-destructive">{t.parseError}</span>
             ))}
@@ -173,11 +127,11 @@ export function DataFormatConverter({ icon }: DataFormatConverterProps) {
         <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2 rounded-lg border border-border bg-card/40 px-3 py-2">
           <div className="flex items-center gap-2">
             <span className="text-xs font-medium text-muted-foreground">{t.from}</span>
-            <FormatTabs value={from} onChange={setFrom} label={t.from} />
+            <SegmentedControl value={from} onChange={setFrom} label={t.from} options={DATA_FORMATS.map((f) => ({ value: f, label: FORMAT_LABEL[f] }))} />
           </div>
           <div className="flex items-center gap-2">
             <span className="text-xs font-medium text-muted-foreground">{t.to}</span>
-            <FormatTabs value={to} onChange={setTo} label={t.to} />
+            <SegmentedControl value={to} onChange={setTo} label={t.to} options={DATA_FORMATS.map((f) => ({ value: f, label: FORMAT_LABEL[f] }))} />
           </div>
           <div className="ml-auto flex items-center gap-2">
             <span className="text-xs font-medium text-muted-foreground">{t.indent}</span>
@@ -205,7 +159,7 @@ export function DataFormatConverter({ icon }: DataFormatConverterProps) {
           <section className="flex min-h-[220px] flex-col gap-2 rounded-xl border border-input bg-card/50 p-3 shadow-xs">
             <div className="flex shrink-0 items-center justify-between gap-2">
               <h3 className="flex items-center gap-2 text-xs font-semibold text-foreground">
-                <FileCode2 className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <FileCode2 className="size-4 text-emerald-700 dark:text-emerald-400" />
                 {t.input} · {FORMAT_LABEL[from]}
               </h3>
               <Button
@@ -229,7 +183,7 @@ export function DataFormatConverter({ icon }: DataFormatConverterProps) {
           <section className="flex min-h-[220px] flex-col gap-2 rounded-xl border border-input bg-card/50 p-3 shadow-xs">
             <div className="flex shrink-0 items-center justify-between gap-2">
               <h3 className="flex items-center gap-2 text-xs font-semibold text-foreground">
-                <FileCode2 className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <FileCode2 className="size-4 text-emerald-700 dark:text-emerald-400" />
                 {t.output} · {FORMAT_LABEL[to]}
               </h3>
               <div className="flex items-center gap-1">
@@ -244,8 +198,7 @@ export function DataFormatConverter({ icon }: DataFormatConverterProps) {
               </div>
             </div>
             {result.ok ? (
-              <textarea
-                readOnly
+              <textarea aria-label={t.output} readOnly
                 value={output}
                 spellCheck={false}
                 className="min-h-0 flex-1 resize-none rounded-lg border border-border/80 bg-muted/20 p-3 font-mono text-xs leading-relaxed outline-none"

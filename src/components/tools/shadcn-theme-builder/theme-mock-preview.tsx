@@ -38,7 +38,7 @@ export function ThemeMockPreview({ language }: ThemeMockPreviewProps) {
   };
 
   return (
-    <div className="flex flex-col gap-4 bg-background p-4 text-foreground sm:p-6">
+    <div data-theme-preview className="flex flex-col gap-4 bg-background p-4 text-foreground sm:p-6">
       {/* Top bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-lg)] border border-border bg-card px-4 py-3 text-card-foreground shadow-sm">
         <div className="flex items-center gap-2">
@@ -49,7 +49,7 @@ export function ThemeMockPreview({ language }: ThemeMockPreviewProps) {
           <Badge variant="secondary">{t.pro}</Badge>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon-sm">
+          <Button variant="ghost" size="icon-sm" aria-label={language === "vi" ? "Thông báo" : "Notifications"}>
             <Bell className="size-4" />
           </Button>
           <Button size="sm">{language === "vi" ? "Nâng cấp" : "Upgrade"}</Button>
@@ -111,7 +111,7 @@ export function ThemeMockPreview({ language }: ThemeMockPreviewProps) {
 
           <div className="flex items-center justify-between rounded-[var(--radius-md)] border border-border px-3 py-2">
             <span className="text-sm">{t.notifications}</span>
-            <Switch defaultChecked />
+            <Switch defaultChecked aria-label={language === "vi" ? "Bật thông báo" : "Enable notifications"} />
           </div>
 
           <div className="flex flex-wrap items-center gap-2 pt-1">

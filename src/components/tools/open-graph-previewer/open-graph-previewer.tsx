@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { MessageCircle, Search, Users, type LucideIcon } from "lucide-react";
 
+import { STRINGS } from "./open-graph-previewer.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
-import { useLanguage } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
 import {
   CHAR_LIMITS,
@@ -26,14 +27,12 @@ interface OpenGraphPreviewerProps {
 type Platform = "google" | "facebook" | "twitter";
 
 const COUNTER_CLASSES: Record<CounterStatus, string> = {
-  good: "text-emerald-600 dark:text-emerald-400",
-  warning: "text-amber-600 dark:text-amber-400",
-  danger: "text-rose-600 dark:text-rose-400",
+  good: "text-emerald-700 dark:text-emerald-400",
+  warning: "text-amber-700 dark:text-amber-400",
+  danger: "text-rose-700 dark:text-rose-400",
 };
 
 export function OpenGraphPreviewer({ icon }: OpenGraphPreviewerProps) {
-  const { language } = useLanguage();
-
   const [data, setData] = useState<OgMetadata>(DEFAULT_OG_METADATA);
   const [platform, setPlatform] = useState<Platform>("google");
 
@@ -41,20 +40,7 @@ export function OpenGraphPreviewer({ icon }: OpenGraphPreviewerProps) {
     setData((prev) => ({ ...prev, [key]: value }));
   }
 
-  const t = {
-    title: language === "vi" ? "Trình xem trước Open Graph & SEO" : "Open Graph & SEO Previewer",
-    description:
-      language === "vi"
-        ? "Nhập metadata, xem ngay link của bạn hiển thị ra sao trên Google, Facebook, Twitter — và lấy sẵn code Next.js Metadata."
-        : "Enter your metadata and instantly preview how your link looks on Google, Facebook, and Twitter — plus ready-to-use Next.js Metadata code.",
-    fieldTitle: language === "vi" ? "Tiêu đề (Title)" : "Title",
-    fieldDescription: language === "vi" ? "Mô tả (Description)" : "Description",
-    fieldImage: language === "vi" ? "Đường dẫn ảnh (Image URL)" : "Image URL",
-    fieldBaseUrl: language === "vi" ? "Đường dẫn trang web (Base URL)" : "Base URL",
-    preview: language === "vi" ? "Xem trước" : "Preview",
-    codeGen: language === "vi" ? "Trình tạo mã" : "Code generator",
-    chars: language === "vi" ? "ký tự" : "chars",
-  };
+  const t = useToolStrings(STRINGS);
 
   const PLATFORMS: Array<{ id: Platform; label: string; icon: LucideIcon }> = [
     { id: "google", label: "Google Search", icon: Search },
@@ -118,9 +104,7 @@ export function OpenGraphPreviewer({ icon }: OpenGraphPreviewerProps) {
           />
           <div className="flex flex-col gap-1.5">
             <label className="text-xs font-semibold text-foreground">{t.fieldImage}</label>
-            <input
-              type="text"
-              value={data.imageUrl}
+            <input aria-label={t.fieldImage} type="text" value={data.imageUrl}
               onChange={(e) => updateField("imageUrl", e.target.value)}
               spellCheck={false}
               className="h-9 w-full rounded-md border border-input bg-transparent px-2.5 font-mono text-xs outline-none focus:border-ring focus:ring-1 focus:ring-ring/30"
@@ -128,9 +112,7 @@ export function OpenGraphPreviewer({ icon }: OpenGraphPreviewerProps) {
           </div>
           <div className="flex flex-col gap-1.5">
             <label className="text-xs font-semibold text-foreground">{t.fieldBaseUrl}</label>
-            <input
-              type="text"
-              value={data.baseUrl}
+            <input aria-label={t.fieldBaseUrl} type="text" value={data.baseUrl}
               onChange={(e) => updateField("baseUrl", e.target.value)}
               spellCheck={false}
               className="h-9 w-full rounded-md border border-input bg-transparent px-2.5 font-mono text-xs outline-none focus:border-ring focus:ring-1 focus:ring-ring/30"
@@ -188,16 +170,18 @@ interface FieldWithCounterProps {
 
 function FieldWithCounter({ label, value, max, onChange, charsLabel, textarea }: FieldWithCounterProps) {
   const status = getCounterStatus(value.length, max);
+  const id = useId();
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between">
-        <label className="text-xs font-semibold text-foreground">{label}</label>
+        <label htmlFor={id} className="text-xs font-semibold text-foreground">{label}</label>
         <span className={cn("font-mono text-[11px]", COUNTER_CLASSES[status])}>
           {value.length}/{max} {charsLabel}
         </span>
       </div>
       {textarea ? (
         <textarea
+          id={id}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           rows={3}
@@ -206,6 +190,7 @@ function FieldWithCounter({ label, value, max, onChange, charsLabel, textarea }:
         />
       ) : (
         <input
+          id={id}
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}

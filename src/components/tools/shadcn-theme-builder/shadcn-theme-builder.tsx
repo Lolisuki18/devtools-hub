@@ -180,9 +180,7 @@ export function ShadcnThemeBuilder({ icon }: ShadcnThemeBuilderProps) {
                 aria-label={t.primaryColor}
               />
               <div className="flex-1">
-                <input
-                  type="text"
-                  value={hexText}
+                <input aria-label={t.primaryColor} type="text" value={hexText}
                   onChange={(e) => handleHexTextChange(e.target.value)}
                   spellCheck={false}
                   className={cn(
@@ -231,7 +229,7 @@ export function ShadcnThemeBuilder({ icon }: ShadcnThemeBuilderProps) {
                 {radius.toFixed(2)}rem
               </span>
             </div>
-            <Slider
+            <Slider label="Border radius (rem)"
               value={radius}
               onValueChange={(value) => setRadius(value as number)}
               min={0}
@@ -269,7 +267,7 @@ export function ShadcnThemeBuilder({ icon }: ShadcnThemeBuilderProps) {
           <div className="h-px bg-border" />
 
           <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-muted-foreground">
-            <Palette className="mt-0.5 size-3 shrink-0 text-emerald-600 dark:text-emerald-400" />
+            <Palette className="mt-0.5 size-3 shrink-0 text-emerald-700 dark:text-emerald-400" />
             {t.contrastNote}
           </p>
         </div>

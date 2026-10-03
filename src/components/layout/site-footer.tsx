@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { useLanguage } from "@/components/language-provider";
-import { ExternalLink, Mail, ShieldCheck } from "lucide-react";
+import { Mail,ShieldCheck } from "lucide-react";
 import { useSidebar } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 
@@ -89,7 +89,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
             </Link>
             <a
               href="mailto:leninh2004@gmail.com"
-              className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors text-emerald-600 dark:text-emerald-400 font-medium"
+              className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors text-emerald-700 dark:text-emerald-400 font-medium"
               title="Gửi email cho nhà phát triển"
             >
               <Mail className="size-3" />
@@ -99,12 +99,12 @@ export function SiteFooter({ className }: SiteFooterProps) {
         </div>
 
         {/* Bottom copyright & AdSense disclosure notice */}
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-border/40 pt-4 text-xs text-muted-foreground/80 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-border/40 pt-4 text-xs text-muted-foreground sm:flex-row">
           <p>
             &copy; {new Date().getFullYear()} DevForge. All rights reserved.
           </p>
-          <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground/60">
-            <ShieldCheck className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+          <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+            <ShieldCheck className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             <span>
               {language === "vi"
                 ? "Dữ liệu nhập vào của bạn không bao giờ rời khỏi thiết bị."

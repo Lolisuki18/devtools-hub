@@ -1,0 +1,40 @@
+import { defineToolStrings } from "@/lib/i18n/tool-strings";
+
+export const STRINGS = defineToolStrings(
+  {
+    title: "Phân tích & tạo URL",
+    description: "Tách URL thành các thành phần, chỉnh sửa query string bằng bảng và mã hóa/giải mã chuỗi.",
+    urlLabel: "URL",
+    parts: "Thành phần",
+    params: "Tham số truy vấn (Query)",
+    addParam: "Thêm tham số",
+    key: "Khóa",
+    value: "Giá trị",
+    invalid: "Không phải URL hợp lệ",
+    noParams: "URL không có tham số truy vấn.",
+    codec: "Mã hóa / Giải mã",
+    codecPlaceholder: "Nhập chuỗi để mã hóa hoặc dán chuỗi %XX để giải mã",
+    encoded: "Đã mã hóa (encodeURIComponent)",
+    decodedLabel: "Đã giải mã",
+    decodeFail: "Chuỗi %XX không hợp lệ",
+    copy: "Sao chép",
+  },
+  {
+    title: "URL Parser & Builder",
+    description: "Break a URL into parts, edit its query string in a table, and encode/decode strings.",
+    urlLabel: "URL",
+    parts: "Components",
+    params: "Query parameters",
+    addParam: "Add parameter",
+    key: "Key",
+    value: "Value",
+    invalid: "Not a valid URL",
+    noParams: "This URL has no query parameters.",
+    codec: "Encode / Decode",
+    codecPlaceholder: "Type text to encode, or paste a %XX string to decode",
+    encoded: "Encoded (encodeURIComponent)",
+    decodedLabel: "Decoded",
+    decodeFail: "Malformed %XX sequence",
+    copy: "Copy",
+  }
+);

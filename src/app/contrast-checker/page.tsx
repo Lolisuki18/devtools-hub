@@ -2,12 +2,11 @@
 
 import { ContrastChecker } from "@/components/tools/contrast-checker/contrast-checker";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/contrast-checker";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const tool = toolsRegistry.find((t) => t.id === "contrast-checker")!;
-const doc = TOOL_DOCUMENTATION_MAP["contrast-checker"];
 
 export default function ContrastCheckerPage() {
   return (

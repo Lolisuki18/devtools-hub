@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import { AlertCircle, ArrowLeftRight, Check, Eraser, type LucideIcon } from "lucide-react";
 
+import { STRINGS } from "./json-diff.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
@@ -46,25 +48,7 @@ export function JsonDiff({ icon }: JsonDiffProps) {
 
   const outcome = useMemo(() => diffJsonText(left, right, arrayMode), [left, right, arrayMode]);
 
-  const t = {
-    title: isVi ? "So sánh JSON theo cấu trúc" : "Structural JSON Diff",
-    description: isVi
-      ? "So sánh hai JSON theo khóa và giá trị — bỏ qua thứ tự khóa, định dạng và khoảng trắng."
-      : "Compare two JSON documents by key and value — ignoring key order, formatting and whitespace.",
-    original: isVi ? "JSON gốc (trái)" : "Original JSON (left)",
-    modified: isVi ? "JSON mới (phải)" : "Modified JSON (right)",
-    swap: isVi ? "Đổi chỗ" : "Swap",
-    arrays: isVi ? "So sánh mảng" : "Compare arrays",
-    byIndex: isVi ? "Theo vị trí" : "By position",
-    unordered: isVi ? "Bỏ qua thứ tự" : "Ignore order",
-    added: isVi ? "Thêm" : "Added",
-    removed: isVi ? "Xóa" : "Removed",
-    changed: isVi ? "Sửa" : "Changed",
-    identical: isVi ? "Hai JSON giống hệt nhau về cấu trúc và giá trị." : "The two documents are structurally identical.",
-    leftError: isVi ? "JSON bên trái không hợp lệ" : "Left JSON is invalid",
-    rightError: isVi ? "JSON bên phải không hợp lệ" : "Right JSON is invalid",
-    differences: isVi ? "Khác biệt" : "Differences",
-  };
+  const t = useToolStrings(STRINGS);
 
   const kindLabel: Record<DiffKind, string> = { added: t.added, removed: t.removed, changed: t.changed };
 
@@ -113,9 +97,9 @@ export function JsonDiff({ icon }: JsonDiffProps) {
       statusBar={
         outcome.ok ? (
           <>
-            <span className="font-mono text-emerald-600 dark:text-emerald-400">+{outcome.result.counts.added}</span>
-            <span className="font-mono text-rose-600 dark:text-rose-400">−{outcome.result.counts.removed}</span>
-            <span className="font-mono text-amber-600 dark:text-amber-400">~{outcome.result.counts.changed}</span>
+            <span className="font-mono text-emerald-700 dark:text-emerald-400">+{outcome.result.counts.added}</span>
+            <span className="font-mono text-rose-700 dark:text-rose-400">−{outcome.result.counts.removed}</span>
+            <span className="font-mono text-amber-700 dark:text-amber-400">~{outcome.result.counts.changed}</span>
           </>
         ) : (
           <span className="font-medium text-destructive">{isVi ? "JSON không hợp lệ" : "Invalid JSON"}</span>

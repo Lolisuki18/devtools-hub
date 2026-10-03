@@ -2,12 +2,11 @@
 
 import { SvgToTsx } from "@/components/tools/svg-to-tsx/svg-to-tsx";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/svg-to-tsx";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const tool = toolsRegistry.find((t) => t.id === "svg-to-tsx")!;
-const doc = TOOL_DOCUMENTATION_MAP["svg-to-tsx"];
 
 export default function SvgToTsxPage() {
   return (

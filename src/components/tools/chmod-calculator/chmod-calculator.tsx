@@ -2,13 +2,15 @@
 
 import { useState } from "react";
 import { AlertTriangle, Copy, Eraser, Info, type LucideIcon } from "lucide-react";
-import { toast } from "sonner";
 
+import { STRINGS } from "./chmod-calculator.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
 import {
   BIT_LIST,
@@ -72,22 +74,10 @@ export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
   };
 
   const t = {
-    title: isVi ? "Máy tính quyền chmod" : "chmod Permission Calculator",
-    description: isVi
-      ? "Chọn quyền bằng ô tick, đổi qua lại giữa số bát phân (755) và ký hiệu (rwxr-xr-x), sinh sẵn lệnh chmod."
-      : "Tick permissions, convert between octal (755) and symbolic (rwxr-xr-x), and get a ready-to-run chmod command.",
-    special: isVi ? "Bit đặc biệt" : "Special bits",
+    ...useToolStrings(STRINGS),
     setuid: "setuid (4)",
     setgid: "setgid (2)",
     sticky: "sticky (1)",
-    octalLabel: isVi ? "Dạng bát phân" : "Octal",
-    symbolicLabel: isVi ? "Dạng ký hiệu" : "Symbolic",
-    command: isVi ? "Lệnh" : "Command",
-    pathLabel: isVi ? "Đường dẫn" : "Path",
-    recursive: isVi ? "Đệ quy (-R)" : "Recursive (-R)",
-    presets: isVi ? "Mẫu thường dùng" : "Common modes",
-    copy: isVi ? "Sao chép" : "Copy",
-    invalid: isVi ? "Không hợp lệ" : "Invalid",
   };
 
   function setBit(who: Who, bit: Bit, value: boolean) {
@@ -96,12 +86,7 @@ export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
     setSymbolicDraft(null);
   }
 
-  function copy(text: string) {
-    navigator.clipboard
-      .writeText(text)
-      .then(() => toast.success(dict.common.copiedToast))
-      .catch(() => toast.error(dict.common.copyErrorToast));
-  }
+  const { copy } = useCopy();
 
   const octalInvalid = octalDraft !== null && fromOctal(octalDraft) === null;
   const symbolicInvalid = symbolicDraft !== null && fromSymbolic(symbolicDraft) === null;

@@ -1,9 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { ArrowLeftRight, Check, Wand2, X, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 
+import { STRINGS } from "./contrast-checker.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
@@ -29,10 +31,11 @@ interface ColorFieldProps {
 
 function ColorField({ label, value, onChange }: ColorFieldProps) {
   const valid = isValidColor(value);
+  const id = useId();
   const hex = normalizeToHex(value)?.slice(0, 7) ?? "#000000";
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-xs font-semibold text-foreground">{label}</label>
+      <label htmlFor={id} className="text-xs font-semibold text-foreground">{label}</label>
       <div className="flex items-center gap-2">
         <input
           type="color"
@@ -41,9 +44,7 @@ function ColorField({ label, value, onChange }: ColorFieldProps) {
           aria-label={label}
           className="h-11 w-14 shrink-0 cursor-pointer rounded-lg border border-input bg-background p-1"
         />
-        <input
-          type="text"
-          value={value}
+        <input id={id} type="text" value={value}
           onChange={(e) => onChange(e.target.value)}
           spellCheck={false}
           aria-invalid={!valid}
@@ -89,27 +90,7 @@ export function ContrastChecker({ icon }: ContrastCheckerProps) {
     [result, foreground, background]
   );
 
-  const t = {
-    title: isVi ? "Kiểm tra độ tương phản WCAG" : "WCAG Contrast Checker",
-    description: isVi
-      ? "Kiểm tra tỉ lệ tương phản giữa màu chữ và màu nền theo chuẩn WCAG 2.x (AA / AAA)."
-      : "Check the contrast ratio between text and background colours against WCAG 2.x (AA / AAA).",
-    fg: isVi ? "Màu chữ (Foreground)" : "Text colour (Foreground)",
-    bg: isVi ? "Màu nền (Background)" : "Background colour",
-    ratio: isVi ? "Tỉ lệ tương phản" : "Contrast ratio",
-    invalid: isVi ? "Màu không hợp lệ — thử #RRGGBB, rgb(), hsl() hoặc tên màu." : "Invalid colour — try #RRGGBB, rgb(), hsl() or a colour name.",
-    normal: isVi ? "Chữ thường" : "Normal text",
-    large: isVi ? "Chữ lớn (≥ 24px hoặc ≥ 18.66px đậm)" : "Large text (≥ 24px or ≥ 18.66px bold)",
-    ui: isVi ? "Thành phần giao diện & đồ họa" : "UI components & graphics",
-    swap: isVi ? "Đổi chỗ" : "Swap",
-    suggest: isVi ? "Gợi ý màu chữ đạt AA" : "Suggest AA text colour",
-    previewTitle: isVi ? "Xem trước" : "Preview",
-    sampleLarge: isVi ? "Tiêu đề lớn mẫu" : "Large heading sample",
-    sampleBody: isVi
-      ? "Đây là đoạn văn bản mẫu để bạn cảm nhận độ dễ đọc của cặp màu này trên giao diện thực tế."
-      : "This is a sample paragraph so you can judge how readable this colour pair is in a real interface.",
-    applied: isVi ? "Đã áp dụng màu gợi ý" : "Suggested colour applied",
-  };
+  const t = useToolStrings(STRINGS);
 
   function swap() {
     setForeground(background);
@@ -150,11 +131,11 @@ export function ContrastChecker({ icon }: ContrastCheckerProps) {
           <span className="font-mono">{ratio !== null ? `${ratio}:1` : "—"}</span>
           {result &&
             (result.normalAAA ? (
-              <span className="font-medium text-emerald-600 dark:text-emerald-400">AAA</span>
+              <span className="font-medium text-emerald-700 dark:text-emerald-400">AAA</span>
             ) : result.normalAA ? (
-              <span className="font-medium text-emerald-600 dark:text-emerald-400">AA</span>
+              <span className="font-medium text-emerald-700 dark:text-emerald-400">AA</span>
             ) : (
-              <span className="font-medium text-rose-600 dark:text-rose-400">{isVi ? "Không đạt" : "Fail"}</span>
+              <span className="font-medium text-rose-700 dark:text-rose-400">{isVi ? "Không đạt" : "Fail"}</span>
             ))}
         </>
       }

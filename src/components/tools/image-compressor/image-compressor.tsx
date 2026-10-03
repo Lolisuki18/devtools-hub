@@ -4,10 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { AlertCircle, Download, Eraser, FileUp, Loader2, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 
+import { STRINGS } from "./image-compressor.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { useLanguage } from "@/components/language-provider";
+import { SegmentedControl } from "@/components/shared/segmented-control";
 import { cn } from "@/lib/utils";
 import {
   compressImage,
@@ -89,27 +92,11 @@ export function ImageCompressor({ icon }: ImageCompressorProps) {
   );
 
   const t = {
-    title: isVi ? "Nén ảnh WebP / AVIF" : "WebP / AVIF Image Compressor",
-    description: isVi
-      ? "Nén và đổi định dạng ảnh bằng canvas ngay trên trình duyệt — ảnh không bao giờ rời khỏi máy bạn."
-      : "Compress and convert images with canvas right in your browser — your images never leave your device.",
-    drop: isVi ? "Kéo-thả ảnh vào đây hoặc bấm để chọn" : "Drag & drop an image here or click to choose",
-    format: isVi ? "Định dạng đầu ra" : "Output format",
-    quality: isVi ? "Chất lượng" : "Quality",
-    maxSize: isVi ? "Cạnh dài tối đa (px, 0 = giữ nguyên)" : "Max longest side (px, 0 = keep)",
-    original: isVi ? "Ảnh gốc" : "Original",
-    compressed: isVi ? "Sau khi nén" : "Compressed",
-    download: isVi ? "Tải xuống" : "Download",
-    clear: isVi ? "Xóa" : "Clear",
-    notImage: isVi ? "Chỉ hỗ trợ tệp ảnh (PNG, JPEG, WebP, GIF, BMP, AVIF)" : "Only image files are supported (PNG, JPEG, WebP, GIF, BMP, AVIF)",
-    tooBig: isVi ? "Ảnh quá lớn (tối đa 40 MB)" : "Image is too large (max 40 MB)",
+    ...useToolStrings(STRINGS),
     fallback: (requested: string) =>
       isVi
         ? `Trình duyệt này không mã hóa được ${requested}, kết quả đã tự chuyển sang PNG. Hãy thử WebP hoặc JPEG.`
         : `This browser cannot encode ${requested}; the output fell back to PNG. Try WebP or JPEG.`,
-    qualityNa: isVi ? "PNG không mất dữ liệu nên không dùng thanh chất lượng" : "PNG is lossless, so quality doesn't apply",
-    smaller: isVi ? "nhỏ hơn" : "smaller",
-    larger: isVi ? "lớn hơn" : "larger",
   };
 
   function loadFile(file: File | undefined) {
@@ -178,7 +165,7 @@ export function ImageCompressor({ icon }: ImageCompressorProps) {
             </span>
           )}
           {delta !== null && (
-            <span className={cn("font-medium", delta <= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400")}>
+            <span className={cn("font-medium", delta <= 0 ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400")}>
               {Math.abs(delta)}% {delta <= 0 ? t.smaller : t.larger}
             </span>
           )}
@@ -190,25 +177,7 @@ export function ImageCompressor({ icon }: ImageCompressorProps) {
         <div className="flex shrink-0 flex-wrap items-end gap-x-6 gap-y-3 rounded-lg border border-border bg-card/40 px-3 py-3">
           <div className="flex flex-col gap-1.5">
             <span className="text-xs font-medium text-muted-foreground">{t.format}</span>
-            <div role="tablist" aria-label={t.format} className="flex gap-1 rounded-lg border border-border bg-muted/30 p-0.5">
-              {OUTPUT_FORMATS.map((f) => (
-                <button
-                  key={f.mime}
-                  type="button"
-                  role="tab"
-                  aria-selected={options.mime === f.mime}
-                  onClick={() => setOptions((o) => ({ ...o, mime: f.mime }))}
-                  className={cn(
-                    "rounded-md px-3 py-1 text-xs font-semibold transition-colors",
-                    options.mime === f.mime
-                      ? "bg-background text-emerald-700 shadow-xs dark:text-emerald-400"
-                      : "text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
+            <SegmentedControl value={options.mime} onChange={(mime) => setOptions((o) => ({ ...o, mime }))} label={t.format} options={OUTPUT_FORMATS.map((f) => ({ value: f.mime, label: f.label }))} />
           </div>
 
           <div className="flex min-w-[200px] flex-1 flex-col gap-1.5">
@@ -216,7 +185,7 @@ export function ImageCompressor({ icon }: ImageCompressorProps) {
               {t.quality}
               <span className="font-mono text-foreground">{selectedFormat?.lossy ? options.quality : "—"}</span>
             </span>
-            <Slider
+            <Slider label="Quality"
               min={1}
               max={100}
               step={1}
@@ -253,7 +222,7 @@ export function ImageCompressor({ icon }: ImageCompressorProps) {
           </p>
         )}
         {result?.fellBackFrom && (
-          <p className="flex shrink-0 items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400">
+          <p className="flex shrink-0 items-center gap-1.5 text-xs text-amber-700 dark:text-amber-400">
             <AlertCircle className="size-3.5" />
             {t.fallback(OUTPUT_FORMATS.find((f) => f.mime === result.fellBackFrom)?.label ?? "")}
           </p>
@@ -305,7 +274,7 @@ export function ImageCompressor({ icon }: ImageCompressorProps) {
               )}
               {busy && (
                 <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-background/50">
-                  <Loader2 className="size-6 animate-spin text-emerald-600" />
+                  <Loader2 className="size-6 animate-spin text-emerald-700 dark:text-emerald-400" />
                 </div>
               )}
             </figure>

@@ -1,14 +1,10 @@
 "use client";
 
-import React from "react";
 import {
-  Layers,
-  Database,
-  AlertTriangle,
-  CheckCircle2,
-  HardDrive,
-  Cpu,
-  ArrowUpRight,
+Layers,
+Database,
+AlertTriangle,
+CheckCircle2,Cpu
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { type PkCalculationResult } from "@/lib/db-pk-calculator-utils";
@@ -84,7 +80,7 @@ export function PkComparisonChart({ results, engine, isVi }: PkComparisonChartPr
                     {item.pkType.name}
                   </span>
                   {isGoldStandard && (
-                    <Badge variant="outline" className="border-emerald-500/50 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px]">
+                    <Badge variant="outline" className="border-emerald-500/50 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[10px]">
                       {isVi ? "Khuyên dùng (Gold Standard)" : "Recommended (Gold Standard)"}
                     </Badge>
                   )}
@@ -104,12 +100,12 @@ export function PkComparisonChart({ results, engine, isVi }: PkComparisonChartPr
 
                   {/* Page Split Probability */}
                   {isRandom ? (
-                    <span className="flex items-center gap-1 rounded bg-rose-500/10 px-2 py-0.5 text-[11px] font-medium text-rose-600 dark:text-rose-400 border border-rose-500/20">
+                    <span className="flex items-center gap-1 rounded bg-rose-500/10 px-2 py-0.5 text-[11px] font-medium text-rose-700 dark:text-rose-400 border border-rose-500/20">
                       <AlertTriangle className="size-3" />
                       <span>{isVi ? item.pageSplitsProbability : item.pageSplitsProbabilityEn}</span>
                     </span>
                   ) : (
-                    <span className="flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    <span className="flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                       <CheckCircle2 className="size-3" />
                       <span>{isVi ? item.pageSplitsProbability : item.pageSplitsProbabilityEn}</span>
                     </span>
@@ -126,7 +122,7 @@ export function PkComparisonChart({ results, engine, isVi }: PkComparisonChartPr
                       <span
                         className={`text-xs ${
                           item.sizeRatioVsBigint > 1.3
-                            ? "text-rose-500 font-semibold"
+                            ? "text-rose-700 dark:text-rose-400 font-semibold"
                             : "text-muted-foreground"
                         }`}
                       >
@@ -179,7 +175,7 @@ export function PkComparisonChart({ results, engine, isVi }: PkComparisonChartPr
                   <span className="text-muted-foreground">
                     {isVi ? "Mật độ lấp đầy Page (Density):" : "Page Fill Density:"}
                   </span>
-                  <span className={`font-mono font-medium ${item.pkPageFillRatio < 70 ? "text-amber-500 font-bold" : "text-foreground"}`}>
+                  <span className={`font-mono font-medium ${item.pkPageFillRatio < 70 ? "text-amber-700 dark:text-amber-400 font-bold" : "text-foreground"}`}>
                     {item.pkPageFillRatio}% {item.pkPageFillRatio < 70 ? (isVi ? "(Lãng phí 35% do Split)" : "(~35% wasted)") : ""}
                   </span>
                 </div>
@@ -188,7 +184,7 @@ export function PkComparisonChart({ results, engine, isVi }: PkComparisonChartPr
                   <span className="text-muted-foreground">
                     {isVi ? "Index phụ bị phình (Secondary Bloat):" : "Secondary Bloat:"}
                   </span>
-                  <span className={`font-mono font-medium ${item.secondaryIndexBloatMultiplier > 1.2 ? "text-rose-500 font-bold" : "text-foreground"}`}>
+                  <span className={`font-mono font-medium ${item.secondaryIndexBloatMultiplier > 1.2 ? "text-rose-700 dark:text-rose-400 font-bold" : "text-foreground"}`}>
                     {item.secondaryIndexesTotalSizeMb} MB ({item.secondaryIndexBloatMultiplier}x)
                   </span>
                 </div>

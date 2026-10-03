@@ -56,7 +56,7 @@ export default function TermsOfServicePage() {
       {/* Summary Highlight Box */}
       <div className="rounded-xl border border-border/70 bg-card/70 p-4 sm:p-5 shadow-xs">
         <div className="flex items-start gap-3.5">
-          <Scale className="size-6 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+          <Scale className="size-6 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
           <div className="space-y-1">
             <h2 className="text-base font-bold text-foreground">
               Tóm tắt nguyên tắc sử dụng DevForge
@@ -79,7 +79,7 @@ export default function TermsOfServicePage() {
             Bằng việc truy cập, duyệt hoặc sử dụng bất kỳ công cụ nào trên trang web <strong>DevForge</strong> (&quot;chúng tôi&quot;, &quot;nền tảng&quot; hoặc &quot;dịch vụ&quot;), bạn xác nhận rằng bạn đã đọc, hiểu và đồng ý chịu sự ràng buộc bởi các Điều khoản dịch vụ này cùng với{" "}
             <Link
               href="/privacy-policy"
-              className="text-emerald-600 dark:text-emerald-400 font-semibold underline underline-offset-2 hover:text-emerald-500"
+              className="text-emerald-700 dark:text-emerald-400 font-semibold underline underline-offset-2 hover:text-emerald-500"
             >
               Chính sách bảo mật
             </Link>{" "}
@@ -100,7 +100,7 @@ export default function TermsOfServicePage() {
           </p>
           <div className="rounded-lg border border-border/60 bg-muted/40 p-4 space-y-2">
             <h3 className="font-semibold text-foreground text-xs uppercase tracking-wider flex items-center gap-1.5">
-              <CheckCircle2 className="size-4 text-emerald-500" />
+              <CheckCircle2 className="size-4 text-emerald-700 dark:text-emerald-400" />
               <span>Quyền sở hữu dữ liệu của bạn:</span>
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground">
@@ -112,11 +112,11 @@ export default function TermsOfServicePage() {
         {/* Section 3: Tuyên bố miễn trừ bảo đảm (AS IS) */}
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-foreground flex items-center gap-2">
-            <AlertCircle className="size-5 text-amber-500" />
+            <AlertCircle className="size-5 text-amber-700 dark:text-amber-400" />
             <span>3. Tuyên bố miễn trừ bảo đảm (&quot;Nguyên trạng&quot; - AS IS)</span>
           </h2>
           <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-4 text-xs sm:text-sm space-y-2 text-foreground/90">
-            <p className="font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-400">
+            <p className="font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">
               Quan trọng: Miễn trừ toàn diện
             </p>
             <p className="text-muted-foreground">
@@ -148,7 +148,7 @@ export default function TermsOfServicePage() {
         {/* Section 5: Hành vi người dùng được phép & Nghiêm cấm */}
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-foreground flex items-center gap-2">
-            <ShieldCheck className="size-5 text-emerald-600 dark:text-emerald-400" />
+            <ShieldCheck className="size-5 text-emerald-700 dark:text-emerald-400" />
             <span>5. Hành vi người dùng và quy chuẩn bảo mật</span>
           </h2>
           <p>Khi sử dụng dịch vụ của DevForge, bạn cam kết rằng:</p>
@@ -168,7 +168,7 @@ export default function TermsOfServicePage() {
         {/* Section 6: Quyền sở hữu trí tuệ đối với DevForge */}
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-foreground flex items-center gap-2">
-            <Code2 className="size-5 text-emerald-600 dark:text-emerald-400" />
+            <Code2 className="size-5 text-emerald-700 dark:text-emerald-400" />
             <span>6. Quyền sở hữu trí tuệ nền tảng</span>
           </h2>
           <p>
@@ -199,7 +199,7 @@ export default function TermsOfServicePage() {
         {/* Section 9: Liên hệ */}
         <section className="space-y-3 rounded-xl border border-border/70 bg-card/60 p-5 mt-4">
           <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
-            <Mail className="size-5 text-emerald-600 dark:text-emerald-400" />
+            <Mail className="size-5 text-emerald-700 dark:text-emerald-400" />
             <span>9. Liên hệ về vấn đề pháp lý</span>
           </h2>
           <p className="text-muted-foreground text-xs sm:text-sm">
@@ -210,7 +210,7 @@ export default function TermsOfServicePage() {
               href="mailto:leninh2004@gmail.com"
               className="inline-flex items-center gap-2 rounded-lg border border-border/80 bg-background px-4 py-2 text-sm font-semibold text-foreground hover:border-emerald-500 hover:text-emerald-600 transition-colors"
             >
-              <Mail className="size-4 text-emerald-500" />
+              <Mail className="size-4 text-emerald-700 dark:text-emerald-400" />
               <span>leninh2004@gmail.com</span>
             </a>
           </div>
@@ -221,7 +221,7 @@ export default function TermsOfServicePage() {
       <div className="flex items-center justify-between border-t border-border/60 pt-6 text-xs text-muted-foreground">
         <Link
           href="/"
-          className="text-emerald-600 dark:text-emerald-400 hover:underline font-medium"
+          className="text-emerald-700 dark:text-emerald-400 hover:underline font-medium"
         >
           ← Quay lại Bảng điều khiển DevForge
         </Link>

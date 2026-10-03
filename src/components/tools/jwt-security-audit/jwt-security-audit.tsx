@@ -1,20 +1,15 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import { useState,useMemo } from "react";
 import {
-  ShieldCheck,
-  Sparkles,
-  Eraser,
-  Copy,
-  Check,
-  AlertCircle,
-  FileCode2,
-  ChevronDown,
-  ShieldAlert,
-  Calendar,
-  KeyRound,
-  Shield,
-  type LucideIcon,
+ShieldCheck,
+Sparkles,
+Eraser,
+Copy,
+Check,
+AlertCircle,
+FileCode2,
+ChevronDown,Calendar,type LucideIcon
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -23,20 +18,20 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
+DropdownMenu,
+DropdownMenuContent,
+DropdownMenuItem,
+DropdownMenuLabel,
+DropdownMenuSeparator,
+DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
-  parseJwt,
-  auditJwt,
-  JWT_PRESETS,
-  type DecodedJwt,
-  type JwtAuditReport,
-  type JwtPreset,
+parseJwt,
+auditJwt,
+JWT_PRESETS,
+type DecodedJwt,
+type JwtAuditReport,
+type JwtPreset,
 } from "@/lib/jwt-audit-utils";
 import { useIsClient } from "@/lib/use-is-client";
 import { AuditReportCard } from "./audit-report-card";
@@ -216,7 +211,7 @@ export function JwtSecurityAudit({
             title={language === "vi" ? "Sao chép JWT" : "Copy JWT"}
           >
             {copiedSection === "full-token" ? (
-              <Check className="size-3.5 text-emerald-500" />
+              <Check className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             ) : (
               <Copy className="size-3.5" />
             )}
@@ -251,11 +246,11 @@ export function JwtSecurityAudit({
               </div>
 
               <div className="flex items-center gap-2 text-[11px] font-mono">
-                <span className="text-rose-500 font-semibold">Header</span>
+                <span className="text-rose-700 dark:text-rose-400 font-semibold">Header</span>
                 <span className="text-muted-foreground">.</span>
-                <span className="text-purple-500 font-semibold">Payload</span>
+                <span className="text-purple-700 dark:text-purple-400 font-semibold">Payload</span>
                 <span className="text-muted-foreground">.</span>
-                <span className="text-cyan-500 font-semibold">Signature</span>
+                <span className="text-cyan-700 dark:text-cyan-400 font-semibold">Signature</span>
               </div>
             </div>
 
@@ -314,7 +309,7 @@ export function JwtSecurityAudit({
               {decoded && (
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-rose-500 flex items-center gap-1.5">
+                    <span className="text-xs font-semibold text-rose-700 dark:text-rose-400 flex items-center gap-1.5">
                       <span className="size-2 rounded-full bg-rose-500" />
                       Header (JOSE Metadata)
                     </span>
@@ -326,7 +321,7 @@ export function JwtSecurityAudit({
                       className="text-[11px] text-muted-foreground hover:text-foreground flex items-center gap-1"
                     >
                       {copiedSection === "header" ? (
-                        <Check className="size-3 text-emerald-500" />
+                        <Check className="size-3 text-emerald-700 dark:text-emerald-400" />
                       ) : (
                         <Copy className="size-3" />
                       )}
@@ -343,7 +338,7 @@ export function JwtSecurityAudit({
               {decoded && (
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-purple-500 flex items-center gap-1.5">
+                    <span className="text-xs font-semibold text-purple-700 dark:text-purple-400 flex items-center gap-1.5">
                       <span className="size-2 rounded-full bg-purple-500" />
                       Payload (Claims & User Data)
                     </span>
@@ -355,7 +350,7 @@ export function JwtSecurityAudit({
                       className="text-[11px] text-muted-foreground hover:text-foreground flex items-center gap-1"
                     >
                       {copiedSection === "payload" ? (
-                        <Check className="size-3 text-emerald-500" />
+                        <Check className="size-3 text-emerald-700 dark:text-emerald-400" />
                       ) : (
                         <Copy className="size-3" />
                       )}
@@ -372,7 +367,7 @@ export function JwtSecurityAudit({
               {decoded && (
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-cyan-500 flex items-center gap-1.5">
+                    <span className="text-xs font-semibold text-cyan-700 dark:text-cyan-400 flex items-center gap-1.5">
                       <span className="size-2 rounded-full bg-cyan-500" />
                       Signature (Base64URL)
                     </span>
@@ -383,7 +378,7 @@ export function JwtSecurityAudit({
                         className="text-[11px] text-muted-foreground hover:text-foreground flex items-center gap-1"
                       >
                         {copiedSection === "sig" ? (
-                          <Check className="size-3 text-emerald-500" />
+                          <Check className="size-3 text-emerald-700 dark:text-emerald-400" />
                         ) : (
                           <Copy className="size-3" />
                         )}
@@ -428,7 +423,7 @@ export function JwtSecurityAudit({
                         </div>
                         <div className="font-mono text-[11px] text-foreground font-medium flex items-center gap-1.5">
                           <span className="text-primary">{ts.human}</span>
-                          <span className="text-muted-foreground/60 text-[10px]">({ts.unix})</span>
+                          <span className="text-muted-foreground text-[10px]">({ts.unix})</span>
                         </div>
                       </div>
                     ))}
@@ -457,10 +452,10 @@ export function JwtSecurityAudit({
                     variant="outline"
                     className={`font-mono text-[10px] h-4.5 px-2 font-bold ${
                       auditReport.score >= 80
-                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
                         : auditReport.score >= 50
-                        ? "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                        : "border-red-500/40 bg-red-500/10 text-red-600 dark:text-red-400"
+                        ? "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400"
+                        : "border-red-500/40 bg-red-500/10 text-red-700 dark:text-red-400"
                     }`}
                   >
                     Score: {auditReport.score}/100

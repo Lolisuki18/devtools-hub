@@ -1,17 +1,13 @@
 "use client";
 
-import { useState, useMemo, useEffect, useCallback, useRef } from "react";
+import { useState,useMemo,useEffect,useCallback,useRef } from "react";
 import {
-  AlertCircle,
-  Terminal,
-  ChevronDown,
-  Copy,
-  Download,
-  Eraser,
-  Sparkles,
-  Container,
-  Layers,
-  type LucideIcon,
+Terminal,
+ChevronDown,
+Copy,
+Download,
+Eraser,
+Sparkles,type LucideIcon
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -21,21 +17,21 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
 import {
-  parseDockerRunCommands,
-  DEFAULT_DOCKER_OPTIONS,
-  DOCKER_PRESETS,
-  type DockerToComposeOptions,
-  type DockerPreset,
-  type ParseResult,
+parseDockerRunCommands,
+DEFAULT_DOCKER_OPTIONS,
+DOCKER_PRESETS,
+type DockerToComposeOptions,
+type DockerPreset,
+type ParseResult,
 } from "@/lib/docker-to-compose-utils";
 import { ComposeOutputViewer } from "@/components/tools/docker-to-compose/compose-output-viewer";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
+DropdownMenu,
+DropdownMenuContent,
+DropdownMenuItem,
+DropdownMenuLabel,
+DropdownMenuSeparator,
+DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
 interface DockerToComposeProps {
@@ -204,7 +200,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
             <DropdownMenuTrigger
               render={<Button variant="outline" size="sm" className="gap-1.5" />}
             >
-              <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>{language === "vi" ? "Lệnh mẫu" : "Sample Commands"}</span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
@@ -235,7 +231,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
             disabled={!result.yaml || result.errors.length > 0}
             className="gap-1.5"
           >
-            <Copy className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+            <Copy className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             <span className="hidden sm:inline">
               {language === "vi" ? "Sao chép YAML" : "Copy YAML"}
             </span>
@@ -249,7 +245,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
             disabled={!result.yaml || result.errors.length > 0}
             className="gap-1.5"
           >
-            <Download className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+            <Download className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             <span className="hidden sm:inline">
               {language === "vi" ? "Tải về" : "Download"}
             </span>
@@ -277,7 +273,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
                   : "Waiting for docker run command..."}
               </span>
             ) : isValidCommand ? (
-              <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
+              <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
                 <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>
                   {language === "vi"
@@ -286,7 +282,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
                 </span>
               </div>
             ) : (
-              <div className="flex items-center gap-1.5 text-rose-600 dark:text-rose-400 font-medium">
+              <div className="flex items-center gap-1.5 text-rose-700 dark:text-rose-400 font-medium">
                 <span className="size-2 rounded-full bg-rose-500 animate-pulse" />
                 <span>
                   {language === "vi" ? "Cần điều chỉnh cú pháp" : "Syntax error"}
@@ -323,6 +319,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
               Compose Spec:
             </label>
             <select
+              aria-label="Compose Spec"
               value={options.version}
               onChange={(e) =>
                 setOptions({
@@ -414,7 +411,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
             {/* Header */}
             <div className="flex shrink-0 items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2">
-                <Terminal className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <Terminal className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <h3 className="text-xs font-semibold text-foreground">
                   {language === "vi"
                     ? "Câu lệnh Docker Run CLI đầu vào"
@@ -453,7 +450,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
                 <div
                   ref={lineNumbersRef}
                   aria-hidden="true"
-                  className="select-none shrink-0 py-3 pl-3 pr-2.5 text-right text-muted-foreground/35 border-r border-border/40 font-mono bg-muted/15 text-xs overflow-hidden"
+                  className="select-none shrink-0 py-3 pl-3 pr-2.5 text-right text-muted-foreground border-r border-border/40 font-mono bg-muted/15 text-xs overflow-hidden"
                 >
                   {inputLines.map((num) => (
                     <div key={num} className="leading-relaxed">

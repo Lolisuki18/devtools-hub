@@ -218,7 +218,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
             <DropdownMenuTrigger
               render={<Button variant="outline" size="sm" className="gap-1.5" />}
             >
-              <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>{t.loadSample}</span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
@@ -234,7 +234,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                   className="flex flex-col items-start gap-1 py-2 cursor-pointer"
                 >
                   <div className="flex items-center gap-2 font-medium text-xs text-foreground">
-                    <KeyRound className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <KeyRound className="size-3.5 text-emerald-700 dark:text-emerald-400" />
                     <span>{language === "vi" ? preset.titleVi : preset.titleEn}</span>
                   </div>
                   <span className="text-[11px] text-muted-foreground line-clamp-1 pl-5.5">
@@ -260,7 +260,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
             className="gap-1.5"
           >
             {copiedKey === "payload-btn" ? (
-              <Check className="size-3.5 text-emerald-600" />
+              <Check className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             ) : (
               <Copy className="size-3.5" />
             )}
@@ -350,11 +350,11 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                   </h3>
                   {tokenParts && (
                     <div className="hidden sm:flex items-center gap-1.5 text-[10px] font-mono">
-                      <span className="text-rose-600 dark:text-rose-400 font-bold">Header</span>
+                      <span className="text-rose-700 dark:text-rose-400 font-bold">Header</span>
                       <span className="text-muted-foreground">•</span>
-                      <span className="text-purple-600 dark:text-purple-400 font-bold">Payload</span>
+                      <span className="text-purple-700 dark:text-purple-400 font-bold">Payload</span>
                       <span className="text-muted-foreground">•</span>
-                      <span className="text-sky-600 dark:text-sky-400 font-bold">Signature</span>
+                      <span className="text-sky-700 dark:text-sky-400 font-bold">Signature</span>
                     </div>
                   )}
                 </div>
@@ -404,7 +404,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                       </span>
                     </>
                   ) : (
-                    <span className="text-muted-foreground/60">{rawToken}</span>
+                    <span className="text-muted-foreground">{rawToken}</span>
                   )}
                 </div>
 
@@ -433,7 +433,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
             <div className="rounded-xl border border-input bg-card/50 p-3 shadow-xs flex flex-col gap-2 shrink-0">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="size-4 text-emerald-600 dark:text-emerald-400" />
+                  <ShieldCheck className="size-4 text-emerald-700 dark:text-emerald-400" />
                   <span className="text-xs font-semibold text-foreground">
                     {t.verifySignature}
                   </span>
@@ -471,7 +471,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-[11px] font-medium text-foreground flex items-center gap-1.5">
-                      <KeyRound className="size-3 text-rose-500" />
+                      <KeyRound className="size-3 text-rose-700 dark:text-rose-400" />
                       <span>{language === "vi" ? "Public Key (chuẩn PEM)" : "Public Key (PEM format)"}</span>
                     </span>
                     {secret && (
@@ -536,12 +536,12 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                       type="checkbox"
                       checked={isBase64Secret}
                       onChange={(e) => setIsBase64Secret(e.target.checked)}
-                      className="size-3 rounded border-input text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
+                      className="size-3 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
                     />
                     <span>{t.secretBase64}</span>
                   </label>
                 ) : (
-                  <span className="text-[10px] text-muted-foreground/80 font-mono">
+                  <span className="text-[10px] text-muted-foreground font-mono">
                     {language === "vi" ? "Định dạng: SPKI / PKCS#8 PEM" : "Format: SPKI / PKCS#8 PEM"}
                   </span>
                 )}
@@ -624,7 +624,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                       )}
                       title={language === "vi" ? "Chế độ xem Cây JSON có thể thu gọn" : "Collapsible JSON Tree view"}
                     >
-                      <FolderTree className="size-3 text-purple-600 dark:text-purple-400" />
+                      <FolderTree className="size-3 text-purple-700 dark:text-purple-400" />
                       <span>{language === "vi" ? "Cây JSON" : "Tree"}</span>
                     </button>
                     <button
@@ -638,7 +638,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                       )}
                       title={language === "vi" ? "Chế độ xem Mã thô" : "Raw JSON code view"}
                     >
-                      <Code2 className="size-3 text-sky-600 dark:text-sky-400" />
+                      <Code2 className="size-3 text-sky-700 dark:text-sky-400" />
                       <span>{language === "vi" ? "Mã thô" : "Raw"}</span>
                     </button>
                   </div>
@@ -659,7 +659,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                     className="gap-1 text-xs text-muted-foreground"
                   >
                     {copiedKey === "tab-copy" ? (
-                      <Check className="size-3 text-emerald-600" />
+                      <Check className="size-3 text-emerald-700 dark:text-emerald-400" />
                     ) : (
                       <Copy className="size-3" />
                     )}
@@ -687,9 +687,9 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           {decodeResult.isExpired ? (
-                            <AlertCircle className="size-5 shrink-0 text-rose-600 dark:text-rose-400" />
+                            <AlertCircle className="size-5 shrink-0 text-rose-700 dark:text-rose-400" />
                           ) : (
-                            <CheckCircle2 className="size-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                            <CheckCircle2 className="size-5 shrink-0 text-emerald-700 dark:text-emerald-400" />
                           )}
                           <div className="min-w-0">
                             <p className="text-xs font-bold leading-tight">
@@ -718,7 +718,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                             "font-bold text-xs uppercase px-2.5 py-0.5 shrink-0 shadow-2xs text-white",
                             decodeResult.isExpired
                               ? "bg-rose-600 hover:bg-rose-700"
-                              : "bg-emerald-600 hover:bg-emerald-700"
+                              : "bg-emerald-700 hover:bg-emerald-700"
                           )}
                         >
                           {decodeResult.isExpired
@@ -738,7 +738,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                         {/* Subject Card */}
                         {decodeResult.payload.sub && (
                           <div className="rounded-lg border border-border/70 bg-card/70 p-2.5 flex items-center gap-2.5">
-                            <div className="size-8 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+                            <div className="size-8 rounded-md bg-purple-500/10 text-purple-700 dark:text-purple-400 flex items-center justify-center shrink-0">
                               <User className="size-4" />
                             </div>
                             <div className="min-w-0 flex-1">
@@ -759,8 +759,8 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                               className={cn(
                                 "size-8 rounded-md flex items-center justify-center shrink-0",
                                 decodeResult.isExpired
-                                  ? "bg-rose-500/10 text-rose-600 dark:text-rose-400"
-                                  : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                                  ? "bg-rose-500/10 text-rose-700 dark:text-rose-400"
+                                  : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
                               )}
                             >
                               <Clock className="size-4" />
@@ -771,7 +771,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                                 <span
                                   className={cn(
                                     "font-bold",
-                                    decodeResult.isExpired ? "text-rose-600" : "text-emerald-600"
+                                    decodeResult.isExpired ? "text-rose-700 dark:text-rose-400" : "text-emerald-700 dark:text-emerald-400"
                                   )}
                                 >
                                   {decodeResult.isExpired ? t.expired : t.active}
@@ -787,7 +787,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                         {/* Issued At Card */}
                         {decodeResult.issuedAtDate && (
                           <div className="rounded-lg border border-border/70 bg-card/70 p-2.5 flex items-center gap-2.5">
-                            <div className="size-8 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                            <div className="size-8 rounded-md bg-sky-500/10 text-sky-700 dark:text-sky-400 flex items-center justify-center shrink-0">
                               <Calendar className="size-4" />
                             </div>
                             <div className="min-w-0 flex-1">
@@ -804,7 +804,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                         {/* Issuer Card */}
                         {decodeResult.payload.iss && (
                           <div className="rounded-lg border border-border/70 bg-card/70 p-2.5 flex items-center gap-2.5">
-                            <div className="size-8 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                            <div className="size-8 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
                               <Layers className="size-4" />
                             </div>
                             <div className="min-w-0 flex-1">
@@ -826,7 +826,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                         {decodeResult.payload ? (
                           <JsonTree data={decodeResult.payload as JsonValue} />
                         ) : (
-                          <span className="text-muted-foreground/60 italic text-xs font-mono">
+                          <span className="text-muted-foreground italic text-xs font-mono">
                             {language === "vi" ? "Chưa có dữ liệu payload." : "No payload data."}
                           </span>
                         )}
@@ -834,7 +834,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                     ) : (
                       <div className="relative rounded-lg border border-border/70 bg-background/70 p-3.5 font-mono text-xs leading-relaxed text-foreground whitespace-pre overflow-x-auto shadow-2xs">
                         {decodeResult.payloadJsonFormatted || (
-                          <span className="text-muted-foreground/60 italic">
+                          <span className="text-muted-foreground italic">
                             {language === "vi" ? "Chưa có dữ liệu payload." : "No payload data."}
                           </span>
                         )}
@@ -852,7 +852,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                         <span className="text-[10px] text-muted-foreground uppercase font-semibold">
                           {language === "vi" ? "Thuật toán (Algorithm)" : "Algorithm"}
                         </span>
-                        <p className="font-mono text-sm font-bold text-rose-600 dark:text-rose-400">
+                        <p className="font-mono text-sm font-bold text-rose-700 dark:text-rose-400">
                           {decodeResult.algorithm}
                         </p>
                       </div>
@@ -873,7 +873,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                         {decodeResult.header ? (
                           <JsonTree data={decodeResult.header as JsonValue} />
                         ) : (
-                          <span className="text-muted-foreground/60 italic text-xs font-mono">
+                          <span className="text-muted-foreground italic text-xs font-mono">
                             {language === "vi" ? "Chưa có dữ liệu header." : "No header data."}
                           </span>
                         )}
@@ -881,7 +881,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                     ) : (
                       <div className="relative rounded-lg border border-border/70 bg-background/70 p-3.5 font-mono text-xs leading-relaxed text-foreground whitespace-pre overflow-x-auto shadow-2xs">
                         {decodeResult.headerJsonFormatted || (
-                          <span className="text-muted-foreground/60 italic">
+                          <span className="text-muted-foreground italic">
                             {language === "vi" ? "Chưa có dữ liệu header." : "No header data."}
                           </span>
                         )}

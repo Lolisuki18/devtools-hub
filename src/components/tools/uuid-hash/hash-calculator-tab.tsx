@@ -1,28 +1,22 @@
 "use client";
 
-import { useState, useMemo, useEffect, useRef, useCallback } from "react";
+import { useState,useEffect,useRef,useCallback } from "react";
 import {
-  Check,
-  ChevronDown,
-  ChevronRight,
-  Copy,
-  FileCheck2,
-  FileText,
-  KeyRound,
-  Lock,
-  ShieldCheck,
-  Sparkles,
-  UploadCloud,
-  X,
+Check,Copy,
+FileCheck2,
+FileText,
+KeyRound,
+Lock,
+ShieldCheck,UploadCloud,
+X
 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
-  type HashAlgorithm,
-  type HashResult,
-  computeAllHashes,
+type HashResult,
+computeAllHashes
 } from "@/lib/uuid-hash-utils";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/language-provider";
@@ -41,7 +35,7 @@ export function HashCalculatorTab() {
   const [hashes, setHashes] = useState<HashResult[]>([]);
   const [hmacSha256, setHmacSha256] = useState<string | undefined>();
   const [hmacSha512, setHmacSha512] = useState<string | undefined>();
-  const [isCalculating, setIsCalculating] = useState(false);
+  const [, setIsCalculating] = useState(false);
 
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -171,7 +165,7 @@ export function HashCalculatorTab() {
                 type="checkbox"
                 checked={uppercase}
                 onChange={(e) => setUppercase(e.target.checked)}
-                className="size-3.5 rounded border-input text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
+                className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
               />
               <span>{language === "vi" ? "Chữ hoa (HEX)" : "Uppercase"}</span>
             </label>
@@ -243,7 +237,7 @@ export function HashCalculatorTab() {
                 <div className="flex flex-col gap-3 p-4 rounded-lg border border-border/80 bg-background/80">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2 overflow-hidden">
-                      <FileCheck2 className="size-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <FileCheck2 className="size-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                       <div className="overflow-hidden">
                         <div className="font-semibold text-xs text-foreground truncate" title={selectedFile.name}>
                           {selectedFile.name}
@@ -276,9 +270,9 @@ export function HashCalculatorTab() {
                   type="checkbox"
                   checked={enableHmac}
                   onChange={(e) => setEnableHmac(e.target.checked)}
-                  className="size-3.5 rounded border-input text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
+                  className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
                 />
-                <KeyRound className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                <KeyRound className="size-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>{language === "vi" ? "Chế độ HMAC (Mã xác thực có khóa bí mật)" : "HMAC Mode (Keyed-Hash)"}</span>
               </label>
 
@@ -308,7 +302,7 @@ export function HashCalculatorTab() {
         <div className="flex h-full min-h-0 flex-1 flex-col gap-2 rounded-xl border border-input bg-card/60 p-3 shadow-xs overflow-hidden">
           <div className="flex items-center justify-between gap-2 px-1 shrink-0 pb-1 border-b border-border/40">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="size-4 text-emerald-600 dark:text-emerald-400" />
+              <ShieldCheck className="size-4 text-emerald-700 dark:text-emerald-400" />
               <h3 className="text-xs font-semibold text-foreground">
                 {language === "vi" ? "Kết quả mã băm (Cryptographic Hashes)" : "Cryptographic Hashes"}
               </h3>
@@ -341,7 +335,7 @@ export function HashCalculatorTab() {
                       >
                         {item.algorithm}
                       </Badge>
-                      <span className="text-[10px] text-muted-foreground/60 font-mono">
+                      <span className="text-[10px] text-muted-foreground font-mono">
                         {item.hex.length * 4} bits ({item.hex.length} chars)
                       </span>
                     </div>
@@ -358,7 +352,7 @@ export function HashCalculatorTab() {
                         title={language === "vi" ? `Sao chép mã ${item.algorithm}` : `Copy ${item.algorithm} hash`}
                       >
                         {copiedKey === item.algorithm ? (
-                          <Check className="size-3 text-emerald-600 dark:text-emerald-400" />
+                          <Check className="size-3 text-emerald-700 dark:text-emerald-400" />
                         ) : (
                           <Copy className="size-3" />
                         )}

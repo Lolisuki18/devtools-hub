@@ -1,18 +1,15 @@
 "use client";
 
-import { useState, useMemo, useRef, useCallback } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import {
-  Calculator,
-  Sparkles,
-  ChevronDown,
-  Copy,
-  Eraser,
-  Bot,
-  Zap,
-  Cpu,
-  type LucideIcon,
+Calculator,
+Sparkles,
+ChevronDown,Eraser,
+Bot,Cpu,
+type LucideIcon
 } from "lucide-react";
 import { toast } from "sonner";
+import type { Tiktoken } from "js-tiktoken/lite";
 
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
@@ -20,20 +17,21 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
 import {
-  AI_MODELS,
-  TOKENIZER_PRESETS,
-  type AIModelConfig,
-  type TokenizerPreset,
-  tokenizeText,
+AI_MODELS,
+TOKENIZER_PRESETS,
+type TokenizerPreset,
+type SupportedEncoding,
+loadEncoder,
+tokenizeText,
 } from "@/lib/ai-tokenizer-utils";
 import { TokenMetricsViewer } from "@/components/tools/ai-tokenizer/token-metrics-viewer";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
+DropdownMenu,
+DropdownMenuContent,
+DropdownMenuItem,
+DropdownMenuLabel,
+DropdownMenuSeparator,
+DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
 interface AITokenizerProps {
@@ -50,9 +48,23 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
     return AI_MODELS.find((m) => m.id === selectedModelId) || AI_MODELS[0];
   }, [selectedModelId]);
 
+  // The vocabulary for the selected model is downloaded on demand (see loadEncoder).
+  const [loadedEncoder, setLoadedEncoder] = useState<{ encoding: SupportedEncoding; enc: Tiktoken } | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    const encoding = selectedModel.encoding;
+    loadEncoder(encoding).then((enc) => {
+      if (!cancelled) setLoadedEncoder({ encoding, enc });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedModel.encoding]);
+  const encoder = loadedEncoder?.encoding === selectedModel.encoding ? loadedEncoder.enc : undefined;
+
   const tokenizeResult = useMemo(() => {
-    return tokenizeText(inputText, selectedModel);
-  }, [inputText, selectedModel]);
+    return tokenizeText(inputText, selectedModel, encoder);
+  }, [inputText, selectedModel, encoder]);
 
   // Line numbers sync for left editor
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -144,7 +156,7 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
             <DropdownMenuTrigger
               render={<Button variant="outline" size="sm" className="gap-1.5 font-medium" />}
             >
-              <Bot className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Bot className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>{selectedModel.name}</span>
               <span className="text-[10px] text-muted-foreground font-mono">
                 ({selectedModel.encoding})
@@ -164,7 +176,7 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
 
                 return (
                   <div key={provider} className="py-1">
-                    <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/70">
+                    <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                       {provider}
                     </div>
                     {models.map((m) => {
@@ -184,7 +196,7 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
                             </span>
                           </div>
                           {isSelected && (
-                            <Badge variant="outline" className="h-4 px-1 text-[9px] border-emerald-500 text-emerald-600">
+                            <Badge variant="outline" className="h-4 px-1 text-[9px] border-emerald-500 text-emerald-700 dark:text-emerald-400">
                               Active
                             </Badge>
                           )}
@@ -222,7 +234,7 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
             <DropdownMenuTrigger
               render={<Button variant="outline" size="sm" className="gap-1.5" />}
             >
-              <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>{language === "vi" ? "Mẫu văn bản" : "Presets"}</span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
@@ -270,7 +282,7 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
           {/* Header */}
           <div className="flex shrink-0 items-center justify-between border-b border-border/70 bg-muted/40 px-3.5 py-2">
             <div className="flex items-center gap-2">
-              <Cpu className="size-4 text-emerald-600 dark:text-emerald-400" />
+              <Cpu className="size-4 text-emerald-700 dark:text-emerald-400" />
               <span className="font-mono text-xs font-bold text-foreground">
                 {language === "vi" ? "Văn bản đầu vào" : "Input Text / Code"}
               </span>
@@ -321,7 +333,7 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
             <div
               ref={lineNumbersRef}
               aria-hidden="true"
-              className="select-none shrink-0 py-3 pl-3 pr-3 text-right text-muted-foreground/40 border-r border-border/50 font-mono bg-muted/10 text-[11px] overflow-hidden leading-relaxed"
+              className="select-none shrink-0 py-3 pl-3 pr-3 text-right text-muted-foreground border-r border-border/50 font-mono bg-muted/10 text-[11px] overflow-hidden leading-relaxed"
             >
               {inputLines.map((num) => (
                 <div key={num}>{num}</div>

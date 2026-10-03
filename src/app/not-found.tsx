@@ -30,7 +30,6 @@ const POPULAR_TOOLS = [
   { label: "Markdown Editor", href: "/markdown-editor", icon: FileText },
 ];
 
-const ALL_TOOL_HREFS = POPULAR_TOOLS.map((t) => t.href);
 
 export default function NotFoundPage() {
   const router = useRouter();
@@ -83,8 +82,8 @@ export default function NotFoundPage() {
 
           {/* Terminal body */}
           <div className="px-6 py-8 font-mono text-sm">
-            <p className="text-muted-foreground/70">
-              <span className="text-emerald-500">devforge</span>
+            <p className="text-muted-foreground">
+              <span className="text-emerald-700 dark:text-emerald-400">devforge</span>
               <span className="text-muted-foreground/50">@browser</span>
               <span className="text-muted-foreground/50">:~$ </span>
               <span className="text-foreground">GET {"{requested_path}"}</span>
@@ -94,15 +93,15 @@ export default function NotFoundPage() {
                 <XCircle className="size-3.5 shrink-0" />
                 <span>Error: Route not found (HTTP 404)</span>
               </p>
-              <p className="text-muted-foreground/70">
+              <p className="text-muted-foreground">
                 → The requested path does not exist in this workspace.
               </p>
-              <p className="text-muted-foreground/70">
+              <p className="text-muted-foreground">
                 → Verify the URL or navigate back to the dashboard.
               </p>
             </div>
             <div className="mt-6 flex items-end gap-1">
-              <span className="text-emerald-500">devforge</span>
+              <span className="text-emerald-700 dark:text-emerald-400">devforge</span>
               <span className="text-muted-foreground/50">@browser</span>
               <span className="text-muted-foreground/50">:~$ </span>
               <span className="animate-pulse text-foreground">▌</span>
@@ -168,7 +167,7 @@ export default function NotFoundPage() {
         <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <Link
             href="/"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-emerald-500 transition-colors sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-emerald-500 transition-colors sm:w-auto"
           >
             <BrandLogo size={16} withGlow={false} className="brightness-0 invert" />
             <span>Quay về Trang chủ DevForge</span>

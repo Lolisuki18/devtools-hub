@@ -3,17 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft,
-  Rocket,
-  Wrench,
-  Bug,
-  Sparkles,
-  Shield,
-  Zap,
-  CheckCircle2,
-  Clock,
-  ChevronDown,
-  ChevronUp,
+ArrowLeft,
+Rocket,Bug,
+Sparkles,
+Shield,
+Zap,
+CheckCircle2,
+Clock,
+ChevronDown,
+ChevronUp
 } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
 
@@ -39,25 +37,25 @@ const CHANGE_META: Record<
 > = {
   feature: {
     icon: Sparkles,
-    color: "text-emerald-600 dark:text-emerald-400",
+    color: "text-emerald-700 dark:text-emerald-400",
     bg: "bg-emerald-500/10",
     label: "Tính năng mới",
   },
   fix: {
     icon: Bug,
-    color: "text-red-500 dark:text-red-400",
+    color: "text-red-700 dark:text-red-400",
     bg: "bg-red-500/10",
     label: "Sửa lỗi",
   },
   improvement: {
     icon: Zap,
-    color: "text-amber-500 dark:text-amber-400",
+    color: "text-amber-700 dark:text-amber-400",
     bg: "bg-amber-500/10",
     label: "Cải tiến",
   },
   security: {
     icon: Shield,
-    color: "text-blue-500 dark:text-blue-400",
+    color: "text-blue-700 dark:text-blue-400",
     bg: "bg-blue-500/10",
     label: "Bảo mật",
   },
@@ -196,7 +194,7 @@ function ReleaseCard({
       <div
         className={`absolute -left-12 flex size-8 items-center justify-center rounded-full border-2 ${
           isLatest
-            ? "border-emerald-500 bg-emerald-500/20 text-emerald-600 dark:text-emerald-400"
+            ? "border-emerald-500 bg-emerald-500/20 text-emerald-700 dark:text-emerald-400"
             : "border-border/60 bg-background text-muted-foreground"
         } shadow-sm`}
       >
@@ -242,7 +240,7 @@ function ReleaseCard({
                 </span>
               )}
               {isLatest && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                   <CheckCircle2 className="size-3" />
                   Hiện tại
                 </span>
@@ -262,7 +260,7 @@ function ReleaseCard({
 
             {/* Collapsed count hint */}
             {!expanded && (
-              <p className="text-[11px] text-muted-foreground/60 pt-1">
+              <p className="text-[11px] text-muted-foreground pt-1">
                 {release.changes.length} thay đổi — nhấn để xem chi tiết
               </p>
             )}
@@ -272,7 +270,7 @@ function ReleaseCard({
           <div
             className={`mt-1 flex shrink-0 size-7 items-center justify-center rounded-lg border transition-all ${
               expanded
-                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
                 : "border-border/60 bg-muted/50 text-muted-foreground group-hover:border-border group-hover:text-foreground"
             }`}
           >
@@ -426,7 +424,7 @@ export function ChangelogContent() {
       <div className="flex items-center justify-between border-t border-border/60 pt-6 text-xs text-muted-foreground">
         <Link
           href="/"
-          className="text-emerald-600 dark:text-emerald-400 hover:underline font-medium"
+          className="text-emerald-700 dark:text-emerald-400 hover:underline font-medium"
         >
           ← Quay lại Bảng điều khiển
         </Link>

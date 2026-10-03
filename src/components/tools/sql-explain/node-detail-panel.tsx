@@ -1,20 +1,12 @@
 "use client";
 
-import React from "react";
 import {
-  Flame,
-  AlertTriangle,
-  Lightbulb,
-  CheckCircle2,
-  HardDrive,
-  Clock,
-  Zap,
-  Filter,
-  ArrowRight,
-  Database,
-  Layers,
-  X,
-  Code2,
+Flame,
+AlertTriangle,
+Lightbulb,HardDrive,
+Clock,Filter,Database,
+Layers,
+X
 } from "lucide-react";
 import { type ExplainNode } from "@/lib/sql-explain-utils";
 import { useLanguage } from "@/components/language-provider";
@@ -29,7 +21,6 @@ interface NodeDetailPanelProps {
 
 export function NodeDetailPanel({
   node,
-  totalQueryTime,
   onClose,
 }: NodeDetailPanelProps) {
   const { language } = useLanguage();
@@ -50,9 +41,6 @@ export function NodeDetailPanel({
     );
   }
 
-  const isCritical = node.issues.some((i) => i.type === "critical");
-  const isWarning = node.issues.some((i) => i.type === "warning");
-
   return (
     <div className="h-full flex flex-col rounded-xl border border-border/80 bg-card/60 shadow-sm overflow-hidden">
       {/* Header */}
@@ -62,7 +50,7 @@ export function NodeDetailPanel({
             variant="outline"
             className={`font-mono text-xs px-2 py-0.5 font-bold ${
               node.isBottleneck
-                ? "border-red-500/40 bg-red-500/10 text-red-500"
+                ? "border-red-500/40 bg-red-500/10 text-red-700 dark:text-red-400"
                 : "border-primary/40 bg-primary/10 text-primary"
             }`}
           >
@@ -90,12 +78,12 @@ export function NodeDetailPanel({
       </div>
 
       {/* Scrollable Content */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 text-xs">
+      <div className="flex-1 overflow-y-auto p-4 space-y-4 text-xs" tabIndex={0}>
         {/* Issues & Actionable Optimization Tips */}
         {node.issues.length > 0 && (
           <div className="space-y-2">
             <div className="font-semibold text-foreground flex items-center gap-1.5 text-xs">
-              <Lightbulb className="w-4 h-4 text-amber-500" />
+              <Lightbulb className="w-4 h-4 text-amber-700 dark:text-amber-400" />
               <span>{language === "vi" ? "Gợi ý tối ưu hóa (Optimization Tips)" : "Actionable Tuning Tips"}</span>
             </div>
 
@@ -146,7 +134,7 @@ export function NodeDetailPanel({
             </div>
             <div>
               <div className="text-[11px] text-muted-foreground">{language === "vi" ? "Tỷ lệ trên tổng truy vấn" : "% of Query Time"}</div>
-              <div className={`font-mono font-bold text-sm ${node.percentOfTotal >= 30 ? "text-red-500" : "text-foreground"}`}>
+              <div className={`font-mono font-bold text-sm ${node.percentOfTotal >= 30 ? "text-red-700 dark:text-red-400" : "text-foreground"}`}>
                 {node.percentOfTotal.toFixed(1)}%
               </div>
             </div>
@@ -173,7 +161,7 @@ export function NodeDetailPanel({
               <span>{language === "vi" ? "Độ chính xác ước lượng số dòng" : "Row Estimation Accuracy"}</span>
             </span>
             {node.isStaleStats && (
-              <Badge variant="outline" className="border-amber-500/40 bg-amber-500/10 text-amber-500 text-[10px] h-4.5 px-1.5">
+              <Badge variant="outline" className="border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400 text-[10px] h-4.5 px-1.5">
                 {language === "vi" ? "Cần chạy ANALYZE" : "Stale Stats"}
               </Badge>
             )}
@@ -194,7 +182,7 @@ export function NodeDetailPanel({
             </div>
             <div>
               <div className="text-[10px] text-muted-foreground">{language === "vi" ? "Chênh lệch" : "Multiplier"}</div>
-              <div className={`text-xs font-bold mt-0.5 ${node.isStaleStats ? "text-amber-500" : "text-emerald-500"}`}>
+              <div className={`text-xs font-bold mt-0.5 ${node.isStaleStats ? "text-amber-700 dark:text-amber-400" : "text-emerald-700 dark:text-emerald-400"}`}>
                 {node.actualRows !== undefined ? `${node.estimationFactor.toFixed(1)}x` : "1.0x"}
               </div>
             </div>
@@ -206,7 +194,7 @@ export function NodeDetailPanel({
           <div className="space-y-2">
             <div className="font-semibold text-foreground flex items-center justify-between">
               <span className="flex items-center gap-1.5">
-                <HardDrive className="w-3.5 h-3.5 text-blue-500" />
+                <HardDrive className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" />
                 <span>{language === "vi" ? "Bộ đệm I/O & Tỷ lệ trúng RAM (Buffers)" : "Buffer I/O & Cache Hit"}</span>
               </span>
               <span className="font-mono text-xs font-bold text-foreground">
@@ -217,11 +205,11 @@ export function NodeDetailPanel({
             <div className="grid grid-cols-2 gap-2 bg-muted/40 p-2.5 rounded-lg border border-border/60 font-mono text-xs">
               <div className="flex justify-between items-center">
                 <span className="text-muted-foreground">Shared Hit (RAM):</span>
-                <span className="font-bold text-emerald-500">{node.buffers.sharedHit.toLocaleString("en-US")}</span>
+                <span className="font-bold text-emerald-700 dark:text-emerald-400">{node.buffers.sharedHit.toLocaleString("en-US")}</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-muted-foreground">Shared Read (Disk):</span>
-                <span className={`font-bold ${node.buffers.sharedRead > 0 ? "text-amber-500" : "text-muted-foreground"}`}>
+                <span className={`font-bold ${node.buffers.sharedRead > 0 ? "text-amber-700 dark:text-amber-400" : "text-muted-foreground"}`}>
                   {node.buffers.sharedRead.toLocaleString("en-US")}
                 </span>
               </div>
@@ -269,7 +257,7 @@ export function NodeDetailPanel({
                   <span className="text-[10px] text-muted-foreground block">Filter:</span>
                   <code className="text-[11px] font-mono text-foreground break-all">{node.filter}</code>
                   {node.rowsRemovedByFilter !== undefined && (
-                    <div className="text-[11px] text-red-500 dark:text-red-400 mt-1 font-medium">
+                    <div className="text-[11px] text-red-700 dark:text-red-400 mt-1 font-medium">
                       ⚠️ {language === "vi" ? "Đã loại bỏ " : "Removed "}
                       <strong>{node.rowsRemovedByFilter.toLocaleString("en-US")}</strong>
                       {language === "vi" ? " dòng không thỏa mãn điều kiện Filter" : " rows by Filter"}

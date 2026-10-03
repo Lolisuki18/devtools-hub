@@ -2,12 +2,11 @@
 
 import { CronGenerator } from "@/components/tools/cron-generator/cron-generator";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/cron-generator";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const tool = toolsRegistry.find((t) => t.id === "cron-generator")!;
-const doc = TOOL_DOCUMENTATION_MAP["cron-generator"];
 
 export default function CronGeneratorPage() {
   return (

@@ -941,7 +941,6 @@ export function parseEFCoreEntities(csharpCode: string, options: EFCoreToSqlOpti
 
   for (const entity of entities) {
     totalColumns += entity.columns.length;
-    const fullTableName = entity.schema ? `"${entity.schema}"."${entity.tableName}"` : `"${entity.tableName}"`;
     const cleanTableName = entity.schema ? `${entity.schema}.${entity.tableName}` : entity.tableName;
 
     // Optional DROP TABLE

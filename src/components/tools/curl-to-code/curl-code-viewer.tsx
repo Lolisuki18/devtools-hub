@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import hljs from "highlight.js";
+import hljs from "@/lib/highlight";
 import {
   Check,
   Code2,
@@ -148,7 +148,7 @@ export function CurlCodeViewer({
       {/* Action Toolbar & Filename badge */}
       <div className="flex shrink-0 items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-2">
-          <FileCode2 className="size-4 text-emerald-600 dark:text-emerald-400" />
+          <FileCode2 className="size-4 text-emerald-700 dark:text-emerald-400" />
           <span className="font-mono text-xs font-semibold text-foreground">
             {meta.filename}
           </span>
@@ -167,7 +167,7 @@ export function CurlCodeViewer({
             className="h-7 gap-1 text-xs"
           >
             {copied ? (
-              <Check className="size-3 text-emerald-600 dark:text-emerald-400" />
+              <Check className="size-3 text-emerald-700 dark:text-emerald-400" />
             ) : (
               <Copy className="size-3" />
             )}
@@ -194,14 +194,14 @@ export function CurlCodeViewer({
         {/* Error message state */}
         {!isValid && error ? (
           <div className="flex h-full flex-col items-center justify-center p-6 text-center text-muted-foreground gap-3">
-            <div className="flex size-12 items-center justify-center rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400">
+            <div className="flex size-12 items-center justify-center rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-400">
               <Code2 className="size-6" />
             </div>
             <div className="max-w-md">
               <h4 className="font-semibold text-foreground text-sm mb-1">
                 {uiLang === "vi" ? "Chưa thể sinh mã" : "Cannot generate code"}
               </h4>
-              <p className="text-xs text-rose-600 dark:text-rose-400 font-mono">
+              <p className="text-xs text-rose-700 dark:text-rose-400 font-mono">
                 {error}
               </p>
             </div>
@@ -216,11 +216,11 @@ export function CurlCodeViewer({
             </p>
           </div>
         ) : (
-          <div className="flex h-full overflow-auto text-xs leading-relaxed font-mono">
+          <div className="flex h-full overflow-auto text-xs leading-relaxed font-mono" tabIndex={0}>
             {/* Line numbers gutter */}
             <div
               aria-hidden="true"
-              className="select-none shrink-0 py-3 pl-3 pr-2.5 text-right text-muted-foreground/35 border-r border-border/40 font-mono bg-muted/15"
+              className="select-none shrink-0 py-3 pl-3 pr-2.5 text-right text-muted-foreground border-r border-border/40 font-mono bg-muted/15"
             >
               {lines.map((_, i) => (
                 <div key={i + 1} className="leading-relaxed">
@@ -247,7 +247,7 @@ export function CurlCodeViewer({
             {lines.length} {uiLang === "vi" ? "dòng" : "lines"} • {code.length.toLocaleString("en-US")}{" "}
             {uiLang === "vi" ? "ký tự" : "characters"}
           </span>
-          <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">
+          <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">
             Ready to use
           </span>
         </div>

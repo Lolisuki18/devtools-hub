@@ -44,7 +44,7 @@ export function PqcPlayground({ icon: Icon = Atom }: PqcPlaygroundProps) {
       icon={Icon}
       actions={
         <div className="flex items-center gap-2">
-          <Badge className="bg-emerald-600 text-white dark:bg-emerald-500 text-xs">
+          <Badge className="bg-emerald-700 text-white dark:bg-emerald-700 text-xs">
             NIST Standard 2024
           </Badge>
         </div>
@@ -52,16 +52,16 @@ export function PqcPlayground({ icon: Icon = Atom }: PqcPlaygroundProps) {
       statusBar={
         <>
           <span className="flex items-center gap-1.5 font-medium text-foreground">
-            <Atom className="size-3 text-emerald-500" />
+            <Atom className="size-3 text-emerald-700 dark:text-emerald-400" />
             <span>FIPS 203 (ML-KEM) &amp; FIPS 204 (ML-DSA)</span>
           </span>
-          <span className="text-muted-foreground/60">•</span>
-          <span className="flex items-center gap-1.5 text-sky-600 dark:text-sky-400">
+          <span className="text-muted-foreground">•</span>
+          <span className="flex items-center gap-1.5 text-sky-700 dark:text-sky-400">
             <Cpu className="size-3" />
             <span>{isVi ? "Thực thi 100% Client RAM (0 Network Calls)" : "100% In-Memory RAM (0 Calls)"}</span>
           </span>
-          <span className="text-muted-foreground/60">•</span>
-          <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">
+          <span className="text-muted-foreground">•</span>
+          <span className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold">
             <ShieldCheck className="size-3" />
             <span>{isVi ? "Shor-Resistant Lattice" : "Shor-Resistant Lattice"}</span>
           </span>
@@ -82,7 +82,7 @@ export function PqcPlayground({ icon: Icon = Atom }: PqcPlaygroundProps) {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <Key className="size-3.5 text-emerald-500" />
+                <Key className="size-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>{isVi ? "Đóng gói Khóa (ML-KEM / Kyber)" : "Key Encapsulation (ML-KEM)"}</span>
               </button>
 
@@ -95,7 +95,7 @@ export function PqcPlayground({ icon: Icon = Atom }: PqcPlaygroundProps) {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <FileSignature className="size-3.5 text-sky-500" />
+                <FileSignature className="size-3.5 text-sky-700 dark:text-sky-400" />
                 <span>{isVi ? "Chữ ký Số (ML-DSA / Dilithium)" : "Digital Signatures (ML-DSA)"}</span>
               </button>
 
@@ -108,7 +108,7 @@ export function PqcPlayground({ icon: Icon = Atom }: PqcPlaygroundProps) {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <Layers className="size-3.5 text-indigo-500" />
+                <Layers className="size-3.5 text-indigo-700 dark:text-indigo-400" />
                 <span>{isVi ? "So sánh Kích thước & Phân mảnh Gói tin" : "Size Matrix & MTU Fragmentation"}</span>
               </button>
 
@@ -121,7 +121,7 @@ export function PqcPlayground({ icon: Icon = Atom }: PqcPlaygroundProps) {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <ShieldAlert className="size-3.5 text-rose-500" />
+                <ShieldAlert className="size-3.5 text-rose-700 dark:text-rose-400" />
                 <span>{isVi ? "Mối đe dọa HNDL & Shor" : "Quantum Threats & HNDL"}</span>
               </button>
             </div>

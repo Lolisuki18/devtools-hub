@@ -1,34 +1,27 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import { useState,useMemo } from "react";
 import {
-  Database,
-  Layers,
-  HardDrive,
-  Cpu,
-  BarChart3,
-  Table as TableIcon,
-  Lightbulb,
-  RotateCcw,
-  Sparkles,
-  ArrowRight,
-  ShieldAlert,
-  Info,
-  Sliders,
-  type LucideIcon,
+Database,
+Layers,Cpu,
+BarChart3,
+Table as TableIcon,
+Lightbulb,
+RotateCcw,
+Sparkles,ShieldAlert,Sliders,
+type LucideIcon
 } from "lucide-react";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card,CardContent } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
-import { Input } from "@/components/ui/input";
 import { useLanguage } from "@/components/language-provider";
 import {
-  calculateStorage,
-  type DbEngine,
-  type CalculationInput,
+calculateStorage,
+type DbEngine,
+type CalculationInput,
 } from "@/lib/db-pk-calculator-utils";
 import { PkComparisonChart } from "./pk-comparison-chart";
 import { PkRecommendationCard } from "./pk-recommendation-card";
@@ -142,13 +135,13 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
             <Layers className="size-3 text-primary" />
             <span>{rowCount.toLocaleString("en-US")} {isVi ? "dòng" : "rows"}</span>
           </span>
-          <span className="text-muted-foreground/60">•</span>
+          <span className="text-muted-foreground">•</span>
           <span className="flex items-center gap-1.5">
-            <Database className="size-3 text-sky-500" />
+            <Database className="size-3 text-sky-700 dark:text-sky-400" />
             <span>{engine === "postgres" ? "PostgreSQL (8KB)" : "MySQL InnoDB (16KB Clustered)"}</span>
           </span>
-          <span className="text-muted-foreground/60">•</span>
-          <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">
+          <span className="text-muted-foreground">•</span>
+          <span className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold">
             <span>UUID v7: {uuidv7Result.totalStorageGb >= 1 ? `${uuidv7Result.totalStorageGb} GB` : `${uuidv7Result.totalStorageMb} MB`}</span>
           </span>
         </>
@@ -177,12 +170,12 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
 
             <Card className="border border-emerald-500/30 bg-emerald-500/5 shadow-sm">
               <CardContent className="p-4">
-                <div className="flex items-center justify-between text-xs text-emerald-600 dark:text-emerald-400 font-medium">
+                <div className="flex items-center justify-between text-xs text-emerald-700 dark:text-emerald-400 font-medium">
                   <span className="flex items-center gap-1">
                     <Sparkles className="size-3" />
                     <span>{isVi ? "UUID v7 (Khuyên dùng)" : "UUID v7 (Recommended)"}</span>
                   </span>
-                  <Badge className="bg-emerald-600 text-white dark:bg-emerald-500 text-[10px]">16 bytes</Badge>
+                  <Badge className="bg-emerald-700 text-white dark:bg-emerald-700 text-[10px]">16 bytes</Badge>
                 </div>
                 <div className="mt-2 text-2xl font-bold font-mono text-foreground">
                   {uuidv7Result.totalStorageGb >= 1
@@ -197,19 +190,19 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
 
             <Card className="border border-rose-500/30 bg-rose-500/5 shadow-sm">
               <CardContent className="p-4">
-                <div className="flex items-center justify-between text-xs text-rose-500 font-medium">
+                <div className="flex items-center justify-between text-xs text-rose-700 dark:text-rose-400 font-medium">
                   <span className="flex items-center gap-1">
                     <ShieldAlert className="size-3" />
                     <span>{isVi ? "UUID v4 Text (Tồi tệ nhất)" : "UUID v4 Text (Worst-case)"}</span>
                   </span>
                   <Badge variant="destructive" className="text-[10px]">36 bytes</Badge>
                 </div>
-                <div className="mt-2 text-2xl font-bold font-mono text-rose-600 dark:text-rose-400">
+                <div className="mt-2 text-2xl font-bold font-mono text-rose-700 dark:text-rose-400">
                   {worstCaseResult.totalStorageGb >= 1
                     ? `${worstCaseResult.totalStorageGb} GB`
                     : `${worstCaseResult.totalStorageMb} MB`}
                 </div>
-                <p className="mt-1 text-[11px] text-rose-500/80 font-medium">
+                <p className="mt-1 text-[11px] text-rose-700 dark:text-rose-400 font-medium">
                   {isVi
                     ? `Phình gấp ${worstCaseResult.sizeRatioVsBigint}x lần so với BIGINT`
                     : `Bloated ${worstCaseResult.sizeRatioVsBigint}x vs BIGINT baseline`}
@@ -273,7 +266,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                     {rowCount.toLocaleString("en-US")}
                   </span>
                 </div>
-                <Slider
+                <Slider label="Row count"
                   value={rowCount}
                   onValueChange={(val) => setRowCount(val as number)}
                   min={10000}
@@ -298,7 +291,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                     onClick={() => setEngine("postgres")}
                     className={`flex items-center justify-center gap-1.5 rounded-lg border p-2 text-xs font-medium transition-all ${
                       engine === "postgres"
-                        ? "border-sky-500 bg-sky-500/10 text-sky-600 dark:text-sky-400 font-semibold"
+                        ? "border-sky-500 bg-sky-500/10 text-sky-700 dark:text-sky-400 font-semibold"
                         : "border-input bg-background text-muted-foreground hover:bg-muted"
                     }`}
                   >
@@ -311,7 +304,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                     onClick={() => setEngine("mysql_innodb")}
                     className={`flex items-center justify-center gap-1.5 rounded-lg border p-2 text-xs font-medium transition-all ${
                       engine === "mysql_innodb"
-                        ? "border-amber-500 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold"
+                        ? "border-amber-500 bg-amber-500/10 text-amber-700 dark:text-amber-400 font-semibold"
                         : "border-input bg-background text-muted-foreground hover:bg-muted"
                     }`}
                   >
@@ -344,7 +337,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                     onClick={() => setStorageMode("text_string")}
                     className={`flex items-center justify-center rounded-lg border p-2 text-xs font-medium transition-all ${
                       storageMode === "text_string"
-                        ? "border-amber-500 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold"
+                        ? "border-amber-500 bg-amber-500/10 text-amber-700 dark:text-amber-400 font-semibold"
                         : "border-input bg-background text-muted-foreground hover:bg-muted"
                     }`}
                   >
@@ -363,7 +356,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                     {secondaryIndexCount} {isVi ? "chỉ mục" : "indexes"}
                   </span>
                 </div>
-                <Slider
+                <Slider label="Secondary index count"
                   value={secondaryIndexCount}
                   onValueChange={(val) => setSecondaryIndexCount(val as number)}
                   min={0}
@@ -382,7 +375,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                     {avgRowPayloadBytes} bytes
                   </span>
                 </div>
-                <Slider
+                <Slider label="Average row payload (bytes)"
                   value={avgRowPayloadBytes}
                   onValueChange={(val) => setAvgRowPayloadBytes(val as number)}
                   min={50}
@@ -401,7 +394,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                     {userFillFactor}%
                   </span>
                 </div>
-                <Slider
+                <Slider label="Fill factor (%)"
                   value={userFillFactor}
                   onValueChange={(val) => setUserFillFactor(val as number)}
                   min={50}
@@ -501,7 +494,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                           <div className="flex items-center gap-1.5">
                             <span>{row.pkType.name}</span>
                             {row.pkType.id === "uuid_v7" && (
-                              <Badge className="bg-emerald-600 text-white dark:bg-emerald-500 text-[10px]">
+                              <Badge className="bg-emerald-700 text-white dark:bg-emerald-700 text-[10px]">
                                 {isVi ? "Tối ưu" : "Best"}
                               </Badge>
                             )}
@@ -519,7 +512,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                           {row.sizeRatioVsBigint === 1 ? (
                             <span className="text-muted-foreground">1.0x (Gốc)</span>
                           ) : (
-                            <span className={row.sizeRatioVsBigint > 1.3 ? "text-rose-500" : "text-amber-500"}>
+                            <span className={row.sizeRatioVsBigint > 1.3 ? "text-rose-700 dark:text-rose-400" : "text-amber-700 dark:text-amber-400"}>
                               {row.sizeRatioVsBigint}x
                             </span>
                           )}
@@ -528,8 +521,8 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                           <span
                             className={`inline-flex items-center rounded px-2 py-0.5 text-[11px] font-medium ${
                               row.pkType.isMonotonic
-                                ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                                : "bg-rose-500/10 text-rose-600 dark:text-rose-400"
+                                ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                                : "bg-rose-500/10 text-rose-700 dark:text-rose-400"
                             }`}
                           >
                             {isVi ? row.pageSplitsProbability : row.pageSplitsProbabilityEn}

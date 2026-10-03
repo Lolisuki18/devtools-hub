@@ -2,12 +2,11 @@
 
 import { JsonToZod } from "@/components/tools/json-to-zod/json-to-zod";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/json-to-zod";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const tool = toolsRegistry.find((t) => t.id === "json-to-zod")!;
-const doc = TOOL_DOCUMENTATION_MAP["json-to-zod"];
 
 export default function JsonToZodPage() {
   return (

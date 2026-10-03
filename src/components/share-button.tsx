@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
+import { validateShareState } from "@/lib/share-schemas";
 
 // "z" = deflate-compressed state, "s" = legacy uncompressed state (still decoded for old links).
 const COMPRESSED_KEY = "z";
@@ -68,8 +69,11 @@ interface ShareButtonProps<T> {
   value: T;
   /** Restores a state decoded from the URL hash (or from local storage) on first load. */
   apply: (value: T) => void;
-  /** When set, the state is also remembered in this browser's localStorage under this key. */
-  persistKey?: string;
+  /**
+   * Stable key for this tool. State is remembered in localStorage under it, and incoming state (share link or
+   * storage) is validated against SHARE_SCHEMAS[persistKey] before `apply` ever sees it.
+   */
+  persistKey: string;
 }
 
 export const PERSIST_PREFIX = "devtools-hub-state:";
@@ -120,7 +124,7 @@ export function ShareButton<T>({ value, apply, persistKey }: ShareButtonProps<T>
     // A share link in the URL always wins over locally remembered state.
     decodeShareState<T>(window.location.hash).then((shared) => {
       if (cancelled) return;
-      const restored = shared ?? (persistKey ? readPersisted<T>(persistKey) : undefined);
+      const restored = validateShareState<T>(persistKey, shared ?? readPersisted<unknown>(persistKey));
       if (restored !== undefined) applyRef.current(restored);
       restoredRef.current = true;
     });
@@ -130,7 +134,6 @@ export function ShareButton<T>({ value, apply, persistKey }: ShareButtonProps<T>
   }, [persistKey]);
 
   useEffect(() => {
-    if (!persistKey) return;
     const id = setTimeout(() => {
       if (restoredRef.current) writePersisted(persistKey, value);
     }, 500);

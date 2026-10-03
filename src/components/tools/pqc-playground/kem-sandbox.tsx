@@ -1,32 +1,30 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import {
-  Key,
-  ShieldCheck,
-  Lock,
-  Unlock,
-  Copy,
-  Check,
-  RefreshCw,
-  Sparkles,
-  ArrowRight,
-  Fingerprint,
-  Cpu,
-  Layers,
+Key,
+ShieldCheck,
+Lock,
+Unlock,
+Copy,
+Check,
+RefreshCw,
+Sparkles,Fingerprint,
+Cpu,
+Layers
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card,CardContent,CardHeader,CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
 import {
-  generateKemKeypair,
-  encapsulateSecret,
-  decapsulateSecret,
-  bytesToHex,
-  truncateMiddle,
-  type KemKeyPair,
-  type KemEncapsulationResult,
+generateKemKeypair,
+encapsulateSecret,
+decapsulateSecret,
+bytesToHex,
+truncateMiddle,
+type KemKeyPair,
+type KemEncapsulationResult,
 } from "@/lib/pqc-utils";
 
 interface KemSandboxProps {
@@ -98,7 +96,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-card/60 p-4">
         <div>
           <div className="flex items-center gap-2">
-            <Badge className="bg-emerald-600 text-white dark:bg-emerald-500 text-xs">
+            <Badge className="bg-emerald-700 text-white dark:bg-emerald-700 text-xs">
               NIST FIPS 203
             </Badge>
             <h3 className="text-base font-bold text-foreground">
@@ -138,7 +136,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
           <Button
             onClick={handleGenerateKeypair}
             size="sm"
-            className="gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white"
+            className="gap-1.5 bg-emerald-700 hover:bg-emerald-700 text-white"
           >
             <RefreshCw className="size-3.5" />
             <span>{isVi ? "Tạo cặp khóa mới (KeyGen)" : "Generate Keypair"}</span>
@@ -148,7 +146,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
 
       {!keyPair ? (
         <div className="flex flex-col items-center justify-center rounded-xl border border-dashed p-12 text-center">
-          <div className="flex size-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-4">
+          <div className="flex size-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 mb-4">
             <Key className="size-7" />
           </div>
           <h4 className="text-base font-semibold text-foreground">
@@ -159,7 +157,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
               ? "Bấm vào 'Tạo cặp khóa mới' để khởi tạo cặp khóa ML-KEM-768 (1,184 bytes Public Key và 2,400 bytes Secret Key) hoàn toàn trong RAM trình duyệt của bạn."
               : "Click 'Generate Keypair' to compute an ML-KEM-768 keypair (1,184 bytes Public Key and 2,400 bytes Secret Key) 100% inside your browser RAM."}
           </p>
-          <Button onClick={handleGenerateKeypair} className="mt-4 gap-2 bg-emerald-600 hover:bg-emerald-700 text-white">
+          <Button onClick={handleGenerateKeypair} className="mt-4 gap-2 bg-emerald-700 hover:bg-emerald-700 text-white">
             <Sparkles className="size-4" />
             <span>{isVi ? "Bắt đầu KeyGen" : "Start KeyGen"}</span>
           </Button>
@@ -171,7 +169,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="flex size-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold text-xs">
+                  <div className="flex size-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-bold text-xs">
                     1
                   </div>
                   <CardTitle className="text-sm font-semibold">
@@ -180,7 +178,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
                 </div>
                 {keyGenTimeMs !== null && (
                   <Badge variant="outline" className="font-mono text-[11px] gap-1">
-                    <Cpu className="size-3 text-emerald-500" />
+                    <Cpu className="size-3 text-emerald-700 dark:text-emerald-400" />
                     <span>{keyGenTimeMs} ms</span>
                   </Badge>
                 )}
@@ -191,7 +189,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
               <div className="flex flex-col gap-1.5 rounded-lg border bg-muted/20 p-3">
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-foreground flex items-center gap-1.5">
-                    <Unlock className="size-3.5 text-emerald-500" />
+                    <Unlock className="size-3.5 text-emerald-700 dark:text-emerald-400" />
                     <span>Alice Public Key (pk)</span>
                   </span>
                   <div className="flex items-center gap-2">
@@ -210,7 +208,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
                       className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
                     >
                       {copiedKey === "Alice Public Key" ? (
-                        <Check className="size-3 text-emerald-500" />
+                        <Check className="size-3 text-emerald-700 dark:text-emerald-400" />
                       ) : (
                         <Copy className="size-3" />
                       )}
@@ -226,7 +224,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
               <div className="flex flex-col gap-1.5 rounded-lg border bg-muted/20 p-3">
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-foreground flex items-center gap-1.5">
-                    <Lock className="size-3.5 text-rose-500" />
+                    <Lock className="size-3.5 text-rose-700 dark:text-rose-400" />
                     <span>Alice Secret Key (sk)</span>
                   </span>
                   <div className="flex items-center gap-2">
@@ -240,7 +238,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
                       className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
                     >
                       {copiedKey === "Alice Secret Key" ? (
-                        <Check className="size-3 text-emerald-500" />
+                        <Check className="size-3 text-emerald-700 dark:text-emerald-400" />
                       ) : (
                         <Copy className="size-3" />
                       )}
@@ -259,7 +257,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="flex size-6 items-center justify-center rounded-full bg-sky-500/20 text-sky-600 dark:text-sky-400 font-bold text-xs">
+                  <div className="flex size-6 items-center justify-center rounded-full bg-sky-500/20 text-sky-700 dark:text-sky-400 font-bold text-xs">
                     2
                   </div>
                   <CardTitle className="text-sm font-semibold">
@@ -270,7 +268,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
                 </div>
                 {encapTimeMs !== null && (
                   <Badge variant="outline" className="font-mono text-[11px] gap-1">
-                    <Cpu className="size-3 text-sky-500" />
+                    <Cpu className="size-3 text-sky-700 dark:text-sky-400" />
                     <span>{encapTimeMs} ms</span>
                   </Badge>
                 )}
@@ -294,7 +292,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
                   <div className="flex flex-col gap-1.5 rounded-lg border bg-muted/20 p-3">
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-foreground flex items-center gap-1.5">
-                        <Layers className="size-3.5 text-sky-500" />
+                        <Layers className="size-3.5 text-sky-700 dark:text-sky-400" />
                         <span>Ciphertext (ct) - {isVi ? "Gửi qua mạng" : "Sent over network"}</span>
                       </span>
                       <Badge variant="secondary" className="font-mono text-[10px]">
@@ -309,7 +307,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
                   {/* Bob's Shared Secret */}
                   <div className="flex flex-col gap-1.5 rounded-lg border border-sky-500/30 bg-sky-500/5 p-3">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-sky-600 dark:text-sky-400 flex items-center gap-1.5">
+                      <span className="font-semibold text-sky-700 dark:text-sky-400 flex items-center gap-1.5">
                         <Fingerprint className="size-3.5" />
                         <span>Bob&apos;s Shared Secret (ss)</span>
                       </span>
@@ -332,7 +330,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="flex size-6 items-center justify-center rounded-full bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-bold text-xs">
+                    <div className="flex size-6 items-center justify-center rounded-full bg-indigo-500/20 text-indigo-700 dark:text-indigo-400 font-bold text-xs">
                       3
                     </div>
                     <CardTitle className="text-sm font-semibold">
@@ -343,7 +341,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
                   </div>
                   {decapTimeMs !== null && (
                     <Badge variant="outline" className="font-mono text-[11px] gap-1">
-                      <Cpu className="size-3 text-indigo-500" />
+                      <Cpu className="size-3 text-indigo-700 dark:text-indigo-400" />
                       <span>{decapTimeMs} ms</span>
                     </Badge>
                   )}
@@ -365,7 +363,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
                   <div className="flex flex-col gap-3">
                     <div className="flex flex-col gap-1.5 rounded-lg border border-indigo-500/30 bg-indigo-500/5 p-3">
                       <div className="flex items-center justify-between">
-                        <span className="font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
+                        <span className="font-semibold text-indigo-700 dark:text-indigo-400 flex items-center gap-1.5">
                           <Fingerprint className="size-3.5" />
                           <span>Alice&apos;s Derived Shared Secret (ss)</span>
                         </span>

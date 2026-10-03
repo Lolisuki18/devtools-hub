@@ -1,23 +1,20 @@
 "use client";
 
-import { useState, useMemo, useCallback, useEffect } from "react";
+import { useState,useCallback,useEffect } from "react";
 import {
-  Check,
-  Copy,
-  Download,
-  FileText,
-  Hash,
-  RefreshCw,
-  Sparkles,
+Check,
+Copy,
+Download,Hash,
+RefreshCw
 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
-  type UuidVersion,
-  type UuidFormatOptions,
-  generateBatchIdentifiers,
+type UuidVersion,
+type UuidFormatOptions,
+generateBatchIdentifiers,
 } from "@/lib/uuid-hash-utils";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/language-provider";
@@ -172,7 +169,7 @@ export function UuidGeneratorTab() {
               variant="default"
               size="sm"
               onClick={handleGenerate}
-              className="gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs font-semibold"
+              className="gap-1.5 bg-emerald-700 hover:bg-emerald-700 text-white shadow-xs font-semibold"
             >
               <RefreshCw className="size-3.5" />
               <span>{language === "vi" ? "Tạo mới" : "Generate"}</span>
@@ -189,6 +186,7 @@ export function UuidGeneratorTab() {
             </span>
             <input
               type="number"
+              aria-label={language === "vi" ? "Số lượng" : "Quantity"}
               min={1}
               max={500}
               value={count}
@@ -222,7 +220,7 @@ export function UuidGeneratorTab() {
                 type="checkbox"
                 checked={options.uppercase}
                 onChange={(e) => setOptions({ ...options, uppercase: e.target.checked })}
-                className="size-3.5 rounded border-input text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
+                className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
               />
               <span>{language === "vi" ? "Chữ hoa (UPPERCASE)" : "Uppercase"}</span>
             </label>
@@ -233,7 +231,7 @@ export function UuidGeneratorTab() {
                   type="checkbox"
                   checked={options.noHyphens}
                   onChange={(e) => setOptions({ ...options, noHyphens: e.target.checked })}
-                  className="size-3.5 rounded border-input text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
+                  className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
                 />
                 <span>{language === "vi" ? "Bỏ dấu gạch ngang (-)" : "No Hyphens"}</span>
               </label>
@@ -244,7 +242,7 @@ export function UuidGeneratorTab() {
                 type="checkbox"
                 checked={options.braces}
                 onChange={(e) => setOptions({ ...options, braces: e.target.checked })}
-                className="size-3.5 rounded border-input text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
+                className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
               />
               <span>{language === "vi" ? "Dấu ngoặc nhọn {…}" : "Braces {…}"}</span>
             </label>
@@ -257,7 +255,7 @@ export function UuidGeneratorTab() {
         {/* Output Header */}
         <div className="flex items-center justify-between gap-2 px-1 shrink-0">
           <div className="flex items-center gap-2">
-            <Hash className="size-4 text-emerald-600 dark:text-emerald-400" />
+            <Hash className="size-4 text-emerald-700 dark:text-emerald-400" />
             <h3 className="text-xs font-semibold text-foreground">
               {language === "vi" ? "Danh sách định danh được tạo" : "Generated Identifiers"}
             </h3>
@@ -274,7 +272,7 @@ export function UuidGeneratorTab() {
               className="h-7 gap-1 text-xs"
             >
               {copiedAll ? (
-                <Check className="size-3 text-emerald-600 dark:text-emerald-400" />
+                <Check className="size-3 text-emerald-700 dark:text-emerald-400" />
               ) : (
                 <Copy className="size-3" />
               )}
@@ -318,7 +316,7 @@ export function UuidGeneratorTab() {
                   title={language === "vi" ? "Sao chép mã này" : "Copy this identifier"}
                 >
                   {copiedIndex === idx ? (
-                    <Check className="size-3 text-emerald-600 dark:text-emerald-400" />
+                    <Check className="size-3 text-emerald-700 dark:text-emerald-400" />
                   ) : (
                     <Copy className="size-3" />
                   )}

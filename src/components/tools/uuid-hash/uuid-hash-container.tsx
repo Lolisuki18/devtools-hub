@@ -2,11 +2,9 @@
 
 import { useState } from "react";
 import {
-  Fingerprint,
-  Hash,
-  ShieldCheck,
-  Sparkles,
-  type LucideIcon,
+Fingerprint,
+Hash,
+ShieldCheck,type LucideIcon
 } from "lucide-react";
 
 import { ToolLayout } from "@/components/layout/tool-layout";
@@ -73,7 +71,7 @@ export function UuidHashContainer({ icon }: UuidHashContainerProps) {
       statusBar={
         <div className="flex w-full flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
+            <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
               <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>
                 {language === "vi"

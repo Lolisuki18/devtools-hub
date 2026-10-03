@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import hljs from "highlight.js";
+import hljs from "@/lib/highlight";
 import { Check, Copy } from "lucide-react";
 import { toast } from "sonner";
 
@@ -73,7 +73,7 @@ export function OgCodeViewer({ data }: OgCodeViewerProps) {
         </div>
         <Button variant="outline" size="xs" onClick={handleCopy} className="h-7 gap-1 text-xs">
           {copied ? (
-            <Check className="size-3 text-emerald-600 dark:text-emerald-400" />
+            <Check className="size-3 text-emerald-700 dark:text-emerald-400" />
           ) : (
             <Copy className="size-3" />
           )}
@@ -81,7 +81,7 @@ export function OgCodeViewer({ data }: OgCodeViewerProps) {
         </Button>
       </div>
 
-      <pre className="min-h-0 flex-1 overflow-auto rounded-lg border border-border/60 bg-background/80 p-3 font-mono text-[11px] leading-relaxed">
+      <pre className="min-h-0 flex-1 overflow-auto rounded-lg border border-border/60 bg-background/80 p-3 font-mono text-[11px] leading-relaxed" tabIndex={0}>
         <code className={`hljs language-${highlightLang}`} dangerouslySetInnerHTML={{ __html: highlightedHtml }} />
       </pre>
     </div>

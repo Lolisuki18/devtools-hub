@@ -2,12 +2,11 @@
 
 import { JsonDiff } from "@/components/tools/json-diff/json-diff";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/json-diff";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const tool = toolsRegistry.find((t) => t.id === "json-diff")!;
-const doc = TOOL_DOCUMENTATION_MAP["json-diff"];
 
 export default function JsonDiffPage() {
   return (

@@ -2,14 +2,13 @@
 
 import { EmbeddingsSimilarity } from "@/components/tools/embeddings-similarity/embeddings-similarity";
 import { ToolDocumentation } from "@/components/shared/tool-documentation";
-import { TOOL_DOCUMENTATION_MAP } from "@/lib/tool-docs-data";
+import { doc } from "@/lib/tool-docs/embeddings-similarity";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 export default function EmbeddingsSimilarityPage() {
   const tool = toolsRegistry.find((t) => t.id === "embeddings-similarity");
-  const doc = TOOL_DOCUMENTATION_MAP["embeddings-similarity"];
-
+  
   return (
     <div className="flex min-h-full flex-col">
       <div className="h-[calc(100vh-3.5rem)] min-h-[580px] shrink-0">

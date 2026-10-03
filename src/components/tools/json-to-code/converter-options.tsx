@@ -126,7 +126,7 @@ export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
                     typescript: { ...options.typescript, allOptional: e.target.checked },
                   })
                 }
-                className="size-3.5 rounded border-input text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
+                className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
               />
               <span className="text-[11px]">Bật Optional (? all fields)</span>
             </label>
@@ -143,7 +143,7 @@ export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
                     typescript: { ...options.typescript, camelCaseProperties: e.target.checked },
                   })
                 }
-                className="size-3.5 rounded border-input text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
+                className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
               />
               <span className="text-[11px]">Quy ước camelCase (orderId)</span>
             </label>
@@ -223,7 +223,7 @@ export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
                     csharp: { ...options.csharp, pascalCaseProperties: e.target.checked },
                   })
                 }
-                className="size-3.5 rounded border-input text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
+                className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
               />
               <span className="text-[11px]">Quy ước PascalCase (OrderId)</span>
             </label>
@@ -285,7 +285,7 @@ export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
                     java: { ...options.java, justTypes: !e.target.checked },
                   })
                 }
-                className="size-3.5 rounded border-input text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
+                className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
               />
               <span className="text-[11px]">Kèm Jackson Converter</span>
             </label>
@@ -355,7 +355,7 @@ export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
 
             <span className="text-border">•</span>
 
-            <span className="flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
+            <span className="flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
               <Check className="size-3" />
               <span>Null-safety mặc định</span>
             </span>

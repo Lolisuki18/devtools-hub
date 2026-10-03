@@ -4,6 +4,8 @@ import { useMemo, useRef, useState } from "react";
 import { Eraser, FileUp, Image as ImageIcon, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 
+import { STRINGS } from "./svg-to-tsx.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
@@ -85,20 +87,7 @@ export function SvgToTsx({ icon }: SvgToTsxProps) {
     toast.info(dict.common.clear);
   }
 
-  const t = {
-    title: language === "vi" ? "Chuyển đổi SVG sang React Component" : "SVG to React Component",
-    description:
-      language === "vi"
-        ? "Dán mã SVG, nhận ngay component React/TSX có kiểu dữ liệu đầy đủ — xử lý hoàn toàn trên trình duyệt."
-        : "Paste SVG markup and get a fully typed React/TSX component — fully processed in your browser.",
-    inputLabel: language === "vi" ? "Mã SVG đầu vào" : "Raw SVG input",
-    paste: language === "vi" ? "Dán" : "Paste",
-    dropHint: language === "vi" ? "Hoặc kéo-thả tệp .svg vào đây" : "or drag & drop a .svg file here",
-    typescript: language === "vi" ? "TypeScript (Thêm interface props)" : "TypeScript (add props interface)",
-    reactNative: language === "vi" ? "React Native (react-native-svg)" : "React Native (react-native-svg)",
-    stripXmlns: language === "vi" ? "Xóa XML namespace (xmlns)" : "Strip XML namespace (xmlns)",
-    componentName: language === "vi" ? "Tên Component" : "Component name",
-  };
+  const t = useToolStrings(STRINGS);
 
   return (
     <ToolLayout
@@ -131,7 +120,7 @@ export function SvgToTsx({ icon }: SvgToTsxProps) {
           {result.error ? (
             <span className="text-destructive font-medium">{language === "vi" ? "Lỗi cú pháp" : "Syntax error"}</span>
           ) : result.code ? (
-            <span className="text-emerald-600 dark:text-emerald-400 font-medium">
+            <span className="text-emerald-700 dark:text-emerald-400 font-medium">
               {language === "vi" ? "Đã chuyển đổi" : "Converted"}
             </span>
           ) : null}
@@ -164,9 +153,7 @@ export function SvgToTsx({ icon }: SvgToTsxProps) {
           </label>
           <div className="ml-auto flex items-center gap-2">
             <span className="text-xs font-medium text-muted-foreground">{t.componentName}</span>
-            <input
-              type="text"
-              value={options.componentName}
+            <input aria-label={t.componentName} type="text" value={options.componentName}
               onChange={(e) => updateOption("componentName", e.target.value)}
               spellCheck={false}
               className="h-7 w-32 rounded-md border border-input bg-transparent px-2 font-mono text-xs outline-none focus:border-ring focus:ring-1 focus:ring-ring/30"
@@ -180,7 +167,7 @@ export function SvgToTsx({ icon }: SvgToTsxProps) {
           <div className="flex h-full min-h-0 flex-1 flex-col gap-2 rounded-xl border border-input bg-card/50 p-3 shadow-xs">
             <div className="flex shrink-0 items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2">
-                <ImageIcon className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <ImageIcon className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <h3 className="text-xs font-semibold text-foreground">{t.inputLabel}</h3>
               </div>
               <Button
@@ -211,7 +198,7 @@ export function SvgToTsx({ icon }: SvgToTsxProps) {
                 <div
                   ref={lineNumbersRef}
                   aria-hidden="true"
-                  className="select-none shrink-0 py-3 pl-3 pr-2.5 text-right text-muted-foreground/35 border-r border-border/40 font-mono bg-muted/15 text-xs overflow-hidden"
+                  className="select-none shrink-0 py-3 pl-3 pr-2.5 text-right text-muted-foreground border-r border-border/40 font-mono bg-muted/15 text-xs overflow-hidden"
                 >
                   {inputLines.map((num) => (
                     <div key={num} className="leading-relaxed">
