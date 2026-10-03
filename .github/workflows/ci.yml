@@ -30,7 +30,7 @@ jobs:
       - name: Build
         run: npm run build
       - name: Cache production build for E2E
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: next-build
           path: .next
@@ -64,7 +64,7 @@ jobs:
         run: npm run test:e2e:visual
         env:
           CI: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report
