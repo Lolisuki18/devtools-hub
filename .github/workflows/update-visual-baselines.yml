@@ -1,4 +1,4 @@
-﻿name: Update visual baselines
+name: Update visual baselines
 
 # Manual: regenerates the Linux screenshots that CI compares against and commits them to the branch you run it on.
 on:
@@ -11,7 +11,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
