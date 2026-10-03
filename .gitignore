@@ -30,7 +30,7 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files — ignore all real env files, but allow the example template
+# env files - ignore all real env files, but allow the example template
 .env
 .env.local
 .env.development

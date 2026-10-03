@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
   toolName: "Tạo mật khẩu & passphrase (Password & Passphrase Generator)",
   category: "Nhóm Bảo mật (Security)",
   overview:
-    "Mật khẩu do con người nghĩ ra thường có quy luật mà kẻ tấn công đoán được; mật khẩu tốt phải được chọn ngẫu nhiên thật sự. Công cụ này dùng `crypto.getRandomValues` — bộ sinh số ngẫu nhiên mật mã của trình duyệt — kèm kỹ thuật loại bỏ thiên lệch (rejection sampling) để mọi ký tự có xác suất như nhau. Bạn có thể tạo mật khẩu ký tự hoặc passphrase gồm nhiều từ dễ nhớ, xem độ mạnh theo bit entropy và thời gian bẻ khoá ước tính. Mọi thứ diễn ra cục bộ: không có mật khẩu nào được gửi đi, ghi vào liên kết chia sẻ hay lưu lại; chỉ các thiết lập (độ dài, nhóm ký tự…) mới được nhớ.",
+    "Mật khẩu do con người nghĩ ra thường có quy luật mà kẻ tấn công đoán được; mật khẩu tốt phải được chọn ngẫu nhiên thật sự. Công cụ này dùng `crypto.getRandomValues` - bộ sinh số ngẫu nhiên mật mã của trình duyệt - kèm kỹ thuật loại bỏ thiên lệch (rejection sampling) để mọi ký tự có xác suất như nhau. Bạn có thể tạo mật khẩu ký tự hoặc passphrase gồm nhiều từ dễ nhớ, xem độ mạnh theo bit entropy và thời gian bẻ khoá ước tính. Mọi thứ diễn ra cục bộ: không có mật khẩu nào được gửi đi, ghi vào liên kết chia sẻ hay lưu lại; chỉ các thiết lập (độ dài, nhóm ký tự…) mới được nhớ.",
   features: [
     {
       title: "Mật khẩu ngẫu nhiên có kiểm soát",
@@ -24,14 +24,23 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
   ],
   cheatsheet: {
     title: "Entropy bao nhiêu là đủ?",
-    description: "Bit entropy càng cao, số phép thử cần thiết để đoán ra càng lớn (mỗi bit thêm làm gấp đôi):",
+    description:
+      "Bit entropy càng cao, số phép thử cần thiết để đoán ra càng lớn (mỗi bit thêm làm gấp đôi):",
     headers: ["Entropy", "Mức", "Dùng cho"],
     rows: [
       ["< 28 bit", "Rất yếu", "Không nên dùng"],
       ["28–49 bit", "Yếu", "Tài khoản rủi ro thấp, có giới hạn số lần thử"],
-      ["50–71 bit", "Khá", "Tài khoản thông thường khi mật khẩu được băm đúng cách"],
+      [
+        "50–71 bit",
+        "Khá",
+        "Tài khoản thông thường khi mật khẩu được băm đúng cách",
+      ],
       ["72–99 bit", "Mạnh", "Email, ngân hàng, quản lý mã nguồn"],
-      ["≥ 100 bit", "Rất mạnh", "Khoá mã hoá, mật khẩu chính của trình quản lý mật khẩu"],
+      [
+        "≥ 100 bit",
+        "Rất mạnh",
+        "Khoá mã hoá, mật khẩu chính của trình quản lý mật khẩu",
+      ],
     ],
   },
   faqs: [
@@ -43,12 +52,12 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     {
       question: "Vì sao danh sách từ công khai mà passphrase vẫn an toàn?",
       answer:
-        "Nguyên tắc của Kerckhoffs: độ an toàn đến từ việc chọn ngẫu nhiên, không phải từ việc giữ bí mật thuật toán hay danh sách. Kẻ tấn công biết danh sách vẫn phải thử mọi tổ hợp — với 6 từ trong 535 từ là khoảng 2,4×10¹⁶ tổ hợp.",
+        "Nguyên tắc của Kerckhoffs: độ an toàn đến từ việc chọn ngẫu nhiên, không phải từ việc giữ bí mật thuật toán hay danh sách. Kẻ tấn công biết danh sách vẫn phải thử mọi tổ hợp - với 6 từ trong 535 từ là khoảng 2,4×10¹⁶ tổ hợp.",
     },
     {
       question: "Nên chọn mật khẩu ký tự hay passphrase?",
       answer:
-        "Mật khẩu ký tự cho nhiều entropy hơn trên mỗi ký tự — phù hợp để trình quản lý mật khẩu điền sẵn. Passphrase dễ nhớ và dễ gõ — phù hợp với mật khẩu chính, khoá ổ đĩa hoặc Wi-Fi. Dù chọn loại nào, hãy dùng mật khẩu riêng cho mỗi dịch vụ.",
+        "Mật khẩu ký tự cho nhiều entropy hơn trên mỗi ký tự - phù hợp để trình quản lý mật khẩu điền sẵn. Passphrase dễ nhớ và dễ gõ - phù hợp với mật khẩu chính, khoá ổ đĩa hoặc Wi-Fi. Dù chọn loại nào, hãy dùng mật khẩu riêng cho mỗi dịch vụ.",
     },
     {
       question: "Thời gian bẻ khoá ước tính có đáng tin không?",

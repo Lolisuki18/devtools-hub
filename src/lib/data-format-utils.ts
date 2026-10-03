@@ -5,7 +5,9 @@ export type DataFormat = "json" | "yaml" | "toml";
 
 export const DATA_FORMATS: DataFormat[] = ["json", "yaml", "toml"];
 
-export type ConvertResult = { ok: true; output: string } | { ok: false; error: string };
+export type ConvertResult =
+  | { ok: true; output: string }
+  | { ok: false; error: string };
 
 function parseValue(input: string, format: DataFormat): unknown {
   switch (format) {
@@ -18,13 +20,18 @@ function parseValue(input: string, format: DataFormat): unknown {
   }
 }
 
-/** JSON.stringify can't represent Dates (YAML/TOML timestamps) or bigint — normalise them first. */
+/** JSON.stringify can't represent Dates (YAML/TOML timestamps) or bigint - normalise them first. */
 function toJsonSafe(value: unknown): unknown {
   if (value instanceof Date) return value.toISOString();
-  if (typeof value === "bigint") return Number.isSafeInteger(Number(value)) ? Number(value) : value.toString();
+  if (typeof value === "bigint")
+    return Number.isSafeInteger(Number(value))
+      ? Number(value)
+      : value.toString();
   if (Array.isArray(value)) return value.map(toJsonSafe);
   if (value && typeof value === "object") {
-    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, toJsonSafe(v)]));
+    return Object.fromEntries(
+      Object.entries(value).map(([k, v]) => [k, toJsonSafe(v)]),
+    );
   }
   return value;
 }
@@ -46,7 +53,11 @@ function assertTomlCompatible(value: unknown, path = "$"): string | null {
   return null;
 }
 
-function stringifyValue(value: unknown, format: DataFormat, indent: number): string {
+function stringifyValue(
+  value: unknown,
+  format: DataFormat,
+  indent: number,
+): string {
   switch (format) {
     case "json":
       return JSON.stringify(toJsonSafe(value), null, indent);
@@ -63,7 +74,12 @@ function stringifyValue(value: unknown, format: DataFormat, indent: number): str
   }
 }
 
-export function convertData(input: string, from: DataFormat, to: DataFormat, indent = 2): ConvertResult {
+export function convertData(
+  input: string,
+  from: DataFormat,
+  to: DataFormat,
+  indent = 2,
+): ConvertResult {
   if (!input.trim()) return { ok: true, output: "" };
   try {
     const value = parseValue(input, from);

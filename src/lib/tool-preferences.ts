@@ -22,7 +22,9 @@ export interface ExportedSettings {
 function readList(key: string): string[] {
   try {
     const parsed = JSON.parse(localStorage.getItem(key) ?? "[]");
-    return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === "string") : [];
+    return Array.isArray(parsed)
+      ? parsed.filter((v): v is string => typeof v === "string")
+      : [];
   } catch {
     return [];
   }
@@ -32,7 +34,7 @@ function writeRaw(key: string, value: string) {
   try {
     localStorage.setItem(key, value);
   } catch {
-    // localStorage unavailable (private mode / quota) — preferences simply won't persist
+    // localStorage unavailable (private mode / quota) - preferences simply won't persist
   }
 }
 
@@ -71,12 +73,20 @@ function getSnapshot(key: string): string[] {
 export function trackToolVisit(toolId: string) {
   const current = readList(RECENTS_KEY);
   if (current[0] === toolId) return;
-  writeList(RECENTS_KEY, [toolId, ...current.filter((id) => id !== toolId)].slice(0, MAX_RECENTS));
+  writeList(
+    RECENTS_KEY,
+    [toolId, ...current.filter((id) => id !== toolId)].slice(0, MAX_RECENTS),
+  );
 }
 
 export function toggleFavorite(toolId: string) {
   const current = readList(FAVORITES_KEY);
-  writeList(FAVORITES_KEY, current.includes(toolId) ? current.filter((id) => id !== toolId) : [...current, toolId]);
+  writeList(
+    FAVORITES_KEY,
+    current.includes(toolId)
+      ? current.filter((id) => id !== toolId)
+      : [...current, toolId],
+  );
 }
 
 export function buildSettingsExport(): ExportedSettings {
@@ -98,7 +108,10 @@ export function buildSettingsExport(): ExportedSettings {
 }
 
 /** Applies an exported file; returns false if it isn't a valid DevForge settings file. */
-export function applySettingsImport(raw: string, validToolIds: Set<string>): boolean {
+export function applySettingsImport(
+  raw: string,
+  validToolIds: Set<string>,
+): boolean {
   let data: Partial<ExportedSettings>;
   try {
     data = JSON.parse(raw);
@@ -107,11 +120,21 @@ export function applySettingsImport(raw: string, validToolIds: Set<string>): boo
   }
   if (!data || data.app !== "devforge" || data.version !== 1) return false;
   const clean = (list: unknown) =>
-    Array.isArray(list) ? list.filter((id): id is string => typeof id === "string" && validToolIds.has(id)) : [];
+    Array.isArray(list)
+      ? list.filter(
+          (id): id is string => typeof id === "string" && validToolIds.has(id),
+        )
+      : [];
   writeList(FAVORITES_KEY, clean(data.favorites));
   writeList(RECENTS_KEY, clean(data.recents).slice(0, MAX_RECENTS));
-  if (data.language === "vi" || data.language === "en") writeRaw(LANGUAGE_KEY, data.language);
-  if (data.theme === "light" || data.theme === "dark" || data.theme === "system") writeRaw(THEME_KEY, data.theme);
+  if (data.language === "vi" || data.language === "en")
+    writeRaw(LANGUAGE_KEY, data.language);
+  if (
+    data.theme === "light" ||
+    data.theme === "dark" ||
+    data.theme === "system"
+  )
+    writeRaw(THEME_KEY, data.theme);
   return true;
 }
 

@@ -1,6 +1,6 @@
 /**
  * 535 short, common English words (about 9.06 bits of entropy per word) for passphrases.
- * Words are 3–8 lowercase letters and unique, so they are easy to read aloud and type. The list is public by design —
+ * Words are 3–8 lowercase letters and unique, so they are easy to read aloud and type. The list is public by design -
  * a passphrase gets its strength from how many words are drawn at random, not from keeping the list secret.
  */
 export const PASSPHRASE_WORDS: readonly string[] = (

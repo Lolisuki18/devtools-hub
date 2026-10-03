@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
   toolName: "Kiểm tra JSON Schema (JSON Schema Validator)",
   category: "Nhóm Dữ liệu (Data)",
   overview:
-    "JSON Schema là cách mô tả \"hình dạng\" hợp lệ của một tài liệu JSON: trường nào bắt buộc, kiểu gì, giá trị nằm trong khoảng nào. Công cụ này đối chiếu dữ liệu của bạn với schema và liệt kê từng lỗi kèm đường dẫn chính xác (ví dụ `$.users[2].email`) và lời giải thích dễ hiểu, thay vì chỉ trả về \"không hợp lệ\". Bộ kiểm tra được viết riêng, chạy hoàn toàn trong trình duyệt và không cần `eval` nên tương thích với Content-Security-Policy nghiêm ngặt; schema và dữ liệu của bạn không rời khỏi máy.",
+    'JSON Schema là cách mô tả "hình dạng" hợp lệ của một tài liệu JSON: trường nào bắt buộc, kiểu gì, giá trị nằm trong khoảng nào. Công cụ này đối chiếu dữ liệu của bạn với schema và liệt kê từng lỗi kèm đường dẫn chính xác (ví dụ `$.users[2].email`) và lời giải thích dễ hiểu, thay vì chỉ trả về "không hợp lệ". Bộ kiểm tra được viết riêng, chạy hoàn toàn trong trình duyệt và không cần `eval` nên tương thích với Content-Security-Policy nghiêm ngặt; schema và dữ liệu của bạn không rời khỏi máy.',
   features: [
     {
       title: "Báo lỗi đầy đủ, có đường dẫn",
@@ -19,7 +19,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     {
       title: "Tạo schema khởi đầu từ dữ liệu",
       description:
-        "Nút \"Tạo schema từ dữ liệu\" suy ra kiểu, danh sách trường bắt buộc và hình dạng phần tử mảng từ JSON mẫu để bạn tinh chỉnh tiếp. Có thể thả tệp .json vào ô nhập và tải báo cáo kết quả về dạng JSON.",
+        'Nút "Tạo schema từ dữ liệu" suy ra kiểu, danh sách trường bắt buộc và hình dạng phần tử mảng từ JSON mẫu để bạn tinh chỉnh tiếp. Có thể thả tệp .json vào ô nhập và tải báo cáo kết quả về dạng JSON.',
     },
   ],
   cheatsheet: {
@@ -27,14 +27,38 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     description: "Những từ khoá bạn sẽ gặp nhiều nhất khi mô tả dữ liệu:",
     headers: ["Từ khoá", "Áp dụng cho", "Ý nghĩa"],
     rows: [
-      ["type", "mọi giá trị", "string, number, integer, boolean, object, array, null (hoặc mảng các kiểu)"],
+      [
+        "type",
+        "mọi giá trị",
+        "string, number, integer, boolean, object, array, null (hoặc mảng các kiểu)",
+      ],
       ["required", "object", "Danh sách thuộc tính bắt buộc phải có"],
-      ["properties / additionalProperties", "object", "Schema cho từng thuộc tính; `false` cấm thuộc tính lạ"],
-      ["items / minItems / uniqueItems", "array", "Schema phần tử, số phần tử tối thiểu, cấm trùng lặp"],
+      [
+        "properties / additionalProperties",
+        "object",
+        "Schema cho từng thuộc tính; `false` cấm thuộc tính lạ",
+      ],
+      [
+        "items / minItems / uniqueItems",
+        "array",
+        "Schema phần tử, số phần tử tối thiểu, cấm trùng lặp",
+      ],
       ["minimum / maximum / multipleOf", "number", "Khoảng giá trị và bội số"],
-      ["minLength / pattern / format", "string", "Độ dài, regex, định dạng (email, date-time, uuid…)"],
-      ["enum / const", "mọi giá trị", "Chỉ cho phép một tập (hoặc đúng một) giá trị"],
-      ["oneOf / anyOf / allOf / not", "mọi giá trị", "Kết hợp nhiều schema con"],
+      [
+        "minLength / pattern / format",
+        "string",
+        "Độ dài, regex, định dạng (email, date-time, uuid…)",
+      ],
+      [
+        "enum / const",
+        "mọi giá trị",
+        "Chỉ cho phép một tập (hoặc đúng một) giá trị",
+      ],
+      [
+        "oneOf / anyOf / allOf / not",
+        "mọi giá trị",
+        "Kết hợp nhiều schema con",
+      ],
     ],
   },
   faqs: [
@@ -56,7 +80,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     {
       question: "Khác gì với công cụ JSON → Zod?",
       answer:
-        "JSON → Zod sinh mã TypeScript từ một mẫu dữ liệu. Công cụ này kiểm tra dữ liệu thật theo một schema chuẩn (JSON Schema) — loại schema dùng trong OpenAPI, cấu hình VS Code, GitHub Actions…, nên phù hợp để gỡ lỗi payload và tệp cấu hình.",
+        "JSON → Zod sinh mã TypeScript từ một mẫu dữ liệu. Công cụ này kiểm tra dữ liệu thật theo một schema chuẩn (JSON Schema) - loại schema dùng trong OpenAPI, cấu hình VS Code, GitHub Actions…, nên phù hợp để gỡ lỗi payload và tệp cấu hình.",
     },
   ],
 };

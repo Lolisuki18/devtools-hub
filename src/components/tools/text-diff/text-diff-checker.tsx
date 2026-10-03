@@ -3,20 +3,21 @@
 import { useTextFileDrop } from "@/lib/use-file-drop";
 import { STRINGS } from "./text-diff-checker.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
-import { useState,useMemo,useRef,useCallback } from "react";
+import { useState, useMemo, useRef, useCallback } from "react";
 import {
-ArrowLeftRight,ChevronDown,
-Columns2,
-Copy,
-Eraser,
-FileCode,
-FileJson,
-FileText,
-GitCompare,
-PencilLine,
-Rows3,
-Sparkles,
-type LucideIcon
+  ArrowLeftRight,
+  ChevronDown,
+  Columns2,
+  Copy,
+  Eraser,
+  FileCode,
+  FileJson,
+  FileText,
+  GitCompare,
+  PencilLine,
+  Rows3,
+  Sparkles,
+  type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -28,22 +29,22 @@ import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/language-provider";
 import { useCopy } from "@/lib/use-copy";
 import {
-calculateDiff,
-DIFF_PRESETS,
-type DiffGranularity,
-type DiffOptions,
-type DiffPreset,
-type DiffViewMode,
+  calculateDiff,
+  DIFF_PRESETS,
+  type DiffGranularity,
+  type DiffOptions,
+  type DiffPreset,
+  type DiffViewMode,
 } from "@/lib/diff-utils";
 import { DiffStatsBadge } from "./diff-stats";
 import { DiffViewer } from "./diff-viewer";
 import {
-DropdownMenu,
-DropdownMenuContent,
-DropdownMenuItem,
-DropdownMenuLabel,
-DropdownMenuSeparator,
-DropdownMenuTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
 interface TextDiffCheckerProps {
@@ -73,30 +74,27 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
   const modifiedTextareaRef = useRef<HTMLTextAreaElement>(null);
   const isSyncingScrollRef = useRef(false);
 
-  const handleSyncScroll = useCallback(
-    (source: "original" | "modified") => {
-      if (isSyncingScrollRef.current) return;
-      isSyncingScrollRef.current = true;
+  const handleSyncScroll = useCallback((source: "original" | "modified") => {
+    if (isSyncingScrollRef.current) return;
+    isSyncingScrollRef.current = true;
 
-      const orig = originalTextareaRef.current;
-      const mod = modifiedTextareaRef.current;
+    const orig = originalTextareaRef.current;
+    const mod = modifiedTextareaRef.current;
 
-      if (orig && mod) {
-        if (source === "original") {
-          mod.scrollTop = orig.scrollTop;
-          mod.scrollLeft = orig.scrollLeft;
-        } else {
-          orig.scrollTop = mod.scrollTop;
-          orig.scrollLeft = mod.scrollLeft;
-        }
+    if (orig && mod) {
+      if (source === "original") {
+        mod.scrollTop = orig.scrollTop;
+        mod.scrollLeft = orig.scrollLeft;
+      } else {
+        orig.scrollTop = mod.scrollTop;
+        orig.scrollLeft = mod.scrollLeft;
       }
+    }
 
-      requestAnimationFrame(() => {
-        isSyncingScrollRef.current = false;
-      });
-    },
-    []
-  );
+    requestAnimationFrame(() => {
+      isSyncingScrollRef.current = false;
+    });
+  }, []);
 
   // Calculate diff using optimized engine
   const diffOptions: DiffOptions = useMemo(
@@ -106,7 +104,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
       ignoreWhitespace,
       caseSensitive,
     }),
-    [viewMode, granularity, ignoreWhitespace, caseSensitive]
+    [viewMode, granularity, ignoreWhitespace, caseSensitive],
   );
 
   const diffResult = useMemo(() => {
@@ -118,9 +116,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
     const temp = originalText;
     setOriginalText(modifiedText);
     setModifiedText(temp);
-    toast.success(
-      ui.swappedOriginalAndModifiedTexts
-    );
+    toast.success(ui.swappedOriginalAndModifiedTexts);
   };
 
   const handleClearBoth = () => {
@@ -136,7 +132,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
     toast.success(
       language === "vi"
         ? `Đã nạp mẫu "${preset.titleVi}"`
-        : `Loaded sample "${preset.titleEn}"`
+        : `Loaded sample "${preset.titleEn}"`,
     );
   };
 
@@ -169,15 +165,33 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton persistKey="text-diff-checker"
-            value={{ originalText, modifiedText, viewMode, granularity, ignoreWhitespace, caseSensitive }}
+          <ShareButton
+            persistKey="text-diff-checker"
+            value={{
+              originalText,
+              modifiedText,
+              viewMode,
+              granularity,
+              ignoreWhitespace,
+              caseSensitive,
+            }}
             apply={(s) => {
-              if (typeof s?.originalText === "string") setOriginalText(s.originalText);
-              if (typeof s?.modifiedText === "string") setModifiedText(s.modifiedText);
-              if (s?.viewMode === "split" || s?.viewMode === "unified") setViewMode(s.viewMode);
-              if (s?.granularity === "lines" || s?.granularity === "words" || s?.granularity === "chars") setGranularity(s.granularity);
-              if (typeof s?.ignoreWhitespace === "boolean") setIgnoreWhitespace(s.ignoreWhitespace);
-              if (typeof s?.caseSensitive === "boolean") setCaseSensitive(s.caseSensitive);
+              if (typeof s?.originalText === "string")
+                setOriginalText(s.originalText);
+              if (typeof s?.modifiedText === "string")
+                setModifiedText(s.modifiedText);
+              if (s?.viewMode === "split" || s?.viewMode === "unified")
+                setViewMode(s.viewMode);
+              if (
+                s?.granularity === "lines" ||
+                s?.granularity === "words" ||
+                s?.granularity === "chars"
+              )
+                setGranularity(s.granularity);
+              if (typeof s?.ignoreWhitespace === "boolean")
+                setIgnoreWhitespace(s.ignoreWhitespace);
+              if (typeof s?.caseSensitive === "boolean")
+                setCaseSensitive(s.caseSensitive);
             }}
           />
           {/* Swap Button */}
@@ -195,7 +209,9 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
           {/* Load Sample Presets Dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger
-              render={<Button variant="outline" size="sm" className="gap-1.5" />}
+              render={
+                <Button variant="outline" size="sm" className="gap-1.5" />
+              }
             >
               <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>{t.loadSample}</span>
@@ -211,8 +227,8 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                   preset.id === "typescript-code"
                     ? FileCode
                     : preset.id === "json-package"
-                    ? FileJson
-                    : FileText;
+                      ? FileJson
+                      : FileText;
 
                 return (
                   <DropdownMenuItem
@@ -222,10 +238,14 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                   >
                     <div className="flex items-center gap-2 font-medium text-xs text-foreground">
                       <IconComponent className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-                      <span>{language === "vi" ? preset.titleVi : preset.titleEn}</span>
+                      <span>
+                        {language === "vi" ? preset.titleVi : preset.titleEn}
+                      </span>
                     </div>
                     <span className="text-[11px] text-muted-foreground line-clamp-1 pl-5.5">
-                      {language === "vi" ? preset.descriptionVi : preset.descriptionEn}
+                      {language === "vi"
+                        ? preset.descriptionVi
+                        : preset.descriptionEn}
                     </span>
                   </DropdownMenuItem>
                 );
@@ -262,7 +282,8 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
             <DiffStatsBadge stats={diffResult.stats} />
             <span className="text-muted-foreground/50">•</span>
             <span className="text-muted-foreground">
-              {originalLineCount} {ui.originalLines} / {modifiedLineCount} {ui.modifiedLines}
+              {originalLineCount} {ui.originalLines} / {modifiedLineCount}{" "}
+              {ui.modifiedLines}
             </span>
           </div>
 
@@ -271,8 +292,8 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
               {granularity === "lines"
                 ? ui.lineDiff
                 : granularity === "words"
-                ? ui.wordDiff
-                : ui.charDiff}
+                  ? ui.wordDiff
+                  : ui.charDiff}
             </span>
           </div>
         </div>
@@ -292,7 +313,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                   "flex items-center gap-1.5 rounded-md px-3 py-1.5 font-semibold transition-all cursor-pointer",
                   activeTab === "editor"
                     ? "bg-card text-foreground shadow-xs border border-border/80"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50",
                 )}
               >
                 <PencilLine className="size-3.5" />
@@ -306,7 +327,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                   "flex items-center gap-1.5 rounded-md px-3 py-1.5 font-semibold transition-all cursor-pointer",
                   activeTab === "diff"
                     ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 shadow-xs border border-emerald-500/40"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50",
                 )}
               >
                 <GitCompare className="size-3.5" />
@@ -332,7 +353,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                   "flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer",
                   viewMode === "split"
                     ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 font-semibold border border-emerald-500/30 shadow-2xs"
-                    : "text-muted-foreground hover:text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 <Columns2 className="size-3.5" />
@@ -347,7 +368,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                   "flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer",
                   viewMode === "unified"
                     ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 font-semibold border border-emerald-500/30 shadow-2xs"
-                    : "text-muted-foreground hover:text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 <Rows3 className="size-3.5" />
@@ -372,7 +393,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                     "rounded-md px-2 py-1 font-medium transition-colors cursor-pointer",
                     granularity === item.id
                       ? "bg-card text-foreground font-semibold shadow-2xs"
-                      : "text-muted-foreground hover:text-foreground"
+                      : "text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {item.label}
@@ -426,7 +447,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
           {/* TAB 2: Side-by-side Synchronized Input Editor */}
           {activeTab === "editor" && (
             <div className="flex size-full flex-col overflow-hidden lg:absolute lg:inset-0">
-              {/* Textareas — stacked on mobile, side-by-side on lg+ */}
+              {/* Textareas - stacked on mobile, side-by-side on lg+ */}
               <div className="flex flex-1 min-h-0 flex-col lg:grid lg:grid-cols-2 lg:divide-x divide-border/60 divide-y lg:divide-y-0 overflow-auto lg:overflow-hidden">
                 {/* Original Text Pane */}
                 <div className="flex min-h-[240px] flex-1 flex-col lg:h-full lg:min-h-0">
@@ -436,17 +457,25 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                       <span className="text-xs font-semibold text-foreground">
                         {t.originalTitle}
                       </span>
-                      <Badge variant="outline" className="text-[10px] h-4.5 px-1.5 font-mono">
+                      <Badge
+                        variant="outline"
+                        className="text-[10px] h-4.5 px-1.5 font-mono"
+                      >
                         {originalLineCount} {t.lines}
                       </Badge>
                     </div>
-                    <span className="text-[11px] text-muted-foreground font-mono" suppressHydrationWarning>
-                      {originalText.length.toLocaleString("en-US")} {dict.common.chars}
+                    <span
+                      className="text-[11px] text-muted-foreground font-mono"
+                      suppressHydrationWarning
+                    >
+                      {originalText.length.toLocaleString("en-US")}{" "}
+                      {dict.common.chars}
                     </span>
                   </div>
 
                   <div className="relative flex-1 min-h-0">
-                    <textarea {...fileDrop}
+                    <textarea
+                      {...fileDrop}
                       ref={originalTextareaRef}
                       value={originalText}
                       onChange={(e) => setOriginalText(e.target.value)}
@@ -467,13 +496,20 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                       <span className="text-xs font-semibold text-foreground">
                         {t.modifiedTitle}
                       </span>
-                      <Badge variant="outline" className="text-[10px] h-4.5 px-1.5 font-mono">
+                      <Badge
+                        variant="outline"
+                        className="text-[10px] h-4.5 px-1.5 font-mono"
+                      >
                         {modifiedLineCount} {t.lines}
                       </Badge>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] text-muted-foreground font-mono" suppressHydrationWarning>
-                        {modifiedText.length.toLocaleString("en-US")} {dict.common.chars}
+                      <span
+                        className="text-[11px] text-muted-foreground font-mono"
+                        suppressHydrationWarning
+                      >
+                        {modifiedText.length.toLocaleString("en-US")}{" "}
+                        {dict.common.chars}
                       </span>
                       <Button
                         size="xs"
@@ -489,7 +525,8 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                   </div>
 
                   <div className="relative flex-1 min-h-0">
-                    <textarea {...fileDrop2}
+                    <textarea
+                      {...fileDrop2}
                       ref={modifiedTextareaRef}
                       value={modifiedText}
                       onChange={(e) => setModifiedText(e.target.value)}
@@ -513,10 +550,12 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                         ? "Nhập hoặc dán văn bản vào 2 khung phía trên để bắt đầu so sánh."
                         : `Đã phát hiện ${diffResult.stats.totalChanges} thay đổi (+${diffResult.stats.added} / -${diffResult.stats.removed}).`
                       : diffResult.stats.isEmpty
-                      ? "Enter text in both panes to start comparison."
-                      : `Found ${diffResult.stats.totalChanges} changes (+${diffResult.stats.added} / -${diffResult.stats.removed}).`}
+                        ? "Enter text in both panes to start comparison."
+                        : `Found ${diffResult.stats.totalChanges} changes (+${diffResult.stats.added} / -${diffResult.stats.removed}).`}
                   </span>
-                  <span className="hidden sm:inline text-muted-foreground/50">•</span>
+                  <span className="hidden sm:inline text-muted-foreground/50">
+                    •
+                  </span>
                   <span className="hidden sm:inline text-muted-foreground">
                     {ui.shortcut}{" "}
                     <kbd className="rounded border border-border/80 bg-muted px-1.5 py-0.5 font-mono text-[10px] font-semibold text-foreground">

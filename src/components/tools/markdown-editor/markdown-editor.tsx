@@ -2,12 +2,18 @@
 
 import { DownloadButton } from "@/components/shared/download-button";
 import { useTextFileDrop } from "@/lib/use-file-drop";
-import { useMemo,useState } from "react";
+import { useMemo, useState } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkBreaks from "remark-breaks";
 import rehypeHighlight from "rehype-highlight";
-import { ClipboardCopy,Eraser,Eye,PenLine,type LucideIcon } from "lucide-react";
+import {
+  ClipboardCopy,
+  Eraser,
+  Eye,
+  PenLine,
+  type LucideIcon,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 import { Button } from "@/components/ui/button";
@@ -77,13 +83,18 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
     <div className="absolute inset-0 overflow-y-auto overflow-x-hidden rounded-lg border border-input bg-card/40 p-4">
       <div className="prose prose-sm dark:prose-invert max-w-none break-words">
         <Markdown
-              components={{
-                // GFM task-list checkboxes are rendered disabled and unlabeled; give them an accessible name.
-                input: ({ node, ...props }) => {
-                  void node;
-                  return <input {...props} aria-label={props.checked ? "Completed task" : "Open task"} />;
-                },
-              }}
+          components={{
+            // GFM task-list checkboxes are rendered disabled and unlabeled; give them an accessible name.
+            input: ({ node, ...props }) => {
+              void node;
+              return (
+                <input
+                  {...props}
+                  aria-label={props.checked ? "Completed task" : "Open task"}
+                />
+              );
+            },
+          }}
           remarkPlugins={[remarkGfm, remarkBreaks]}
           rehypePlugins={[rehypeHighlight]}
         >
@@ -102,7 +113,8 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton persistKey="markdown-editor"
+          <ShareButton
+            persistKey="markdown-editor"
             value={input}
             apply={(s) => {
               if (typeof s === "string") setInput(s);
@@ -118,7 +130,11 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
             <ClipboardCopy className="size-3.5" />
             <span className="hidden sm:inline">{dict.common.copy}</span>
           </Button>
-          <DownloadButton content={input} filename="document.md" mime="text/markdown" />
+          <DownloadButton
+            content={input}
+            filename="document.md"
+            mime="text/markdown"
+          />
           <Button
             variant="ghost"
             size="sm"
@@ -171,7 +187,7 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
 
       {/* Desktop: side-by-side | Mobile: single active pane */}
       <div className="grid h-full min-h-0 flex-1 grid-cols-1 gap-4 p-3 sm:p-4 lg:grid-cols-2">
-        {/* Editor column — hidden on mobile when preview tab active */}
+        {/* Editor column - hidden on mobile when preview tab active */}
         <div
           className={cn(
             "flex h-full min-h-0 flex-1 flex-col gap-2",
@@ -179,10 +195,13 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
           )}
         >
           <div className="hidden shrink-0 items-center justify-between lg:flex">
-            <h2 className="text-sm font-medium text-muted-foreground">{t.editor}</h2>
+            <h2 className="text-sm font-medium text-muted-foreground">
+              {t.editor}
+            </h2>
           </div>
           <div className="relative min-h-[320px] flex-1 lg:min-h-0">
-            <Textarea {...fileDrop}
+            <Textarea
+              {...fileDrop}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               spellCheck={false}
@@ -192,7 +211,7 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
           </div>
         </div>
 
-        {/* Preview column — hidden on mobile when edit tab active */}
+        {/* Preview column - hidden on mobile when edit tab active */}
         <div
           className={cn(
             "flex h-full min-h-0 flex-1 flex-col gap-2",
@@ -200,7 +219,9 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
           )}
         >
           <div className="hidden shrink-0 items-center justify-between lg:flex">
-            <h2 className="text-sm font-medium text-muted-foreground">{t.preview}</h2>
+            <h2 className="text-sm font-medium text-muted-foreground">
+              {t.preview}
+            </h2>
           </div>
           <div className="relative min-h-[320px] flex-1 lg:min-h-0">
             {previewPanel}

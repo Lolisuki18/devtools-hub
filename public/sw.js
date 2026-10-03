@@ -1,4 +1,4 @@
-/* DevForge service worker — makes the app usable offline. Plain JS, no build step. */
+/* DevForge service worker - makes the app usable offline. Plain JS, no build step. */
 const VERSION = "v1";
 const STATIC_CACHE = `devforge-static-${VERSION}`; // hashed build assets: cache-first
 const PAGE_CACHE = `devforge-pages-${VERSION}`; // HTML pages: network-first, cache fallback
@@ -12,9 +12,13 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
-      await Promise.all(keys.filter((k) => k.startsWith("devforge-") && !ALL_CACHES.includes(k)).map((k) => caches.delete(k)));
+      await Promise.all(
+        keys
+          .filter((k) => k.startsWith("devforge-") && !ALL_CACHES.includes(k))
+          .map((k) => caches.delete(k)),
+      );
       await self.clients.claim();
-    })()
+    })(),
   );
 });
 
@@ -24,7 +28,9 @@ function isStaticAsset(url) {
     url.pathname.startsWith("/icons/") ||
     url.pathname.startsWith("/vendor/") ||
     url.pathname.startsWith("/workers/") ||
-    /\.(?:woff2?|ttf|otf|svg|png|jpg|jpeg|webp|avif|ico|wasm)$/.test(url.pathname)
+    /\.(?:woff2?|ttf|otf|svg|png|jpg|jpeg|webp|avif|ico|wasm)$/.test(
+      url.pathname,
+    )
   );
 }
 
@@ -66,7 +72,12 @@ self.addEventListener("fetch", (event) => {
 
 // The page asks the worker to warm the cache with every tool route so the whole app works offline.
 self.addEventListener("message", (event) => {
-  if (!event.data || event.data.type !== "PRECACHE" || !Array.isArray(event.data.urls)) return;
+  if (
+    !event.data ||
+    event.data.type !== "PRECACHE" ||
+    !Array.isArray(event.data.urls)
+  )
+    return;
   event.waitUntil(
     (async () => {
       const cache = await caches.open(PAGE_CACHE);
@@ -75,8 +86,8 @@ self.addEventListener("message", (event) => {
           if (await cache.match(u)) return;
           const response = await fetch(u);
           if (response.ok) await cache.put(u, response);
-        })
+        }),
       );
-    })()
+    })(),
   );
 });

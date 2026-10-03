@@ -14,9 +14,10 @@ export function readPersisted<T>(key: string): T | undefined {
 export function writePersisted(key: string, value: unknown) {
   try {
     const raw = JSON.stringify(value);
-    if (raw.length <= MAX_PERSISTED_CHARS) localStorage.setItem(PERSIST_PREFIX + key, raw);
+    if (raw.length <= MAX_PERSISTED_CHARS)
+      localStorage.setItem(PERSIST_PREFIX + key, raw);
   } catch {
-    // storage unavailable or full — persistence is best-effort
+    // storage unavailable or full - persistence is best-effort
   }
 }
 

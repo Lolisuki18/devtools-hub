@@ -3,15 +3,16 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-ArrowLeft,
-Rocket,Bug,
-Sparkles,
-Shield,
-Zap,
-CheckCircle2,
-Clock,
-ChevronDown,
-ChevronUp
+  ArrowLeft,
+  Rocket,
+  Bug,
+  Sparkles,
+  Shield,
+  Zap,
+  CheckCircle2,
+  Clock,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
 
@@ -70,17 +71,50 @@ const RELEASES: Release[] = [
     summary:
       "Thêm 4 công cụ mới, kéo-thả tệp và tải kết quả về, phím tắt / ở mọi trang, giảm mạnh dung lượng tải ban đầu và song ngữ hoá toàn bộ các trang giới thiệu, chính sách.",
     changes: [
-      { type: "feature", text: "Ảnh ↔ Base64: chuyển ảnh thành Data URI / Base64 / thẻ <img> / CSS / Markdown / JSON và giải mã ngược để xem trước, nhận diện loại tệp thật bằng chữ ký byte." },
-      { type: "feature", text: "Định dạng SQL: làm đẹp theo 12 hệ quản trị (PostgreSQL, MySQL, T-SQL, PL/SQL, BigQuery, Snowflake…) hoặc nén thành một dòng mà không đụng tới chuỗi và định danh." },
-      { type: "feature", text: "Tạo mật khẩu & passphrase: dùng bộ sinh số ngẫu nhiên mật mã của trình duyệt (không thiên lệch), hiển thị entropy, độ mạnh và thời gian bẻ khoá ước tính; không lưu hay chia sẻ mật khẩu." },
-      { type: "feature", text: "Kiểm tra JSON Schema: liệt kê từng lỗi kèm đường dẫn, hỗ trợ draft-04 đến 2020-12 và $ref nội bộ; chạy được dưới CSP nghiêm ngặt vì không dùng eval; tạo schema khởi đầu từ dữ liệu mẫu." },
-      { type: "feature", text: "Kéo-thả tệp văn bản vào ô nhập của hơn 20 công cụ (từ chối tệp nhị phân hoặc lớn hơn 5 MB) và nút Tải về cho JSON Formatter, Base64, Markdown, So sánh JSON." },
-      { type: "feature", text: "Phím / mở nhanh Command Palette ở mọi trang công cụ (ở trang chủ vẫn là đưa con trỏ vào ô tìm kiếm)." },
-      { type: "improvement", text: "Giảm khoảng 35% JS tải ở mọi trang (từ ~415 KB xuống ~270 KB gzip): schema Zod chỉ tải khi khôi phục trạng thái, Command Palette chỉ tải khi mở lần đầu." },
-      { type: "improvement", text: "Trang Giới thiệu, Chính sách bảo mật, Điều khoản, Phím tắt, 404 và màn hình lỗi giờ có đủ tiếng Việt và tiếng Anh; chuỗi giao diện còn lại của thanh bên, chân trang, sao chép/chia sẻ chuyển sang từ điển có kiểm tra kiểu." },
-      { type: "improvement", text: "Gom logic sao chép, tải về và kéo-thả vào các hook dùng chung (useCopy, useDownload, useTextFileDrop)." },
-      { type: "fix", text: "Trang Phím tắt chỉ còn liệt kê những phím tắt thật sự hoạt động; bỏ các phím chưa từng được cài đặt." },
-      { type: "improvement", text: "Bỏ nhãn \"Mới\" ở thanh bên và thẻ công cụ." },
+      {
+        type: "feature",
+        text: "Ảnh ↔ Base64: chuyển ảnh thành Data URI / Base64 / thẻ <img> / CSS / Markdown / JSON và giải mã ngược để xem trước, nhận diện loại tệp thật bằng chữ ký byte.",
+      },
+      {
+        type: "feature",
+        text: "Định dạng SQL: làm đẹp theo 12 hệ quản trị (PostgreSQL, MySQL, T-SQL, PL/SQL, BigQuery, Snowflake…) hoặc nén thành một dòng mà không đụng tới chuỗi và định danh.",
+      },
+      {
+        type: "feature",
+        text: "Tạo mật khẩu & passphrase: dùng bộ sinh số ngẫu nhiên mật mã của trình duyệt (không thiên lệch), hiển thị entropy, độ mạnh và thời gian bẻ khoá ước tính; không lưu hay chia sẻ mật khẩu.",
+      },
+      {
+        type: "feature",
+        text: "Kiểm tra JSON Schema: liệt kê từng lỗi kèm đường dẫn, hỗ trợ draft-04 đến 2020-12 và $ref nội bộ; chạy được dưới CSP nghiêm ngặt vì không dùng eval; tạo schema khởi đầu từ dữ liệu mẫu.",
+      },
+      {
+        type: "feature",
+        text: "Kéo-thả tệp văn bản vào ô nhập của hơn 20 công cụ (từ chối tệp nhị phân hoặc lớn hơn 5 MB) và nút Tải về cho JSON Formatter, Base64, Markdown, So sánh JSON.",
+      },
+      {
+        type: "feature",
+        text: "Phím / mở nhanh Command Palette ở mọi trang công cụ (ở trang chủ vẫn là đưa con trỏ vào ô tìm kiếm).",
+      },
+      {
+        type: "improvement",
+        text: "Giảm khoảng 35% JS tải ở mọi trang (từ ~415 KB xuống ~270 KB gzip): schema Zod chỉ tải khi khôi phục trạng thái, Command Palette chỉ tải khi mở lần đầu.",
+      },
+      {
+        type: "improvement",
+        text: "Trang Giới thiệu, Chính sách bảo mật, Điều khoản, Phím tắt, 404 và màn hình lỗi giờ có đủ tiếng Việt và tiếng Anh; chuỗi giao diện còn lại của thanh bên, chân trang, sao chép/chia sẻ chuyển sang từ điển có kiểm tra kiểu.",
+      },
+      {
+        type: "improvement",
+        text: "Gom logic sao chép, tải về và kéo-thả vào các hook dùng chung (useCopy, useDownload, useTextFileDrop).",
+      },
+      {
+        type: "fix",
+        text: "Trang Phím tắt chỉ còn liệt kê những phím tắt thật sự hoạt động; bỏ các phím chưa từng được cài đặt.",
+      },
+      {
+        type: "improvement",
+        text: 'Bỏ nhãn "Mới" ở thanh bên và thẻ công cụ.',
+      },
     ],
   },
   {
@@ -89,46 +123,142 @@ const RELEASES: Release[] = [
     summary:
       "Thêm 10 công cụ mới, dùng được offline như một ứng dụng (PWA), chia sẻ liên kết nén, nhớ dữ liệu nhập, yêu thích/gần đây, công cụ liên quan và bộ kiểm thử tự động.",
     changes: [
-      { type: "feature", text: "Chuyển đổi Unix Timestamp: tự nhận dạng giây/mili giây/micro giây/nano giây, hiển thị theo múi giờ tuỳ chọn và đổi ngược từ ngày giờ sang timestamp." },
-      { type: "feature", text: "Kiểm tra độ tương phản WCAG: đánh giá AA/AAA cho chữ thường, chữ lớn và thành phần giao diện, kèm gợi ý màu chữ đạt chuẩn." },
-      { type: "feature", text: "Chuyển đổi JSON ↔ YAML ↔ TOML: chuyển hai chiều ngay trên trình duyệt, cảnh báo rõ các giá trị TOML không hỗ trợ (null, gốc không phải object)." },
-      { type: "feature", text: "Nén ảnh WebP / AVIF: nén và đổi định dạng bằng canvas, chỉnh chất lượng và kích thước, so sánh trước/sau — ảnh không rời khỏi máy." },
-      { type: "feature", text: "Tra cứu HTTP Status & Header: hơn 60 mã trạng thái và 40 header thông dụng, có tìm kiếm, ví dụ và sao chép một chạm." },
-      { type: "feature", text: "Phân tích & tạo URL: tách URL thành thành phần, chỉnh query string bằng bảng và mã hoá/giải mã chuỗi." },
-      { type: "feature", text: "So sánh JSON theo cấu trúc: bỏ qua thứ tự khoá và định dạng, liệt kê đường dẫn thêm/xoá/sửa, có chế độ bỏ qua thứ tự mảng." },
-      { type: "feature", text: "Đổi số, dung lượng & màu: hệ cơ số với BigInt, SI/IEC chính xác tuyệt đối, màu HEX/RGB/HSL/OKLCH." },
-      { type: "feature", text: "Tạo biểu thức Cron: chọn lịch bằng giao diện, nhận biểu thức, diễn giải và 5 lần chạy kế tiếp; dán biểu thức để chỉnh sửa ngược." },
-      { type: "feature", text: "Máy tính quyền chmod: đồng bộ ô tick, bát phân và ký hiệu, hỗ trợ setuid/setgid/sticky, sinh lệnh và cảnh báo rủi ro." },
-      { type: "feature", text: "Nút Chia sẻ: sao chép liên kết chứa sẵn trạng thái công cụ trong phần #hash của URL, được nén bằng deflate (không gửi dữ liệu lên máy chủ), có mặt ở hầu hết các công cụ nhập liệu." },
-      { type: "feature", text: "Ứng dụng web cài đặt được (PWA): dùng offline sau lần truy cập đầu, tự lưu sẵn mọi trang công cụ." },
-      { type: "feature", text: "Nhớ dữ liệu nhập gần nhất của từng công cụ ngay trên trình duyệt (không áp dụng cho JWT), có nút Xoá dữ liệu lưu ở thanh bên." },
-      { type: "feature", text: "Mục Công cụ liên quan ở cuối trang tài liệu của mỗi công cụ." },
-      { type: "feature", text: "Yêu thích và Gần đây: gắn sao công cụ ở thanh bên để ghim lên đầu, ⌘K hiển thị nhóm Yêu thích/Gần đây và tìm theo từ khoá mô tả." },
-      { type: "feature", text: "Xuất/nhập cài đặt: lưu danh sách yêu thích, ngôn ngữ và giao diện ra tệp JSON rồi khôi phục trên thiết bị khác." },
-      { type: "fix", text: "Sửa lỗi crash \"MenuGroupContext is missing\" khi mở các menu thả xuống có nhãn (ví dụ Mẫu kế hoạch trong SQL EXPLAIN Visualizer)." },
-      { type: "fix", text: "Sửa lỗi hydration (React #418) do định dạng số theo ngôn ngữ trình duyệt và do kết quả phụ thuộc thời gian/múi giờ ở Cron Visualizer, JWT Security Audit, SQL EXPLAIN và DB PK Calculator." },
-      { type: "improvement", text: "Dọn toàn bộ lỗi và cảnh báo ESLint (any, effect gọi setState, component tạo trong lúc render, import thừa)." },
-      { type: "improvement", text: "Giảm mạnh dung lượng tải trang: từ vựng tokenizer và quicktype chỉ tải khi dùng, highlight.js chỉ nạp các ngôn ngữ cần thiết (trang JSON → Code từ ~1 MB xuống ~450 KB gzip, AI Tokenizer từ ~2,9 MB xuống ~0,45 MB ban đầu)." },
-      { type: "security", text: "Thêm Content-Security-Policy và các header bảo mật (nosniff, frame-ancestors, Referrer-Policy, Permissions-Policy, HSTS); kiểm tra chéo dữ liệu từ liên kết chia sẻ bằng schema Zod; đưa các gói chỉ dùng khi phát triển ra khỏi dependencies (npm audit sạch)." },
-      { type: "improvement", text: "Trợ năng: đạt WCAG 2.1 A/AA (không còn lỗi serious/critical của axe) ở cả giao diện sáng và tối cho mọi trang; thêm nhãn cho ô nhập, thanh trượt, nút biểu tượng; chỉnh màu để đủ độ tương phản." },
-      { type: "improvement", text: "Nhật ký lỗi cục bộ và báo cáo lỗi ẩn danh tùy chọn (mặc định tắt, chỉ bật khi quản trị viên cấu hình điểm nhận và bạn đồng ý). Thêm lệnh npm run new-tool để tạo công cụ mới đầy đủ trang, tài liệu, bản dịch, test." },
-      { type: "improvement", text: "Thêm kiểm thử tự động: Vitest cho các hàm lõi (npm test) và Playwright smoke test mở mọi trang công cụ cùng mọi menu thả xuống (npm run test:e2e), chạy trong GitHub Actions CI." },
+      {
+        type: "feature",
+        text: "Chuyển đổi Unix Timestamp: tự nhận dạng giây/mili giây/micro giây/nano giây, hiển thị theo múi giờ tuỳ chọn và đổi ngược từ ngày giờ sang timestamp.",
+      },
+      {
+        type: "feature",
+        text: "Kiểm tra độ tương phản WCAG: đánh giá AA/AAA cho chữ thường, chữ lớn và thành phần giao diện, kèm gợi ý màu chữ đạt chuẩn.",
+      },
+      {
+        type: "feature",
+        text: "Chuyển đổi JSON ↔ YAML ↔ TOML: chuyển hai chiều ngay trên trình duyệt, cảnh báo rõ các giá trị TOML không hỗ trợ (null, gốc không phải object).",
+      },
+      {
+        type: "feature",
+        text: "Nén ảnh WebP / AVIF: nén và đổi định dạng bằng canvas, chỉnh chất lượng và kích thước, so sánh trước/sau - ảnh không rời khỏi máy.",
+      },
+      {
+        type: "feature",
+        text: "Tra cứu HTTP Status & Header: hơn 60 mã trạng thái và 40 header thông dụng, có tìm kiếm, ví dụ và sao chép một chạm.",
+      },
+      {
+        type: "feature",
+        text: "Phân tích & tạo URL: tách URL thành thành phần, chỉnh query string bằng bảng và mã hoá/giải mã chuỗi.",
+      },
+      {
+        type: "feature",
+        text: "So sánh JSON theo cấu trúc: bỏ qua thứ tự khoá và định dạng, liệt kê đường dẫn thêm/xoá/sửa, có chế độ bỏ qua thứ tự mảng.",
+      },
+      {
+        type: "feature",
+        text: "Đổi số, dung lượng & màu: hệ cơ số với BigInt, SI/IEC chính xác tuyệt đối, màu HEX/RGB/HSL/OKLCH.",
+      },
+      {
+        type: "feature",
+        text: "Tạo biểu thức Cron: chọn lịch bằng giao diện, nhận biểu thức, diễn giải và 5 lần chạy kế tiếp; dán biểu thức để chỉnh sửa ngược.",
+      },
+      {
+        type: "feature",
+        text: "Máy tính quyền chmod: đồng bộ ô tick, bát phân và ký hiệu, hỗ trợ setuid/setgid/sticky, sinh lệnh và cảnh báo rủi ro.",
+      },
+      {
+        type: "feature",
+        text: "Nút Chia sẻ: sao chép liên kết chứa sẵn trạng thái công cụ trong phần #hash của URL, được nén bằng deflate (không gửi dữ liệu lên máy chủ), có mặt ở hầu hết các công cụ nhập liệu.",
+      },
+      {
+        type: "feature",
+        text: "Ứng dụng web cài đặt được (PWA): dùng offline sau lần truy cập đầu, tự lưu sẵn mọi trang công cụ.",
+      },
+      {
+        type: "feature",
+        text: "Nhớ dữ liệu nhập gần nhất của từng công cụ ngay trên trình duyệt (không áp dụng cho JWT), có nút Xoá dữ liệu lưu ở thanh bên.",
+      },
+      {
+        type: "feature",
+        text: "Mục Công cụ liên quan ở cuối trang tài liệu của mỗi công cụ.",
+      },
+      {
+        type: "feature",
+        text: "Yêu thích và Gần đây: gắn sao công cụ ở thanh bên để ghim lên đầu, ⌘K hiển thị nhóm Yêu thích/Gần đây và tìm theo từ khoá mô tả.",
+      },
+      {
+        type: "feature",
+        text: "Xuất/nhập cài đặt: lưu danh sách yêu thích, ngôn ngữ và giao diện ra tệp JSON rồi khôi phục trên thiết bị khác.",
+      },
+      {
+        type: "fix",
+        text: 'Sửa lỗi crash "MenuGroupContext is missing" khi mở các menu thả xuống có nhãn (ví dụ Mẫu kế hoạch trong SQL EXPLAIN Visualizer).',
+      },
+      {
+        type: "fix",
+        text: "Sửa lỗi hydration (React #418) do định dạng số theo ngôn ngữ trình duyệt và do kết quả phụ thuộc thời gian/múi giờ ở Cron Visualizer, JWT Security Audit, SQL EXPLAIN và DB PK Calculator.",
+      },
+      {
+        type: "improvement",
+        text: "Dọn toàn bộ lỗi và cảnh báo ESLint (any, effect gọi setState, component tạo trong lúc render, import thừa).",
+      },
+      {
+        type: "improvement",
+        text: "Giảm mạnh dung lượng tải trang: từ vựng tokenizer và quicktype chỉ tải khi dùng, highlight.js chỉ nạp các ngôn ngữ cần thiết (trang JSON → Code từ ~1 MB xuống ~450 KB gzip, AI Tokenizer từ ~2,9 MB xuống ~0,45 MB ban đầu).",
+      },
+      {
+        type: "security",
+        text: "Thêm Content-Security-Policy và các header bảo mật (nosniff, frame-ancestors, Referrer-Policy, Permissions-Policy, HSTS); kiểm tra chéo dữ liệu từ liên kết chia sẻ bằng schema Zod; đưa các gói chỉ dùng khi phát triển ra khỏi dependencies (npm audit sạch).",
+      },
+      {
+        type: "improvement",
+        text: "Trợ năng: đạt WCAG 2.1 A/AA (không còn lỗi serious/critical của axe) ở cả giao diện sáng và tối cho mọi trang; thêm nhãn cho ô nhập, thanh trượt, nút biểu tượng; chỉnh màu để đủ độ tương phản.",
+      },
+      {
+        type: "improvement",
+        text: "Nhật ký lỗi cục bộ và báo cáo lỗi ẩn danh tùy chọn (mặc định tắt, chỉ bật khi quản trị viên cấu hình điểm nhận và bạn đồng ý). Thêm lệnh npm run new-tool để tạo công cụ mới đầy đủ trang, tài liệu, bản dịch, test.",
+      },
+      {
+        type: "improvement",
+        text: "Thêm kiểm thử tự động: Vitest cho các hàm lõi (npm test) và Playwright smoke test mở mọi trang công cụ cùng mọi menu thả xuống (npm run test:e2e), chạy trong GitHub Actions CI.",
+      },
     ],
   },
   {
     version: "v1.1.0",
     date: "01 tháng 10, 2026",
     summary:
-      "Bổ sung 7 công cụ mới — nâng tổng số lên 16 công cụ — xoay quanh thiết kế UI, animation, SEO và tự động hóa code, cùng một nhóm Design hoàn toàn mới.",
+      "Bổ sung 7 công cụ mới - nâng tổng số lên 16 công cụ - xoay quanh thiết kế UI, animation, SEO và tự động hóa code, cùng một nhóm Design hoàn toàn mới.",
     changes: [
-      { type: "feature", text: "Trình tạo Theme shadcn/ui: sinh trọn bộ biến CSS HSL cho Light & Dark từ 1 màu Primary, tự đảm bảo tương phản chuẩn WCAG AA." },
-      { type: "feature", text: "Framer Motion Spring Visualizer: tinh chỉnh trực quan stiffness/damping/mass/velocity, xem đường cong dao động và sao chép mã React chính xác." },
-      { type: "feature", text: "Chuyển đổi CSS sang Tailwind: map CSS thuần sang class Tailwind theo đúng thang đo mặc định, dùng arbitrary value cho mọi trường hợp không khớp." },
-      { type: "feature", text: "Trình mô phỏng lịch Cron: diễn giải biểu thức Cron bằng ngôn ngữ tự nhiên, tính lần chạy kế tiếp với dropdown chọn múi giờ hiển thị (UTC, giờ thiết bị, hoặc múi giờ server phổ biến)." },
-      { type: "feature", text: "Chuyển đổi SVG sang React Component: sinh component .tsx có kiểu dữ liệu đầy đủ, hỗ trợ cả React DOM lẫn react-native-svg, kéo-thả tệp .svg trực tiếp." },
-      { type: "feature", text: "Trình xem trước Open Graph & SEO: mô phỏng link chia sẻ trên Google/Facebook/Twitter kèm bộ đếm ký tự cảnh báo và xuất sẵn code Next.js Metadata." },
-      { type: "improvement", text: "Thêm nhóm công cụ \"Thiết kế\" (Design) mới trong sidebar và trang chủ để chứa các công cụ UI/UX." },
-      { type: "improvement", text: "Đồng bộ lại toàn bộ trang Giới thiệu và Phím tắt để tự động lấy danh sách công cụ từ registry — không còn số liệu hay danh sách bị lạc hậu theo thời gian." },
+      {
+        type: "feature",
+        text: "Trình tạo Theme shadcn/ui: sinh trọn bộ biến CSS HSL cho Light & Dark từ 1 màu Primary, tự đảm bảo tương phản chuẩn WCAG AA.",
+      },
+      {
+        type: "feature",
+        text: "Framer Motion Spring Visualizer: tinh chỉnh trực quan stiffness/damping/mass/velocity, xem đường cong dao động và sao chép mã React chính xác.",
+      },
+      {
+        type: "feature",
+        text: "Chuyển đổi CSS sang Tailwind: map CSS thuần sang class Tailwind theo đúng thang đo mặc định, dùng arbitrary value cho mọi trường hợp không khớp.",
+      },
+      {
+        type: "feature",
+        text: "Trình mô phỏng lịch Cron: diễn giải biểu thức Cron bằng ngôn ngữ tự nhiên, tính lần chạy kế tiếp với dropdown chọn múi giờ hiển thị (UTC, giờ thiết bị, hoặc múi giờ server phổ biến).",
+      },
+      {
+        type: "feature",
+        text: "Chuyển đổi SVG sang React Component: sinh component .tsx có kiểu dữ liệu đầy đủ, hỗ trợ cả React DOM lẫn react-native-svg, kéo-thả tệp .svg trực tiếp.",
+      },
+      {
+        type: "feature",
+        text: "Trình xem trước Open Graph & SEO: mô phỏng link chia sẻ trên Google/Facebook/Twitter kèm bộ đếm ký tự cảnh báo và xuất sẵn code Next.js Metadata.",
+      },
+      {
+        type: "improvement",
+        text: 'Thêm nhóm công cụ "Thiết kế" (Design) mới trong sidebar và trang chủ để chứa các công cụ UI/UX.',
+      },
+      {
+        type: "improvement",
+        text: "Đồng bộ lại toàn bộ trang Giới thiệu và Phím tắt để tự động lấy danh sách công cụ từ registry - không còn số liệu hay danh sách bị lạc hậu theo thời gian.",
+      },
     ],
   },
   {
@@ -139,22 +269,70 @@ const RELEASES: Release[] = [
     summary:
       "Phát hành công khai lần đầu của DevForge với 9 công cụ lập trình viên client-side hoàn chỉnh, hỗ trợ song ngữ Việt–Anh và giao diện Emerald hiện đại.",
     changes: [
-      { type: "feature", text: "Kiểm tra & Định dạng JSON với syntax highlighting và cây JSON trực quan." },
-      { type: "feature", text: "Chuyển đổi JSON sang TypeScript, C#, Java, Python, Go, Dart (Quicktype Core)." },
-      { type: "feature", text: "Chuyển lệnh cURL sang fetch / axios / Python requests / curl bash." },
-      { type: "feature", text: "UUID v4 / UUID v7 / ULID Generator với chế độ bulk (tối đa 500), Base64 và tùy chọn định dạng." },
-      { type: "feature", text: "Hash Generator: SHA-1, SHA-256, SHA-384, SHA-512 (Web Crypto API) và MD5 (pure JS) — hỗ trợ văn bản & tệp kéo thả." },
-      { type: "feature", text: "Mã hóa / Giải mã Base64 & Base64 URL-Safe, URL Encode/Decode, HTML Entity Encode/Decode." },
-      { type: "feature", text: "Giải mã JWT Token: xem Header, Payload và trạng thái chữ ký (HMAC-SHA256)." },
-      { type: "feature", text: "Trình soạn thảo Markdown với Preview trực tiếp, theme GitHub, chế độ toàn màn hình." },
-      { type: "feature", text: "Kiểm tra Biểu thức Regex: tô màu match, capture groups, bảng cheatsheet đầy đủ." },
-      { type: "feature", text: "So sánh Text Diff theo từng ký tự và từng dòng (Myers diff algorithm)." },
-      { type: "feature", text: "Hỗ trợ song ngữ Tiếng Việt và English với LanguageProvider toàn cục." },
-      { type: "feature", text: "Chế độ tối / sáng tự động theo hệ thống, có thể ghi đè thủ công." },
-      { type: "feature", text: "Command Palette (⌘K) để tìm và chuyển nhanh giữa các công cụ." },
-      { type: "feature", text: "Phím tắt bàn phím ⌘1–⌘9 để mở trực tiếp từng công cụ." },
-      { type: "feature", text: "Tài liệu SEO & FAQ chi tiết dưới mỗi công cụ để hỗ trợ Google AdSense." },
-      { type: "security", text: "Tất cả xử lý được thực hiện 100% phía trình duyệt (Client-Side) — dữ liệu không bao giờ rời khỏi thiết bị." },
+      {
+        type: "feature",
+        text: "Kiểm tra & Định dạng JSON với syntax highlighting và cây JSON trực quan.",
+      },
+      {
+        type: "feature",
+        text: "Chuyển đổi JSON sang TypeScript, C#, Java, Python, Go, Dart (Quicktype Core).",
+      },
+      {
+        type: "feature",
+        text: "Chuyển lệnh cURL sang fetch / axios / Python requests / curl bash.",
+      },
+      {
+        type: "feature",
+        text: "UUID v4 / UUID v7 / ULID Generator với chế độ bulk (tối đa 500), Base64 và tùy chọn định dạng.",
+      },
+      {
+        type: "feature",
+        text: "Hash Generator: SHA-1, SHA-256, SHA-384, SHA-512 (Web Crypto API) và MD5 (pure JS) - hỗ trợ văn bản & tệp kéo thả.",
+      },
+      {
+        type: "feature",
+        text: "Mã hóa / Giải mã Base64 & Base64 URL-Safe, URL Encode/Decode, HTML Entity Encode/Decode.",
+      },
+      {
+        type: "feature",
+        text: "Giải mã JWT Token: xem Header, Payload và trạng thái chữ ký (HMAC-SHA256).",
+      },
+      {
+        type: "feature",
+        text: "Trình soạn thảo Markdown với Preview trực tiếp, theme GitHub, chế độ toàn màn hình.",
+      },
+      {
+        type: "feature",
+        text: "Kiểm tra Biểu thức Regex: tô màu match, capture groups, bảng cheatsheet đầy đủ.",
+      },
+      {
+        type: "feature",
+        text: "So sánh Text Diff theo từng ký tự và từng dòng (Myers diff algorithm).",
+      },
+      {
+        type: "feature",
+        text: "Hỗ trợ song ngữ Tiếng Việt và English với LanguageProvider toàn cục.",
+      },
+      {
+        type: "feature",
+        text: "Chế độ tối / sáng tự động theo hệ thống, có thể ghi đè thủ công.",
+      },
+      {
+        type: "feature",
+        text: "Command Palette (⌘K) để tìm và chuyển nhanh giữa các công cụ.",
+      },
+      {
+        type: "feature",
+        text: "Phím tắt bàn phím ⌘1–⌘9 để mở trực tiếp từng công cụ.",
+      },
+      {
+        type: "feature",
+        text: "Tài liệu SEO & FAQ chi tiết dưới mỗi công cụ để hỗ trợ Google AdSense.",
+      },
+      {
+        type: "security",
+        text: "Tất cả xử lý được thực hiện 100% phía trình duyệt (Client-Side) - dữ liệu không bao giờ rời khỏi thiết bị.",
+      },
     ],
   },
   {
@@ -165,13 +343,34 @@ const RELEASES: Release[] = [
     summary:
       "Giai đoạn Beta nội bộ. Hoàn thiện kiến trúc App Router, tích hợp shadcn/ui và triển khai luồng dữ liệu song ngữ.",
     changes: [
-      { type: "feature", text: "Thiết lập dự án Next.js 15 App Router với TypeScript strict mode." },
-      { type: "feature", text: "Tích hợp shadcn/ui, Radix UI Primitives và hệ thống design token Emerald." },
-      { type: "feature", text: "Xây dựng AppSidebar, SiteHeader, ToolLayout và CommandPalette." },
-      { type: "improvement", text: "Thêm PageTransition animation cho trải nghiệm điều hướng mượt mà." },
-      { type: "fix", text: "Khắc phục lỗi Hydration mismatch do import `typeof window` không đúng cách." },
-      { type: "fix", text: "Sửa lỗi Sidebar tự đóng khi chuyển sang trang pháp lý nhưng vẫn cho phép mở lại thủ công." },
-      { type: "security", text: "Audit toàn bộ dependency — loại bỏ thư viện có lỗ hổng CVE đã biết." },
+      {
+        type: "feature",
+        text: "Thiết lập dự án Next.js 15 App Router với TypeScript strict mode.",
+      },
+      {
+        type: "feature",
+        text: "Tích hợp shadcn/ui, Radix UI Primitives và hệ thống design token Emerald.",
+      },
+      {
+        type: "feature",
+        text: "Xây dựng AppSidebar, SiteHeader, ToolLayout và CommandPalette.",
+      },
+      {
+        type: "improvement",
+        text: "Thêm PageTransition animation cho trải nghiệm điều hướng mượt mà.",
+      },
+      {
+        type: "fix",
+        text: "Khắc phục lỗi Hydration mismatch do import `typeof window` không đúng cách.",
+      },
+      {
+        type: "fix",
+        text: "Sửa lỗi Sidebar tự đóng khi chuyển sang trang pháp lý nhưng vẫn cho phép mở lại thủ công.",
+      },
+      {
+        type: "security",
+        text: "Audit toàn bộ dependency - loại bỏ thư viện có lỗ hổng CVE đã biết.",
+      },
     ],
   },
   {
@@ -182,10 +381,22 @@ const RELEASES: Release[] = [
     summary:
       "Proof-of-concept ban đầu với JSON Formatter và Regex Tester. Xác nhận kiến trúc Client-Side và tính khả thi của Web Crypto API.",
     changes: [
-      { type: "feature", text: "Prototype JSON Formatter với Monaco-lite editor." },
-      { type: "feature", text: "Prototype Regex Tester với real-time highlighting." },
-      { type: "improvement", text: "Chứng minh Web Crypto API hoạt động ổn định với tệp lớn (>50 MB) trong trình duyệt." },
-      { type: "fix", text: "Điều chỉnh CSP header để cho phép Web Workers inline." },
+      {
+        type: "feature",
+        text: "Prototype JSON Formatter với Monaco-lite editor.",
+      },
+      {
+        type: "feature",
+        text: "Prototype Regex Tester với real-time highlighting.",
+      },
+      {
+        type: "improvement",
+        text: "Chứng minh Web Crypto API hoạt động ổn định với tệp lớn (>50 MB) trong trình duyệt.",
+      },
+      {
+        type: "fix",
+        text: "Điều chỉnh CSP header để cho phép Web Workers inline.",
+      },
     ],
   },
 ];
@@ -193,7 +404,9 @@ const RELEASES: Release[] = [
 function ChangeIcon({ type }: { type: ChangeType }) {
   const { icon: Icon, color, bg } = CHANGE_META[type];
   return (
-    <span className={`inline-flex shrink-0 size-5 items-center justify-center rounded-md ${bg}`}>
+    <span
+      className={`inline-flex shrink-0 size-5 items-center justify-center rounded-md ${bg}`}
+    >
       <Icon className={`size-3 ${color}`} />
     </span>
   );
@@ -236,7 +449,7 @@ function ReleaseCard({
             : "border-border/60 bg-card/50"
         } overflow-hidden transition-all`}
       >
-        {/* Clickable header — always visible */}
+        {/* Clickable header - always visible */}
         <button
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
@@ -276,7 +489,7 @@ function ReleaseCard({
               {release.date}
             </p>
 
-            {/* Summary — always visible */}
+            {/* Summary - always visible */}
             <p className="text-sm text-muted-foreground leading-relaxed pt-0.5">
               {release.summary}
             </p>
@@ -284,7 +497,7 @@ function ReleaseCard({
             {/* Collapsed count hint */}
             {!expanded && (
               <p className="text-[11px] text-muted-foreground pt-1">
-                {release.changes.length} thay đổi — nhấn để xem chi tiết
+                {release.changes.length} thay đổi - nhấn để xem chi tiết
               </p>
             )}
           </div>
@@ -311,7 +524,9 @@ function ReleaseCard({
             {/* Badge count summary */}
             <div className="mb-4 flex flex-wrap gap-2">
               {(Object.keys(CHANGE_META) as ChangeType[]).map((type) => {
-                const count = release.changes.filter((c) => c.type === type).length;
+                const count = release.changes.filter(
+                  (c) => c.type === type,
+                ).length;
                 if (count === 0) return null;
                 const meta = CHANGE_META[type];
                 const Icon = meta.icon;
@@ -391,20 +606,23 @@ export function ChangelogContent() {
       {/* Legend + global expand/collapse controls */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-2">
-          {(Object.entries(CHANGE_META) as [ChangeType, (typeof CHANGE_META)[ChangeType]][]).map(
-            ([type, meta]) => {
-              const Icon = meta.icon;
-              return (
-                <div
-                  key={type}
-                  className={`inline-flex items-center gap-1.5 rounded-lg ${meta.bg} px-2.5 py-1 text-[11px] font-semibold ${meta.color}`}
-                >
-                  <Icon className="size-3" />
-                  {meta.label}
-                </div>
-              );
-            },
-          )}
+          {(
+            Object.entries(CHANGE_META) as [
+              ChangeType,
+              (typeof CHANGE_META)[ChangeType],
+            ][]
+          ).map(([type, meta]) => {
+            const Icon = meta.icon;
+            return (
+              <div
+                key={type}
+                className={`inline-flex items-center gap-1.5 rounded-lg ${meta.bg} px-2.5 py-1 text-[11px] font-semibold ${meta.color}`}
+              >
+                <Icon className="size-3" />
+                {meta.label}
+              </div>
+            );
+          })}
         </div>
 
         {/* Expand / Collapse all */}
@@ -452,11 +670,17 @@ export function ChangelogContent() {
           ← Quay lại Bảng điều khiển
         </Link>
         <div className="flex items-center gap-4">
-          <Link href="/about" className="hover:text-foreground hover:underline transition-colors">
+          <Link
+            href="/about"
+            className="hover:text-foreground hover:underline transition-colors"
+          >
             Giới thiệu
           </Link>
           <span>•</span>
-          <Link href="/shortcuts" className="hover:text-foreground hover:underline transition-colors">
+          <Link
+            href="/shortcuts"
+            className="hover:text-foreground hover:underline transition-colors"
+          >
             Phím tắt
           </Link>
         </div>

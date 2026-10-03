@@ -19,8 +19,14 @@ const COMMON_TIMEZONES: Omit<TimezoneOption, "labelVi" | "labelEn">[] = [
 
 const TIMEZONE_LABELS: Record<string, { vi: string; en: string }> = {
   UTC: { vi: "UTC (Giờ Server chuẩn)", en: "UTC (Standard server time)" },
-  "America/New_York": { vi: "America/New_York (EST/EDT)", en: "America/New_York (EST/EDT)" },
-  "Europe/London": { vi: "Europe/London (GMT/BST)", en: "Europe/London (GMT/BST)" },
+  "America/New_York": {
+    vi: "America/New_York (EST/EDT)",
+    en: "America/New_York (EST/EDT)",
+  },
+  "Europe/London": {
+    vi: "Europe/London (GMT/BST)",
+    en: "Europe/London (GMT/BST)",
+  },
   "Asia/Tokyo": { vi: "Asia/Tokyo (JST)", en: "Asia/Tokyo (JST)" },
 };
 
@@ -51,10 +57,30 @@ export interface CronPreset {
 }
 
 export const CRON_PRESETS: CronPreset[] = [
-  { id: "every-minute", expression: "* * * * *", labelVi: "Mỗi phút", labelEn: "Every minute" },
-  { id: "every-hour", expression: "0 * * * *", labelVi: "Mỗi giờ", labelEn: "Every hour" },
-  { id: "midnight-daily", expression: "0 0 * * *", labelVi: "Nửa đêm mỗi ngày", labelEn: "Midnight daily" },
-  { id: "monday-morning", expression: "0 8 * * 1", labelVi: "Sáng thứ Hai", labelEn: "Monday morning" },
+  {
+    id: "every-minute",
+    expression: "* * * * *",
+    labelVi: "Mỗi phút",
+    labelEn: "Every minute",
+  },
+  {
+    id: "every-hour",
+    expression: "0 * * * *",
+    labelVi: "Mỗi giờ",
+    labelEn: "Every hour",
+  },
+  {
+    id: "midnight-daily",
+    expression: "0 0 * * *",
+    labelVi: "Nửa đêm mỗi ngày",
+    labelEn: "Midnight daily",
+  },
+  {
+    id: "monday-morning",
+    expression: "0 8 * * 1",
+    labelVi: "Sáng thứ Hai",
+    labelEn: "Monday morning",
+  },
 ];
 
 export interface CronDescribeResult {
@@ -64,10 +90,19 @@ export interface CronDescribeResult {
 }
 
 /** Humanizes a cron expression; cron fields are treated as UTC wall-clock, matching the typical server crontab. */
-export function describeCron(expression: string, locale: CronLocale): CronDescribeResult {
+export function describeCron(
+  expression: string,
+  locale: CronLocale,
+): CronDescribeResult {
   const trimmed = expression.trim();
   if (!trimmed) {
-    return { isValid: false, error: locale === "vi" ? "Vui lòng nhập biểu thức Cron" : "Please enter a cron expression" };
+    return {
+      isValid: false,
+      error:
+        locale === "vi"
+          ? "Vui lòng nhập biểu thức Cron"
+          : "Please enter a cron expression",
+    };
   }
   try {
     // cron-parser is the source of truth for syntax validity (cronstrue is more lenient).
@@ -101,15 +136,21 @@ export interface NextExecution {
 
 /**
  * Computes the next N execution instants. The cron fields are always interpreted as a UTC
- * schedule — the standard assumption for a server crontab — so that switching the *display*
+ * schedule - the standard assumption for a server crontab - so that switching the *display*
  * timezone (see formatExecutionDate) actually shows different wall-clock values instead of
  * silently recomputing an equivalent schedule in lockstep and looking like a no-op.
  */
-export function getNextExecutions(expression: string, count: number): NextExecution[] {
+export function getNextExecutions(
+  expression: string,
+  count: number,
+): NextExecution[] {
   const trimmed = expression.trim();
   if (!trimmed) return [];
   try {
-    const interval = CronExpressionParser.parse(trimmed, { currentDate: new Date(), tz: "UTC" });
+    const interval = CronExpressionParser.parse(trimmed, {
+      currentDate: new Date(),
+      tz: "UTC",
+    });
     return interval.take(count).map((cronDate) => {
       const date = cronDate.toDate();
       return { date, isoUtc: date.toISOString() };
@@ -119,7 +160,11 @@ export function getNextExecutions(expression: string, count: number): NextExecut
   }
 }
 
-export function formatExecutionDate(date: Date, tz: string, locale: CronLocale): string {
+export function formatExecutionDate(
+  date: Date,
+  tz: string,
+  locale: CronLocale,
+): string {
   return new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-US", {
     timeZone: tz,
     weekday: "short",

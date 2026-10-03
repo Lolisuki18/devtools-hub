@@ -2,7 +2,11 @@
 
 import * as React from "react";
 
-import { dictionaries, type Dictionary, type Language } from "@/lib/i18n/translations";
+import {
+  dictionaries,
+  type Dictionary,
+  type Language,
+} from "@/lib/i18n/translations";
 
 const STORAGE_KEY = "devtools-hub-language";
 
@@ -33,7 +37,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         setLanguageState(stored);
       }
     } catch {
-      // localStorage unavailable (private browsing, etc.) — fall back to default
+      // localStorage unavailable (private browsing, etc.) - fall back to default
     }
   }, []);
 
@@ -52,8 +56,12 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   const value = React.useMemo(
     () => ({ language, setLanguage, dict: dictionaries[language] }),
-    [language, setLanguage]
+    [language, setLanguage],
   );
 
-  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+  return (
+    <LanguageContext.Provider value={value}>
+      {children}
+    </LanguageContext.Provider>
+  );
 }

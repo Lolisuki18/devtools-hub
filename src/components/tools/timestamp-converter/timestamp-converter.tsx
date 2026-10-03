@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { AlertCircle, ArrowDownUp, Globe2, Timer, type LucideIcon } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowDownUp,
+  Globe2,
+  Timer,
+  type LucideIcon,
+} from "lucide-react";
 
 import { STRINGS } from "./timestamp-converter.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
@@ -60,10 +66,16 @@ export function TimestampConverter({ icon }: TimestampConverterProps) {
     };
   }, []);
 
-  const timezoneOptions = useMemo(() => getTimezoneOptions(deviceTz), [deviceTz]);
+  const timezoneOptions = useMemo(
+    () => getTimezoneOptions(deviceTz),
+    [deviceTz],
+  );
 
   const parsed = useMemo(() => parseInstant(rawInput), [rawInput]);
-  const fromWallClock = useMemo(() => (wallClock ? wallClockToInstant(wallClock, tz) : null), [wallClock, tz]);
+  const fromWallClock = useMemo(
+    () => (wallClock ? wallClockToInstant(wallClock, tz) : null),
+    [wallClock, tz],
+  );
 
   const t = useToolStrings(STRINGS);
 
@@ -98,14 +110,20 @@ export function TimestampConverter({ icon }: TimestampConverterProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton persistKey="timestamp-converter"
+          <ShareButton
+            persistKey="timestamp-converter"
             value={{ rawInput, tz }}
             apply={(s) => {
               if (typeof s?.rawInput === "string") setRawInput(s.rawInput);
               if (typeof s?.tz === "string") setTz(s.tz);
             }}
           />
-          <Button variant="outline" size="sm" onClick={fillWithNow} className="gap-1.5">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={fillWithNow}
+            className="gap-1.5"
+          >
             <Timer className="size-3.5" />
             <span className="hidden sm:inline">{t.useNow}</span>
           </Button>
@@ -129,9 +147,11 @@ export function TimestampConverter({ icon }: TimestampConverterProps) {
         {/* Live clock + timezone */}
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card/40 px-4 py-3">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{t.nowLabel}</p>
+            <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+              {t.nowLabel}
+            </p>
             <p className="font-mono text-lg font-semibold tabular-nums text-foreground sm:text-xl">
-              {now ? Math.floor(now.getTime() / 1000) : "—"}
+              {now ? Math.floor(now.getTime() / 1000) : "-"}
               <span className="ml-3 text-xs font-normal text-muted-foreground">
                 {now ? `${now.getTime()} ms` : ""}
               </span>
@@ -143,7 +163,11 @@ export function TimestampConverter({ icon }: TimestampConverterProps) {
               {t.tzLabel}
             </span>
             <Select value={tz} onValueChange={(value) => value && setTz(value)}>
-              <SelectTrigger size="sm" aria-label={t.tzLabel} className="min-w-[220px] font-mono text-xs">
+              <SelectTrigger
+                size="sm"
+                aria-label={t.tzLabel}
+                className="min-w-[220px] font-mono text-xs"
+              >
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -174,7 +198,7 @@ export function TimestampConverter({ icon }: TimestampConverterProps) {
                 "h-11 w-full rounded-lg border bg-background px-3 font-mono text-sm outline-none transition-all",
                 errorText
                   ? "border-destructive/50 focus:ring-2 focus:ring-destructive/20"
-                  : "border-input focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20"
+                  : "border-input focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20",
               )}
             />
             {errorText && (
@@ -185,12 +209,50 @@ export function TimestampConverter({ icon }: TimestampConverterProps) {
             )}
             {parsed.ok && reps && (
               <div className="rounded-lg border border-border/60">
-                <CopyRow copied={copiedKey === "tz"} onCopy={(v) => copy(v, "tz")} truncate label={`${t.inTz} (${getOffsetLabel(parsed.date, tz)})`} value={formatInTimezone(parsed.date, tz, language)} />
-                <CopyRow copied={copiedKey === "iso"} onCopy={(v) => copy(v, "iso")} truncate label="ISO 8601 (UTC)" value={reps.iso} />
-                <CopyRow copied={copiedKey === "utc"} onCopy={(v) => copy(v, "utc")} truncate label="RFC 2822 (UTC)" value={reps.utc} />
-                <CopyRow copied={copiedKey === "s"} onCopy={(v) => copy(v, "s")} truncate label={t.seconds} value={reps.seconds} />
-                <CopyRow copied={copiedKey === "ms"} onCopy={(v) => copy(v, "ms")} truncate label={t.milliseconds} value={reps.milliseconds} />
-                {now && <CopyRow copied={copiedKey === "rel"} onCopy={(v) => copy(v, "rel")} truncate label={t.relative} value={formatRelative(parsed.date, now, language)} />}
+                <CopyRow
+                  copied={copiedKey === "tz"}
+                  onCopy={(v) => copy(v, "tz")}
+                  truncate
+                  label={`${t.inTz} (${getOffsetLabel(parsed.date, tz)})`}
+                  value={formatInTimezone(parsed.date, tz, language)}
+                />
+                <CopyRow
+                  copied={copiedKey === "iso"}
+                  onCopy={(v) => copy(v, "iso")}
+                  truncate
+                  label="ISO 8601 (UTC)"
+                  value={reps.iso}
+                />
+                <CopyRow
+                  copied={copiedKey === "utc"}
+                  onCopy={(v) => copy(v, "utc")}
+                  truncate
+                  label="RFC 2822 (UTC)"
+                  value={reps.utc}
+                />
+                <CopyRow
+                  copied={copiedKey === "s"}
+                  onCopy={(v) => copy(v, "s")}
+                  truncate
+                  label={t.seconds}
+                  value={reps.seconds}
+                />
+                <CopyRow
+                  copied={copiedKey === "ms"}
+                  onCopy={(v) => copy(v, "ms")}
+                  truncate
+                  label={t.milliseconds}
+                  value={reps.milliseconds}
+                />
+                {now && (
+                  <CopyRow
+                    copied={copiedKey === "rel"}
+                    onCopy={(v) => copy(v, "rel")}
+                    truncate
+                    label={t.relative}
+                    value={formatRelative(parsed.date, now, language)}
+                  />
+                )}
               </div>
             )}
           </section>
@@ -201,7 +263,12 @@ export function TimestampConverter({ icon }: TimestampConverterProps) {
               <ArrowDownUp className="size-4 rotate-180 text-emerald-700 dark:text-emerald-400" />
               {t.toStamp}
             </h3>
-            <label htmlFor="ts-wall-clock" className="text-[11px] text-muted-foreground">{t.wallLabel}</label>
+            <label
+              htmlFor="ts-wall-clock"
+              className="text-[11px] text-muted-foreground"
+            >
+              {t.wallLabel}
+            </label>
             <input
               id="ts-wall-clock"
               type="datetime-local"
@@ -212,10 +279,34 @@ export function TimestampConverter({ icon }: TimestampConverterProps) {
             />
             {wallReps && fromWallClock && (
               <div className="rounded-lg border border-border/60">
-                <CopyRow copied={copiedKey === "w-s"} onCopy={(v) => copy(v, "w-s")} truncate label={t.seconds} value={wallReps.seconds} />
-                <CopyRow copied={copiedKey === "w-ms"} onCopy={(v) => copy(v, "w-ms")} truncate label={t.milliseconds} value={wallReps.milliseconds} />
-                <CopyRow copied={copiedKey === "w-iso"} onCopy={(v) => copy(v, "w-iso")} truncate label="ISO 8601 (UTC)" value={wallReps.iso} />
-                <CopyRow copied={copiedKey === "w-utc"} onCopy={(v) => copy(v, "w-utc")} truncate label="RFC 2822 (UTC)" value={wallReps.utc} />
+                <CopyRow
+                  copied={copiedKey === "w-s"}
+                  onCopy={(v) => copy(v, "w-s")}
+                  truncate
+                  label={t.seconds}
+                  value={wallReps.seconds}
+                />
+                <CopyRow
+                  copied={copiedKey === "w-ms"}
+                  onCopy={(v) => copy(v, "w-ms")}
+                  truncate
+                  label={t.milliseconds}
+                  value={wallReps.milliseconds}
+                />
+                <CopyRow
+                  copied={copiedKey === "w-iso"}
+                  onCopy={(v) => copy(v, "w-iso")}
+                  truncate
+                  label="ISO 8601 (UTC)"
+                  value={wallReps.iso}
+                />
+                <CopyRow
+                  copied={copiedKey === "w-utc"}
+                  onCopy={(v) => copy(v, "w-utc")}
+                  truncate
+                  label="RFC 2822 (UTC)"
+                  value={wallReps.utc}
+                />
               </div>
             )}
           </section>

@@ -1,7 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { AlertTriangle, Copy, Eraser, Info, type LucideIcon } from "lucide-react";
+import {
+  AlertTriangle,
+  Copy,
+  Eraser,
+  Info,
+  type LucideIcon,
+} from "lucide-react";
 
 import { STRINGS } from "./chmod-calculator.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
@@ -32,11 +38,27 @@ interface ChmodCalculatorProps {
 }
 
 const PRESETS: { octal: string; vi: string; en: string }[] = [
-  { octal: "644", vi: "Tệp thường (rw-r--r--)", en: "Regular file (rw-r--r--)" },
-  { octal: "755", vi: "Thư mục / script (rwxr-xr-x)", en: "Directory / script (rwxr-xr-x)" },
-  { octal: "600", vi: "Khóa riêng tư SSH (rw-------)", en: "SSH private key (rw-------)" },
-  { octal: "700", vi: "Chỉ chủ sở hữu (rwx------)", en: "Owner only (rwx------)" },
-  { octal: "777", vi: "Mọi quyền — nguy hiểm", en: "Everything — dangerous" },
+  {
+    octal: "644",
+    vi: "Tệp thường (rw-r--r--)",
+    en: "Regular file (rw-r--r--)",
+  },
+  {
+    octal: "755",
+    vi: "Thư mục / script (rwxr-xr-x)",
+    en: "Directory / script (rwxr-xr-x)",
+  },
+  {
+    octal: "600",
+    vi: "Khóa riêng tư SSH (rw-------)",
+    en: "SSH private key (rw-------)",
+  },
+  {
+    octal: "700",
+    vi: "Chỉ chủ sở hữu (rwx------)",
+    en: "Owner only (rwx------)",
+  },
+  { octal: "777", vi: "Mọi quyền - nguy hiểm", en: "Everything - dangerous" },
   { octal: "1777", vi: "Thư mục /tmp (sticky)", en: "/tmp style (sticky)" },
 ];
 
@@ -45,7 +67,9 @@ export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
   const ui = useToolStrings(STRINGS);
   const isVi = language === "vi";
 
-  const [perms, setPerms] = useState<Permissions>(() => fromOctal("644") ?? emptyPermissions());
+  const [perms, setPerms] = useState<Permissions>(
+    () => fromOctal("644") ?? emptyPermissions(),
+  );
   const [octalDraft, setOctalDraft] = useState<string | null>(null);
   const [symbolicDraft, setSymbolicDraft] = useState<string | null>(null);
   const [path, setPath] = useState("file.txt");
@@ -54,7 +78,9 @@ export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
   const octal = toOctal(perms);
   const symbolic = toSymbolic(perms);
   const notes = analyzePermissions(perms);
-  const safePath = /^[\w./~-]+$/.test(path) ? path : `'${path.replace(/'/g, `'\\''`)}'`;
+  const safePath = /^[\w./~-]+$/.test(path)
+    ? path
+    : `'${path.replace(/'/g, `'\\''`)}'`;
   const command = `chmod ${recursive ? "-R " : ""}${octal} ${safePath || "file"}`;
 
   const whoLabels: Record<Who, string> = {
@@ -90,7 +116,8 @@ export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
   const { copy } = useCopy();
 
   const octalInvalid = octalDraft !== null && fromOctal(octalDraft) === null;
-  const symbolicInvalid = symbolicDraft !== null && fromSymbolic(symbolicDraft) === null;
+  const symbolicInvalid =
+    symbolicDraft !== null && fromSymbolic(symbolicDraft) === null;
 
   return (
     <ToolLayout
@@ -103,13 +130,19 @@ export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
             persistKey="chmod-calculator"
             value={{ octal, path, recursive }}
             apply={(s) => {
-              const parsed = typeof s?.octal === "string" ? fromOctal(s.octal) : null;
+              const parsed =
+                typeof s?.octal === "string" ? fromOctal(s.octal) : null;
               if (parsed) setPerms(parsed);
               if (typeof s?.path === "string") setPath(s.path);
               if (typeof s?.recursive === "boolean") setRecursive(s.recursive);
             }}
           />
-          <Button variant="outline" size="sm" onClick={() => copy(command)} className="gap-1.5">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => copy(command)}
+            className="gap-1.5"
+          >
             <Copy className="size-3.5" />
             <span className="hidden sm:inline">{t.copy}</span>
           </Button>
@@ -139,7 +172,10 @@ export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
         {/* Result row */}
         <section className="grid shrink-0 grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3">
-            <label htmlFor="chmod-octal" className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+            <label
+              htmlFor="chmod-octal"
+              className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground"
+            >
               {t.octalLabel}
             </label>
             <input
@@ -156,13 +192,20 @@ export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
               aria-invalid={octalInvalid}
               className={cn(
                 "mt-1 h-12 w-full rounded-lg border bg-background px-3 font-mono text-2xl font-bold tracking-widest outline-none",
-                octalInvalid ? "border-destructive/50" : "border-input focus:border-emerald-500/60"
+                octalInvalid
+                  ? "border-destructive/50"
+                  : "border-input focus:border-emerald-500/60",
               )}
             />
-            {octalInvalid && <p className="mt-1 text-xs text-destructive">{t.invalid}</p>}
+            {octalInvalid && (
+              <p className="mt-1 text-xs text-destructive">{t.invalid}</p>
+            )}
           </div>
           <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3">
-            <label htmlFor="chmod-symbolic" className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+            <label
+              htmlFor="chmod-symbolic"
+              className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground"
+            >
               {t.symbolicLabel}
             </label>
             <input
@@ -179,10 +222,14 @@ export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
               aria-invalid={symbolicInvalid}
               className={cn(
                 "mt-1 h-12 w-full rounded-lg border bg-background px-3 font-mono text-2xl font-bold tracking-widest outline-none",
-                symbolicInvalid ? "border-destructive/50" : "border-input focus:border-emerald-500/60"
+                symbolicInvalid
+                  ? "border-destructive/50"
+                  : "border-input focus:border-emerald-500/60",
               )}
             />
-            {symbolicInvalid && <p className="mt-1 text-xs text-destructive">{t.invalid}</p>}
+            {symbolicInvalid && (
+              <p className="mt-1 text-xs text-destructive">{t.invalid}</p>
+            )}
           </div>
         </section>
 
@@ -201,15 +248,23 @@ export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
             </thead>
             <tbody>
               {WHO_LIST.map((who) => (
-                <tr key={who} className="border-b border-border/40 last:border-0">
-                  <th scope="row" className="px-3 py-3 font-semibold text-foreground">
+                <tr
+                  key={who}
+                  className="border-b border-border/40 last:border-0"
+                >
+                  <th
+                    scope="row"
+                    className="px-3 py-3 font-semibold text-foreground"
+                  >
                     {whoLabels[who]}
                   </th>
                   {BIT_LIST.map((bit) => (
                     <td key={bit} className="px-3 py-3 text-center">
                       <Checkbox
                         checked={perms[who][bit]}
-                        onCheckedChange={(checked) => setBit(who, bit, checked === true)}
+                        onCheckedChange={(checked) =>
+                          setBit(who, bit, checked === true)
+                        }
                         aria-label={`${whoLabels[who]} ${bitLabels[bit]}`}
                       />
                     </td>
@@ -219,9 +274,14 @@ export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
             </tbody>
           </table>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border/60 px-3 py-3">
-            <span className="text-xs font-semibold text-muted-foreground">{t.special}</span>
+            <span className="text-xs font-semibold text-muted-foreground">
+              {t.special}
+            </span>
             {(["setuid", "setgid", "sticky"] as const).map((key) => (
-              <label key={key} className="flex cursor-pointer items-center gap-1.5 text-xs">
+              <label
+                key={key}
+                className="flex cursor-pointer items-center gap-1.5 text-xs"
+              >
                 <Checkbox
                   checked={perms[key]}
                   onCheckedChange={(checked) => {
@@ -246,10 +306,14 @@ export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
                   "flex items-start gap-2 rounded-lg border px-3 py-2 text-xs",
                   note.level === "warning"
                     ? "border-amber-500/30 bg-amber-500/5 text-amber-800 dark:text-amber-300"
-                    : "border-border bg-muted/30 text-muted-foreground"
+                    : "border-border bg-muted/30 text-muted-foreground",
                 )}
               >
-                {note.level === "warning" ? <AlertTriangle className="mt-0.5 size-3.5 shrink-0" /> : <Info className="mt-0.5 size-3.5 shrink-0" />}
+                {note.level === "warning" ? (
+                  <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
+                ) : (
+                  <Info className="mt-0.5 size-3.5 shrink-0" />
+                )}
                 {noteText[note.key]}
               </li>
             ))}
@@ -259,7 +323,10 @@ export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
         {/* Command */}
         <section className="flex shrink-0 flex-col gap-2 rounded-xl border border-border bg-card/40 p-3">
           <div className="flex flex-wrap items-center gap-3">
-            <label htmlFor="chmod-path" className="text-xs font-semibold text-foreground">
+            <label
+              htmlFor="chmod-path"
+              className="text-xs font-semibold text-foreground"
+            >
               {t.pathLabel}
             </label>
             <input
@@ -270,7 +337,10 @@ export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
               className="h-8 min-w-[160px] flex-1 rounded-md border border-input bg-background px-2 font-mono text-xs outline-none focus:border-emerald-500/60"
             />
             <label className="flex cursor-pointer items-center gap-1.5 text-xs">
-              <Checkbox checked={recursive} onCheckedChange={(c) => setRecursive(c === true)} />
+              <Checkbox
+                checked={recursive}
+                onCheckedChange={(c) => setRecursive(c === true)}
+              />
               {t.recursive}
             </label>
           </div>
@@ -292,7 +362,9 @@ export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
 
         {/* Presets */}
         <section className="flex shrink-0 flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-[11px] text-muted-foreground">{t.presets}</span>
+          <span className="mr-1 text-[11px] text-muted-foreground">
+            {t.presets}
+          </span>
           {PRESETS.map((preset) => (
             <button
               key={preset.octal}
@@ -307,10 +379,11 @@ export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
                 "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
                 octal === preset.octal
                   ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
-                  : "border-border/80 text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+                  : "border-border/80 text-muted-foreground hover:bg-muted/50 hover:text-foreground",
               )}
             >
-              <span className="font-mono">{preset.octal}</span> · {isVi ? preset.vi : preset.en}
+              <span className="font-mono">{preset.octal}</span> ·{" "}
+              {isVi ? preset.vi : preset.en}
             </button>
           ))}
         </section>

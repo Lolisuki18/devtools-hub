@@ -22,7 +22,7 @@ export type OutputFormat = "classString" | "htmlElement" | "jsxElement";
 
 /**
  * Accepts either a bare declaration list ("display: flex; padding: 16px;")
- * or a full rule with a selector ("imgButton { display: flex; }") — only the
+ * or a full rule with a selector ("imgButton { display: flex; }") - only the
  * first { ... } block is used when braces are present.
  */
 export function parseCssDeclarations(raw: string): CssDeclaration[] {
@@ -115,11 +115,18 @@ function spacingToken(value: string): string {
 }
 
 function applySidePrefix(prefix: string, token: string): string {
-  return token.startsWith("-") ? `-${prefix}${token.slice(1)}` : `${prefix}${token}`;
+  return token.startsWith("-")
+    ? `-${prefix}${token.slice(1)}`
+    : `${prefix}${token}`;
 }
 
 /** Expands a 1–4 value box-model shorthand (margin/padding/border-radius-ish) into per-side tokens. */
-function expandBoxShorthand(value: string): { top: string; right: string; bottom: string; left: string } {
+function expandBoxShorthand(value: string): {
+  top: string;
+  right: string;
+  bottom: string;
+  left: string;
+} {
   const parts = value.trim().split(/\s+/);
   const [top, right = top, bottom = top, left = right] = parts;
   return { top, right, bottom, left };
@@ -327,7 +334,10 @@ function radiusToken(px: number): string | null {
 
 type Converter = (value: string) => string[] | null;
 
-function fromMap(map: Record<string, string>, prefixIfBare?: string): Converter {
+function fromMap(
+  map: Record<string, string>,
+  prefixIfBare?: string,
+): Converter {
   return (value) => {
     const hit = map[value.trim().toLowerCase()];
     if (!hit) return null;
@@ -361,7 +371,9 @@ const CONVERTERS: Record<string, Converter> = {
   right: lengthOrArbitrary("right-"),
   bottom: lengthOrArbitrary("bottom-"),
   left: lengthOrArbitrary("left-"),
-  "z-index": (value) => [`z-${/^-?\d+$/.test(value.trim()) ? value.trim() : `[${value.trim()}]`}`],
+  "z-index": (value) => [
+    `z-${/^-?\d+$/.test(value.trim()) ? value.trim() : `[${value.trim()}]`}`,
+  ],
 
   margin: (value) => boxShorthandClasses(value, "m"),
   "margin-top": lengthOrArbitrary("mt-"),
@@ -447,7 +459,10 @@ const CONVERTERS: Record<string, Converter> = {
   "grid-template-rows": (value) => [gridTemplateToken("grid-rows-", value)],
 };
 
-function widthHeightToken(prefix: "w" | "h" | "min-w" | "min-h" | "max-w" | "max-h", value: string): string {
+function widthHeightToken(
+  prefix: "w" | "h" | "min-w" | "min-h" | "max-w" | "max-h",
+  value: string,
+): string {
   const trimmed = value.trim().toLowerCase();
   if (trimmed === "100%") return `${prefix}-full`;
   if (trimmed === "auto") return `${prefix}-auto`;
@@ -460,7 +475,9 @@ function widthHeightToken(prefix: "w" | "h" | "min-w" | "min-h" | "max-w" | "max
 }
 
 function gridTemplateToken(prefix: string, value: string): string {
-  const repeatMatch = value.trim().match(/^repeat\((\d+),\s*(?:minmax\(0,\s*1fr\)|1fr)\)$/i);
+  const repeatMatch = value
+    .trim()
+    .match(/^repeat\((\d+),\s*(?:minmax\(0,\s*1fr\)|1fr)\)$/i);
   if (repeatMatch) return `${prefix}${repeatMatch[1]}`;
   const parts = value.trim().split(/\s+/);
   if (parts.length > 1 && parts.every((p) => p === "1fr")) {
@@ -481,9 +498,18 @@ function parseBorderShorthand(value: string): string[] {
       sawWidth = true;
       continue;
     }
-    const styleHit = ["solid", "dashed", "dotted", "double", "none", "hidden"].includes(token.toLowerCase());
+    const styleHit = [
+      "solid",
+      "dashed",
+      "dotted",
+      "double",
+      "none",
+      "hidden",
+    ].includes(token.toLowerCase());
     if (styleHit) {
-      classes.push(token.toLowerCase() === "solid" ? "" : `border-${token.toLowerCase()}`);
+      classes.push(
+        token.toLowerCase() === "solid" ? "" : `border-${token.toLowerCase()}`,
+      );
       continue;
     }
     classes.push(`border-${colorToken(token)}`);
@@ -495,7 +521,10 @@ function parseBorderShorthand(value: string): string[] {
 
 // --- Public API ------------------------------------------------------------
 
-export function convertCssToTailwind(raw: string, lang: "vi" | "en" = "en"): ConversionResult {
+export function convertCssToTailwind(
+  raw: string,
+  lang: "vi" | "en" = "en",
+): ConversionResult {
   const isVi = lang === "vi";
   const declarations = parseCssDeclarations(raw);
   const classes: string[] = [];
@@ -506,8 +535,8 @@ export function convertCssToTailwind(raw: string, lang: "vi" | "en" = "en"): Con
     if (!converter) {
       // Arbitrary-property fallback keeps every declaration representable.
       classes.push(`[${property}:${value.replace(/\s+/g, "_")}]`);
-      const msgVi = `Không có mapping chuẩn cho "${property}" — đã dùng cú pháp arbitrary property.`;
-      const msgEn = `No standard mapping for "${property}" — used arbitrary property syntax.`;
+      const msgVi = `Không có mapping chuẩn cho "${property}" - đã dùng cú pháp arbitrary property.`;
+      const msgEn = `No standard mapping for "${property}" - used arbitrary property syntax.`;
       warnings.push({
         property,
         message: isVi ? msgVi : msgEn,
@@ -519,8 +548,8 @@ export function convertCssToTailwind(raw: string, lang: "vi" | "en" = "en"): Con
     const result = converter(value);
     if (!result) {
       classes.push(`[${property}:${value.replace(/\s+/g, "_")}]`);
-      const msgVi = `Giá trị "${value}" của "${property}" chưa được nhận diện — đã dùng cú pháp arbitrary property.`;
-      const msgEn = `Value "${value}" for "${property}" not recognized — used arbitrary property syntax.`;
+      const msgVi = `Giá trị "${value}" của "${property}" chưa được nhận diện - đã dùng cú pháp arbitrary property.`;
+      const msgEn = `Value "${value}" for "${property}" not recognized - used arbitrary property syntax.`;
       warnings.push({
         property,
         message: isVi ? msgVi : msgEn,

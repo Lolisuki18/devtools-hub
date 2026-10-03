@@ -4,7 +4,7 @@
  * DevForge has no backend, so nothing is ever sent anywhere by default. Two things exist:
  *  1. A small local log (last few errors, kept in this browser only) users can copy into a bug report.
  *  2. An OPT-IN anonymous report: only available when the deployment sets NEXT_PUBLIC_ERROR_REPORT_URL, only sent
- *     after the visitor ticks the consent box, and limited to the fields built by buildErrorReport() below —
+ *     after the visitor ticks the consent box, and limited to the fields built by buildErrorReport() below -
  *     never the content of any tool input.
  */
 
@@ -32,7 +32,8 @@ export interface ErrorContext {
   now?: Date;
 }
 
-const truncate = (value: string, max: number) => (value.length > max ? `${value.slice(0, max)}…` : value);
+const truncate = (value: string, max: number) =>
+  value.length > max ? `${value.slice(0, max)}…` : value;
 
 /** "https://host/json-formatter?x=1#s=abc" -> "/json-formatter" */
 export function sanitizeRoute(url: string): string {
@@ -48,13 +49,17 @@ export function scrubUrls(text: string): string {
   return text.replace(/(https?:\/\/[^\s)'"]+?)[?#][^\s)'"]*/g, "$1");
 }
 
-export function buildErrorReport(error: { name?: string; message?: string; stack?: string }, context: ErrorContext): ErrorReport {
+export function buildErrorReport(
+  error: { name?: string; message?: string; stack?: string },
+  context: ErrorContext,
+): ErrorReport {
   return {
     name: truncate(error.name || "Error", 80),
     message: truncate(scrubUrls(error.message || ""), MAX_MESSAGE),
     stack: truncate(scrubUrls(error.stack || ""), MAX_STACK),
     route: sanitizeRoute(context.url),
-    appVersion: context.appVersion ?? process.env.NEXT_PUBLIC_APP_VERSION ?? "unknown",
+    appVersion:
+      context.appVersion ?? process.env.NEXT_PUBLIC_APP_VERSION ?? "unknown",
     language: context.language,
     timestamp: (context.now ?? new Date()).toISOString(),
   };
@@ -85,7 +90,11 @@ export function hasReportConsent(): boolean {
 }
 
 export function setReportConsent(granted: boolean) {
-  safeStorage((s) => (granted ? s.setItem(CONSENT_KEY, "granted") : s.removeItem(CONSENT_KEY)), undefined);
+  safeStorage(
+    (s) =>
+      granted ? s.setItem(CONSENT_KEY, "granted") : s.removeItem(CONSENT_KEY),
+    undefined,
+  );
 }
 
 export function getLocalErrors(): ErrorReport[] {
@@ -109,11 +118,22 @@ export function clearLocalErrors() {
 /** Sends the report if (and only if) an endpoint is configured and the visitor consented. */
 export function sendErrorReport(report: ErrorReport): boolean {
   const endpoint = getReportEndpoint();
-  if (!endpoint || !hasReportConsent() || typeof navigator === "undefined") return false;
+  if (!endpoint || !hasReportConsent() || typeof navigator === "undefined")
+    return false;
   try {
     const body = JSON.stringify(report);
-    if (navigator.sendBeacon) return navigator.sendBeacon(endpoint, new Blob([body], { type: "text/plain" }));
-    void fetch(endpoint, { method: "POST", body, keepalive: true, mode: "no-cors", credentials: "omit" });
+    if (navigator.sendBeacon)
+      return navigator.sendBeacon(
+        endpoint,
+        new Blob([body], { type: "text/plain" }),
+      );
+    void fetch(endpoint, {
+      method: "POST",
+      body,
+      keepalive: true,
+      mode: "no-cors",
+      credentials: "omit",
+    });
     return true;
   } catch {
     return false;
@@ -121,8 +141,14 @@ export function sendErrorReport(report: ErrorReport): boolean {
 }
 
 /** Records locally and, with consent, reports. Returns the report so callers can show it. */
-export function captureError(error: { name?: string; message?: string; stack?: string }, language: string): ErrorReport {
-  const report = buildErrorReport(error, { url: typeof location === "undefined" ? "/" : location.href, language });
+export function captureError(
+  error: { name?: string; message?: string; stack?: string },
+  language: string,
+): ErrorReport {
+  const report = buildErrorReport(error, {
+    url: typeof location === "undefined" ? "/" : location.href,
+    language,
+  });
   recordLocalError(report);
   sendErrorReport(report);
   return report;

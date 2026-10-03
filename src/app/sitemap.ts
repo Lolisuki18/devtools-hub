@@ -2,9 +2,10 @@ import type { MetadataRoute } from "next";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://devforge.dev";
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
+  "https://devforge.dev";
 
-/** ISO date string for lastModified — set once per build */
+/** ISO date string for lastModified - set once per build */
 const LAST_MODIFIED = new Date("2026-10-01T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -16,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 1.0,
   };
 
-  // ── 2. Tool pages (sourced from the single registry — zero drift) ─────────
+  // ── 2. Tool pages (sourced from the single registry - zero drift) ─────────
   const toolEntries: MetadataRoute.Sitemap = toolsRegistry.map((tool) => ({
     url: `${BASE_URL}${tool.href}`,
     lastModified: LAST_MODIFIED,

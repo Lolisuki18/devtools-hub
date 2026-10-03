@@ -7,7 +7,10 @@ export type JsonValue = JsonPrimitive | JsonObject | JsonArray;
 
 export type ParseResult =
   | { success: true; data: JsonValue }
-  | { success: false; error: { message: string; line?: number; column?: number } };
+  | {
+      success: false;
+      error: { message: string; line?: number; column?: number };
+    };
 
 export function safeParseJson(input: string): ParseResult {
   if (!input.trim()) {
@@ -39,7 +42,7 @@ export function safeParseJson(input: string): ParseResult {
       line = lines.length;
       column = lines[lines.length - 1].length + 1; // +1 because columns are usually 1-indexed
     }
-    // Some messages (e.g. "Unexpected token ']', ...") carry neither — the
+    // Some messages (e.g. "Unexpected token ']', ...") carry neither - the
     // banner then falls back to showing the raw message with no line/column.
 
     return { success: false, error: { message, line, column } };

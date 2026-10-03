@@ -17,7 +17,7 @@ export interface ConvertResult {
   error?: string;
 }
 
-// --- Minimal XML/SVG parser (pure string scanning, no DOMParser — safe during SSR too) ----
+// --- Minimal XML/SVG parser (pure string scanning, no DOMParser - safe during SSR too) ----
 
 type SvgAttr = [string, string];
 
@@ -35,7 +35,8 @@ interface SvgTextNode {
 
 type SvgNode = SvgElementNode | SvgTextNode;
 
-const TAG_TOKEN_RE = /<(\/?)([a-zA-Z_][\w:.-]*)((?:"[^"]*"|'[^']*'|[^"'>])*?)(\/?)>/g;
+const TAG_TOKEN_RE =
+  /<(\/?)([a-zA-Z_][\w:.-]*)((?:"[^"]*"|'[^']*'|[^"'>])*?)(\/?)>/g;
 const ATTR_RE = /([a-zA-Z_][\w:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
 
 function stripNoise(svg: string): string {
@@ -56,7 +57,10 @@ function parseAttrs(raw: string): SvgAttr[] {
   return attrs;
 }
 
-export function parseSvgMarkup(rawSvg: string, lang: "vi" | "en" = "en"): { root: SvgElementNode | null; error?: string } {
+export function parseSvgMarkup(
+  rawSvg: string,
+  lang: "vi" | "en" = "en",
+): { root: SvgElementNode | null; error?: string } {
   const isVi = lang === "vi";
   const svg = stripNoise(rawSvg);
   const stack: SvgElementNode[] = [];
@@ -78,14 +82,22 @@ export function parseSvgMarkup(rawSvg: string, lang: "vi" | "en" = "en"): { root
     lastIndex = match.index + fullMatch.length;
 
     if (closingSlash) {
-      if (stack.length > 0 && stack[stack.length - 1].tag.toLowerCase() === tagName.toLowerCase()) {
+      if (
+        stack.length > 0 &&
+        stack[stack.length - 1].tag.toLowerCase() === tagName.toLowerCase()
+      ) {
         const closed = stack.pop()!;
         if (stack.length === 0 && !root) root = closed;
       }
       continue;
     }
 
-    const node: SvgElementNode = { type: "element", tag: tagName, attrs: parseAttrs(attrRaw), children: [] };
+    const node: SvgElementNode = {
+      type: "element",
+      tag: tagName,
+      attrs: parseAttrs(attrRaw),
+      children: [],
+    };
     if (stack.length > 0) stack[stack.length - 1].children.push(node);
     if (selfClosingSlash) {
       if (stack.length === 0 && !root) root = node;
@@ -210,14 +222,18 @@ function kebabToCamel(name: string): string {
 }
 
 /** Returns null when the attribute should be dropped entirely. */
-function convertAttributeName(name: string, stripXmlns: boolean): string | null {
+function convertAttributeName(
+  name: string,
+  stripXmlns: boolean,
+): string | null {
   if (name === "xmlns" || name.startsWith("xmlns:")) {
     return stripXmlns ? null : kebabToCamel(name.replace(":", "-"));
   }
   if (stripXmlns && name === "xlink:href") return "href";
   if (name.startsWith("data-") || name.startsWith("aria-")) return name;
   if (ATTRIBUTE_MAP[name]) return ATTRIBUTE_MAP[name];
-  if (name.includes("-") || name.includes(":")) return kebabToCamel(name.replace(":", "-"));
+  if (name.includes("-") || name.includes(":"))
+    return kebabToCamel(name.replace(":", "-"));
   return name;
 }
 
@@ -273,9 +289,14 @@ const RN_TAG_MAP: Record<string, string> = {
   marker: "Marker",
 };
 
-function resolveTagName(tag: string, reactNative: boolean, usedTags: Set<string>): string {
+function resolveTagName(
+  tag: string,
+  reactNative: boolean,
+  usedTags: Set<string>,
+): string {
   if (!reactNative) return tag;
-  const resolved = RN_TAG_MAP[tag.toLowerCase()] ?? tag.charAt(0).toUpperCase() + tag.slice(1);
+  const resolved =
+    RN_TAG_MAP[tag.toLowerCase()] ?? tag.charAt(0).toUpperCase() + tag.slice(1);
   usedTags.add(resolved);
   return resolved;
 }
@@ -294,7 +315,7 @@ function nodeToJsx(
   options: ConvertOptions,
   depth: number,
   isRoot: boolean,
-  usedTags: Set<string>
+  usedTags: Set<string>,
 ): string {
   const indent = "  ".repeat(depth);
 
@@ -334,7 +355,7 @@ function nodeToJsx(
 export function convertSvgToComponent(
   rawSvg: string,
   options: ConvertOptions,
-  lang: "vi" | "en" = "en"
+  lang: "vi" | "en" = "en",
 ): ConvertResult {
   const isVi = lang === "vi";
   const trimmed = rawSvg.trim();
@@ -344,7 +365,9 @@ export function convertSvgToComponent(
   if (!root || error) {
     return {
       code: "",
-      error: error ?? (isVi ? "Không thể phân tích mã SVG." : "Unable to parse SVG markup."),
+      error:
+        error ??
+        (isVi ? "Không thể phân tích mã SVG." : "Unable to parse SVG markup."),
     };
   }
 
@@ -352,17 +375,22 @@ export function convertSvgToComponent(
   const usedTags = new Set<string>();
   const bodyJsx = nodeToJsx(root, options, 2, true, usedTags);
 
-  const propsType = options.reactNative ? "SvgProps" : "SVGProps<SVGSVGElement>";
+  const propsType = options.reactNative
+    ? "SvgProps"
+    : "SVGProps<SVGSVGElement>";
   const interfaceName = `${componentName}Props`;
 
   const importLines: string[] = [];
   if (options.reactNative) {
     usedTags.delete("Svg");
-    const named = [...(options.typescript ? ["SvgProps"] : []), ...Array.from(usedTags).sort()];
+    const named = [
+      ...(options.typescript ? ["SvgProps"] : []),
+      ...Array.from(usedTags).sort(),
+    ];
     importLines.push(
       named.length > 0
         ? `import Svg, { ${named.join(", ")} } from "react-native-svg";`
-        : `import Svg from "react-native-svg";`
+        : `import Svg from "react-native-svg";`,
     );
   } else if (options.typescript) {
     importLines.push(`import type { SVGProps } from "react";`);
@@ -370,14 +398,30 @@ export function convertSvgToComponent(
 
   const bodyLines: string[] = [];
   if (options.typescript) {
-    bodyLines.push(`export interface ${interfaceName} extends ${propsType} {}`, "");
-    bodyLines.push(`export function ${componentName}(props: ${interfaceName}) {`);
+    bodyLines.push(
+      `export interface ${interfaceName} extends ${propsType} {}`,
+      "",
+    );
+    bodyLines.push(
+      `export function ${componentName}(props: ${interfaceName}) {`,
+    );
   } else {
     bodyLines.push(`export function ${componentName}(props: any) {`);
   }
-  bodyLines.push("  return (", bodyJsx, "  );", "}", "", `export default ${componentName};`);
+  bodyLines.push(
+    "  return (",
+    bodyJsx,
+    "  );",
+    "}",
+    "",
+    `export default ${componentName};`,
+  );
 
-  const code = [...importLines, importLines.length > 0 ? "" : null, ...bodyLines]
+  const code = [
+    ...importLines,
+    importLines.length > 0 ? "" : null,
+    ...bodyLines,
+  ]
     .filter((line): line is string => line !== null)
     .join("\n");
 

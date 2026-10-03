@@ -99,19 +99,21 @@ function hsl(h: number, s: number, l: number): Hsl {
   };
 }
 
-/** Bare "H S% L%" triplet — the format classic shadcn/ui themes expect, consumed via `hsl(var(--token))`. */
+/** Bare "H S% L%" triplet - the format classic shadcn/ui themes expect, consumed via `hsl(var(--token))`. */
 export function hslTriplet(c: Hsl): string {
   return `${c.h} ${c.s}% ${c.l}%`;
 }
 
-/** Fully-wrapped `hsl(...)` function — a complete CSS color, safe to assign directly to a CSS custom property. */
+/** Fully-wrapped `hsl(...)` function - a complete CSS color, safe to assign directly to a CSS custom property. */
 export function hslFunction(c: Hsl): string {
   return `hsl(${c.h} ${c.s}% ${c.l}%)`;
 }
 
 function bestTextColor(bg: Hsl): "white" | "black" {
   const bgColor = colord({ h: bg.h, s: bg.s, l: bg.l });
-  return bgColor.contrast("#ffffff") >= bgColor.contrast("#000000") ? "white" : "black";
+  return bgColor.contrast("#ffffff") >= bgColor.contrast("#000000")
+    ? "white"
+    : "black";
 }
 
 function contrastAgainst(bg: Hsl, fg: "white" | "black"): number {
@@ -123,7 +125,7 @@ function contrastAgainst(bg: Hsl, fg: "white" | "black"): number {
  * Guarantees a solid-fill surface (e.g. a button) reaches WCAG AA (4.5:1) against
  * whichever of black/white text reads best on it. Most colors already clear this;
  * for the rare "dead zone" (mid lightness, moderate saturation) it nudges lightness
- * outward in 3% steps — away from middle gray — while preserving hue and saturation,
+ * outward in 3% steps - away from middle gray - while preserving hue and saturation,
  * so the surface still reads as the user's chosen color.
  */
 function ensureAccessibleSurface(bg: Hsl, minRatio = 4.5): Hsl {
@@ -146,7 +148,10 @@ function foregroundFor(bg: Hsl): Hsl {
  * neutral/primary/accent/destructive structure. Destructive is intentionally
  * hue-locked to red regardless of the primary hue (matches shadcn convention).
  */
-export function generateTheme(primaryHex: string, variant: ThemeStyleVariant): GeneratedTheme {
+export function generateTheme(
+  primaryHex: string,
+  variant: ThemeStyleVariant,
+): GeneratedTheme {
   const base = colord(primaryHex).toHsl();
   const H = base.h;
   const S = clamp(base.s, 35, 95);
@@ -154,8 +159,12 @@ export function generateTheme(primaryHex: string, variant: ThemeStyleVariant): G
   // Zinc/Neutral base strips this entirely for pure gray neutrals.
   const tint = variant === "zinc" ? 0 : Math.min(base.s, 14);
 
-  const primaryLight = ensureAccessibleSurface(hsl(H, S, clamp(base.l, 38, 55)));
-  const primaryDark = ensureAccessibleSurface(hsl(H, S, clamp(base.l + 10, 48, 72)));
+  const primaryLight = ensureAccessibleSurface(
+    hsl(H, S, clamp(base.l, 38, 55)),
+  );
+  const primaryDark = ensureAccessibleSurface(
+    hsl(H, S, clamp(base.l + 10, 48, 72)),
+  );
   const destructiveLight = ensureAccessibleSurface(hsl(0, 72, 51));
   const destructiveDark = ensureAccessibleSurface(hsl(0, 68, 44));
 
@@ -207,9 +216,14 @@ export function generateTheme(primaryHex: string, variant: ThemeStyleVariant): G
 }
 
 /** The copy-pasteable `@layer base { :root {...} .dark {...} }` block, classic shadcn/ui HSL format. */
-export function themeToCssBlock(theme: GeneratedTheme, radiusRem: number): string {
+export function themeToCssBlock(
+  theme: GeneratedTheme,
+  radiusRem: number,
+): string {
   const renderBlock = (tokens: ThemeTokens) =>
-    TOKEN_ORDER.map((key) => `    ${CSS_VAR_NAME[key]}: ${hslTriplet(tokens[key])};`).join("\n");
+    TOKEN_ORDER.map(
+      (key) => `    ${CSS_VAR_NAME[key]}: ${hslTriplet(tokens[key])};`,
+    ).join("\n");
 
   return [
     "@layer base {",
@@ -235,7 +249,7 @@ export function themeToCssBlock(theme: GeneratedTheme, radiusRem: number): strin
  */
 export function themeToPreviewVars(
   tokens: ThemeTokens,
-  radiusRem: number
+  radiusRem: number,
 ): Record<string, string> {
   const vars: Record<string, string> = {};
   for (const key of TOKEN_ORDER) {
