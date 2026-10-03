@@ -1,5 +1,6 @@
 import {
   Activity,
+  ArrowRightLeft,
   Atom,
   Binary,
   BrainCircuit,
@@ -7,12 +8,15 @@ import {
   Clock,
   Code2,
   Container,
+  Contrast,
   Database,
   FileJson2,
   FileText,
   Fingerprint,
   GitCompareArrows,
+  Globe,
   Image,
+  ImageDown,
   KeyRound,
   Network,
   Paintbrush,
@@ -23,6 +27,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   Terminal,
+  Timer,
   type LucideIcon,
 } from "lucide-react";
 
@@ -53,7 +58,12 @@ export type ToolId =
   | "sql-explain-visualizer"
   | "jwt-security-audit"
   | "db-pk-calculator"
-  | "pqc-playground";
+  | "pqc-playground"
+  | "timestamp-converter"
+  | "contrast-checker"
+  | "data-format-converter"
+  | "image-compressor"
+  | "http-reference";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -263,6 +273,43 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/image-ocr",
     icon: ScanText,
     category: "AI",
+    isNew: true,
+  },
+
+  // Bổ sung v1.2.0
+  {
+    id: "timestamp-converter",
+    href: "/timestamp-converter",
+    icon: Timer,
+    category: "Data",
+    isNew: true,
+  },
+  {
+    id: "data-format-converter",
+    href: "/data-format-converter",
+    icon: ArrowRightLeft,
+    category: "Data",
+    isNew: true,
+  },
+  {
+    id: "http-reference",
+    href: "/http-reference",
+    icon: Globe,
+    category: "Data",
+    isNew: true,
+  },
+  {
+    id: "contrast-checker",
+    href: "/contrast-checker",
+    icon: Contrast,
+    category: "Design",
+    isNew: true,
+  },
+  {
+    id: "image-compressor",
+    href: "/image-compressor",
+    icon: ImageDown,
+    category: "Design",
     isNew: true,
   },
 ];

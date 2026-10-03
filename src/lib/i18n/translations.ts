@@ -71,7 +71,12 @@ export interface Dictionary {
     | "sql-explain-visualizer"
     | "jwt-security-audit"
     | "db-pk-calculator"
-    | "pqc-playground",
+    | "pqc-playground"
+    | "timestamp-converter"
+    | "contrast-checker"
+    | "data-format-converter"
+    | "image-compressor"
+    | "http-reference",
     { title: string; description: string }
   >;
   pagination: {
@@ -394,6 +399,31 @@ const vi: Dictionary = {
       title: "Sân chơi Mật mã Kháng Lượng tử (PQC)",
       description:
         "Mô phỏng và thực thi trực tiếp chuẩn NIST FIPS 203 (ML-KEM / Kyber) và FIPS 204 (ML-DSA / Dilithium), so sánh kích thước khóa và phân mảnh gói tin TCP MTU.",
+    },
+    "timestamp-converter": {
+      title: "Chuyển đổi Unix Timestamp",
+      description:
+        "Đổi timestamp (giây/mili giây/micro giây) sang ngày giờ và ngược lại, theo múi giờ bạn chọn — xử lý hoàn toàn trên trình duyệt.",
+    },
+    "contrast-checker": {
+      title: "Kiểm tra độ tương phản WCAG",
+      description:
+        "Kiểm tra tỉ lệ tương phản giữa màu chữ và màu nền theo chuẩn WCAG 2.x (AA / AAA), kèm gợi ý màu đạt chuẩn.",
+    },
+    "data-format-converter": {
+      title: "Chuyển đổi JSON ↔ YAML ↔ TOML",
+      description:
+        "Chuyển đổi qua lại giữa JSON, YAML và TOML ngay trên trình duyệt — dữ liệu không rời khỏi máy bạn.",
+    },
+    "image-compressor": {
+      title: "Nén ảnh WebP / AVIF",
+      description:
+        "Nén và đổi định dạng ảnh sang WebP, AVIF, JPEG hoặc PNG bằng canvas ngay trên trình duyệt — ảnh không bao giờ được tải lên.",
+    },
+    "http-reference": {
+      title: "Tra cứu HTTP Status & Header",
+      description:
+        "Tra cứu nhanh ý nghĩa mã trạng thái HTTP và các header thường gặp, có ví dụ và sao chép một chạm.",
     },
   },
   pagination: {
@@ -720,6 +750,31 @@ const en: Dictionary = {
       title: "Post-Quantum Cryptography Playground",
       description:
         "Simulate and run NIST FIPS 203 (ML-KEM / Kyber) and FIPS 204 (ML-DSA / Dilithium) 100% in-browser, with classical size comparison and MTU packet fragmentation analysis.",
+    },
+    "timestamp-converter": {
+      title: "Unix Timestamp Converter",
+      description:
+        "Convert Unix timestamps (seconds/ms/µs) to dates and back, in the timezone you choose — fully processed in your browser.",
+    },
+    "contrast-checker": {
+      title: "WCAG Contrast Checker",
+      description:
+        "Check the contrast ratio between text and background colours against WCAG 2.x (AA / AAA), with a compliant colour suggestion.",
+    },
+    "data-format-converter": {
+      title: "JSON ↔ YAML ↔ TOML Converter",
+      description:
+        "Convert between JSON, YAML and TOML right in your browser — your data never leaves your device.",
+    },
+    "image-compressor": {
+      title: "WebP / AVIF Image Compressor",
+      description:
+        "Compress and convert images to WebP, AVIF, JPEG or PNG with canvas in your browser — images are never uploaded.",
+    },
+    "http-reference": {
+      title: "HTTP Status & Header Reference",
+      description:
+        "Quickly look up HTTP status codes and common headers, with examples and one-click copy.",
     },
   },
   pagination: {

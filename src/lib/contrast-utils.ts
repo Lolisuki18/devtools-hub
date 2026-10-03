@@ -1,7 +1,8 @@
 import { colord, extend } from "colord";
+import a11yPlugin from "colord/plugins/a11y";
 import namesPlugin from "colord/plugins/names";
 
-extend([namesPlugin]);
+extend([a11yPlugin, namesPlugin]);
 
 export interface ContrastResult {
   ratio: number;
@@ -68,5 +69,5 @@ export function suggestForeground(foreground: string, background: string, target
 
 export function normalizeToHex(input: string): string | null {
   const c = colord(input.trim());
-  return c.isValid() ? c.alpha() < 1 ? c.toHex() : c.toHex() : null;
+  return c.isValid() ? c.toHex() : null;
 }

@@ -2293,5 +2293,274 @@ export const TOOL_DOCUMENTATION_MAP: Record<ToolId, Omit<ToolDocumentationProps,
       },
     ],
   },
+
+  // 37. Unix Timestamp Converter
+  "timestamp-converter": {
+    toolName: "Chuyển đổi Unix Timestamp (Timestamp Converter)",
+    category: "Nhóm Dữ liệu (Data)",
+    overview:
+      "Unix timestamp là số giây (hoặc mili giây) trôi qua kể từ 00:00:00 UTC ngày 01/01/1970 — định dạng thời gian phổ biến nhất trong log, JWT (`exp`, `iat`), cơ sở dữ liệu và API. Vấn đề là con người không đọc được `1700000000`, và cùng một mốc thời gian sẽ hiển thị khác nhau ở mỗi múi giờ. Công cụ này tự nhận dạng đơn vị (giây, mili giây, micro giây, nano giây) dựa trên số chữ số, hiển thị ngày giờ theo múi giờ bạn chọn, và cho phép đổi ngược từ ngày giờ sang timestamp. Toàn bộ xử lý bằng `Intl.DateTimeFormat` của trình duyệt, không gửi dữ liệu đi đâu.",
+    features: [
+      {
+        title: "Tự nhận dạng đơn vị timestamp",
+        description:
+          "10 chữ số được hiểu là giây, 13 chữ số là mili giây, 16 chữ số là micro giây, 19 chữ số là nano giây. Bạn cũng có thể dán thẳng chuỗi ngày giờ ISO 8601 hoặc RFC 2822 và công cụ vẫn hiểu.",
+      },
+      {
+        title: "Hiển thị theo múi giờ tuỳ chọn",
+        description:
+          "Chọn múi giờ thiết bị, UTC, New York, London hoặc Tokyo; kết quả kèm độ lệch (ví dụ GMT+7) và tự xử lý giờ mùa hè (DST) đúng theo từng thời điểm.",
+      },
+      {
+        title: "Đổi hai chiều và sao chép một chạm",
+        description:
+          "Chiều ngược lại cho bạn chọn ngày giờ theo đúng múi giờ đang chọn rồi lấy ra giây, mili giây, ISO 8601 và RFC 2822. Mỗi giá trị đều có nút sao chép riêng; đồng hồ \"Hiện tại\" cập nhật mỗi giây.",
+      },
+    ],
+    cheatsheet: {
+      title: "Bảng nhận dạng đơn vị theo số chữ số",
+      description: "Công cụ dựa vào độ dài của số để đoán đơn vị, giống cách nhiều thư viện và log hay dùng:",
+      headers: ["Số chữ số", "Đơn vị", "Ví dụ (cùng một thời điểm)"],
+      rows: [
+        ["10", "Giây (s)", "1700000000"],
+        ["13", "Mili giây (ms) — JavaScript `Date.now()`", "1700000000000"],
+        ["16", "Micro giây (µs)", "1700000000000000"],
+        ["19", "Nano giây (ns) — Go `time.UnixNano()`", "1700000000000000000"],
+      ],
+    },
+    faqs: [
+      {
+        question: "Vì sao cùng một timestamp lại hiện ra ngày giờ khác nhau?",
+        answer:
+          "Timestamp luôn là một mốc duy nhất trên trục thời gian (tính theo UTC); chỉ cách hiển thị ngày giờ mới phụ thuộc múi giờ. Ví dụ 1700000000 là 22:13:20 UTC nhưng là 05:13:20 ngày hôm sau ở giờ Việt Nam (UTC+7). Hãy đổi múi giờ trong công cụ để thấy sự khác biệt.",
+      },
+      {
+        question: "Tôi dán số có 13 chữ số nhưng kết quả ra năm 1970?",
+        answer:
+          "Điều đó xảy ra khi một hệ thống coi giá trị mili giây là giây (hoặc ngược lại). Công cụ tự nhận dạng đơn vị theo số chữ số nên thường tránh được lỗi này; nếu bạn thấy năm 1970, hãy kiểm tra xem nguồn dữ liệu đang dùng đơn vị nào.",
+      },
+      {
+        question: "Vấn đề năm 2038 (Y2038) là gì?",
+        answer:
+          "Các hệ thống lưu timestamp bằng số nguyên 32-bit có dấu sẽ tràn vào 03:14:07 UTC ngày 19/01/2038 (giá trị 2147483647). JavaScript và hầu hết hệ thống 64-bit hiện đại không bị ảnh hưởng, nhưng hệ thống nhúng và cơ sở dữ liệu cũ cần được kiểm tra.",
+      },
+    ],
+  },
+
+  // 38. WCAG Contrast Checker
+  "contrast-checker": {
+    toolName: "Kiểm tra độ tương phản WCAG (Contrast Checker)",
+    category: "Nhóm Thiết kế (Design)",
+    overview:
+      "Màu chữ xám nhạt trên nền trắng trông đẹp nhưng có thể khiến người cao tuổi, người kém thị lực hoặc người dùng ngoài trời nắng không đọc được. Bộ hướng dẫn WCAG 2.x của W3C quy định tỉ lệ tương phản tối thiểu giữa chữ và nền để nội dung dễ tiếp cận. Công cụ này tính tỉ lệ tương phản theo đúng công thức độ sáng tương đối của WCAG (dùng thư viện `colord`), đánh giá đạt/không đạt AA và AAA cho chữ thường, chữ lớn và thành phần giao diện, đồng thời gợi ý màu chữ gần nhất đạt chuẩn AA.",
+    features: [
+      {
+        title: "Đánh giá AA / AAA đầy đủ",
+        description:
+          "Hiển thị ngay kết quả cho chữ thường (AA 4.5:1, AAA 7:1), chữ lớn (AA 3:1, AAA 4.5:1) và thành phần giao diện/đồ họa (AA 3:1) với huy hiệu xanh/đỏ dễ nhìn.",
+      },
+      {
+        title: "Nhập màu linh hoạt",
+        description:
+          "Chấp nhận hex (#RGB, #RRGGBB), rgb(), hsl() và tên màu CSS (ví dụ rebeccapurple); có cả bộ chọn màu trực quan và nút đổi chỗ chữ/nền.",
+      },
+      {
+        title: "Gợi ý màu chữ đạt chuẩn",
+        description:
+          "Khi cặp màu chưa đạt AA, công cụ điều chỉnh độ sáng của màu chữ (giữ nguyên sắc độ) đến khi đạt 4.5:1 và cho bạn áp dụng chỉ với một cú nhấp. Phần xem trước hiển thị chữ lớn, đoạn văn và nút để bạn cảm nhận thực tế.",
+      },
+    ],
+    cheatsheet: {
+      title: "Ngưỡng tương phản theo WCAG 2.x",
+      description: "Tỉ lệ tối thiểu (chữ so với nền) để đạt từng mức tuân thủ:",
+      headers: ["Loại nội dung", "Mức AA", "Mức AAA"],
+      rows: [
+        ["Chữ thường (< 24px hoặc < 18.66px đậm)", "4.5 : 1", "7 : 1"],
+        ["Chữ lớn (≥ 24px hoặc ≥ 18.66px đậm)", "3 : 1", "4.5 : 1"],
+        ["Thành phần giao diện, biểu tượng, viền input", "3 : 1", "—"],
+        ["Logo và chữ trang trí thuần tuý", "Không yêu cầu", "Không yêu cầu"],
+      ],
+    },
+    faqs: [
+      {
+        question: "Nên nhắm tới AA hay AAA?",
+        answer:
+          "AA là mức tối thiểu mà hầu hết quy định pháp lý và tiêu chuẩn doanh nghiệp yêu cầu, và là mục tiêu thực tế cho phần lớn giao diện. AAA khắt khe hơn và không phải lúc nào cũng khả thi với mọi màu thương hiệu; hãy dùng AAA cho nội dung đọc dài (bài viết, tài liệu) nếu có thể.",
+      },
+      {
+        question: "Màu có độ trong suốt (alpha) được tính thế nào?",
+        answer:
+          "Màu chữ có alpha nhỏ hơn 1 sẽ được trộn lên màu nền trước khi tính tỉ lệ, vì đó mới là màu mắt người thực sự nhìn thấy. Màu nền có alpha được hiểu là đã nằm trên nền trắng của trang.",
+      },
+      {
+        question: "Tỉ lệ tương phản WCAG có hoàn hảo không?",
+        answer:
+          "Công thức WCAG 2.x là tiêu chuẩn hiện hành nhưng đã biết là chưa phản ánh tốt với một số cặp màu (đặc biệt chữ sáng trên nền tối). Chuẩn APCA trong bản WCAG 3 đang được phát triển để cải thiện; trong lúc đó, WCAG 2.x vẫn là thước đo được công nhận về mặt tuân thủ.",
+      },
+    ],
+  },
+
+  // 39. JSON ↔ YAML ↔ TOML Converter
+  "data-format-converter": {
+    toolName: "Chuyển đổi JSON ↔ YAML ↔ TOML",
+    category: "Nhóm Dữ liệu (Data)",
+    overview:
+      "JSON, YAML và TOML cùng mô tả dữ liệu có cấu trúc nhưng mỗi định dạng đảm nhiệm một vai trò: JSON cho API, YAML cho cấu hình hạ tầng (Kubernetes, GitHub Actions, Docker Compose) và TOML cho cấu hình ứng dụng (Cargo, pyproject.toml). Khi chuyển giữa chúng, bạn dễ gặp lỗi thụt lề hoặc nháy kép. Công cụ này phân tích đầu vào bằng thư viện `yaml` và `smol-toml` rồi xuất sang định dạng đích, 100% trên trình duyệt nên cấu hình chứa thông tin nhạy cảm không bị gửi đi đâu.",
+    features: [
+      {
+        title: "Chuyển đổi sáu chiều",
+        description:
+          "Chọn định dạng nguồn và đích bất kỳ trong JSON, YAML, TOML. Nút \"Đổi chiều\" hoán đổi hai định dạng và đưa kết quả hiện tại thành đầu vào mới.",
+      },
+      {
+        title: "Báo lỗi rõ ràng, không làm hỏng dữ liệu",
+        description:
+          "Lỗi cú pháp được hiển thị cùng thông báo của bộ phân tích. Với TOML, công cụ cảnh báo rõ khi gặp giá trị `null` hoặc khi gốc không phải object, vì TOML không biểu diễn được hai trường hợp này.",
+      },
+      {
+        title: "Tuỳ chỉnh thụt lề, sao chép, tải xuống",
+        description:
+          "Chọn thụt lề 2 hoặc 4 khoảng trắng, sao chép kết quả hoặc tải về với đúng phần mở rộng (.json, .yaml, .toml). Có thể chia sẻ cấu hình qua liên kết.",
+      },
+    ],
+    cheatsheet: {
+      title: "So sánh nhanh ba định dạng",
+      description: "Những khác biệt hay gây lỗi khi chuyển đổi qua lại:",
+      headers: ["Tính năng", "JSON", "YAML", "TOML"],
+      rows: [
+        ["Chú thích (comment)", "Không", "Có (#)", "Có (#)"],
+        ["Giá trị null", "null", "null / ~", "Không hỗ trợ"],
+        ["Kiểu ngày giờ", "Chuỗi", "Có (timestamp)", "Có (native)"],
+        ["Gốc là mảng", "Được", "Được", "Không (phải là bảng)"],
+        ["Thụt lề có ý nghĩa", "Không", "Có", "Không"],
+      ],
+    },
+    faqs: [
+      {
+        question: "Chú thích trong YAML/TOML có được giữ lại khi chuyển sang JSON không?",
+        answer:
+          "Không. JSON không có khái niệm chú thích nên mọi comment bị bỏ đi khi chuyển; chuyển ngược lại từ JSON cũng không thể khôi phục chúng. Hãy giữ bản gốc nếu comment quan trọng.",
+      },
+      {
+        question: "Vì sao chuyển sang TOML báo lỗi null?",
+        answer:
+          "Đặc tả TOML không có kiểu null. Hãy xoá khoá đó khỏi dữ liệu, hoặc thay bằng chuỗi rỗng / giá trị mặc định phù hợp trước khi chuyển.",
+      },
+      {
+        question: "Ngày giờ trong TOML/YAML sang JSON ra sao?",
+        answer:
+          "JSON không có kiểu ngày giờ, nên công cụ chuyển chúng thành chuỗi ISO 8601 (ví dụ 2024-01-02T03:04:05.000Z). Số nguyên quá lớn không biểu diễn chính xác trong JSON sẽ được giữ dưới dạng chuỗi.",
+      },
+    ],
+  },
+
+  // 40. WebP / AVIF Image Compressor
+  "image-compressor": {
+    toolName: "Nén ảnh WebP / AVIF (Image Compressor)",
+    category: "Nhóm Thiết kế (Design)",
+    overview:
+      "Ảnh thường chiếm phần lớn dung lượng trang web, và chuyển từ PNG/JPEG sang WebP hoặc AVIF có thể giảm kích thước đáng kể mà mắt thường khó nhận ra khác biệt. Thay vì tải ảnh lên một dịch vụ bên thứ ba, công cụ này giải mã ảnh, thu nhỏ (nếu muốn) rồi mã hoá lại bằng `canvas` của chính trình duyệt, nên ảnh — kể cả ảnh nội bộ hay tài liệu nhạy cảm — không bao giờ rời khỏi máy bạn.",
+    features: [
+      {
+        title: "Nhiều định dạng đầu ra",
+        description:
+          "Xuất ra WebP, AVIF, JPEG hoặc PNG. Công cụ phát hiện khi trình duyệt không mã hoá được định dạng yêu cầu (ví dụ AVIF ở nhiều trình duyệt) và báo rõ thay vì âm thầm cho kết quả khác.",
+      },
+      {
+        title: "Điều chỉnh chất lượng và kích thước",
+        description:
+          "Thanh chất lượng 1–100 cho các định dạng nén mất dữ liệu, cùng ô giới hạn cạnh dài tối đa để thu nhỏ ảnh theo tỉ lệ. Kết quả cập nhật ngay, hiển thị dung lượng trước/sau và phần trăm tiết kiệm.",
+      },
+      {
+        title: "So sánh trực quan và tải về",
+        description:
+          "Ảnh gốc và ảnh sau nén hiển thị cạnh nhau (nền ô vuông cho ảnh trong suốt). Tải về với tên tệp có hậu tố -compressed và đúng phần mở rộng.",
+      },
+    ],
+    cheatsheet: {
+      title: "Chọn định dạng nào?",
+      description: "Gợi ý nhanh theo loại ảnh và mức độ hỗ trợ của trình duyệt:",
+      headers: ["Định dạng", "Phù hợp với", "Hỗ trợ trong trình duyệt"],
+      rows: [
+        ["WebP", "Ảnh chụp và đồ họa web nói chung; hỗ trợ trong suốt", "Hầu hết trình duyệt hiện đại"],
+        ["AVIF", "Dung lượng nhỏ nhất ở cùng chất lượng", "Hiển thị rộng rãi, nhưng mã hoá bằng canvas còn hạn chế"],
+        ["JPEG", "Ảnh chụp, tương thích tuyệt đối", "Mọi nơi (không có độ trong suốt)"],
+        ["PNG", "Ảnh chụp màn hình, logo, đồ họa cần giữ nguyên điểm ảnh", "Mọi nơi (không mất dữ liệu)"],
+      ],
+    },
+    faqs: [
+      {
+        question: "Vì sao chọn AVIF nhưng kết quả lại là PNG?",
+        answer:
+          "Mã hoá AVIF bằng canvas.toBlob chỉ có ở một số trình duyệt. Khi không hỗ trợ, trình duyệt tự trả về PNG; công cụ nhận ra điều này và hiện cảnh báo. Hãy thử WebP hoặc JPEG nếu cần ảnh nhỏ.",
+      },
+      {
+        question: "Ảnh có bị tải lên máy chủ không?",
+        answer:
+          "Không. Tệp được đọc bằng createImageBitmap, vẽ lên canvas và mã hoá lại hoàn toàn trong bộ nhớ trình duyệt. DevForge không có backend nên không có nơi nào để nhận ảnh của bạn.",
+      },
+      {
+        question: "Vì sao ảnh PNG sau nén đôi khi còn lớn hơn ảnh gốc?",
+        answer:
+          "PNG nén không mất dữ liệu nên trình duyệt không có thanh chất lượng để giảm; nếu ảnh gốc đã được tối ưu bằng công cụ chuyên dụng, kết quả có thể lớn hơn. Hãy thử WebP/JPEG hoặc giảm kích thước ảnh.",
+      },
+    ],
+  },
+
+  // 41. HTTP Status & Header Reference
+  "http-reference": {
+    toolName: "Tra cứu HTTP Status & Header",
+    category: "Nhóm Dữ liệu (Data)",
+    overview:
+      "Khi debug API, bạn liên tục phải nhớ sự khác nhau giữa 401 và 403, 301 và 308, hay `Cache-Control` với `ETag`. Công cụ này gom hơn 60 mã trạng thái HTTP và hơn 40 header thông dụng vào một bảng tra cứu có tìm kiếm tức thời: gõ mã, tên hoặc từ khoá mô tả để lọc, bấm vào biểu tượng để sao chép. Dữ liệu được đóng gói sẵn trong ứng dụng nên hoạt động cả khi không có mạng.",
+    features: [
+      {
+        title: "Tìm kiếm tức thời",
+        description:
+          "Gõ `404`, `redirect`, `cache` hoặc một đoạn mô tả bằng tiếng Việt/Anh để lọc ngay. Lọc nhanh theo nhóm 1xx–5xx hoặc theo header của request/response.",
+      },
+      {
+        title: "Giải thích rõ ràng, có ví dụ",
+        description:
+          "Mỗi mã trạng thái có mô tả ý nghĩa và tình huống dùng; mỗi header kèm ví dụ giá trị thực tế (Cache-Control, Content-Security-Policy, CORS, HSTS...).",
+      },
+      {
+        title: "Sao chép một chạm",
+        description:
+          "Sao chép nhanh `404 Not Found` hoặc `Content-Type: application/json; charset=utf-8` vào tài liệu, test hay code review. Có thể chia sẻ liên kết với từ khoá tìm kiếm đã nhập.",
+      },
+    ],
+    cheatsheet: {
+      title: "Chọn mã trạng thái nào cho tình huống thường gặp",
+      description: "Những cặp mã hay bị nhầm lẫn khi thiết kế API:",
+      headers: ["Tình huống", "Mã nên dùng", "Ghi chú"],
+      rows: [
+        ["Chưa đăng nhập / token sai", "401 Unauthorized", "Kèm header WWW-Authenticate"],
+        ["Đã đăng nhập nhưng không đủ quyền", "403 Forbidden", "Khác 401: danh tính đã rõ"],
+        ["Tạo tài nguyên thành công", "201 Created", "Kèm header Location"],
+        ["Xoá thành công, không trả nội dung", "204 No Content", "Không có thân phản hồi"],
+        ["Dữ liệu gửi lên sai quy tắc nghiệp vụ", "422 Unprocessable Content", "400 cho cú pháp sai, 422 cho ngữ nghĩa sai"],
+        ["Vượt giới hạn tần suất", "429 Too Many Requests", "Kèm Retry-After"],
+        ["Chuyển hướng vĩnh viễn giữ nguyên phương thức", "308 Permanent Redirect", "301 có thể bị đổi POST thành GET"],
+      ],
+    },
+    faqs: [
+      {
+        question: "Khi nào dùng 401 và khi nào dùng 403?",
+        answer:
+          "Dùng 401 khi client chưa xác thực hoặc thông tin xác thực không hợp lệ (người dùng cần đăng nhập lại). Dùng 403 khi máy chủ đã biết bạn là ai nhưng bạn không có quyền với tài nguyên đó; đăng nhập lại cũng không giải quyết được.",
+      },
+      {
+        question: "301, 302, 307 và 308 khác nhau thế nào?",
+        answer:
+          "301 và 308 là chuyển hướng vĩnh viễn, còn 302 và 307 là tạm thời. Cặp 307/308 bắt buộc giữ nguyên phương thức và thân request, trong khi 301/302 trong thực tế thường bị trình duyệt đổi POST thành GET.",
+      },
+      {
+        question: "Danh sách có đầy đủ mọi mã và header không?",
+        answer:
+          "Đây là bảng tra cứu nhanh các mã và header thường gặp dựa trên các RFC của IETF (RFC 9110 và liên quan), không phải toàn bộ danh bạ IANA. Với các header tuỳ biến (X-...), hãy xem tài liệu của dịch vụ bạn đang dùng.",
+      },
+    ],
+  },
 };
 

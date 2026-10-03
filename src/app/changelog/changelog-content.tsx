@@ -65,10 +65,28 @@ const CHANGE_META: Record<
 
 const RELEASES: Release[] = [
   {
-    version: "v1.1.0",
-    date: "01 tháng 10, 2026",
+    version: "v1.2.0",
+    date: "03 tháng 10, 2026",
     label: "Bản cập nhật mới nhất",
     labelVariant: "new",
+    summary:
+      "Thêm 5 công cụ mới (timestamp, tương phản WCAG, JSON/YAML/TOML, nén ảnh, tra cứu HTTP) cùng chia sẻ liên kết, yêu thích, gần đây và xuất/nhập cài đặt.",
+    changes: [
+      { type: "feature", text: "Chuyển đổi Unix Timestamp: tự nhận dạng giây/mili giây/micro giây/nano giây, hiển thị theo múi giờ tuỳ chọn và đổi ngược từ ngày giờ sang timestamp." },
+      { type: "feature", text: "Kiểm tra độ tương phản WCAG: đánh giá AA/AAA cho chữ thường, chữ lớn và thành phần giao diện, kèm gợi ý màu chữ đạt chuẩn." },
+      { type: "feature", text: "Chuyển đổi JSON ↔ YAML ↔ TOML: chuyển hai chiều ngay trên trình duyệt, cảnh báo rõ các giá trị TOML không hỗ trợ (null, gốc không phải object)." },
+      { type: "feature", text: "Nén ảnh WebP / AVIF: nén và đổi định dạng bằng canvas, chỉnh chất lượng và kích thước, so sánh trước/sau — ảnh không rời khỏi máy." },
+      { type: "feature", text: "Tra cứu HTTP Status & Header: hơn 60 mã trạng thái và 40 header thông dụng, có tìm kiếm, ví dụ và sao chép một chạm." },
+      { type: "feature", text: "Nút Chia sẻ: sao chép liên kết chứa sẵn trạng thái công cụ trong phần #hash của URL (không gửi dữ liệu lên máy chủ) cho JSON Formatter, Base64, Regex, CSS→Tailwind, Cron, Spring, Open Graph và các công cụ mới." },
+      { type: "feature", text: "Yêu thích và Gần đây: gắn sao công cụ ở thanh bên để ghim lên đầu, ⌘K hiển thị nhóm Yêu thích/Gần đây và tìm theo từ khoá mô tả." },
+      { type: "feature", text: "Xuất/nhập cài đặt: lưu danh sách yêu thích, ngôn ngữ và giao diện ra tệp JSON rồi khôi phục trên thiết bị khác." },
+      { type: "fix", text: "Sửa lỗi crash \"MenuGroupContext is missing\" khi mở các menu thả xuống có nhãn (ví dụ Mẫu kế hoạch trong SQL EXPLAIN Visualizer)." },
+      { type: "improvement", text: "Thêm bộ kiểm thử Vitest cho các hàm xử lý lõi (JSON, SVG→TSX, CSS→Tailwind, Cron, Spring, Open Graph, timestamp, WCAG, định dạng dữ liệu, HTTP) — chạy bằng npm test." },
+    ],
+  },
+  {
+    version: "v1.1.0",
+    date: "01 tháng 10, 2026",
     summary:
       "Bổ sung 7 công cụ mới — nâng tổng số lên 16 công cụ — xoay quanh thiết kế UI, animation, SEO và tự động hóa code, cùng một nhóm Design hoàn toàn mới.",
     changes: [
