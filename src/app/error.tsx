@@ -24,6 +24,9 @@ import {
   Send,
 } from "lucide-react";
 
+import { STRINGS } from "./error.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+
 const SUPPORT_EMAIL = "leninh2004@gmail.com";
 
 export default function GlobalError({
@@ -33,6 +36,7 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const ui = useToolStrings(STRINGS);
   const [showDetails, setShowDetails] = useState(false);
   const [showReportModal, setShowReportModal] = useState(false);
   const [copiedTemplate, setCopiedTemplate] = useState(false);
@@ -154,7 +158,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
             </div>
             <div>
               <h1 className="text-sm font-bold text-foreground">
-                Lỗi không mong muốn
+                {ui.heading}
               </h1>
               <p className="text-xs text-muted-foreground">
                 Runtime Error — DevForge Error Boundary
@@ -170,9 +174,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
           {/* Body */}
           <div className="px-5 py-5 space-y-4">
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Rất tiếc, đã xảy ra lỗi trong quá trình hiển thị trang này. Hãy
-              thử làm mới hoặc quay về trang chủ. Dữ liệu của bạn vẫn an toàn
-              — mọi xử lý đều diễn ra 100% phía trình duyệt.
+              {ui.body}
             </p>
 
             {/* Technical details collapsible */}
@@ -182,7 +184,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                 onClick={() => setShowDetails((v) => !v)}
                 className="flex w-full items-center justify-between px-4 py-2.5 text-xs font-semibold text-foreground/80 hover:bg-muted/60 transition-colors cursor-pointer"
               >
-                <span className="font-mono">Chi tiết kỹ thuật</span>
+                <span className="font-mono">{ui.technicalDetails}</span>
                 {showDetails ? (
                   <ChevronUp className="size-3.5" />
                 ) : (
@@ -214,7 +216,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
               onClick={handleCopyLog}
               className="text-[11px] font-medium text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
             >
-              {copiedLog ? "Đã sao chép nhật ký lỗi" : "Sao chép nhật ký lỗi cục bộ (JSON) để đính kèm báo cáo"}
+              {copiedLog ? ui.copiedLog : ui.copyLog}
             </button>
 
             {/* Action buttons */}
@@ -225,7 +227,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500 transition-colors cursor-pointer"
               >
                 <RefreshCw className="size-4" />
-                <span>Thử lại (Reset)</span>
+                <span>{ui.retry}</span>
               </button>
 
               <Link
@@ -233,7 +235,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-border/80 px-4 py-2.5 text-sm font-semibold text-foreground hover:border-emerald-500/40 hover:text-emerald-600 transition-colors"
               >
                 <Home className="size-4" />
-                <span>Về Trang chủ</span>
+                <span>{ui.goHome}</span>
               </Link>
 
               <button
@@ -242,7 +244,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-border/80 px-4 py-2.5 text-sm font-semibold text-foreground hover:border-red-500/40 hover:text-red-500 transition-colors cursor-pointer"
               >
                 <Mail className="size-3.5 text-red-700 dark:text-red-400" />
-                <span>Báo lỗi</span>
+                <span>{ui.report}</span>
               </button>
             </div>
           </div>
@@ -257,16 +259,14 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
               className="mt-0.5 size-3.5 accent-emerald-700"
             />
             <span>
-              Gửi báo cáo lỗi ẩn danh để giúp sửa lỗi nhanh hơn. Chỉ gồm tên lỗi, thông báo, stack trace, đường dẫn trang
-              (không kèm tham số hay dữ liệu bạn đã nhập), phiên bản ứng dụng và ngôn ngữ. Mặc định tắt.
+              {ui.consent}
             </span>
           </label>
         )}
 
         {/* Privacy note */}
         <p className="text-center text-[11px] text-muted-foreground">
-          Thông tin lỗi chỉ hiển thị cục bộ trên trình duyệt của bạn và không
-          được gửi lên bất kỳ máy chủ nào của DevForge.
+          {ui.privacyNote}
         </p>
       </div>
 
@@ -286,10 +286,10 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-foreground">
-                    Báo cáo lỗi qua Email
+                    {ui.modalTitle}
                   </h3>
                   <p className="text-xs text-muted-foreground">
-                    Gửi phản hồi trực tiếp tới nhà phát triển
+                    {ui.modalSub}
                   </p>
                 </div>
               </div>
@@ -297,7 +297,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                 type="button"
                 onClick={() => setShowReportModal(false)}
                 className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
-                title="Đóng cửa sổ"
+                title={ui.closeWindow}
               >
                 <X className="size-4" />
               </button>
@@ -308,7 +308,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
               {/* Recipient info */}
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/70 bg-muted/20 px-3.5 py-2.5 text-xs">
                 <div className="flex items-center gap-1.5 text-muted-foreground">
-                  <span className="font-semibold text-foreground">Gửi tới:</span>
+                  <span className="font-semibold text-foreground">{ui.sendTo}</span>
                   <code className="font-mono text-emerald-700 dark:text-emerald-400 font-bold">
                     {SUPPORT_EMAIL}
                   </code>
@@ -321,12 +321,12 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                   {copiedEmail ? (
                     <>
                       <Check className="size-3 text-emerald-700 dark:text-emerald-400" />
-                      <span>Đã sao chép</span>
+                      <span>{ui.copied}</span>
                     </>
                   ) : (
                     <>
                       <Copy className="size-3" />
-                      <span>Sao chép email</span>
+                      <span>{ui.copyEmail}</span>
                     </>
                   )}
                 </button>
@@ -335,16 +335,16 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
               {/* Optional user notes */}
               <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-foreground flex items-center justify-between">
-                  <span>Mô tả ngắn thao tác của bạn (tùy chọn):</span>
+                  <span>{ui.notesLabel}</span>
                   <span className="text-[10px] text-muted-foreground font-normal">
-                    Giúp sửa lỗi nhanh hơn
+                    {ui.notesHint}
                   </span>
                 </label>
                 <input
                   type="text"
                   value={userNotes}
                   onChange={(e) => setUserNotes(e.target.value)}
-                  placeholder="Ví dụ: Đang nhấn nút nạp mẫu thì trang bị trắng..."
+                  placeholder={ui.notesPlaceholder}
                   className="w-full rounded-lg border border-input bg-background px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground/60 outline-none focus:ring-1 focus:ring-emerald-500"
                 />
               </div>
@@ -353,10 +353,10 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-semibold text-foreground">
-                    Mẫu nội dung báo lỗi (Email Template):
+                    {ui.templateLabel}
                   </label>
                   <span className="text-[10px] text-muted-foreground">
-                    Tự động tạo từ thông tin lỗi
+                    {ui.templateHint}
                   </span>
                 </div>
                 <div className="relative">
@@ -374,7 +374,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                 onClick={() => setShowReportModal(false)}
                 className="w-full sm:w-auto px-4 py-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
               >
-                Đóng
+                {ui.close}
               </button>
 
               <div className="flex w-full sm:w-auto items-center gap-2">
@@ -386,12 +386,12 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                   {copiedTemplate ? (
                     <>
                       <Check className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-                      <span>Đã sao chép mẫu!</span>
+                      <span>{ui.copiedTemplate}</span>
                     </>
                   ) : (
                     <>
                       <Copy className="size-3.5" />
-                      <span>Sao chép mẫu</span>
+                      <span>{ui.copyTemplate}</span>
                     </>
                   )}
                 </button>
@@ -401,7 +401,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                   className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-emerald-500 transition-colors"
                 >
                   <Send className="size-3.5" />
-                  <span>Mở ứng dụng Email</span>
+                  <span>{ui.openMail}</span>
                 </a>
               </div>
             </div>

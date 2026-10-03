@@ -40,7 +40,14 @@ tool cannot ship. Keep UI logic out of components (put it in `src/lib/<id>-utils
 
 Conventions worth knowing:
 
-- Shared building blocks live in `src/components/shared/` (`CopyRow`, `SegmentedControl`) and `src/lib/use-copy.ts`.
+- Shared building blocks live in `src/components/shared/` (`CopyRow`, `SegmentedControl`, `DownloadButton`, `RichText`) and
+  `src/lib/` hooks: `useCopy` (clipboard + toast), `useDownload` (save a file + toast) and `useTextFileDrop`
+  (`<textarea {...fileDrop} />` accepts a dropped text file; binary or >5 MB files are refused).
+- UI text goes in a typed `*.strings.ts` dictionary next to the component (`defineToolStrings` + `useToolStrings`). Put
+  `{name}` placeholders in the string and fill them with `fmt(ui.key, { name })`; a unit test checks that vi and en use the
+  same placeholders. Long-form pages (about, privacy, terms, shortcuts) use `RichText` for `**bold**`, `` `code` `` and `[links](/path)`.
+- No `eval` / `new Function` anywhere (the CSP forbids it), so libraries that compile code at runtime (e.g. Ajv) cannot be used —
+  see `json-schema-validator-utils.ts` for an interpreter-style alternative.
 - `ShareButton` puts tool state in the URL hash (deflate-compressed, never uploaded) and remembers it in `localStorage`.
   Incoming state is validated against `SHARE_SCHEMAS[persistKey]` before it reaches the tool.
 - Anything that depends on the current time, timezone or locale must not render during SSR (`useIsClient`), otherwise hydration fails.

@@ -63,10 +63,29 @@ const CHANGE_META: Record<
 
 const RELEASES: Release[] = [
   {
-    version: "v1.2.0",
+    version: "v1.3.0",
     date: "03 tháng 10, 2026",
     label: "Bản cập nhật mới nhất",
     labelVariant: "new",
+    summary:
+      "Thêm 4 công cụ mới, kéo-thả tệp và tải kết quả về, phím tắt / ở mọi trang, giảm mạnh dung lượng tải ban đầu và song ngữ hoá toàn bộ các trang giới thiệu, chính sách.",
+    changes: [
+      { type: "feature", text: "Ảnh ↔ Base64: chuyển ảnh thành Data URI / Base64 / thẻ <img> / CSS / Markdown / JSON và giải mã ngược để xem trước, nhận diện loại tệp thật bằng chữ ký byte." },
+      { type: "feature", text: "Định dạng SQL: làm đẹp theo 12 hệ quản trị (PostgreSQL, MySQL, T-SQL, PL/SQL, BigQuery, Snowflake…) hoặc nén thành một dòng mà không đụng tới chuỗi và định danh." },
+      { type: "feature", text: "Tạo mật khẩu & passphrase: dùng bộ sinh số ngẫu nhiên mật mã của trình duyệt (không thiên lệch), hiển thị entropy, độ mạnh và thời gian bẻ khoá ước tính; không lưu hay chia sẻ mật khẩu." },
+      { type: "feature", text: "Kiểm tra JSON Schema: liệt kê từng lỗi kèm đường dẫn, hỗ trợ draft-04 đến 2020-12 và $ref nội bộ; chạy được dưới CSP nghiêm ngặt vì không dùng eval; tạo schema khởi đầu từ dữ liệu mẫu." },
+      { type: "feature", text: "Kéo-thả tệp văn bản vào ô nhập của hơn 20 công cụ (từ chối tệp nhị phân hoặc lớn hơn 5 MB) và nút Tải về cho JSON Formatter, Base64, Markdown, So sánh JSON." },
+      { type: "feature", text: "Phím / mở nhanh Command Palette ở mọi trang công cụ (ở trang chủ vẫn là đưa con trỏ vào ô tìm kiếm)." },
+      { type: "improvement", text: "Giảm khoảng 35% JS tải ở mọi trang (từ ~415 KB xuống ~270 KB gzip): schema Zod chỉ tải khi khôi phục trạng thái, Command Palette chỉ tải khi mở lần đầu." },
+      { type: "improvement", text: "Trang Giới thiệu, Chính sách bảo mật, Điều khoản, Phím tắt, 404 và màn hình lỗi giờ có đủ tiếng Việt và tiếng Anh; chuỗi giao diện còn lại của thanh bên, chân trang, sao chép/chia sẻ chuyển sang từ điển có kiểm tra kiểu." },
+      { type: "improvement", text: "Gom logic sao chép, tải về và kéo-thả vào các hook dùng chung (useCopy, useDownload, useTextFileDrop)." },
+      { type: "fix", text: "Trang Phím tắt chỉ còn liệt kê những phím tắt thật sự hoạt động; bỏ các phím chưa từng được cài đặt." },
+      { type: "improvement", text: "Bỏ nhãn \"Mới\" ở thanh bên và thẻ công cụ." },
+    ],
+  },
+  {
+    version: "v1.2.0",
+    date: "03 tháng 10, 2026",
     summary:
       "Thêm 10 công cụ mới, dùng được offline như một ứng dụng (PWA), chia sẻ liên kết nén, nhớ dữ liệu nhập, yêu thích/gần đây, công cụ liên quan và bộ kiểm thử tự động.",
     changes: [

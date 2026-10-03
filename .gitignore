@@ -50,4 +50,7 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 
-/e2e/visual.spec.ts-snapshots
+
+# Visual baselines are per-platform: only the Linux ones (made by the "Update visual baselines" workflow) are committed.
+/e2e/visual.spec.ts-snapshots/*-win32.png
+/e2e/visual.spec.ts-snapshots/*-darwin.png
