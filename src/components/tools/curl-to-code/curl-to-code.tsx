@@ -268,7 +268,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
             </span>
             <Badge
               variant="outline"
-              className="h-5 px-1.5 font-mono text-[10px] font-bold border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+              className="h-5 px-1.5 font-mono text-[10px] font-bold border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
             >
               {meta.name}
             </Badge>

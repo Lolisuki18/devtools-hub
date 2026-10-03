@@ -47,22 +47,22 @@ function getNodeIconKind(nodeType: string): NodeIconKind {
 // Badge color by Node Type
 function getNodeBadgeColor(nodeType: string, isBottleneck: boolean) {
   if (isBottleneck) {
-    return "border-red-500/50 bg-red-500/10 text-red-700 dark:text-red-400";
+    return "border-red-500/50 bg-red-500/10 text-red-800 dark:text-red-400";
   }
   const lower = nodeType.toLowerCase();
   if (lower.includes("scan")) {
     return "border-indigo-500/40 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300";
   }
   if (lower.includes("join") || lower.includes("loop")) {
-    return "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300";
+    return "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300";
   }
   if (lower.includes("sort")) {
-    return "border-cyan-500/40 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300";
+    return "border-cyan-500/40 bg-cyan-500/10 text-cyan-800 dark:text-cyan-300";
   }
   if (lower.includes("aggregate") || lower.includes("group")) {
-    return "border-purple-500/40 bg-purple-500/10 text-purple-700 dark:text-purple-300";
+    return "border-purple-500/40 bg-purple-500/10 text-purple-800 dark:text-purple-300";
   }
-  return "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
+  return "border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300";
 }
 
 interface TreeNodeItemProps {
@@ -174,21 +174,21 @@ function TreeNodeItem({
 
             {/* Warning / Bottleneck Badges */}
             {isBottleneck && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-red-500/40 bg-red-500/15 px-2 py-0.5 text-[10px] font-bold text-red-700 dark:text-red-400">
+              <span className="inline-flex items-center gap-1 rounded-full border border-red-500/40 bg-red-500/15 px-2 py-0.5 text-[10px] font-bold text-red-800 dark:text-red-400">
                 <Flame className="size-3 fill-current animate-pulse" />
                 <span>{language === "vi" ? "Điểm nghẽn" : "Bottleneck"}</span>
               </span>
             )}
 
             {criticalCount > 0 && !isBottleneck && (
-              <span className="inline-flex items-center gap-0.5 rounded-full border border-red-500/30 bg-red-500/10 px-1.5 py-0.5 text-[10px] font-medium text-red-700 dark:text-red-400">
+              <span className="inline-flex items-center gap-0.5 rounded-full border border-red-500/30 bg-red-500/10 px-1.5 py-0.5 text-[10px] font-medium text-red-800 dark:text-red-400">
                 <AlertTriangle className="size-3" />
                 <span>{criticalCount}</span>
               </span>
             )}
 
             {warningCount > 0 && (
-              <span className="inline-flex items-center gap-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-700 dark:text-amber-400">
+              <span className="inline-flex items-center gap-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-800 dark:text-amber-400">
                 <AlertTriangle className="size-3" />
                 <span>{warningCount}</span>
               </span>
@@ -241,7 +241,7 @@ function TreeNodeItem({
             {node.buffers && (
               <span>
                 Cache:{" "}
-                <strong className={node.buffers.hitRatio >= 90 ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400"}>
+                <strong className={node.buffers.hitRatio >= 90 ? "text-emerald-700 dark:text-emerald-400" : "text-amber-800 dark:text-amber-400"}>
                   {node.buffers.hitRatio.toFixed(0)}%
                 </strong>
                 <span> ({node.buffers.sharedHit} hit / {node.buffers.sharedRead} read)</span>
@@ -249,7 +249,7 @@ function TreeNodeItem({
             )}
 
             {node.rowsRemovedByFilter !== undefined && node.rowsRemovedByFilter > 0 && (
-              <span className="text-amber-700 dark:text-amber-400 font-medium">
+              <span className="text-amber-800 dark:text-amber-400 font-medium">
                 -{node.rowsRemovedByFilter.toLocaleString("en-US")} {language === "vi" ? "dòng lọc bỏ" : "filtered"}
               </span>
             )}

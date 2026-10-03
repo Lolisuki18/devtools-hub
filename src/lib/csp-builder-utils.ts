@@ -557,20 +557,20 @@ export function evaluateCspSecurity(state: CspState, lang: "vi" | "en" = "en"): 
 
   // Calculate score
   let score: SecurityAuditResult["score"] = "A+";
-  let colorClass = "text-emerald-600 dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10";
+  let colorClass = "text-emerald-800 dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10";
 
   if (warnings.length > 2 || hasWildcard) {
     score = "F";
-    colorClass = "text-rose-600 dark:text-rose-400 border-rose-500/30 bg-rose-500/10";
+    colorClass = "text-rose-800 dark:text-rose-400 border-rose-500/30 bg-rose-500/10";
   } else if (warnings.length > 0) {
     score = "C";
-    colorClass = "text-amber-600 dark:text-amber-400 border-amber-500/30 bg-amber-500/10";
+    colorClass = "text-amber-800 dark:text-amber-400 border-amber-500/30 bg-amber-500/10";
   } else if (recommendations.length > 1) {
     score = "B";
-    colorClass = "text-sky-600 dark:text-sky-400 border-sky-500/30 bg-sky-500/10";
+    colorClass = "text-sky-800 dark:text-sky-400 border-sky-500/30 bg-sky-500/10";
   } else if (recommendations.length > 0) {
     score = "A";
-    colorClass = "text-emerald-600 dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10";
+    colorClass = "text-emerald-800 dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10";
   }
 
   return {

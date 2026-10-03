@@ -75,7 +75,7 @@ export function DiffViewer({
   if (stats.isIdentical) {
     return (
       <div className="flex size-full min-h-[350px] flex-col items-center justify-center p-8 text-center">
-        <div className="flex size-14 items-center justify-center rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 shadow-2xs mb-4">
+        <div className="flex size-14 items-center justify-center rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 dark:text-emerald-400 shadow-2xs mb-4">
           <CheckCircle2 className="size-7" />
         </div>
         <h3 className="text-base font-semibold text-emerald-700 dark:text-emerald-300">
@@ -131,7 +131,7 @@ export function DiffViewer({
                 <button
                   type="button"
                   onClick={onSwitchToEdit}
-                  className="flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-colors cursor-pointer"
+                  className="flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-emerald-800 dark:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-colors cursor-pointer"
                   title={language === "vi" ? "Quay lại soạn thảo (Ctrl+E)" : "Back to editor"}
                 >
                   <PencilLine className="size-3" />
@@ -276,7 +276,7 @@ export function DiffViewer({
             <button
               type="button"
               onClick={onSwitchToEdit}
-              className="flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-colors cursor-pointer"
+              className="flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-emerald-800 dark:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-colors cursor-pointer"
               title={language === "vi" ? "Quay lại soạn thảo (Ctrl+E)" : "Back to editor"}
             >
               <PencilLine className="size-3" />

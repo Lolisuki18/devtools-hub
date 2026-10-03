@@ -122,15 +122,15 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
   const getMethodBadgeColor = (method: string) => {
     switch (method.toUpperCase()) {
       case "GET":
-        return "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
+        return "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300";
       case "POST":
-        return "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300";
+        return "border-sky-500/30 bg-sky-500/10 text-sky-800 dark:text-sky-300";
       case "PUT":
-        return "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300";
+        return "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300";
       case "PATCH":
         return "border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300";
       case "DELETE":
-        return "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300";
+        return "border-rose-500/30 bg-rose-500/10 text-rose-800 dark:text-rose-300";
       default:
         return "border-muted bg-muted text-muted-foreground";
     }
@@ -176,7 +176,7 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
             </span>
           )}
           {parsed.body && (
-            <span className="text-[10px] text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded font-mono">
+            <span className="text-[10px] text-emerald-800 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded font-mono">
               Body
             </span>
           )}
@@ -258,7 +258,7 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
 
           {/* Insecure flag */}
           {parsed.insecure && (
-            <div className="flex items-center gap-2 rounded bg-rose-500/10 border border-rose-500/20 px-2 py-1 text-[11px] text-rose-700 dark:text-rose-300">
+            <div className="flex items-center gap-2 rounded bg-rose-500/10 border border-rose-500/20 px-2 py-1 text-[11px] text-rose-800 dark:text-rose-300">
               <ShieldAlert className="size-3.5 shrink-0" />
               <span>Bỏ qua kiểm tra chứng chỉ SSL (-k / --insecure)</span>
             </div>

@@ -302,7 +302,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
             <span className="text-muted-foreground">Output:</span>
             <Badge
               variant="outline"
-              className="h-5 px-1.5 font-mono text-[10px] font-bold border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+              className="h-5 px-1.5 font-mono text-[10px] font-bold border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
             >
               Docker Compose / YAML
             </Badge>
@@ -351,7 +351,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
                 onClick={() => setOptions({ ...options, envFormat: "object" })}
                 className={`px-2 py-0.5 text-[11px] font-semibold rounded transition-all cursor-pointer ${
                   options.envFormat === "object"
-                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                    ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -362,7 +362,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
                 onClick={() => setOptions({ ...options, envFormat: "array" })}
                 className={`px-2 py-0.5 text-[11px] font-semibold rounded transition-all cursor-pointer ${
                   options.envFormat === "array"
-                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                    ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >

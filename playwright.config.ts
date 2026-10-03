@@ -4,6 +4,8 @@ const PORT = Number(process.env.E2E_PORT ?? 3100);
 
 export default defineConfig({
   testDir: "./e2e",
+  // Visual regression has its own config (playwright.visual.config.ts) because baselines are per-platform.
+  testIgnore: "**/visual.spec.ts",
   timeout: 60_000,
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,

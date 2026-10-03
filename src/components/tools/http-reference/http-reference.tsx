@@ -26,11 +26,11 @@ interface HttpReferenceProps {
 type Tab = "status" | "headers";
 
 const CLASS_STYLES: Record<StatusClass, string> = {
-  "1xx": "bg-sky-500/15 text-sky-700 dark:text-sky-400",
-  "2xx": "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
-  "3xx": "bg-violet-500/15 text-violet-700 dark:text-violet-400",
-  "4xx": "bg-amber-500/15 text-amber-700 dark:text-amber-400",
-  "5xx": "bg-rose-500/15 text-rose-700 dark:text-rose-400",
+  "1xx": "bg-sky-500/15 text-sky-800 dark:text-sky-400",
+  "2xx": "bg-emerald-500/15 text-emerald-800 dark:text-emerald-400",
+  "3xx": "bg-violet-500/15 text-violet-800 dark:text-violet-400",
+  "4xx": "bg-amber-500/15 text-amber-800 dark:text-amber-400",
+  "5xx": "bg-rose-500/15 text-rose-800 dark:text-rose-400",
 };
 
 const CLASS_FILTERS: (StatusClass | "all")[] = ["all", "1xx", "2xx", "3xx", "4xx", "5xx"];
@@ -104,7 +104,7 @@ export function HttpReference({ icon }: HttpReferenceProps) {
                     className={cn(
                       "rounded-full border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors",
                       statusClass === c
-                        ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                        ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
                         : "border-border text-muted-foreground hover:text-foreground"
                     )}
                   >
@@ -119,7 +119,7 @@ export function HttpReference({ icon }: HttpReferenceProps) {
                     className={cn(
                       "rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors",
                       kind === k
-                        ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                        ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
                         : "border-border text-muted-foreground hover:text-foreground"
                     )}
                   >

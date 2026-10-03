@@ -164,7 +164,7 @@ export function SignatureVerifier({
         </div>
         <Badge
           variant="outline"
-          className="font-mono text-[10px] px-1.5 py-0.5 border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+          className="font-mono text-[10px] px-1.5 py-0.5 border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
         >
           crypto.subtle
         </Badge>
@@ -208,8 +208,8 @@ export function SignatureVerifier({
         <div
           className={`p-3 rounded-lg border text-xs flex items-start gap-2.5 animate-in fade-in-0 duration-200 ${
             verificationResult.isValid
-              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-              : "border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400"
+              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
+              : "border-red-500/30 bg-red-500/10 text-red-800 dark:text-red-400"
           }`}
         >
           {verificationResult.isValid ? (
@@ -235,7 +235,7 @@ export function SignatureVerifier({
       )}
 
       {isAlgNone && (
-        <div className="p-2.5 rounded-lg border border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400 text-xs flex items-center gap-2">
+        <div className="p-2.5 rounded-lg border border-red-500/30 bg-red-500/10 text-red-800 dark:text-red-400 text-xs flex items-center gap-2">
           <ShieldAlert className="size-4 shrink-0" />
           <span>
             {language === "vi"

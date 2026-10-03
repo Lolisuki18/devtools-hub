@@ -485,7 +485,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
                 </span>
                 <Badge
                   variant="outline"
-                  className="h-4.5 px-1.5 font-mono text-[10px] font-semibold border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                  className="h-4.5 px-1.5 font-mono text-[10px] font-semibold border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
                 >
                   C# EF Core
                 </Badge>

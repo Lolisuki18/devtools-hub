@@ -57,7 +57,7 @@ export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
                   className={cn(
                     "text-[10px] font-mono px-1 py-0.2 rounded font-normal",
                     isActive
-                      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                      ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300"
                       : "bg-muted text-muted-foreground"
                   )}
                 >

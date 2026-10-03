@@ -20,7 +20,7 @@ export function QuantumThreatCard({ isVi }: QuantumThreatCardProps) {
         <CardHeader className="pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <div className="flex size-7 items-center justify-center rounded-md bg-rose-500/20 text-rose-700 dark:text-rose-400">
+              <div className="flex size-7 items-center justify-center rounded-md bg-rose-500/20 text-rose-800 dark:text-rose-400">
                 <ShieldAlert className="size-4" />
               </div>
               <CardTitle className="text-base font-bold text-foreground">

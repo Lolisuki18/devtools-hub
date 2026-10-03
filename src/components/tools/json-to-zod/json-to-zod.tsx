@@ -317,7 +317,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
             </span>
             <Badge
               variant="outline"
-              className="h-5 px-1.5 font-mono text-[10px] font-bold border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+              className="h-5 px-1.5 font-mono text-[10px] font-bold border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
             >
               {activeTab === "zod" ? "Zod" : "Yup"} / TypeScript
             </Badge>
@@ -390,8 +390,8 @@ export function JsonToZod({ icon }: JsonToZodProps) {
                   "rounded-md px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer",
                   activeTab === tab
                     ? tab === "zod"
-                      ? "bg-violet-500/15 text-violet-700 dark:text-violet-300 ring-1 ring-violet-500/30"
-                      : "bg-sky-500/15 text-sky-700 dark:text-sky-300 ring-1 ring-sky-500/30"
+                      ? "bg-violet-500/15 text-violet-800 dark:text-violet-300 ring-1 ring-violet-500/30"
+                      : "bg-sky-500/15 text-sky-800 dark:text-sky-300 ring-1 ring-sky-500/30"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >

@@ -142,7 +142,7 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
                 className={cn(
                   "rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer",
                   expression === preset.expression
-                    ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                    ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
                     : "border-border/80 text-muted-foreground hover:text-foreground hover:bg-muted/50"
                 )}
               >
@@ -231,7 +231,7 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
                       </td>
                       <td className="px-3 py-2 text-right">
                         {i === 0 && (
-                          <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
+                          <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-800 dark:text-emerald-400">
                             {t.next}
                           </span>
                         )}

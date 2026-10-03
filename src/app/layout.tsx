@@ -12,6 +12,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { CommandPaletteProvider } from "@/components/command-palette";
 import { LanguageProvider } from "@/components/language-provider";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
+import { ErrorLogger } from "@/components/error-logger";
 
 const fontSans = Inter({
   variable: "--font-sans",
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </TooltipProvider>
             <Toaster />
             <ServiceWorkerRegister />
+            <ErrorLogger />
           </ThemeProvider>
         </LanguageProvider>
       </body>

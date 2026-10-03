@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "new-tool": "node scripts/new-tool.cjs",
-    "analyze": "next experimental-analyze"
+    "analyze": "next experimental-analyze",
+    "test:e2e:visual": "playwright test -c playwright.visual.config.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

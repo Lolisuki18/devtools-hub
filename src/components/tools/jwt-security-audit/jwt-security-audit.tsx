@@ -452,10 +452,10 @@ export function JwtSecurityAudit({
                     variant="outline"
                     className={`font-mono text-[10px] h-4.5 px-2 font-bold ${
                       auditReport.score >= 80
-                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
                         : auditReport.score >= 50
-                        ? "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400"
-                        : "border-red-500/40 bg-red-500/10 text-red-700 dark:text-red-400"
+                        ? "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-400"
+                        : "border-red-500/40 bg-red-500/10 text-red-800 dark:text-red-400"
                     }`}
                   >
                     Score: {auditReport.score}/100

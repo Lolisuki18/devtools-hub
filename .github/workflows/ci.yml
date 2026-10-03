@@ -53,8 +53,15 @@ jobs:
           path: .next
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
-      - name: Smoke tests
+      - name: E2E, accessibility and mobile suites
         run: npm run test:e2e
+        env:
+          CI: true
+      # Baselines are per-platform; this step starts gating once the "Update visual baselines" workflow
+      # has committed the Linux screenshots.
+      - name: Visual regression
+        if: ${{ hashFiles('e2e/visual.spec.ts-snapshots/*-linux.png') != '' }}
+        run: npm run test:e2e:visual
         env:
           CI: true
       - uses: actions/upload-artifact@v4

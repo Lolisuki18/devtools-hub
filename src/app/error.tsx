@@ -1,7 +1,16 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import {
+  captureError,
+  getLocalErrors,
+  getReportEndpoint,
+  hasReportConsent,
+  sendErrorReport,
+  setReportConsent,
+  type ErrorReport,
+} from "@/lib/error-report";
 import {
   AlertTriangle,
   RefreshCw,
@@ -29,6 +38,34 @@ export default function GlobalError({
   const [copiedTemplate, setCopiedTemplate] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [userNotes, setUserNotes] = useState("");
+  // Anonymous reporting is opt-in and only offered when the deployment configured an endpoint.
+  const reportEndpoint = getReportEndpoint();
+  const [reportConsent, setReportConsent_] = useState(false);
+  const [copiedLog, setCopiedLog] = useState(false);
+  const reportRef = useRef<ErrorReport | null>(null);
+
+  useEffect(() => {
+    // Keep a local record of this crash (never leaves the browser unless the visitor opted in).
+    reportRef.current = captureError(error, document.documentElement.lang || "vi");
+    const id = setTimeout(() => setReportConsent_(hasReportConsent()), 0);
+    return () => clearTimeout(id);
+  }, [error]);
+
+  const handleConsentChange = (granted: boolean) => {
+    setReportConsent_(granted);
+    setReportConsent(granted);
+    if (granted && reportRef.current) sendErrorReport(reportRef.current);
+  };
+
+  const handleCopyLog = async () => {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(getLocalErrors(), null, 2));
+      setCopiedLog(true);
+      setTimeout(() => setCopiedLog(false), 2000);
+    } catch {
+      // clipboard unavailable
+    }
+  };
 
   useEffect(() => {
     console.error("[DevForge Error Boundary]", error);
@@ -112,7 +149,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
         <div className="overflow-hidden rounded-2xl border border-red-500/30 bg-card shadow-lg">
           {/* Header */}
           <div className="flex items-center gap-3 border-b border-border/60 bg-red-500/5 px-5 py-4">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-red-500/15 text-red-700 dark:text-red-400">
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-red-500/15 text-red-800 dark:text-red-400">
               <AlertTriangle className="size-5" />
             </div>
             <div>
@@ -172,6 +209,14 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
               )}
             </div>
 
+            <button
+              type="button"
+              onClick={handleCopyLog}
+              className="text-[11px] font-medium text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+            >
+              {copiedLog ? "Đã sao chép nhật ký lỗi" : "Sao chép nhật ký lỗi cục bộ (JSON) để đính kèm báo cáo"}
+            </button>
+
             {/* Action buttons */}
             <div className="flex flex-col gap-2 sm:flex-row">
               <button
@@ -203,6 +248,21 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
           </div>
         </div>
 
+        {reportEndpoint && (
+          <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-border/60 bg-card px-4 py-3 text-xs text-muted-foreground">
+            <input
+              type="checkbox"
+              checked={reportConsent}
+              onChange={(e) => handleConsentChange(e.target.checked)}
+              className="mt-0.5 size-3.5 accent-emerald-700"
+            />
+            <span>
+              Gửi báo cáo lỗi ẩn danh để giúp sửa lỗi nhanh hơn. Chỉ gồm tên lỗi, thông báo, stack trace, đường dẫn trang
+              (không kèm tham số hay dữ liệu bạn đã nhập), phiên bản ứng dụng và ngôn ngữ. Mặc định tắt.
+            </span>
+          </label>
+        )}
+
         {/* Privacy note */}
         <p className="text-center text-[11px] text-muted-foreground">
           Thông tin lỗi chỉ hiển thị cục bộ trên trình duyệt của bạn và không
@@ -221,7 +281,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-border/70 bg-muted/40 px-5 py-3.5">
               <div className="flex items-center gap-2.5">
-                <div className="flex size-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                <div className="flex size-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-800 dark:text-emerald-400">
                   <Mail className="size-4" />
                 </div>
                 <div>

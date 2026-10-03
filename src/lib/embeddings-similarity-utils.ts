@@ -81,7 +81,7 @@ export function getSimilarityLevel(score: number): {
       level: "high",
       descriptionVi: "Độ tương đồng rất cao — Cùng ngữ nghĩa và mục đích cốt lõi",
       descriptionEn: "High Similarity — Strongly shared semantics and core intent",
-      badgeColor: "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+      badgeColor: "border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300",
       barColor: "bg-emerald-500",
     };
   }
@@ -90,7 +90,7 @@ export function getSimilarityLevel(score: number): {
       level: "moderate",
       descriptionVi: "Tương đồng trung bình — Có mối liên hệ chặt chẽ hoặc cùng miền kiến thức",
       descriptionEn: "Moderate Similarity — Related context or overlapping concepts",
-      badgeColor: "border-blue-500/40 bg-blue-500/10 text-blue-700 dark:text-blue-300",
+      badgeColor: "border-blue-500/40 bg-blue-500/10 text-blue-800 dark:text-blue-300",
       barColor: "bg-blue-500",
     };
   }
@@ -99,7 +99,7 @@ export function getSimilarityLevel(score: number): {
       level: "low",
       descriptionVi: "Mức độ tương đồng thấp — Khác biệt chủ đề nhưng có thể chung từ khóa phụ",
       descriptionEn: "Low Similarity — Distinct topics with weak conceptual connection",
-      badgeColor: "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+      badgeColor: "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300",
       barColor: "bg-amber-500",
     };
   }

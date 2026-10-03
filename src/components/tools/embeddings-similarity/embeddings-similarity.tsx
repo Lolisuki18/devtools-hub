@@ -350,7 +350,7 @@ export function EmbeddingsSimilarity({
               <div className="flex min-h-0 flex-1 flex-col rounded-lg border border-border/70 bg-background/60 p-2.5 space-y-1.5 focus-within:border-emerald-500/50 transition-colors">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <Badge variant="outline" className="h-4.5 px-1.5 font-mono text-[10px] font-bold border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+                    <Badge variant="outline" className="h-4.5 px-1.5 font-mono text-[10px] font-bold border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300">
                       Văn bản A
                     </Badge>
                   </div>
@@ -374,7 +374,7 @@ export function EmbeddingsSimilarity({
               <div className="flex min-h-0 flex-1 flex-col rounded-lg border border-border/70 bg-background/60 p-2.5 space-y-1.5 focus-within:border-emerald-500/50 transition-colors">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <Badge variant="outline" className="h-4.5 px-1.5 font-mono text-[10px] font-bold border-blue-500/40 bg-blue-500/10 text-blue-700 dark:text-blue-300">
+                    <Badge variant="outline" className="h-4.5 px-1.5 font-mono text-[10px] font-bold border-blue-500/40 bg-blue-500/10 text-blue-800 dark:text-blue-300">
                       Văn bản B
                     </Badge>
                   </div>

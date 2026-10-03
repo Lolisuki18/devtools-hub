@@ -376,7 +376,7 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
           <div className="flex items-center gap-2">
             <Badge
               variant="outline"
-              className="border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-mono text-[10px] font-bold"
+              className="border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 font-mono text-[10px] font-bold"
             >
               100% Client-Side WASM
             </Badge>

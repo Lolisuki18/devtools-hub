@@ -35,15 +35,15 @@ export function SummaryMetricsBar({
             {language === "vi" ? "Thời gian chạy" : "Execution Time"}
           </span>
           {isSlow ? (
-            <Badge variant="outline" className="border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400 text-[10px] h-4.5 px-1.5">
+            <Badge variant="outline" className="border-red-500/30 bg-red-500/10 text-red-800 dark:text-red-400 text-[10px] h-4.5 px-1.5">
               {language === "vi" ? "Chậm" : "Slow"}
             </Badge>
           ) : isModerate ? (
-            <Badge variant="outline" className="border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400 text-[10px] h-4.5 px-1.5">
+            <Badge variant="outline" className="border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-400 text-[10px] h-4.5 px-1.5">
               {language === "vi" ? "Trung bình" : "Medium"}
             </Badge>
           ) : (
-            <Badge variant="outline" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[10px] h-4.5 px-1.5">
+            <Badge variant="outline" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 text-[10px] h-4.5 px-1.5">
               {language === "vi" ? "Nhanh" : "Fast"}
             </Badge>
           )}
@@ -141,7 +141,7 @@ export function SummaryMetricsBar({
             {language === "vi" ? "Điểm nghẽn lớn nhất" : "Top Bottleneck"}
           </span>
           {summary.criticalIssuesCount > 0 && (
-            <Badge variant="outline" className="border-red-500/40 bg-red-500/15 text-red-700 dark:text-red-400 text-[10px] h-4 px-1 font-mono">
+            <Badge variant="outline" className="border-red-500/40 bg-red-500/15 text-red-800 dark:text-red-400 text-[10px] h-4 px-1 font-mono">
               {summary.criticalIssuesCount} {language === "vi" ? "lỗi" : "issues"}
             </Badge>
           )}

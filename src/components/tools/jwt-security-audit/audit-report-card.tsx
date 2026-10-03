@@ -28,9 +28,9 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
   });
 
   const getScoreColor = (score: number) => {
-    if (score >= 80) return "text-emerald-700 dark:text-emerald-400 border-emerald-500/40 bg-emerald-500/10";
-    if (score >= 50) return "text-amber-700 dark:text-amber-400 border-amber-500/40 bg-amber-500/10";
-    return "text-red-700 dark:text-red-400 border-red-500/40 bg-red-500/10";
+    if (score >= 80) return "text-emerald-800 dark:text-emerald-400 border-emerald-500/40 bg-emerald-500/10";
+    if (score >= 50) return "text-amber-800 dark:text-amber-400 border-amber-500/40 bg-amber-500/10";
+    return "text-red-800 dark:text-red-400 border-red-500/40 bg-red-500/10";
   };
 
   const getScoreLabel = (score: number) => {
@@ -51,7 +51,7 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
             )}`}
           >
             <span className="text-xl font-extrabold leading-none">{report.score}</span>
-            <span className="text-[9px] font-sans font-semibold uppercase tracking-wider opacity-80">
+            <span className="text-[9px] font-sans font-semibold uppercase tracking-wider">
               / 100
             </span>
           </div>

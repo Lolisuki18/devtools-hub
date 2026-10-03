@@ -203,7 +203,7 @@ export function UuidGeneratorTab() {
                   className={cn(
                     "h-6 px-1.5 rounded text-[11px] font-mono transition-colors cursor-pointer",
                     count === q
-                      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-500/30"
+                      ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-500/30"
                       : "bg-muted text-muted-foreground hover:text-foreground"
                   )}
                 >

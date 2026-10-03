@@ -41,7 +41,7 @@ export default function TermsOfServicePage() {
 
       {/* Header */}
       <div className="space-y-3 border-b border-border/60 pb-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
           <FileText className="size-3.5" />
           <span>Thỏa thuận pháp lý & Quy chế sử dụng</span>
         </div>

@@ -308,14 +308,14 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                 className={cn(
                   "flex items-center gap-1.5 rounded-md px-3 py-1.5 font-semibold transition-all cursor-pointer",
                   activeTab === "diff"
-                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 shadow-xs border border-emerald-500/40"
+                    ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 shadow-xs border border-emerald-500/40"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                 )}
               >
                 <GitCompare className="size-3.5" />
                 <span>{t.tabDiff}</span>
                 {diffResult.stats.totalChanges > 0 && (
-                  <span className="flex items-center gap-1 rounded-full bg-emerald-500/20 px-1.5 py-0.2 text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-300">
+                  <span className="flex items-center gap-1 rounded-full bg-emerald-500/20 px-1.5 py-0.2 text-[10px] font-mono font-bold text-emerald-800 dark:text-emerald-300">
                     <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     {diffResult.stats.totalChanges}
                   </span>
@@ -334,7 +334,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                 className={cn(
                   "flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer",
                   viewMode === "split"
-                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-500/30 shadow-2xs"
+                    ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 font-semibold border border-emerald-500/30 shadow-2xs"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -349,7 +349,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                 className={cn(
                   "flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer",
                   viewMode === "unified"
-                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-500/30 shadow-2xs"
+                    ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 font-semibold border border-emerald-500/30 shadow-2xs"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -482,7 +482,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                         size="xs"
                         variant="outline"
                         onClick={() => setActiveTab("diff")}
-                        className="h-5 px-1.5 text-[10px] gap-1 border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 font-medium cursor-pointer"
+                        className="h-5 px-1.5 text-[10px] gap-1 border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/20 font-medium cursor-pointer"
                         title={language === "vi" ? "Xem kết quả so sánh (Ctrl+Enter)" : "View diff results (Ctrl+Enter)"}
                       >
                         <GitCompare className="size-2.5" />

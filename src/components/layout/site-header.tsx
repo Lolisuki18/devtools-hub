@@ -40,7 +40,7 @@ export function SiteHeader() {
           <>
             <Link
               href="/"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300 transition-colors"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-500/20 dark:text-emerald-300 transition-colors"
             >
               <ArrowLeft className="size-3.5" />
               <span className="hidden sm:inline">

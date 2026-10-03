@@ -274,7 +274,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
                     className={cn(
                       "size-8 rounded-md font-mono text-xs font-semibold transition-all cursor-pointer",
                       isActive
-                        ? "border border-emerald-500/50 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 shadow-2xs"
+                        ? "border border-emerald-500/50 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 shadow-2xs"
                         : "border border-border/60 bg-muted/30 text-muted-foreground hover:bg-muted/60 hover:text-foreground"
                     )}
                   >
@@ -330,7 +330,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
               </div>
 
               <div className="flex items-center gap-1.5">
-                <div className="hidden sm:flex items-center gap-1 text-[11px] text-muted-foreground bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                <div className="hidden sm:flex items-center gap-1 text-[11px] text-muted-foreground bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-500/20">
                   <span className="relative flex size-1.5">
                     <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500"></span>
                   </span>
@@ -525,7 +525,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
                           {/* Match Header */}
                           <div className="flex items-center justify-between text-xs text-muted-foreground pb-2 border-b border-border/40">
                             <span className="font-semibold text-foreground flex items-center gap-1.5">
-                              <span className="flex size-4 items-center justify-center rounded-full bg-emerald-500/20 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                              <span className="flex size-4 items-center justify-center rounded-full bg-emerald-500/20 text-[10px] font-bold text-emerald-800 dark:text-emerald-300">
                                 {idx + 1}
                               </span>
                               <span>Khớp #{idx + 1}</span>

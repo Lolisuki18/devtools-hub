@@ -80,7 +80,7 @@ export function PkComparisonChart({ results, engine, isVi }: PkComparisonChartPr
                     {item.pkType.name}
                   </span>
                   {isGoldStandard && (
-                    <Badge variant="outline" className="border-emerald-500/50 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[10px]">
+                    <Badge variant="outline" className="border-emerald-500/50 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 text-[10px]">
                       {isVi ? "Khuyên dùng (Gold Standard)" : "Recommended (Gold Standard)"}
                     </Badge>
                   )}
@@ -100,12 +100,12 @@ export function PkComparisonChart({ results, engine, isVi }: PkComparisonChartPr
 
                   {/* Page Split Probability */}
                   {isRandom ? (
-                    <span className="flex items-center gap-1 rounded bg-rose-500/10 px-2 py-0.5 text-[11px] font-medium text-rose-700 dark:text-rose-400 border border-rose-500/20">
+                    <span className="flex items-center gap-1 rounded bg-rose-500/10 px-2 py-0.5 text-[11px] font-medium text-rose-800 dark:text-rose-400 border border-rose-500/20">
                       <AlertTriangle className="size-3" />
                       <span>{isVi ? item.pageSplitsProbability : item.pageSplitsProbabilityEn}</span>
                     </span>
                   ) : (
-                    <span className="flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                    <span className="flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-800 dark:text-emerald-400 border border-emerald-500/20">
                       <CheckCircle2 className="size-3" />
                       <span>{isVi ? item.pageSplitsProbability : item.pageSplitsProbabilityEn}</span>
                     </span>

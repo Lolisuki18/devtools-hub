@@ -41,7 +41,7 @@ export function DiffStatsBadge({ stats, className, compact = false }: DiffStatsP
       {/* Additions */}
       <Badge
         variant="outline"
-        className="h-5 px-1.5 gap-1 border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold"
+        className="h-5 px-1.5 gap-1 border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 font-semibold"
       >
         <Plus className="size-3" />
         <span>
@@ -52,7 +52,7 @@ export function DiffStatsBadge({ stats, className, compact = false }: DiffStatsP
       {/* Deletions */}
       <Badge
         variant="outline"
-        className="h-5 px-1.5 gap-1 border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300 font-semibold"
+        className="h-5 px-1.5 gap-1 border-rose-500/40 bg-rose-500/10 text-rose-800 dark:text-rose-300 font-semibold"
       >
         <Minus className="size-3" />
         <span>

@@ -133,7 +133,7 @@ export function CurlCodeViewer({
                   className={cn(
                     "text-[10px] font-mono px-1 py-0.2 rounded font-normal",
                     isActive
-                      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                      ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300"
                       : "bg-muted text-muted-foreground"
                   )}
                 >
@@ -194,7 +194,7 @@ export function CurlCodeViewer({
         {/* Error message state */}
         {!isValid && error ? (
           <div className="flex h-full flex-col items-center justify-center p-6 text-center text-muted-foreground gap-3">
-            <div className="flex size-12 items-center justify-center rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-400">
+            <div className="flex size-12 items-center justify-center rounded-full bg-rose-500/10 text-rose-800 dark:text-rose-400">
               <Code2 className="size-6" />
             </div>
             <div className="max-w-md">

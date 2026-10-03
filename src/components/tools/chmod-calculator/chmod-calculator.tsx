@@ -305,7 +305,7 @@ export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
               className={cn(
                 "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
                 octal === preset.octal
-                  ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                  ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
                   : "border-border/80 text-muted-foreground hover:bg-muted/50 hover:text-foreground"
               )}
             >

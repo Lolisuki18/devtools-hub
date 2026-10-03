@@ -25,7 +25,7 @@ export function PkRecommendationCard({ engine, isVi }: PkRecommendationCardProps
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="flex size-7 items-center justify-center rounded-md bg-emerald-500/20 text-emerald-700 dark:text-emerald-400">
+              <div className="flex size-7 items-center justify-center rounded-md bg-emerald-500/20 text-emerald-800 dark:text-emerald-400">
                 <Sparkles className="size-4" />
               </div>
               <CardTitle className="text-base font-bold text-foreground">
@@ -82,7 +82,7 @@ export function PkRecommendationCard({ engine, isVi }: PkRecommendationCardProps
       <Card className={isPostgres ? "border-sky-500/30 bg-sky-500/5" : "border-rose-500/30 bg-rose-500/5"}>
         <CardHeader className="pb-2">
           <div className="flex items-center gap-2">
-            <div className={`flex size-7 items-center justify-center rounded-md ${isPostgres ? "bg-sky-500/20 text-sky-700 dark:text-sky-400" : "bg-rose-500/20 text-rose-700 dark:text-rose-400"}`}>
+            <div className={`flex size-7 items-center justify-center rounded-md ${isPostgres ? "bg-sky-500/20 text-sky-800 dark:text-sky-400" : "bg-rose-500/20 text-rose-700 dark:text-rose-400"}`}>
               {isPostgres ? <Database className="size-4" /> : <AlertOctagon className="size-4" />}
             </div>
             <CardTitle className="text-sm font-semibold text-foreground">

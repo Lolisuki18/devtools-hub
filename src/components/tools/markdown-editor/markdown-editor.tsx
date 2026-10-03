@@ -159,7 +159,7 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
           className={cn(
             "flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-all",
             mobileTab === "preview"
-              ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 shadow-xs border border-emerald-500/40"
+              ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 shadow-xs border border-emerald-500/40"
               : "text-muted-foreground hover:text-foreground",
           )}
         >

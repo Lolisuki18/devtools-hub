@@ -95,12 +95,12 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
 
                     <div className="flex items-center gap-2">
                       {isPqc ? (
-                        <span className="flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                        <span className="flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-800 dark:text-emerald-400 border border-emerald-500/20">
                           <ShieldCheck className="size-3" />
                           <span>{isVi ? "Kháng Lượng tử" : "Quantum-Safe"}</span>
                         </span>
                       ) : (
-                        <span className="flex items-center gap-1 rounded bg-rose-500/10 px-2 py-0.5 text-[11px] font-medium text-rose-700 dark:text-rose-400 border border-rose-500/20">
+                        <span className="flex items-center gap-1 rounded bg-rose-500/10 px-2 py-0.5 text-[11px] font-medium text-rose-800 dark:text-rose-400 border border-rose-500/20">
                           <ShieldAlert className="size-3" />
                           <span>{isVi ? "Bị Shor bẻ gãy (0-bit)" : "Broken by Shor's"}</span>
                         </span>

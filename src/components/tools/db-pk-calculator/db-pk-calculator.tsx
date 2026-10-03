@@ -182,7 +182,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                     ? `${uuidv7Result.totalStorageGb} GB`
                     : `${uuidv7Result.totalStorageMb} MB`}
                 </div>
-                <p className="mt-1 text-[11px] text-emerald-600/80 dark:text-emerald-400/80">
+                <p className="mt-1 text-[11px] text-emerald-700 dark:text-emerald-400">
                   {isVi ? `Chỉ +${Math.round((uuidv7Result.sizeRatioVsBigint - 1) * 100)}% dung lượng, không rò rỉ ID` : `Only +${Math.round((uuidv7Result.sizeRatioVsBigint - 1) * 100)}% storage, secure`}
                 </p>
               </CardContent>
@@ -291,7 +291,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                     onClick={() => setEngine("postgres")}
                     className={`flex items-center justify-center gap-1.5 rounded-lg border p-2 text-xs font-medium transition-all ${
                       engine === "postgres"
-                        ? "border-sky-500 bg-sky-500/10 text-sky-700 dark:text-sky-400 font-semibold"
+                        ? "border-sky-500 bg-sky-500/10 text-sky-800 dark:text-sky-400 font-semibold"
                         : "border-input bg-background text-muted-foreground hover:bg-muted"
                     }`}
                   >
@@ -304,7 +304,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                     onClick={() => setEngine("mysql_innodb")}
                     className={`flex items-center justify-center gap-1.5 rounded-lg border p-2 text-xs font-medium transition-all ${
                       engine === "mysql_innodb"
-                        ? "border-amber-500 bg-amber-500/10 text-amber-700 dark:text-amber-400 font-semibold"
+                        ? "border-amber-500 bg-amber-500/10 text-amber-800 dark:text-amber-400 font-semibold"
                         : "border-input bg-background text-muted-foreground hover:bg-muted"
                     }`}
                   >
@@ -337,7 +337,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                     onClick={() => setStorageMode("text_string")}
                     className={`flex items-center justify-center rounded-lg border p-2 text-xs font-medium transition-all ${
                       storageMode === "text_string"
-                        ? "border-amber-500 bg-amber-500/10 text-amber-700 dark:text-amber-400 font-semibold"
+                        ? "border-amber-500 bg-amber-500/10 text-amber-800 dark:text-amber-400 font-semibold"
                         : "border-input bg-background text-muted-foreground hover:bg-muted"
                     }`}
                   >
@@ -521,8 +521,8 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                           <span
                             className={`inline-flex items-center rounded px-2 py-0.5 text-[11px] font-medium ${
                               row.pkType.isMonotonic
-                                ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
-                                : "bg-rose-500/10 text-rose-700 dark:text-rose-400"
+                                ? "bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
+                                : "bg-rose-500/10 text-rose-800 dark:text-rose-400"
                             }`}
                           >
                             {isVi ? row.pageSplitsProbability : row.pageSplitsProbabilityEn}

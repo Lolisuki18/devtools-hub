@@ -237,7 +237,7 @@ export function CspBuilder({ icon }: CspBuilderProps) {
             onClick={() => setState((prev) => ({ ...prev, reportOnly: !prev.reportOnly }))}
             className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
               state.reportOnly
-                ? "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+                ? "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300"
                 : "border-border/70 bg-card text-muted-foreground hover:text-foreground"
             }`}
             title="Content-Security-Policy-Report-Only mode"
@@ -279,7 +279,7 @@ export function CspBuilder({ icon }: CspBuilderProps) {
             <span className="text-muted-foreground">Status:</span>
             <Badge
               variant="outline"
-              className="h-5 px-1.5 font-mono text-[10px] font-bold border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+              className="h-5 px-1.5 font-mono text-[10px] font-bold border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
             >
               {state.reportOnly ? "CSP Report-Only" : "CSP Enforced"}
             </Badge>
@@ -308,7 +308,7 @@ export function CspBuilder({ icon }: CspBuilderProps) {
                     onClick={() => setActiveCategory(cat.id as DirectiveFilter)}
                     className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
                       activeCategory === cat.id
-                        ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-500/30"
+                        ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 ring-1 ring-emerald-500/30"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
@@ -363,7 +363,7 @@ export function CspBuilder({ icon }: CspBuilderProps) {
                         {hasRules && (
                           <Badge
                             variant="secondary"
-                            className="font-mono text-[9px] px-1.5 py-0 h-4 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-transparent"
+                            className="font-mono text-[9px] px-1.5 py-0 h-4 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border-transparent"
                           >
                             active
                           </Badge>
@@ -409,8 +409,8 @@ export function CspBuilder({ icon }: CspBuilderProps) {
                             className={`rounded px-2 py-0.5 font-mono text-[11px] font-semibold transition-all cursor-pointer border ${
                               isChecked
                                 ? isWarningKw
-                                  ? "bg-amber-500/15 border-amber-500/40 text-amber-700 dark:text-amber-300"
-                                  : "bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-emerald-300"
+                                  ? "bg-amber-500/15 border-amber-500/40 text-amber-800 dark:text-amber-300"
+                                  : "bg-emerald-500/15 border-emerald-500/40 text-emerald-800 dark:text-emerald-300"
                                 : "bg-background/60 border-border/70 text-muted-foreground hover:border-foreground/30 hover:text-foreground"
                             }`}
                           >

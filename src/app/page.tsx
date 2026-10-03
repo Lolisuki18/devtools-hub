@@ -93,7 +93,7 @@ export default function Home() {
                 <Lock className="size-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>{dict.home.quickStatsTitle}</span>
               </div>
-              <span className="inline-flex items-center rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
+              <span className="inline-flex items-center rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-800 dark:text-emerald-300">
                 0 telemetry
               </span>
             </div>

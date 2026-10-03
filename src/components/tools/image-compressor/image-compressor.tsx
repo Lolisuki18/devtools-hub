@@ -246,7 +246,7 @@ export function ImageCompressor({ icon }: ImageCompressorProps) {
             className={cn(
               "flex min-h-[260px] flex-1 flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-6 text-sm text-muted-foreground transition-colors",
               isDragging
-                ? "border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                ? "border-emerald-500 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
                 : "border-border hover:border-emerald-500/50 hover:text-foreground"
             )}
           >

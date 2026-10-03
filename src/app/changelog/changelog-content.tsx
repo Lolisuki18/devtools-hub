@@ -88,7 +88,11 @@ const RELEASES: Release[] = [
       { type: "feature", text: "Xuất/nhập cài đặt: lưu danh sách yêu thích, ngôn ngữ và giao diện ra tệp JSON rồi khôi phục trên thiết bị khác." },
       { type: "fix", text: "Sửa lỗi crash \"MenuGroupContext is missing\" khi mở các menu thả xuống có nhãn (ví dụ Mẫu kế hoạch trong SQL EXPLAIN Visualizer)." },
       { type: "fix", text: "Sửa lỗi hydration (React #418) do định dạng số theo ngôn ngữ trình duyệt và do kết quả phụ thuộc thời gian/múi giờ ở Cron Visualizer, JWT Security Audit, SQL EXPLAIN và DB PK Calculator." },
-      { type: "improvement", text: "Dọn toàn bộ lỗi ESLint (any, effect gọi setState, component tạo trong lúc render)." },
+      { type: "improvement", text: "Dọn toàn bộ lỗi và cảnh báo ESLint (any, effect gọi setState, component tạo trong lúc render, import thừa)." },
+      { type: "improvement", text: "Giảm mạnh dung lượng tải trang: từ vựng tokenizer và quicktype chỉ tải khi dùng, highlight.js chỉ nạp các ngôn ngữ cần thiết (trang JSON → Code từ ~1 MB xuống ~450 KB gzip, AI Tokenizer từ ~2,9 MB xuống ~0,45 MB ban đầu)." },
+      { type: "security", text: "Thêm Content-Security-Policy và các header bảo mật (nosniff, frame-ancestors, Referrer-Policy, Permissions-Policy, HSTS); kiểm tra chéo dữ liệu từ liên kết chia sẻ bằng schema Zod; đưa các gói chỉ dùng khi phát triển ra khỏi dependencies (npm audit sạch)." },
+      { type: "improvement", text: "Trợ năng: đạt WCAG 2.1 A/AA (không còn lỗi serious/critical của axe) ở cả giao diện sáng và tối cho mọi trang; thêm nhãn cho ô nhập, thanh trượt, nút biểu tượng; chỉnh màu để đủ độ tương phản." },
+      { type: "improvement", text: "Nhật ký lỗi cục bộ và báo cáo lỗi ẩn danh tùy chọn (mặc định tắt, chỉ bật khi quản trị viên cấu hình điểm nhận và bạn đồng ý). Thêm lệnh npm run new-tool để tạo công cụ mới đầy đủ trang, tài liệu, bản dịch, test." },
       { type: "improvement", text: "Thêm kiểm thử tự động: Vitest cho các hàm lõi (npm test) và Playwright smoke test mở mọi trang công cụ cùng mọi menu thả xuống (npm run test:e2e), chạy trong GitHub Actions CI." },
     ],
   },
@@ -194,7 +198,7 @@ function ReleaseCard({
       <div
         className={`absolute -left-12 flex size-8 items-center justify-center rounded-full border-2 ${
           isLatest
-            ? "border-emerald-500 bg-emerald-500/20 text-emerald-700 dark:text-emerald-400"
+            ? "border-emerald-500 bg-emerald-500/20 text-emerald-800 dark:text-emerald-400"
             : "border-border/60 bg-background text-muted-foreground"
         } shadow-sm`}
       >
@@ -229,7 +233,7 @@ function ReleaseCard({
                 <span
                   className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                     release.labelVariant === "new"
-                      ? "border border-emerald-500/30 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                      ? "border border-emerald-500/30 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300"
                       : "border border-border/60 bg-muted text-muted-foreground"
                   }`}
                 >
@@ -270,7 +274,7 @@ function ReleaseCard({
           <div
             className={`mt-1 flex shrink-0 size-7 items-center justify-center rounded-lg border transition-all ${
               expanded
-                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
                 : "border-border/60 bg-muted/50 text-muted-foreground group-hover:border-border group-hover:text-foreground"
             }`}
           >
@@ -351,7 +355,7 @@ export function ChangelogContent() {
 
       {/* Page header */}
       <div className="space-y-3 border-b border-border/60 pb-8">
-        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
           <Rocket className="size-3.5" />
           <span>Release Notes</span>
         </div>

@@ -104,7 +104,7 @@ export function SqlOutputViewer({
           </span>
           <Badge
             variant="outline"
-            className="h-4.5 px-1.5 font-mono text-[10px] font-semibold border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+            className="h-4.5 px-1.5 font-mono text-[10px] font-semibold border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
           >
             SQL
           </Badge>
@@ -174,7 +174,7 @@ export function SqlOutputViewer({
 
       {/* Warnings & Notices */}
       {warnings.length > 0 && (
-        <div className="flex items-start gap-2 bg-amber-500/10 border-b border-amber-500/20 px-3 py-1.5 text-[11px] text-amber-700 dark:text-amber-300 shrink-0">
+        <div className="flex items-start gap-2 bg-amber-500/10 border-b border-amber-500/20 px-3 py-1.5 text-[11px] text-amber-800 dark:text-amber-300 shrink-0">
           <AlertTriangle className="size-3.5 shrink-0 mt-0.5" />
           <div className="flex-1 space-y-0.5">
             {warnings.map((w, idx) => (

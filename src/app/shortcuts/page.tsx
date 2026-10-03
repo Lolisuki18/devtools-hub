@@ -124,7 +124,7 @@ export default function ShortcutsPage() {
 
       {/* Page header */}
       <div className="space-y-3 border-b border-border/60 pb-8">
-        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
           <Keyboard className="size-3.5" />
           <span>Keyboard Shortcuts Reference</span>
         </div>
@@ -160,7 +160,7 @@ export default function ShortcutsPage() {
                   key={tool.id}
                   className="group flex items-center gap-3 rounded-xl border border-border/70 bg-card/60 p-3.5 hover:border-emerald-500/30 hover:bg-emerald-500/5 transition-all"
                 >
-                  <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                  <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-800 dark:text-emerald-400">
                     <Icon className="size-4" />
                   </div>
                   <div className="min-w-0 flex-1">

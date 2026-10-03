@@ -287,7 +287,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
               <span className="text-muted-foreground">alg:</span>
               <Badge
                 variant="outline"
-                className="h-5 px-1.5 font-mono text-[10px] font-bold border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                className="h-5 px-1.5 font-mono text-[10px] font-bold border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
               >
                 {decodeResult.algorithm}
               </Badge>
@@ -300,22 +300,22 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
               decodeResult.isExpired ? (
                 <Badge
                   variant="outline"
-                  className="h-5 px-2 gap-1.5 border-rose-500/50 bg-rose-500/15 text-rose-700 dark:text-rose-400 font-bold shadow-2xs"
+                  className="h-5 px-2 gap-1.5 border-rose-500/50 bg-rose-500/15 text-rose-800 dark:text-rose-400 font-bold shadow-2xs"
                 >
                   <span className="size-1.5 rounded-full bg-rose-500 animate-pulse" />
                   <span>{language === "vi" ? "HẾT HẠN" : "EXPIRED"}</span>
-                  <span suppressHydrationWarning className="font-normal font-sans opacity-80 text-[10px]">
+                  <span suppressHydrationWarning className="font-normal font-sans text-[10px]">
                     ({language === "vi" ? decodeResult.timeRemainingVi : decodeResult.timeRemainingEn})
                   </span>
                 </Badge>
               ) : (
                 <Badge
                   variant="outline"
-                  className="h-5 px-2 gap-1.5 border-emerald-500/50 bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-bold shadow-2xs"
+                  className="h-5 px-2 gap-1.5 border-emerald-500/50 bg-emerald-500/15 text-emerald-800 dark:text-emerald-400 font-bold shadow-2xs"
                 >
                   <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   <span>{language === "vi" ? "CÒN HIỆU LỰC" : "ACTIVE"}</span>
-                  <span suppressHydrationWarning className="font-normal font-sans opacity-80 text-[10px]">
+                  <span suppressHydrationWarning className="font-normal font-sans text-[10px]">
                     ({language === "vi" ? decodeResult.timeRemainingVi : decodeResult.timeRemainingEn})
                   </span>
                 </Badge>
@@ -391,15 +391,15 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                 >
                   {tokenParts && tokenParts.isStandardThreeParts ? (
                     <>
-                      <span className="rounded-xs bg-rose-500/20 text-rose-700 dark:text-rose-300 font-semibold ring-1 ring-rose-500/30">
+                      <span className="rounded-xs bg-rose-500/20 text-rose-800 dark:text-rose-300 font-semibold ring-1 ring-rose-500/30">
                         {tokenParts.header}
                       </span>
                       <span className="font-bold text-muted-foreground">.</span>
-                      <span className="rounded-xs bg-purple-500/20 text-purple-700 dark:text-purple-300 font-semibold ring-1 ring-purple-500/30">
+                      <span className="rounded-xs bg-purple-500/20 text-purple-800 dark:text-purple-300 font-semibold ring-1 ring-purple-500/30">
                         {tokenParts.payload}
                       </span>
                       <span className="font-bold text-muted-foreground">.</span>
-                      <span className="rounded-xs bg-sky-500/20 text-sky-700 dark:text-sky-300 font-semibold ring-1 ring-sky-500/30">
+                      <span className="rounded-xs bg-sky-500/20 text-sky-800 dark:text-sky-300 font-semibold ring-1 ring-sky-500/30">
                         {tokenParts.signature}
                       </span>
                     </>
@@ -446,7 +446,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                 {verificationState.status === "verified" ? (
                   <Badge
                     variant="outline"
-                    className="h-5 px-2 gap-1 border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold"
+                    className="h-5 px-2 gap-1 border-emerald-500/40 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 font-semibold"
                   >
                     <CheckCircle2 className="size-3" />
                     <span>{t.signatureVerified}</span>
@@ -454,7 +454,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                 ) : verificationState.status === "invalid" ? (
                   <Badge
                     variant="outline"
-                    className="h-5 px-2 gap-1 border-rose-500/40 bg-rose-500/15 text-rose-700 dark:text-rose-300 font-semibold"
+                    className="h-5 px-2 gap-1 border-rose-500/40 bg-rose-500/15 text-rose-800 dark:text-rose-300 font-semibold"
                   >
                     <ShieldX className="size-3" />
                     <span>{t.signatureInvalid}</span>
@@ -738,7 +738,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                         {/* Subject Card */}
                         {decodeResult.payload.sub && (
                           <div className="rounded-lg border border-border/70 bg-card/70 p-2.5 flex items-center gap-2.5">
-                            <div className="size-8 rounded-md bg-purple-500/10 text-purple-700 dark:text-purple-400 flex items-center justify-center shrink-0">
+                            <div className="size-8 rounded-md bg-purple-500/10 text-purple-800 dark:text-purple-400 flex items-center justify-center shrink-0">
                               <User className="size-4" />
                             </div>
                             <div className="min-w-0 flex-1">
@@ -759,8 +759,8 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                               className={cn(
                                 "size-8 rounded-md flex items-center justify-center shrink-0",
                                 decodeResult.isExpired
-                                  ? "bg-rose-500/10 text-rose-700 dark:text-rose-400"
-                                  : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                                  ? "bg-rose-500/10 text-rose-800 dark:text-rose-400"
+                                  : "bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
                               )}
                             >
                               <Clock className="size-4" />
@@ -787,7 +787,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                         {/* Issued At Card */}
                         {decodeResult.issuedAtDate && (
                           <div className="rounded-lg border border-border/70 bg-card/70 p-2.5 flex items-center gap-2.5">
-                            <div className="size-8 rounded-md bg-sky-500/10 text-sky-700 dark:text-sky-400 flex items-center justify-center shrink-0">
+                            <div className="size-8 rounded-md bg-sky-500/10 text-sky-800 dark:text-sky-400 flex items-center justify-center shrink-0">
                               <Calendar className="size-4" />
                             </div>
                             <div className="min-w-0 flex-1">
@@ -804,7 +804,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                         {/* Issuer Card */}
                         {decodeResult.payload.iss && (
                           <div className="rounded-lg border border-border/70 bg-card/70 p-2.5 flex items-center gap-2.5">
-                            <div className="size-8 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
+                            <div className="size-8 rounded-md bg-amber-500/10 text-amber-800 dark:text-amber-400 flex items-center justify-center shrink-0">
                               <Layers className="size-4" />
                             </div>
                             <div className="min-w-0 flex-1">
@@ -909,7 +909,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                             <div className="flex items-center gap-2 min-w-0">
                               <Badge
                                 variant="outline"
-                                className="font-mono text-xs px-2 py-0.5 font-bold border-purple-500/40 bg-purple-500/10 text-purple-700 dark:text-purple-300 shrink-0"
+                                className="font-mono text-xs px-2 py-0.5 font-bold border-purple-500/40 bg-purple-500/10 text-purple-800 dark:text-purple-300 shrink-0"
                               >
                                 {claim.key}
                               </Badge>

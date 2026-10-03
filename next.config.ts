@@ -8,16 +8,33 @@ const isDev = process.env.NODE_ENV !== "production";
 const TESSERACT_HOSTS = ["https://cdn.jsdelivr.net", "https://tessdata.projectnaptha.com"];
 const HUGGING_FACE_HOSTS = ["https://huggingface.co", "https://*.huggingface.co", "https://*.hf.co"];
 
+// Optional integrations. Each is off unless its env var is set, and only then are its hosts allowed by the CSP.
+const reportOrigin = (() => {
+  try {
+    const url = process.env.NEXT_PUBLIC_ERROR_REPORT_URL;
+    return url ? new URL(url).origin : null;
+  } catch {
+    return null;
+  }
+})();
+const analyticsHosts = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
+  ? ["https://www.googletagmanager.com", "https://www.google-analytics.com", "https://*.google-analytics.com"]
+  : [];
+const adsenseHosts = process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID
+  ? ["https://pagead2.googlesyndication.com", "https://googleads.g.doubleclick.net", "https://*.googlesyndication.com", "https://adservice.google.com"]
+  : [];
+
 const contentSecurityPolicy = [
   "default-src 'self'",
   // Next.js emits inline bootstrap scripts, so 'unsafe-inline' is required without a per-request nonce.
   // 'wasm-unsafe-eval' lets ONNX/Tesseract compile WebAssembly; dev tooling needs 'unsafe-eval'.
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net ${[...analyticsHosts, ...adsenseHosts].join(" ")}${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   // Open Graph previewer shows arbitrary remote images; the compressor/OCR use blob: and data: URLs.
   "img-src 'self' data: blob: https:",
+  ...(adsenseHosts.length ? [`frame-src ${adsenseHosts.join(" ")}`] : []),
   "font-src 'self' data:",
-  `connect-src 'self' ${[...TESSERACT_HOSTS, ...HUGGING_FACE_HOSTS].join(" ")}${isDev ? " ws: wss:" : ""}`,
+  `connect-src 'self' ${[...TESSERACT_HOSTS, ...HUGGING_FACE_HOSTS, ...analyticsHosts, ...(reportOrigin ? [reportOrigin] : [])].join(" ")}${isDev ? " ws: wss:" : ""}`,
   "worker-src 'self' blob:",
   "manifest-src 'self'",
   "object-src 'none'",

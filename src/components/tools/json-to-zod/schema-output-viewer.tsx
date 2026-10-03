@@ -88,8 +88,8 @@ export function SchemaOutputViewer({
 
   const libBadgeClasses =
     schemaLib === "zod"
-      ? "border-violet-500/40 bg-violet-500/10 text-violet-700 dark:text-violet-300"
-      : "border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300";
+      ? "border-violet-500/40 bg-violet-500/10 text-violet-800 dark:text-violet-300"
+      : "border-sky-500/40 bg-sky-500/10 text-sky-800 dark:text-sky-300";
 
   return (
     <div className="flex h-full min-h-0 flex-1 flex-col rounded-xl border border-input bg-card/60 shadow-xs overflow-hidden">
@@ -170,7 +170,7 @@ export function SchemaOutputViewer({
       <div className="relative min-h-0 flex-1 overflow-hidden bg-background/50">
         {error ? (
           <div className="flex h-full flex-col items-center justify-center p-6 text-center">
-            <div className="size-10 rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-400 flex items-center justify-center mb-2">
+            <div className="size-10 rounded-full bg-rose-500/10 text-rose-800 dark:text-rose-400 flex items-center justify-center mb-2">
               <ShieldCheck className="size-5" />
             </div>
             <h4 className="text-sm font-semibold text-foreground">

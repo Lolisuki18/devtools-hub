@@ -64,7 +64,7 @@
   --muted-foreground: oklch(0.5 0 0);
   --accent: oklch(0.95 0.03 165);
   --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: oklch(0.5 0.21 27);
   --border: oklch(0.91 0.01 165);
   --input: oklch(0.91 0.01 165);
   --ring: oklch(0.55 0.16 165);
@@ -264,4 +264,41 @@ html, body {
 }
 .hljs-strong {
   font-weight: 700;
+}
+/* Typography plugin renders <pre> on a dark surface in both themes, so code inside it needs the light token palette. */
+.prose pre code.hljs {
+  color: oklch(0.92 0 0);
+}
+.prose pre .hljs-comment,
+.prose pre .hljs-quote {
+  color: oklch(0.75 0 0);
+}
+.prose pre .hljs-keyword,
+.prose pre .hljs-selector-tag,
+.prose pre .hljs-literal,
+.prose pre .hljs-subst,
+.prose pre .hljs-doctag {
+  color: oklch(0.78 0.16 165);
+}
+.prose pre .hljs-string,
+.prose pre .hljs-attr,
+.prose pre .hljs-addition,
+.prose pre .hljs-regexp {
+  color: oklch(0.82 0.14 145);
+}
+.prose pre .hljs-number {
+  color: oklch(0.8 0.14 55);
+}
+.prose pre .hljs-title,
+.prose pre .hljs-title.function_,
+.prose pre .hljs-section,
+.prose pre .hljs-name {
+  color: oklch(0.78 0.13 250);
+}
+.prose pre .hljs-variable,
+.prose pre .hljs-template-variable,
+.prose pre .hljs-type,
+.prose pre .hljs-attribute,
+.prose pre .hljs-tag {
+  color: oklch(0.8 0.13 300);
 }

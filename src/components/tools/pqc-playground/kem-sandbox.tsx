@@ -146,7 +146,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
 
       {!keyPair ? (
         <div className="flex flex-col items-center justify-center rounded-xl border border-dashed p-12 text-center">
-          <div className="flex size-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 mb-4">
+          <div className="flex size-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 mb-4">
             <Key className="size-7" />
           </div>
           <h4 className="text-base font-semibold text-foreground">
@@ -169,7 +169,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="flex size-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-bold text-xs">
+                  <div className="flex size-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-400 font-bold text-xs">
                     1
                   </div>
                   <CardTitle className="text-sm font-semibold">
@@ -257,7 +257,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="flex size-6 items-center justify-center rounded-full bg-sky-500/20 text-sky-700 dark:text-sky-400 font-bold text-xs">
+                  <div className="flex size-6 items-center justify-center rounded-full bg-sky-500/20 text-sky-800 dark:text-sky-400 font-bold text-xs">
                     2
                   </div>
                   <CardTitle className="text-sm font-semibold">
@@ -378,7 +378,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
 
                     {/* Shared Secret Agreement Confirmation */}
                     {isMatched && (
-                      <div className="flex items-center gap-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-emerald-700 dark:text-emerald-400">
+                      <div className="flex items-center gap-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-emerald-800 dark:text-emerald-400">
                         <ShieldCheck className="size-6 shrink-0" />
                         <div>
                           <div className="font-bold text-sm">

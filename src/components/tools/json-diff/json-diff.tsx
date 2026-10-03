@@ -33,9 +33,9 @@ const SAMPLE_RIGHT = `{
 }`;
 
 const KIND_STYLE: Record<DiffKind, { badge: string; sign: string }> = {
-  added: { badge: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400", sign: "+" },
-  removed: { badge: "bg-rose-500/15 text-rose-700 dark:text-rose-400", sign: "−" },
-  changed: { badge: "bg-amber-500/15 text-amber-700 dark:text-amber-400", sign: "~" },
+  added: { badge: "bg-emerald-500/15 text-emerald-800 dark:text-emerald-400", sign: "+" },
+  removed: { badge: "bg-rose-500/15 text-rose-800 dark:text-rose-400", sign: "−" },
+  changed: { badge: "bg-amber-500/15 text-amber-800 dark:text-amber-400", sign: "~" },
 };
 
 export function JsonDiff({ icon }: JsonDiffProps) {
@@ -118,7 +118,7 @@ export function JsonDiff({ icon }: JsonDiffProps) {
               className={cn(
                 "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
                 arrayMode === mode
-                  ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                  ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
                   : "border-border text-muted-foreground hover:text-foreground"
               )}
             >
@@ -182,13 +182,13 @@ export function JsonDiff({ icon }: JsonDiffProps) {
                   </div>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
                     {change.kind !== "added" && (
-                      <span className="break-all rounded bg-rose-500/10 px-1.5 py-0.5 text-rose-700 dark:text-rose-400">
+                      <span className="break-all rounded bg-rose-500/10 px-1.5 py-0.5 text-rose-800 dark:text-rose-400">
                         {formatValue(change.before)}
                       </span>
                     )}
                     {change.kind === "changed" && <span className="text-muted-foreground">→</span>}
                     {change.kind !== "removed" && (
-                      <span className="break-all rounded bg-emerald-500/10 px-1.5 py-0.5 text-emerald-700 dark:text-emerald-400">
+                      <span className="break-all rounded bg-emerald-500/10 px-1.5 py-0.5 text-emerald-800 dark:text-emerald-400">
                         {formatValue(change.after)}
                       </span>
                     )}

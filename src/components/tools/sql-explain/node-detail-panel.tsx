@@ -50,7 +50,7 @@ export function NodeDetailPanel({
             variant="outline"
             className={`font-mono text-xs px-2 py-0.5 font-bold ${
               node.isBottleneck
-                ? "border-red-500/40 bg-red-500/10 text-red-700 dark:text-red-400"
+                ? "border-red-500/40 bg-red-500/10 text-red-800 dark:text-red-400"
                 : "border-primary/40 bg-primary/10 text-primary"
             }`}
           >
@@ -92,8 +92,8 @@ export function NodeDetailPanel({
                 key={idx}
                 className={`p-3 rounded-lg border text-xs space-y-1.5 ${
                   issue.type === "critical"
-                    ? "border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300"
-                    : "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+                    ? "border-red-500/30 bg-red-500/10 text-red-800 dark:text-red-300"
+                    : "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300"
                 }`}
               >
                 <div className="font-bold flex items-center gap-1.5">
@@ -104,7 +104,7 @@ export function NodeDetailPanel({
                   )}
                   <span>{language === "vi" ? issue.titleVi : issue.titleEn}</span>
                 </div>
-                <p className="leading-relaxed opacity-90">{language === "vi" ? issue.descriptionVi : issue.descriptionEn}</p>
+                <p className="leading-relaxed">{language === "vi" ? issue.descriptionVi : issue.descriptionEn}</p>
                 <div className="pt-1 border-t border-current/20 flex items-start gap-1 font-medium">
                   <span className="font-bold text-[11px] shrink-0">
                     {language === "vi" ? "Giải pháp: " : "Action: "}
@@ -161,7 +161,7 @@ export function NodeDetailPanel({
               <span>{language === "vi" ? "Độ chính xác ước lượng số dòng" : "Row Estimation Accuracy"}</span>
             </span>
             {node.isStaleStats && (
-              <Badge variant="outline" className="border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400 text-[10px] h-4.5 px-1.5">
+              <Badge variant="outline" className="border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-400 text-[10px] h-4.5 px-1.5">
                 {language === "vi" ? "Cần chạy ANALYZE" : "Stale Stats"}
               </Badge>
             )}

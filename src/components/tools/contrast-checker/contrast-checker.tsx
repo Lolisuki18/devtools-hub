@@ -66,8 +66,8 @@ function Badge({ pass, label }: { pass: boolean; label: string }) {
       className={cn(
         "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold",
         pass
-          ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
-          : "bg-rose-500/15 text-rose-700 dark:text-rose-400"
+          ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-400"
+          : "bg-rose-500/15 text-rose-800 dark:text-rose-400"
       )}
     >
       {pass ? <Check className="size-3" /> : <X className="size-3" />}

@@ -96,7 +96,7 @@ Vector B (5 số đầu): ${formatVectorPreview(result.vectorB, 5)}
           </span>
           <Badge
             variant="outline"
-            className="h-4.5 px-1.5 font-mono text-[10px] font-semibold border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+            className="h-4.5 px-1.5 font-mono text-[10px] font-semibold border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
           >
             all-MiniLM-L6-v2
           </Badge>
@@ -136,7 +136,7 @@ Vector B (5 số đầu): ${formatVectorPreview(result.vectorB, 5)}
       <div className="relative min-h-0 flex-1 overflow-y-auto p-4 space-y-4">
         {isComputing ? (
           <div className="flex h-full min-h-[300px] flex-col items-center justify-center p-6 text-center">
-            <div className="size-12 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mb-3 animate-pulse">
+            <div className="size-12 rounded-full bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 flex items-center justify-center mb-3 animate-pulse">
               <Activity className="size-6 animate-spin" />
             </div>
             <h4 className="text-sm font-semibold text-foreground">

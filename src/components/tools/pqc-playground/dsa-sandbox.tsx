@@ -151,7 +151,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
 
       {!keyPair ? (
         <div className="flex flex-col items-center justify-center rounded-xl border border-dashed p-12 text-center">
-          <div className="flex size-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 mb-4">
+          <div className="flex size-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 mb-4">
             <FileSignature className="size-7" />
           </div>
           <h4 className="text-base font-semibold text-foreground">
@@ -174,7 +174,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                  <div className="flex size-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-bold text-xs">
+                  <div className="flex size-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-400 font-bold text-xs">
                     1
                   </div>
                   <span>{isVi ? "Cặp khóa ML-DSA-65 của Người ký (Signer)" : "ML-DSA-65 Signer Keypair"}</span>
@@ -252,7 +252,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                  <div className="flex size-6 items-center justify-center rounded-full bg-sky-500/20 text-sky-700 dark:text-sky-400 font-bold text-xs">
+                  <div className="flex size-6 items-center justify-center rounded-full bg-sky-500/20 text-sky-800 dark:text-sky-400 font-bold text-xs">
                     2
                   </div>
                   <span>{isVi ? "Ký Thông điệp (Message Signing)" : "Sign Message"}</span>
@@ -384,7 +384,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
                 </div>
 
                 {verificationStatus === "valid" && (
-                  <div className="flex items-center gap-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-emerald-700 dark:text-emerald-400">
+                  <div className="flex items-center gap-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-emerald-800 dark:text-emerald-400">
                     <ShieldCheck className="size-6 shrink-0" />
                     <div>
                       <div className="font-bold text-sm">
@@ -400,7 +400,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
                 )}
 
                 {verificationStatus === "invalid" && (
-                  <div className="flex items-center gap-3 rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 text-rose-700 dark:text-rose-400">
+                  <div className="flex items-center gap-3 rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 text-rose-800 dark:text-rose-400">
                     <ShieldAlert className="size-6 shrink-0" />
                     <div>
                       <div className="font-bold text-sm">

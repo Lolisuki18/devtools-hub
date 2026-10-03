@@ -107,7 +107,7 @@ export function CodeOutputViewer({
           </span>
           <Badge
             variant="outline"
-            className="h-4.5 px-1.5 font-mono text-[10px] font-semibold border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+            className="h-4.5 px-1.5 font-mono text-[10px] font-semibold border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
           >
             {displayName}
           </Badge>
@@ -160,7 +160,7 @@ export function CodeOutputViewer({
       <div className="relative min-h-0 flex-1 overflow-hidden bg-background/50">
         {error ? (
           <div className="flex h-full flex-col items-center justify-center p-6 text-center">
-            <div className="size-10 rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-400 flex items-center justify-center mb-2">
+            <div className="size-10 rounded-full bg-rose-500/10 text-rose-800 dark:text-rose-400 flex items-center justify-center mb-2">
               <Terminal className="size-5" />
             </div>
             <h4 className="text-sm font-semibold text-foreground">

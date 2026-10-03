@@ -291,7 +291,7 @@ export function ToolExplorer() {
                       className={cn(
                         "cursor-pointer rounded-md px-2 py-0.5 text-xs font-medium transition-colors",
                         isSelected
-                          ? "bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/25 dark:text-emerald-300 font-semibold"
+                          ? "bg-emerald-500/15 text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-300 font-semibold"
                           : "hover:text-foreground"
                       )}
                     >
@@ -324,7 +324,7 @@ export function ToolExplorer() {
                         className={cn(
                           "flex size-7 cursor-pointer items-center justify-center rounded-md text-xs font-medium transition-colors",
                           isActive
-                            ? "border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 font-semibold shadow-xs"
+                            ? "border border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300 font-semibold shadow-xs"
                             : "border border-border/60 text-muted-foreground hover:bg-muted/50 hover:text-foreground"
                         )}
                         aria-label={`${dict.pagination.page} ${p}`}

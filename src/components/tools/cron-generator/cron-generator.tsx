@@ -191,7 +191,7 @@ export function CronGenerator({ icon }: CronGeneratorProps) {
               className={cn(
                 "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
                 expression === p.expression
-                  ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                  ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
                   : "border-border/80 text-muted-foreground hover:bg-muted/50 hover:text-foreground"
               )}
             >
@@ -221,7 +221,7 @@ export function CronGenerator({ icon }: CronGeneratorProps) {
                       className={cn(
                         "rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors",
                         spec.mode === mode
-                          ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                          ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
                           : "border-border text-muted-foreground hover:text-foreground"
                       )}
                     >
@@ -258,7 +258,7 @@ export function CronGenerator({ icon }: CronGeneratorProps) {
                           className={cn(
                             "min-w-8 rounded-md border px-1.5 py-1 font-mono text-[11px] transition-colors",
                             on
-                              ? "border-emerald-500/60 bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
+                              ? "border-emerald-500/60 bg-emerald-500/15 text-emerald-800 dark:text-emerald-400"
                               : "border-border text-muted-foreground hover:text-foreground"
                           )}
                         >

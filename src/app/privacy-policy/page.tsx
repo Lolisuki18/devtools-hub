@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
 
       {/* Header */}
       <div className="space-y-3 border-b border-border/60 pb-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
           <ShieldCheck className="size-3.5" />
           <span>Bảo mật dữ liệu & Quyền riêng tư</span>
         </div>
@@ -108,6 +108,20 @@ export default function PrivacyPolicyPage() {
               <h3 className="font-semibold text-foreground text-xs mb-1">Trạng thái công cụ tạm thời</h3>
               <p className="text-xs text-muted-foreground">
                 Lưu giữ tạm các tùy chọn công cụ (như kiểu model C# hay chế độ Diff) để tiện sử dụng cho phiên sau.
+              </p>
+            </div>
+            <div className="rounded-lg border border-border/70 bg-card/60 p-3">
+              <h3 className="font-semibold text-foreground text-xs mb-1">Dữ liệu nhập gần nhất & Yêu thích</h3>
+              <p className="text-xs text-muted-foreground">
+                Nội dung bạn nhập vào từng công cụ (trừ JWT), danh sách công cụ yêu thích và gần đây được nhớ ngay trên trình duyệt để lần sau mở lại còn nguyên.
+                Dữ liệu này không rời khỏi thiết bị; bạn có thể xóa bất cứ lúc nào bằng nút &quot;Xóa dữ liệu lưu&quot; ở thanh bên.
+              </p>
+            </div>
+            <div className="rounded-lg border border-border/70 bg-card/60 p-3">
+              <h3 className="font-semibold text-foreground text-xs mb-1">Nhật ký lỗi & báo cáo lỗi (tùy chọn)</h3>
+              <p className="text-xs text-muted-foreground">
+                Khi gặp lỗi, ứng dụng ghi vài dòng nhật ký ngay trên trình duyệt để bạn có thể sao chép vào báo cáo. Nếu quản trị viên cấu hình điểm nhận báo cáo, bạn sẽ thấy một ô
+                chọn (mặc định tắt) để gửi báo cáo ẩn danh gồm tên lỗi, stack trace, đường dẫn trang (không kèm tham số hay nội dung đã nhập). Không có gì được gửi nếu bạn không đồng ý.
               </p>
             </div>
           </div>

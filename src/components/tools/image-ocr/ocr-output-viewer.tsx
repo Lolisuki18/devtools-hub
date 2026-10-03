@@ -75,18 +75,18 @@ export function OCROutputViewer({
     if (confidence >= 85) {
       return {
         label: `Độ tin cậy: ${confidence.toFixed(1)}% (Cao)`,
-        class: "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+        class: "border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300",
       };
     }
     if (confidence >= 65) {
       return {
         label: `Độ tin cậy: ${confidence.toFixed(1)}% (Khá)`,
-        class: "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+        class: "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300",
       };
     }
     return {
       label: `Độ tin cậy: ${confidence.toFixed(1)}% (Cần kiểm tra)`,
-      class: "border-red-500/40 bg-red-500/10 text-red-700 dark:text-red-300",
+      class: "border-red-500/40 bg-red-500/10 text-red-800 dark:text-red-300",
     };
   };
 
@@ -197,7 +197,7 @@ export function OCROutputViewer({
       <div className="relative min-h-0 flex-1 overflow-hidden bg-background/50 flex">
         {isProcessing && !result?.text ? (
           <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-            <div className="size-12 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mb-3 animate-pulse">
+            <div className="size-12 rounded-full bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 flex items-center justify-center mb-3 animate-pulse">
               <ScanText className="size-6 animate-pulse" />
             </div>
             <h4 className="text-sm font-semibold text-foreground">

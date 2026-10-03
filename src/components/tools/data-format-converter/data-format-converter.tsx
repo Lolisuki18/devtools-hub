@@ -143,7 +143,7 @@ export function DataFormatConverter({ icon }: DataFormatConverterProps) {
                 className={cn(
                   "rounded-md border px-2 py-0.5 font-mono text-xs transition-colors",
                   indent === n
-                    ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                    ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
                     : "border-border text-muted-foreground hover:text-foreground"
                 )}
               >

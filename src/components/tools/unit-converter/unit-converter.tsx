@@ -119,7 +119,7 @@ export function UnitConverter({ icon }: UnitConverterProps) {
                     className={cn(
                       "rounded-md border px-2.5 py-1 font-mono text-xs transition-colors",
                       numberBase === b.base
-                        ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                        ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
                         : "border-border text-muted-foreground hover:text-foreground"
                     )}
                   >
@@ -178,7 +178,7 @@ export function UnitConverter({ icon }: UnitConverterProps) {
                     className={cn(
                       "rounded-md border px-2 py-1 font-mono text-[11px] transition-colors",
                       byteUnit === u.id
-                        ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                        ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
                         : "border-border text-muted-foreground hover:text-foreground"
                     )}
                   >

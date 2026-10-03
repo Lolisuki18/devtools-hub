@@ -161,7 +161,7 @@ export function CspOutputViewer({ state }: CspOutputViewerProps) {
               onClick={() => setActiveFormat(tab.id as OutputFormat)}
               className={`rounded-md px-2 py-1 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                 activeFormat === tab.id
-                  ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-500/30"
+                  ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 ring-1 ring-emerald-500/30"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >

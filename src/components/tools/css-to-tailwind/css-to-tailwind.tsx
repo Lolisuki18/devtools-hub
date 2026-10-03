@@ -158,7 +158,7 @@ export function CssToTailwind({ icon }: CssToTailwindProps) {
             </div>
 
             {result.warnings.length > 0 && (
-              <div className="shrink-0 max-h-[140px] overflow-auto rounded-md bg-amber-500/10 border border-amber-500/20 px-3 py-2 text-xs text-amber-700 dark:text-amber-400">
+              <div className="shrink-0 max-h-[140px] overflow-auto rounded-md bg-amber-500/10 border border-amber-500/20 px-3 py-2 text-xs text-amber-800 dark:text-amber-400">
                 <p className="mb-1 flex items-center gap-1.5 font-semibold">
                   <AlertTriangle className="size-3.5 shrink-0" />
                   {t.warningsTitle}

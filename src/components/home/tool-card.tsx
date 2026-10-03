@@ -43,7 +43,7 @@ export function ToolCard({ tool }: ToolCardProps) {
             <div
               className={cn(
                 "flex size-10 items-center justify-center rounded-xl",
-                "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+                "bg-emerald-500/10 text-emerald-800 dark:text-emerald-400",
                 "transition-all duration-200 group-hover:scale-105 group-hover:bg-emerald-500/20"
               )}
             >
@@ -54,7 +54,7 @@ export function ToolCard({ tool }: ToolCardProps) {
               {tool.isNew && (
                 <Badge
                   variant="default"
-                  className="h-5 rounded-md border-transparent bg-emerald-500/15 px-1.5 text-[10px] font-semibold text-emerald-700 dark:bg-emerald-500/25 dark:text-emerald-300"
+                  className="h-5 rounded-md border-transparent bg-emerald-500/15 px-1.5 text-[10px] font-semibold text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-300"
                 >
                   {dict.common.new}
                 </Badge>

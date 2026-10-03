@@ -99,7 +99,7 @@ export default function AboutPage() {
       {/* Hero Header */}
       <div className="flex flex-col items-start gap-4 border-b border-border/60 pb-8 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
             <Sparkles className="size-3.5" />
             <span>Nền tảng tiện ích lập trình viên hiện đại</span>
           </div>
@@ -168,7 +168,7 @@ export default function AboutPage() {
                 key={idx}
                 className="rounded-xl border border-border/70 bg-card/70 p-5 space-y-2.5 transition-all hover:border-emerald-500/40 hover:shadow-xs"
               >
-                <div className="flex size-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-800 dark:text-emerald-400">
                   <Icon className="size-5" />
                 </div>
                 <h3 className="font-bold text-foreground text-base">
