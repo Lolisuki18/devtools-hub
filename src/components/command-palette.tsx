@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { LayoutDashboard } from "lucide-react";
 
 import {
@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/command";
 import { toolCategories, toolsRegistry } from "@/lib/tools-registry";
 import { useLanguage } from "@/components/language-provider";
+import { trackToolVisit, useFavorites, useRecents } from "@/lib/tool-preferences";
 
 interface CommandPaletteContextValue {
   open: boolean;
@@ -38,7 +39,15 @@ export function useCommandPalette() {
 export function CommandPaletteProvider({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = React.useState(false);
   const router = useRouter();
-  const { dict } = useLanguage();
+  const { dict, language } = useLanguage();
+  const pathname = usePathname();
+  const favorites = useFavorites();
+  const recents = useRecents();
+
+  React.useEffect(() => {
+    const visited = toolsRegistry.find((t) => t.href === pathname);
+    if (visited) trackToolVisit(visited.id);
+  }, [pathname]);
 
   React.useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -78,6 +87,27 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [router]);
 
+  function toolItem(prefix: string, tool: (typeof toolsRegistry)[number]) {
+    const title = dict.tools[tool.id].title;
+    return (
+      <CommandItem
+        key={`${prefix}-${tool.id}`}
+        value={`${prefix}-${tool.id}`}
+        keywords={[title, tool.id, dict.tools[tool.id].description, dict.categories[tool.category], tool.href.slice(1)]}
+        onSelect={() => navigate(tool.href)}
+      >
+        <tool.icon />
+        <span>{title}</span>
+        {tool.shortcut && <CommandShortcut>⌘{tool.shortcut}</CommandShortcut>}
+      </CommandItem>
+    );
+  }
+
+  const favoriteTools = favorites.flatMap((id) => toolsRegistry.find((t) => t.id === id) ?? []);
+  const recentTools = recents
+    .filter((id) => !favorites.includes(id))
+    .flatMap((id) => toolsRegistry.find((t) => t.id === id) ?? []);
+
   function navigate(href: string) {
     setOpen(false);
     router.push(href);
@@ -97,6 +127,22 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
                 <span>{dict.common.dashboard}</span>
               </CommandItem>
             </CommandGroup>
+            {favoriteTools.length > 0 && (
+              <>
+                <CommandSeparator />
+                <CommandGroup heading={language === "vi" ? "Yêu thích" : "Favorites"}>
+                  {favoriteTools.map((tool) => toolItem("fav", tool))}
+                </CommandGroup>
+              </>
+            )}
+            {recentTools.length > 0 && (
+              <>
+                <CommandSeparator />
+                <CommandGroup heading={language === "vi" ? "Gần đây" : "Recent"}>
+                  {recentTools.map((tool) => toolItem("recent", tool))}
+                </CommandGroup>
+              </>
+            )}
             {toolCategories.map((category) => {
               const tools = toolsRegistry.filter((t) => t.category === category);
               if (tools.length === 0) return null;
@@ -105,15 +151,7 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
                 <React.Fragment key={category}>
                   <CommandSeparator />
                   <CommandGroup heading={dict.categories[category]}>
-                    {tools.map((tool) => (
-                      <CommandItem key={tool.id} onSelect={() => navigate(tool.href)}>
-                        <tool.icon />
-                        <span>{dict.tools[tool.id].title}</span>
-                        {tool.shortcut && (
-                          <CommandShortcut>⌘{tool.shortcut}</CommandShortcut>
-                        )}
-                      </CommandItem>
-                    ))}
+                    {tools.map((tool) => toolItem("tool", tool))}
                   </CommandGroup>
                 </React.Fragment>
               );

@@ -5,6 +5,7 @@ import { ArrowLeftRight, ClipboardCopy, Eraser, type LucideIcon } from "lucide-r
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { ShareButton } from "@/components/share-button";
 import { Textarea } from "@/components/ui/textarea";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { useLanguage } from "@/components/language-provider";
@@ -65,6 +66,14 @@ export function Base64UrlEncoder({ icon }: Base64UrlEncoderProps) {
       icon={icon}
       actions={
         <>
+          <ShareButton
+            value={{ mode, direction, input }}
+            apply={(s) => {
+              if (s?.mode === "base64" || s?.mode === "url") setMode(s.mode);
+              if (s?.direction === "encode" || s?.direction === "decode") setDirection(s.direction);
+              if (typeof s?.input === "string") setInput(s.input);
+            }}
+          />
           <Button variant="outline" size="sm" onClick={handleSwap} className="gap-1.5">
             <ArrowLeftRight className="size-3.5" />
             {t.swap}

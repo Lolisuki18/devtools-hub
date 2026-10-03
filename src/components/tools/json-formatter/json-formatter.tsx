@@ -12,6 +12,7 @@ import {
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { ShareButton } from "@/components/share-button";
 import { Textarea } from "@/components/ui/textarea";
 import { safeParseJson, type ParseResult } from "@/lib/json-utils";
 import { JsonTree } from "@/components/tools/json-formatter/json-tree";
@@ -115,6 +116,12 @@ export function JsonFormatter({ icon }: JsonFormatterProps) {
       icon={icon}
       actions={
         <>
+          <ShareButton
+            value={input}
+            apply={(s) => {
+              if (typeof s === "string") setInput(s);
+            }}
+          />
           <Button variant="outline" size="sm" onClick={handleFormat} className="gap-1.5">
             <Wand2 className="size-3.5" />
             {t.format}

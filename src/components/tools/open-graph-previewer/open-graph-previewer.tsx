@@ -4,6 +4,7 @@ import { useState } from "react";
 import { MessageCircle, Search, Users, type LucideIcon } from "lucide-react";
 
 import { ToolLayout } from "@/components/layout/tool-layout";
+import { ShareButton } from "@/components/share-button";
 import { useLanguage } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
 import {
@@ -66,6 +67,21 @@ export function OpenGraphPreviewer({ icon }: OpenGraphPreviewerProps) {
       title={t.title}
       description={t.description}
       icon={icon}
+      actions={
+        <ShareButton
+          value={data}
+          apply={(s) => {
+            if (!s || typeof s !== "object") return;
+            setData((prev) => {
+              const next = { ...prev };
+              for (const key of Object.keys(DEFAULT_OG_METADATA) as (keyof OgMetadata)[]) {
+                if (typeof s[key] === "string") next[key] = s[key];
+              }
+              return next;
+            });
+          }}
+        />
+      }
       statusBar={
         <>
           <span className={cn("font-mono", COUNTER_CLASSES[getCounterStatus(data.title.length, CHAR_LIMITS.title)])}>

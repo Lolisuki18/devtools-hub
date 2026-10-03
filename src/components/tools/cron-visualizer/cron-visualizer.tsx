@@ -14,6 +14,7 @@ import { toast } from "sonner";
 
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { Button } from "@/components/ui/button";
+import { ShareButton } from "@/components/share-button";
 import {
   Select,
   SelectContent,
@@ -83,10 +84,19 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
       description={t.description}
       icon={icon}
       actions={
-        <Button variant="outline" size="sm" onClick={handleCopy} className="gap-1.5">
-          <Copy className="size-3.5" />
-          <span className="hidden sm:inline">{language === "vi" ? "Sao chép" : "Copy"}</span>
-        </Button>
+        <>
+          <ShareButton
+            value={{ expression, tz: selectedTz }}
+            apply={(s) => {
+              if (typeof s?.expression === "string") setExpression(s.expression);
+              if (typeof s?.tz === "string" && timezoneOptions.some((o) => o.value === s.tz)) setSelectedTz(s.tz);
+            }}
+          />
+          <Button variant="outline" size="sm" onClick={handleCopy} className="gap-1.5">
+            <Copy className="size-3.5" />
+            <span className="hidden sm:inline">{language === "vi" ? "Sao chép" : "Copy"}</span>
+          </Button>
+        </>
       }
       statusBar={
         <>

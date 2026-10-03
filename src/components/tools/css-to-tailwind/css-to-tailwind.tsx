@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { Button } from "@/components/ui/button";
+import { ShareButton } from "@/components/share-button";
 import { useLanguage } from "@/components/language-provider";
 import { convertCssToTailwind, type OutputFormat } from "@/lib/css-to-tailwind-utils";
 import { TailwindOutputViewer } from "@/components/tools/css-to-tailwind/tailwind-output-viewer";
@@ -87,15 +88,24 @@ export function CssToTailwind({ icon }: CssToTailwindProps) {
       description={t.description}
       icon={icon}
       actions={
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={handleClear}
-          className="gap-1.5 text-muted-foreground hover:text-foreground"
-        >
-          <Eraser className="size-3.5" />
-          <span className="hidden sm:inline">{dict.common.clear}</span>
-        </Button>
+        <>
+          <ShareButton
+            value={{ rawCss, format }}
+            apply={(s) => {
+              if (typeof s?.rawCss === "string") setRawCss(s.rawCss);
+              if (s?.format === "classString" || s?.format === "htmlElement" || s?.format === "jsxElement") setFormat(s.format);
+            }}
+          />
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleClear}
+            className="gap-1.5 text-muted-foreground hover:text-foreground"
+          >
+            <Eraser className="size-3.5" />
+            <span className="hidden sm:inline">{dict.common.clear}</span>
+          </Button>
+        </>
       }
       statusBar={
         <>

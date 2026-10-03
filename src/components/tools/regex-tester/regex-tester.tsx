@@ -18,6 +18,7 @@ import { toast } from "sonner";
 
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { Button } from "@/components/ui/button";
+import { ShareButton } from "@/components/share-button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/language-provider";
@@ -175,6 +176,15 @@ export function RegexTester({ icon }: RegexTesterProps) {
       icon={icon}
       actions={
         <>
+          <ShareButton
+            value={{ pattern, flags, testString, replacement }}
+            apply={(s) => {
+              if (typeof s?.pattern === "string") setPattern(s.pattern);
+              if (typeof s?.flags === "string") setFlags(s.flags);
+              if (typeof s?.testString === "string") setTestString(s.testString);
+              if (typeof s?.replacement === "string") setReplacement(s.replacement);
+            }}
+          />
           <Button
             variant="outline"
             size="sm"

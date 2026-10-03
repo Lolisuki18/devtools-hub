@@ -8,6 +8,7 @@ import hljs from "highlight.js";
 
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { Button } from "@/components/ui/button";
+import { ShareButton } from "@/components/share-button";
 import { Slider } from "@/components/ui/slider";
 import { useLanguage } from "@/components/language-provider";
 import {
@@ -106,10 +107,20 @@ export function FramerMotionVisualizer({ icon }: FramerMotionVisualizerProps) {
       description={t.description}
       icon={icon}
       actions={
-        <Button size="sm" onClick={play} className="gap-1.5">
-          <Play className="size-3.5" />
-          {t.play}
-        </Button>
+        <>
+          <ShareButton
+            value={config}
+            apply={(s) => {
+              if (s && typeof s === "object" && (Object.keys(DEFAULT_SPRING) as (keyof SpringConfig)[]).every((k) => typeof s[k] === "number" && Number.isFinite(s[k]))) {
+                setConfig({ ...DEFAULT_SPRING, ...s });
+              }
+            }}
+          />
+          <Button size="sm" onClick={play} className="gap-1.5">
+            <Play className="size-3.5" />
+            {t.play}
+          </Button>
+        </>
       }
       statusBar={
         <>
