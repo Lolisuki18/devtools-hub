@@ -17,6 +17,7 @@ import {
 import { toast } from "sonner";
 
 import { ToolLayout } from "@/components/layout/tool-layout";
+import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
@@ -207,6 +208,13 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
       icon={icon}
       actions={
         <>
+          <ShareButton persistKey="json-to-code"
+            value={{ rawJson, options }}
+            apply={(s) => {
+              if (typeof s?.rawJson === "string") setRawJson(s.rawJson);
+              if (s?.options && typeof s.options === "object") setOptions((o) => ({ ...o, ...s.options }));
+            }}
+          />
           {/* Sample Presets Dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger

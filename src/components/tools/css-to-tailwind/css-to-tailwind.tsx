@@ -89,7 +89,7 @@ export function CssToTailwind({ icon }: CssToTailwindProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton
+          <ShareButton persistKey="css-to-tailwind"
             value={{ rawCss, format }}
             apply={(s) => {
               if (typeof s?.rawCss === "string") setRawCss(s.rawCss);

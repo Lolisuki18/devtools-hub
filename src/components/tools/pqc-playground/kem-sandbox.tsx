@@ -311,7 +311,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-sky-600 dark:text-sky-400 flex items-center gap-1.5">
                         <Fingerprint className="size-3.5" />
-                        <span>Bob's Shared Secret (ss)</span>
+                        <span>Bob&apos;s Shared Secret (ss)</span>
                       </span>
                       <Badge className="bg-sky-600 text-white dark:bg-sky-500 text-[10px]">
                         256-bit (32 bytes)
@@ -367,7 +367,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
                           <Fingerprint className="size-3.5" />
-                          <span>Alice's Derived Shared Secret (ss)</span>
+                          <span>Alice&apos;s Derived Shared Secret (ss)</span>
                         </span>
                         <Badge className="bg-indigo-600 text-white dark:bg-indigo-500 text-[10px]">
                           256-bit (32 bytes)

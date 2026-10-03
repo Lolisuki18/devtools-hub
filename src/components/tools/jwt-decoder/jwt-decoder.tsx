@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useRef, useEffect } from "react";
+import { useState, useMemo, useRef, useEffect, useSyncExternalStore } from "react";
 import {
   AlertCircle,
   Calendar,
@@ -32,6 +32,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/language-provider";
 import { JsonTree } from "@/components/tools/json-formatter/json-tree";
+import type { JsonValue } from "@/lib/json-utils";
 import {
   decodeJwt,
   verifyJwtSignature,
@@ -66,11 +67,12 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
   const [jsonViewMode, setJsonViewMode] = useState<"tree" | "raw">("tree");
   const [activeTab, setActiveTab] = useState<"payload" | "header" | "breakdown">("payload");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  // false during SSR/hydration, true afterwards (avoids a setState-in-effect mount flag)
+  const isMounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   const formatDateText = (date: Date | null | undefined) => {
     if (!date) return "";
@@ -822,7 +824,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                     {jsonViewMode === "tree" ? (
                       <div className="rounded-lg border border-border/70 bg-card/60 p-3.5 shadow-2xs overflow-x-auto">
                         {decodeResult.payload ? (
-                          <JsonTree data={decodeResult.payload as any} />
+                          <JsonTree data={decodeResult.payload as JsonValue} />
                         ) : (
                           <span className="text-muted-foreground/60 italic text-xs font-mono">
                             {language === "vi" ? "Chưa có dữ liệu payload." : "No payload data."}
@@ -869,7 +871,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                     {jsonViewMode === "tree" ? (
                       <div className="rounded-lg border border-border/70 bg-card/60 p-3.5 shadow-2xs overflow-x-auto">
                         {decodeResult.header ? (
-                          <JsonTree data={decodeResult.header as any} />
+                          <JsonTree data={decodeResult.header as JsonValue} />
                         ) : (
                           <span className="text-muted-foreground/60 italic text-xs font-mono">
                             {language === "vi" ? "Chưa có dữ liệu header." : "No header data."}

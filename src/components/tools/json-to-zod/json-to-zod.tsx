@@ -15,6 +15,7 @@ import {
 import { toast } from "sonner";
 
 import { ToolLayout } from "@/components/layout/tool-layout";
+import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
@@ -206,6 +207,14 @@ export function JsonToZod({ icon }: JsonToZodProps) {
       icon={icon}
       actions={
         <>
+          <ShareButton persistKey="json-to-zod"
+            value={{ rawJson, options, activeTab }}
+            apply={(s) => {
+              if (typeof s?.rawJson === "string") setRawJson(s.rawJson);
+              if (s?.options && typeof s.options === "object") setOptions((o) => ({ ...o, ...s.options }));
+              if (s?.activeTab === "zod" || s?.activeTab === "yup") setActiveTab(s.activeTab);
+            }}
+          />
           {/* Presets */}
           <DropdownMenu>
             <DropdownMenuTrigger

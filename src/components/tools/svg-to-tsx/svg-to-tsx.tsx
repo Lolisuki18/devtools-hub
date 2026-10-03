@@ -5,6 +5,7 @@ import { Eraser, FileUp, Image as ImageIcon, type LucideIcon } from "lucide-reac
 import { toast } from "sonner";
 
 import { ToolLayout } from "@/components/layout/tool-layout";
+import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useLanguage } from "@/components/language-provider";
@@ -105,6 +106,14 @@ export function SvgToTsx({ icon }: SvgToTsxProps) {
       description={t.description}
       icon={icon}
       actions={
+        <>
+          <ShareButton persistKey="svg-to-tsx"
+            value={{ rawSvg, options }}
+            apply={(s) => {
+              if (typeof s?.rawSvg === "string") setRawSvg(s.rawSvg);
+              if (s?.options && typeof s.options === "object") setOptions((o) => ({ ...o, ...s.options }));
+            }}
+          />
         <Button
           variant="ghost"
           size="sm"
@@ -114,6 +123,7 @@ export function SvgToTsx({ icon }: SvgToTsxProps) {
           <Eraser className="size-3.5" />
           <span className="hidden sm:inline">{dict.common.clear}</span>
         </Button>
+        </>
       }
       statusBar={
         <>

@@ -15,6 +15,7 @@ import {
 import { toast } from "sonner";
 
 import { ToolLayout } from "@/components/layout/tool-layout";
+import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
@@ -131,6 +132,13 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
       icon={Icon}
       actions={
         <>
+          <ShareButton persistKey="ai-tokenizer"
+            value={{ inputText, selectedModelId }}
+            apply={(s) => {
+              if (typeof s?.inputText === "string") setInputText(s.inputText);
+              if (typeof s?.selectedModelId === "string") setSelectedModelId(s.selectedModelId);
+            }}
+          />
           {/* Model Selector Dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger

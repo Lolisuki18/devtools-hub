@@ -176,7 +176,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton
+          <ShareButton persistKey="regex-tester"
             value={{ pattern, flags, testString, replacement }}
             apply={(s) => {
               if (typeof s?.pattern === "string") setPattern(s.pattern);
@@ -586,7 +586,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
                                           {grp.name ? `$<${grp.name}>` : `$${grp.number}`}
                                         </Badge>
                                         <span className="truncate font-medium text-foreground">
-                                          {grp.value ? grp.value : <em className="text-muted-foreground/60">rỗng ("")</em>}
+                                          {grp.value ? grp.value : <em className="text-muted-foreground/60">rỗng (&quot;&quot;)</em>}
                                         </span>
                                       </div>
 

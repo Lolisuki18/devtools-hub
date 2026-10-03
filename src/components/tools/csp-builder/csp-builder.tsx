@@ -18,6 +18,7 @@ import {
 import { toast } from "sonner";
 
 import { ToolLayout } from "@/components/layout/tool-layout";
+import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
@@ -199,6 +200,13 @@ export function CspBuilder({ icon }: CspBuilderProps) {
       icon={icon}
       actions={
         <>
+          <ShareButton persistKey="csp-builder"
+            value={state}
+            apply={(s) => {
+              const initial = createInitialCspState();
+              if (s && typeof s === "object" && Object.keys(initial).every((k) => k in s)) setState(s);
+            }}
+          />
           {/* Preset templates */}
           <DropdownMenu>
             <DropdownMenuTrigger

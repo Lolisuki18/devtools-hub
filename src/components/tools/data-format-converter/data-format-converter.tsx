@@ -131,7 +131,7 @@ export function DataFormatConverter({ icon }: DataFormatConverterProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton
+          <ShareButton persistKey="data-format-converter"
             value={{ from, to, input, indent }}
             apply={(s) => {
               if (s?.from === "json" || s?.from === "yaml" || s?.from === "toml") setFrom(s.from);

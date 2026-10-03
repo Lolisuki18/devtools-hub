@@ -3,8 +3,9 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Download, Mail, Search, Star, Upload } from "lucide-react";
+import { Download, Eraser, Mail, Search, Star, Upload } from "lucide-react";
 import { toast } from "sonner";
+import { clearPersistedToolState } from "@/components/share-button";
 
 import {
   Sidebar,
@@ -208,7 +209,7 @@ export function AppSidebar() {
             </a>
             <span className="font-mono text-[10px] shrink-0">v1.2.0</span>
           </div>
-          <div className="flex items-center gap-3 pt-1.5 text-[10.5px] text-muted-foreground/80">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 text-[10.5px] text-muted-foreground/80">
             <button
               type="button"
               onClick={handleExportSettings}
@@ -224,6 +225,17 @@ export function AppSidebar() {
             >
               <Upload className="size-3" />
               {language === "vi" ? "Nhập" : "Import"}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                clearPersistedToolState();
+                toast.success(language === "vi" ? "Đã xóa dữ liệu công cụ đã lưu" : "Saved tool data cleared");
+              }}
+              className="flex items-center gap-1 transition-colors hover:text-foreground"
+            >
+              <Eraser className="size-3" />
+              {language === "vi" ? "Xóa dữ liệu lưu" : "Clear saved data"}
             </button>
             <input
               ref={fileInputRef}

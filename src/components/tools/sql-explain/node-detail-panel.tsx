@@ -183,13 +183,13 @@ export function NodeDetailPanel({
             <div>
               <div className="text-[10px] text-muted-foreground">{language === "vi" ? "Kế hoạch (Plan)" : "Planned"}</div>
               <div className="text-xs font-semibold text-foreground mt-0.5">
-                {node.planRows.toLocaleString()}
+                {node.planRows.toLocaleString("en-US")}
               </div>
             </div>
             <div>
               <div className="text-[10px] text-muted-foreground">{language === "vi" ? "Thực tế (Actual)" : "Actual"}</div>
               <div className="text-xs font-semibold text-foreground mt-0.5">
-                {node.actualRows !== undefined ? node.actualRows.toLocaleString() : "N/A"}
+                {node.actualRows !== undefined ? node.actualRows.toLocaleString("en-US") : "N/A"}
               </div>
             </div>
             <div>
@@ -217,12 +217,12 @@ export function NodeDetailPanel({
             <div className="grid grid-cols-2 gap-2 bg-muted/40 p-2.5 rounded-lg border border-border/60 font-mono text-xs">
               <div className="flex justify-between items-center">
                 <span className="text-muted-foreground">Shared Hit (RAM):</span>
-                <span className="font-bold text-emerald-500">{node.buffers.sharedHit.toLocaleString()}</span>
+                <span className="font-bold text-emerald-500">{node.buffers.sharedHit.toLocaleString("en-US")}</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-muted-foreground">Shared Read (Disk):</span>
                 <span className={`font-bold ${node.buffers.sharedRead > 0 ? "text-amber-500" : "text-muted-foreground"}`}>
-                  {node.buffers.sharedRead.toLocaleString()}
+                  {node.buffers.sharedRead.toLocaleString("en-US")}
                 </span>
               </div>
               {node.buffers.sharedDirtied > 0 && (
@@ -271,7 +271,7 @@ export function NodeDetailPanel({
                   {node.rowsRemovedByFilter !== undefined && (
                     <div className="text-[11px] text-red-500 dark:text-red-400 mt-1 font-medium">
                       ⚠️ {language === "vi" ? "Đã loại bỏ " : "Removed "}
-                      <strong>{node.rowsRemovedByFilter.toLocaleString()}</strong>
+                      <strong>{node.rowsRemovedByFilter.toLocaleString("en-US")}</strong>
                       {language === "vi" ? " dòng không thỏa mãn điều kiện Filter" : " rows by Filter"}
                     </div>
                   )}

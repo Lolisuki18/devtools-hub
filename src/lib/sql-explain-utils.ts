@@ -126,8 +126,8 @@ function analyzeNode(
     const _relName2 = node.relationName || "table";
     const _titleVi2 = `Quét toàn bộ bảng (Seq Scan) trên '${_relName2}'`;
     const _titleEn2 = `Full Table Scan (Seq Scan) on '${_relName2}'`;
-    const _descVi2 = `Hệ cơ sở dữ liệu phải duyệt qua từng bản ghi của bảng thay vì dùng chỉ mục B-Tree. ${node.rowsRemovedByFilter ? `Có tới ${node.rowsRemovedByFilter.toLocaleString()} dòng bị loại bỏ bởi Filter!` : ""}`;
-    const _descEn2 = `The database must scan every row instead of using a B-Tree index. ${node.rowsRemovedByFilter ? `${node.rowsRemovedByFilter.toLocaleString()} rows were discarded by the Filter!` : ""}`;
+    const _descVi2 = `Hệ cơ sở dữ liệu phải duyệt qua từng bản ghi của bảng thay vì dùng chỉ mục B-Tree. ${node.rowsRemovedByFilter ? `Có tới ${node.rowsRemovedByFilter.toLocaleString("en-US")} dòng bị loại bỏ bởi Filter!` : ""}`;
+    const _descEn2 = `The database must scan every row instead of using a B-Tree index. ${node.rowsRemovedByFilter ? `${node.rowsRemovedByFilter.toLocaleString("en-US")} rows were discarded by the Filter!` : ""}`;
     const _recVi2 = node.filter ? `Tạo chỉ mục (Index) trên các cột tham gia mệnh đề Filter: ${node.filter}.` : `Tạo Index trên các cột tìm kiếm hoặc khóa ngoại liên quan của bảng '${_relName2}'.`;
     const _recEn2 = node.filter ? `Create an index on the columns in the Filter clause: ${node.filter}.` : `Create an index on the search columns or foreign keys of table '${_relName2}'.`;
     issues.push({ type: "critical", title: _titleVi2, description: _descVi2, recommendation: _recVi2, titleVi: _titleVi2, titleEn: _titleEn2, descriptionVi: _descVi2, descriptionEn: _descEn2, recommendationVi: _recVi2, recommendationEn: _recEn2 });
@@ -138,8 +138,8 @@ function analyzeNode(
     const isUnder = node.actualRows > node.planRows;
     const _titleVi3 = "Số liệu thống kê cũ (Stale Statistics / Bad Estimation)";
     const _titleEn3 = "Stale Statistics / Bad Row Estimation";
-    const _descVi3 = `Bộ lập lịch ước lượng ${node.planRows.toLocaleString()} dòng nhưng thực tế trả về ${node.actualRows!.toLocaleString()} dòng (chênh lệch ${node.estimationFactor.toFixed(1)}x).`;
-    const _descEn3 = `Planner estimated ${node.planRows.toLocaleString()} rows but actual was ${node.actualRows!.toLocaleString()} rows (${node.estimationFactor.toFixed(1)}x off).`;
+    const _descVi3 = `Bộ lập lịch ước lượng ${node.planRows.toLocaleString("en-US")} dòng nhưng thực tế trả về ${node.actualRows!.toLocaleString("en-US")} dòng (chênh lệch ${node.estimationFactor.toFixed(1)}x).`;
+    const _descEn3 = `Planner estimated ${node.planRows.toLocaleString("en-US")} rows but actual was ${node.actualRows!.toLocaleString("en-US")} rows (${node.estimationFactor.toFixed(1)}x off).`;
     const _recVi3 = `Chạy lệnh \`ANALYZE ${node.relationName || "ten_bang"};\` để cập nhật bảng thống kê pg_statistic, giúp Optimizer chọn giải thuật Join hoặc Scan chính xác.`;
     const _recEn3 = `Run \`ANALYZE ${node.relationName || "table_name"};\` to refresh pg_statistic so the Optimizer can choose the correct Join and Scan strategies.`;
     issues.push({ type: "warning", title: _titleVi3, description: _descVi3, recommendation: _recVi3, titleVi: _titleVi3, titleEn: _titleEn3, descriptionVi: _descVi3, descriptionEn: _descEn3, recommendationVi: _recVi3, recommendationEn: _recEn3 });
@@ -152,8 +152,8 @@ function analyzeNode(
     node.rowsRemovedByFilter > 1000 &&
     node.rowsRemovedByFilter > node.actualRows * 3
   ) {
-    const _titleVi4 = `Lãng phí I/O: ${node.rowsRemovedByFilter!.toLocaleString()} dòng bị loại bỏ bởi Filter`;
-    const _titleEn4 = `I/O Waste: ${node.rowsRemovedByFilter!.toLocaleString()} rows removed by Filter`;
+    const _titleVi4 = `Lãng phí I/O: ${node.rowsRemovedByFilter!.toLocaleString("en-US")} dòng bị loại bỏ bởi Filter`;
+    const _titleEn4 = `I/O Waste: ${node.rowsRemovedByFilter!.toLocaleString("en-US")} rows removed by Filter`;
     const _descVi4 = "PostgreSQL đã đọc nhiều dòng từ đĩa/RAM nhưng sau đó phải lọc bỏ hầu hết dữ liệu.";
     const _descEn4 = "PostgreSQL read many rows from disk/RAM but then discarded most of them during Filter evaluation.";
     const _recVi4 = "Cân nhắc tạo Composite Index hoặc Partial Index (chỉ mục có điều kiện WHERE) để chỉ đọc đúng dữ liệu thỏa mãn.";
@@ -182,8 +182,8 @@ function analyzeNode(
     node.actualLoops > 1000 &&
     node.inclusiveTime > 50
   ) {
-    const _titleVi6 = `Vòng lặp lồng nhau lớn (${node.actualLoops!.toLocaleString()} Loops)`;
-    const _titleEn6 = `High Nested Loop Count (${node.actualLoops!.toLocaleString()} Loops)`;
+    const _titleVi6 = `Vòng lặp lồng nhau lớn (${node.actualLoops!.toLocaleString("en-US")} Loops)`;
+    const _titleEn6 = `High Nested Loop Count (${node.actualLoops!.toLocaleString("en-US")} Loops)`;
     const _descVi6 = "Nhánh bên trong của Nested Loop bị gọi lặp lại hàng nghìn lần.";
     const _descEn6 = "The inner branch of the Nested Loop is being invoked thousands of times.";
     const _recVi6 = "Kiểm tra xem nhánh trong đã có Index trên khóa ngoại chưa, hoặc kiểm tra xem Optimizer có bị ép dùng Nested Loop thay vì Hash Join không.";
@@ -195,8 +195,8 @@ function analyzeNode(
   if (node.buffers && node.buffers.hitRatio < 80 && (node.buffers.sharedRead > 100)) {
     const _titleVi7 = `Tỷ lệ trúng bộ nhớ đệm thấp (${node.buffers.hitRatio.toFixed(1)}%)`;
     const _titleEn7 = `Low Cache Hit Ratio (${node.buffers.hitRatio.toFixed(1)}%)`;
-    const _descVi7 = `Thao tác phải đọc ${node.buffers.sharedRead.toLocaleString()} blocks vật lý từ ổ đĩa (I/O Disk).`;
-    const _descEn7 = `Operation had to read ${node.buffers.sharedRead.toLocaleString()} physical blocks from disk (I/O).`;
+    const _descVi7 = `Thao tác phải đọc ${node.buffers.sharedRead.toLocaleString("en-US")} blocks vật lý từ ổ đĩa (I/O Disk).`;
+    const _descEn7 = `Operation had to read ${node.buffers.sharedRead.toLocaleString("en-US")} physical blocks from disk (I/O).`;
     const _recVi7 = "Cân nhắc tăng `shared_buffers` trong cấu hình PostgreSQL hoặc giảm kích thước dữ liệu cần scan.";
     const _recEn7 = "Consider increasing `shared_buffers` in PostgreSQL configuration, or reduce the dataset size being scanned.";
     issues.push({ type: "warning", title: _titleVi7, description: _descVi7, recommendation: _recVi7, titleVi: _titleVi7, titleEn: _titleEn7, descriptionVi: _descVi7, descriptionEn: _descEn7, recommendationVi: _recVi7, recommendationEn: _recEn7 });
@@ -280,29 +280,52 @@ function countNodes(node: ExplainNode): number {
 }
 
 // Parse Raw JSON from PostgreSQL EXPLAIN (FORMAT JSON)
+interface RawPlanNode {
+  "Node Type"?: string;
+  "Relation Name"?: string;
+  Schema?: string;
+  Alias?: string;
+  "Index Name"?: string;
+  "Index Cond"?: string;
+  Filter?: string;
+  "Hash Cond"?: string;
+  "Join Type"?: string;
+  "Sort Key"?: string[];
+  "Sort Method"?: string;
+  "Sort Space Used"?: number;
+  "Sort Space Type"?: string;
+  Plans?: RawPlanNode[];
+  [key: string]: unknown;
+}
+
+interface RawExplainDocument extends RawPlanNode {
+  Plan?: RawPlanNode;
+}
+
 export function parseExplainJson(rawJson: string): ParsedExplainResult {
-  let parsed: any;
+  let parsed: unknown;
   try {
     parsed = JSON.parse(rawJson);
-  } catch (err: any) {
+  } catch (err) {
     throw new Error(`Invalid JSON: ${(err as Error)?.message || "Syntax error"}`);
   }
 
-  let rootPlanObj: any = null;
+  let rootPlanObj: RawPlanNode | null | undefined = null;
   let executionTime = 0;
   let planningTime = 0;
 
-  if (Array.isArray(parsed) && parsed.length > 0) {
-    rootPlanObj = parsed[0].Plan;
-    executionTime = parsed[0]["Execution Time"] || parsed[0]["Total Runtime"] || 0;
-    planningTime = parsed[0]["Planning Time"] || 0;
-  } else if (parsed && typeof parsed === "object") {
-    if (parsed.Plan) {
-      rootPlanObj = parsed.Plan;
-      executionTime = parsed["Execution Time"] || parsed["Total Runtime"] || 0;
-      planningTime = parsed["Planning Time"] || 0;
-    } else if (parsed["Node Type"]) {
-      rootPlanObj = parsed;
+  const doc = parsed as RawExplainDocument | RawExplainDocument[] | null;
+  if (Array.isArray(doc) && doc.length > 0) {
+    rootPlanObj = doc[0].Plan;
+    executionTime = Number(doc[0]["Execution Time"] || doc[0]["Total Runtime"] || 0);
+    planningTime = Number(doc[0]["Planning Time"] || 0);
+  } else if (doc && !Array.isArray(doc) && typeof doc === "object") {
+    if (doc.Plan) {
+      rootPlanObj = doc.Plan;
+      executionTime = Number(doc["Execution Time"] || doc["Total Runtime"] || 0);
+      planningTime = Number(doc["Planning Time"] || 0);
+    } else if (doc["Node Type"]) {
+      rootPlanObj = doc;
     }
   }
 
@@ -312,7 +335,7 @@ export function parseExplainJson(rawJson: string): ParsedExplainResult {
 
   let nodeIdCounter = 0;
 
-  function convertJsonNode(rawNode: any, depth = 0): ExplainNode {
+  function convertJsonNode(rawNode: RawPlanNode, depth = 0): ExplainNode {
     const id = `node-${++nodeIdCounter}`;
     const nodeType = rawNode["Node Type"] || "Unknown";
     const startupCost = Number(rawNode["Startup Cost"] || 0);

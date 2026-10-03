@@ -124,7 +124,7 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
                       <div className="flex justify-between text-[11px]">
                         <span className="text-muted-foreground">Public Key:</span>
                         <span className="font-mono font-bold text-foreground">
-                          {algo.publicKeyBytes.toLocaleString()} bytes
+                          {algo.publicKeyBytes.toLocaleString("en-US")} bytes
                         </span>
                       </div>
                       <div className="h-3 w-full rounded bg-muted/60 overflow-hidden">
@@ -142,7 +142,7 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
                       <div className="flex justify-between text-[11px]">
                         <span className="text-muted-foreground">Ciphertext / Signature:</span>
                         <span className="font-mono font-bold text-foreground">
-                          {algo.ciphertextOrSigBytes.toLocaleString()} bytes
+                          {algo.ciphertextOrSigBytes.toLocaleString("en-US")} bytes
                         </span>
                       </div>
                       <div className="h-3 w-full rounded bg-muted/60 overflow-hidden">
@@ -181,8 +181,8 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
               </CardTitle>
               <p className="text-xs text-muted-foreground mt-0.5">
                 {isVi
-                  ? `Đang mô phỏng giao thức truyền tải cho: ${selectedAlgo.name} (Tổng kích thước bắt tay: ${totalTransmissionBytes.toLocaleString()} bytes)`
-                  : `Simulating transport packetization for: ${selectedAlgo.name} (Handshake payload: ${totalTransmissionBytes.toLocaleString()} bytes)`}
+                  ? `Đang mô phỏng giao thức truyền tải cho: ${selectedAlgo.name} (Tổng kích thước bắt tay: ${totalTransmissionBytes.toLocaleString("en-US")} bytes)`
+                  : `Simulating transport packetization for: ${selectedAlgo.name} (Handshake payload: ${totalTransmissionBytes.toLocaleString("en-US")} bytes)`}
               </p>
             </div>
 

@@ -108,7 +108,7 @@ export function FramerMotionVisualizer({ icon }: FramerMotionVisualizerProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton
+          <ShareButton persistKey="framer-spring"
             value={config}
             apply={(s) => {
               if (s && typeof s === "object" && (Object.keys(DEFAULT_SPRING) as (keyof SpringConfig)[]).every((k) => typeof s[k] === "number" && Number.isFinite(s[k]))) {

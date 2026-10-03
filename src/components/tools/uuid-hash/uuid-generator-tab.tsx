@@ -46,8 +46,10 @@ export function UuidGeneratorTab() {
   }, [count, version, options]);
 
   // Initial generation
+  // Deferred a tick: identifiers are random, so they must be generated client-side after hydration.
   useEffect(() => {
-    handleGenerate();
+    const id = setTimeout(handleGenerate, 0);
+    return () => clearTimeout(id);
   }, [handleGenerate]);
 
   // Copy single item

@@ -76,7 +76,12 @@ export interface Dictionary {
     | "contrast-checker"
     | "data-format-converter"
     | "image-compressor"
-    | "http-reference",
+    | "http-reference"
+    | "url-parser"
+    | "json-diff"
+    | "unit-converter"
+    | "cron-generator"
+    | "chmod-calculator",
     { title: string; description: string }
   >;
   pagination: {
@@ -424,6 +429,31 @@ const vi: Dictionary = {
       title: "Tra cứu HTTP Status & Header",
       description:
         "Tra cứu nhanh ý nghĩa mã trạng thái HTTP và các header thường gặp, có ví dụ và sao chép một chạm.",
+    },
+    "url-parser": {
+      title: "Phân tích & tạo URL",
+      description:
+        "Tách URL thành các thành phần, chỉnh sửa query string bằng bảng và mã hóa/giải mã chuỗi ngay trên trình duyệt.",
+    },
+    "json-diff": {
+      title: "So sánh JSON theo cấu trúc",
+      description:
+        "So sánh hai JSON theo khóa và giá trị, bỏ qua thứ tự khóa và định dạng, liệt kê chính xác đường dẫn thêm/xóa/sửa.",
+    },
+    "unit-converter": {
+      title: "Đổi số, dung lượng & màu",
+      description:
+        "Đổi hệ cơ số (BIN/OCT/DEC/HEX), dung lượng (KB↔KiB) và màu (HEX/RGB/HSL/OKLCH) tức thì, chính xác tuyệt đối.",
+    },
+    "cron-generator": {
+      title: "Tạo biểu thức Cron",
+      description:
+        "Chọn lịch chạy bằng giao diện trực quan, nhận biểu thức Cron cùng diễn giải và các lần chạy kế tiếp.",
+    },
+    "chmod-calculator": {
+      title: "Máy tính quyền chmod",
+      description:
+        "Chọn quyền bằng ô tick, đổi qua lại giữa số bát phân (755) và ký hiệu (rwxr-xr-x), sinh sẵn lệnh chmod.",
     },
   },
   pagination: {
@@ -775,6 +805,31 @@ const en: Dictionary = {
       title: "HTTP Status & Header Reference",
       description:
         "Quickly look up HTTP status codes and common headers, with examples and one-click copy.",
+    },
+    "url-parser": {
+      title: "URL Parser & Builder",
+      description:
+        "Break a URL into parts, edit its query string in a table, and encode/decode strings right in your browser.",
+    },
+    "json-diff": {
+      title: "Structural JSON Diff",
+      description:
+        "Compare two JSON documents by key and value, ignoring key order and formatting, with exact added/removed/changed paths.",
+    },
+    "unit-converter": {
+      title: "Number, Byte & Colour Converter",
+      description:
+        "Convert number bases (BIN/OCT/DEC/HEX), byte sizes (KB↔KiB) and colours (HEX/RGB/HSL/OKLCH) instantly and exactly.",
+    },
+    "cron-generator": {
+      title: "Cron Expression Generator",
+      description:
+        "Pick a schedule visually and get the cron expression, a plain-language summary and the next runs.",
+    },
+    "chmod-calculator": {
+      title: "chmod Permission Calculator",
+      description:
+        "Tick permissions, convert between octal (755) and symbolic (rwxr-xr-x), and get a ready-to-run chmod command.",
     },
   },
   pagination: {

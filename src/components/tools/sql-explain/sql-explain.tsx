@@ -22,6 +22,7 @@ import {
 import { toast } from "sonner";
 
 import { ToolLayout } from "@/components/layout/tool-layout";
+import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
@@ -55,8 +56,17 @@ export function SqlExplainVisualizer({
 
   const [rawInput, setRawInput] = useState<string>(EXPLAIN_PRESETS[0].query);
   const [activePreset, setActivePreset] = useState<string>(EXPLAIN_PRESETS[0].id);
-  const [parsedResult, setParsedResult] = useState<ParsedExplainResult | null>(null);
-  const [selectedNode, setSelectedNode] = useState<ExplainNode | null>(null);
+  // Parse the default preset once, synchronously, instead of in a mount effect.
+  const [initialParse] = useState(() => {
+    try {
+      const res = parseExplainPlan(EXPLAIN_PRESETS[0].query.trim());
+      return { result: res, node: res.summary.primaryBottleneck ?? res.rootNode };
+    } catch {
+      return { result: null, node: null };
+    }
+  });
+  const [parsedResult, setParsedResult] = useState<ParsedExplainResult | null>(initialParse.result);
+  const [selectedNode, setSelectedNode] = useState<ExplainNode | null>(initialParse.node);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<"tree" | "issues" | "detail">("tree");
   const [copied, setCopied] = useState(false);
@@ -69,10 +79,6 @@ export function SqlExplainVisualizer({
     return "TEXT";
   }, [rawInput]);
 
-  // Initial parse on mount
-  useEffect(() => {
-    handleParsePlan(EXPLAIN_PRESETS[0].query);
-  }, []);
 
   const handleParsePlan = (inputToParse?: string) => {
     const text = (inputToParse ?? rawInput).trim();
@@ -94,7 +100,8 @@ export function SqlExplainVisualizer({
       } else {
         setSelectedNode(res.rootNode);
       }
-    } catch (err: any) {
+    } catch (caught) {
+      const err = caught as Error | undefined;
       setErrorMsg(
         err?.message ||
           (language === "vi"
@@ -154,6 +161,15 @@ export function SqlExplainVisualizer({
       icon={Icon}
       actions={
         <>
+          <ShareButton persistKey="sql-explain-visualizer"
+            value={rawInput}
+            apply={(s) => {
+              if (typeof s === "string") {
+                setRawInput(s);
+                handleParsePlan(s);
+              }
+            }}
+          />
           {/* Presets dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger

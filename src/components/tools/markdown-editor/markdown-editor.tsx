@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { ToolLayout } from "@/components/layout/tool-layout";
+import { ShareButton } from "@/components/share-button";
 import { useLanguage } from "@/components/language-provider";
 
 const SAMPLE_MARKDOWN = `# DevForge
@@ -94,6 +95,12 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
       icon={icon}
       actions={
         <>
+          <ShareButton persistKey="markdown-editor"
+            value={input}
+            apply={(s) => {
+              if (typeof s === "string") setInput(s);
+            }}
+          />
           <Button
             variant="outline"
             size="sm"

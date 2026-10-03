@@ -80,7 +80,7 @@ export function SummaryMetricsBar({
         </div>
         <div className="mt-2 flex items-baseline gap-1.5">
           <span className="text-xl font-bold font-mono text-foreground tracking-tight">
-            {summary.totalCost.toLocaleString(undefined, { maximumFractionDigits: 1 })}
+            {summary.totalCost.toLocaleString("en-US", { maximumFractionDigits: 1 })}
           </span>
           <span className="text-xs text-muted-foreground font-mono">pts</span>
         </div>

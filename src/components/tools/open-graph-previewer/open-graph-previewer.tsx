@@ -68,7 +68,7 @@ export function OpenGraphPreviewer({ icon }: OpenGraphPreviewerProps) {
       description={t.description}
       icon={icon}
       actions={
-        <ShareButton
+        <ShareButton persistKey="open-graph-previewer"
           value={data}
           apply={(s) => {
             if (!s || typeof s !== "object") return;

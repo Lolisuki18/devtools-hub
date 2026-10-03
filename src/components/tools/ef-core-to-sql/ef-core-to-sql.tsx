@@ -20,6 +20,7 @@ import {
 import { toast } from "sonner";
 
 import { ToolLayout } from "@/components/layout/tool-layout";
+import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
@@ -209,6 +210,13 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
       icon={Icon}
       actions={
         <>
+          <ShareButton persistKey="ef-core-to-sql"
+            value={{ rawCode, options }}
+            apply={(s) => {
+              if (typeof s?.rawCode === "string") setRawCode(s.rawCode);
+              if (s?.options && typeof s.options === "object") setOptions((o) => ({ ...o, ...s.options }));
+            }}
+          />
           {/* Quick preset buttons for instant loading */}
           <div className="hidden xl:flex items-center gap-1.5 mr-1">
             <Button

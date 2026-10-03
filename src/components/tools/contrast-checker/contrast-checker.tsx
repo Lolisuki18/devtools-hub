@@ -132,7 +132,7 @@ export function ContrastChecker({ icon }: ContrastCheckerProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton
+          <ShareButton persistKey="contrast-checker"
             value={{ foreground, background }}
             apply={(s) => {
               if (typeof s?.foreground === "string") setForeground(s.foreground);

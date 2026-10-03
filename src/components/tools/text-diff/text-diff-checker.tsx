@@ -20,6 +20,7 @@ import {
 import { toast } from "sonner";
 
 import { ToolLayout } from "@/components/layout/tool-layout";
+import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -167,6 +168,17 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
       icon={icon}
       actions={
         <>
+          <ShareButton persistKey="text-diff-checker"
+            value={{ originalText, modifiedText, viewMode, granularity, ignoreWhitespace, caseSensitive }}
+            apply={(s) => {
+              if (typeof s?.originalText === "string") setOriginalText(s.originalText);
+              if (typeof s?.modifiedText === "string") setModifiedText(s.modifiedText);
+              if (s?.viewMode === "split" || s?.viewMode === "unified") setViewMode(s.viewMode);
+              if (s?.granularity === "lines" || s?.granularity === "words" || s?.granularity === "chars") setGranularity(s.granularity);
+              if (typeof s?.ignoreWhitespace === "boolean") setIgnoreWhitespace(s.ignoreWhitespace);
+              if (typeof s?.caseSensitive === "boolean") setCaseSensitive(s.caseSensitive);
+            }}
+          />
           {/* Swap Button */}
           <Button
             variant="outline"

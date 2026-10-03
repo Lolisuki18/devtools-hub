@@ -12,6 +12,7 @@ import {
 import { toast } from "sonner";
 
 import { ToolLayout } from "@/components/layout/tool-layout";
+import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import {
@@ -129,10 +130,24 @@ export function ShadcnThemeBuilder({ icon }: ShadcnThemeBuilderProps) {
       description={t.description}
       icon={icon}
       actions={
+        <>
+          <ShareButton persistKey="shadcn-theme"
+            value={{ primaryHex, radius, variant }}
+            apply={(s) => {
+              if (typeof s?.primaryHex === "string" && /^#[0-9a-fA-F]{6}$/.test(s.primaryHex)) {
+                setPrimaryHex(s.primaryHex);
+                setHexText(s.primaryHex);
+                setHexError(false);
+              }
+              if (typeof s?.radius === "number" && Number.isFinite(s.radius)) setRadius(s.radius);
+              if (s?.variant === "default" || s?.variant === "zinc") setVariant(s.variant);
+            }}
+          />
         <Button size="sm" onClick={() => setIsCodeOpen(true)} className="gap-1.5">
           <Code2 className="size-3.5" />
           {t.viewCode}
         </Button>
+        </>
       }
       statusBar={
         <>

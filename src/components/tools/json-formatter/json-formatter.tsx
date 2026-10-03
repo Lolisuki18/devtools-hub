@@ -116,7 +116,7 @@ export function JsonFormatter({ icon }: JsonFormatterProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton
+          <ShareButton persistKey="json-formatter"
             value={input}
             apply={(s) => {
               if (typeof s === "string") setInput(s);

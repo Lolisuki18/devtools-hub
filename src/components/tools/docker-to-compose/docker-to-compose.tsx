@@ -16,6 +16,7 @@ import {
 import { toast } from "sonner";
 
 import { ToolLayout } from "@/components/layout/tool-layout";
+import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
@@ -191,6 +192,13 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
       icon={icon}
       actions={
         <>
+          <ShareButton persistKey="docker-to-compose"
+            value={{ rawCommand, options }}
+            apply={(s) => {
+              if (typeof s?.rawCommand === "string") setRawCommand(s.rawCommand);
+              if (s?.options && typeof s.options === "object") setOptions((o) => ({ ...o, ...s.options }));
+            }}
+          />
           {/* Presets */}
           <DropdownMenu>
             <DropdownMenuTrigger

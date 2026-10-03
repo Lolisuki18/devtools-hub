@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
   KeyRound,
   ShieldCheck,
@@ -48,13 +48,15 @@ export function SignatureVerifier({
   });
   const [isVerifying, setIsVerifying] = useState(false);
 
-  // Sync default secret when preset changes
-  useEffect(() => {
+  // Sync default secret when preset changes (adjusted during render, not in an effect)
+  const [prevDefaultSecret, setPrevDefaultSecret] = useState(defaultSecret);
+  if (prevDefaultSecret !== defaultSecret) {
+    setPrevDefaultSecret(defaultSecret);
     if (defaultSecret !== undefined) {
       setSecretKey(defaultSecret);
       setVerificationResult({ isValid: null, message: "", checked: false });
     }
-  }, [defaultSecret]);
+  }
 
   // Handle Verify Signature with Web Crypto API
   const handleVerify = async () => {
@@ -95,7 +97,8 @@ export function SignatureVerifier({
             : "Signature mismatched or incorrect secret!"
         );
       }
-    } catch (err: any) {
+    } catch (caught) {
+      const err = caught as Error | undefined;
       setVerificationResult({
         isValid: false,
         message: language === "vi"
@@ -143,7 +146,8 @@ export function SignatureVerifier({
           : "Signature successfully generated and verified against the Secret Key.",
         checked: true,
       });
-    } catch (err: any) {
+    } catch (caught) {
+      const err = caught as Error | undefined;
       toast.error(err?.message || "Không thể ký token.");
     }
   };

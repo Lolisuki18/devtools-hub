@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -11,6 +11,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import { CommandPaletteProvider } from "@/components/command-palette";
 import { LanguageProvider } from "@/components/language-provider";
+import { ServiceWorkerRegister } from "@/components/service-worker-register";
 
 const fontSans = Inter({
   variable: "--font-sans",
@@ -33,6 +34,13 @@ export const metadata: Metadata = {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#059669" },
+    { media: "(prefers-color-scheme: dark)", color: "#090d16" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -64,6 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </CommandPaletteProvider>
             </TooltipProvider>
             <Toaster />
+            <ServiceWorkerRegister />
           </ThemeProvider>
         </LanguageProvider>
       </body>

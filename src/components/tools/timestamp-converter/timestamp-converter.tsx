@@ -152,7 +152,7 @@ export function TimestampConverter({ icon }: TimestampConverterProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton
+          <ShareButton persistKey="timestamp-converter"
             value={{ rawInput, tz }}
             apply={(s) => {
               if (typeof s?.rawInput === "string") setRawInput(s.rawInput);

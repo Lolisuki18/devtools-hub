@@ -62,7 +62,7 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const dropZoneRef = useRef<HTMLDivElement>(null);
-  const workerRef = useRef<any>(null);
+  const workerRef = useRef<{ terminate: () => Promise<unknown> } | null>(null);
 
   // Clean up worker on unmount
   useEffect(() => {
@@ -253,7 +253,7 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
 
       // Create new worker with selected language
       const worker = await createWorker(selectedLang, undefined, {
-        logger: (m: any) => {
+        logger: (m: { progress?: number; status?: string }) => {
           if (m && typeof m.progress === "number") {
             setProgress({
               status: m.status || "processing",
@@ -289,7 +289,8 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
           ? `Nhận dạng thành công trong ${(executionTimeMs / 1000).toFixed(1)}s!`
           : `Recognized successfully in ${(executionTimeMs / 1000).toFixed(1)}s!`
       );
-    } catch (err: any) {
+    } catch (caught) {
+      const err = caught as Error | undefined;
       console.error("[Tesseract OCR Error]", err);
       const errMsg =
         err?.message ||

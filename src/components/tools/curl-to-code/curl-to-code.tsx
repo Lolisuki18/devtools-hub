@@ -14,6 +14,7 @@ import {
 import { toast } from "sonner";
 
 import { ToolLayout } from "@/components/layout/tool-layout";
+import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
@@ -163,6 +164,13 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
       icon={icon}
       actions={
         <>
+          <ShareButton persistKey="curl-to-code"
+            value={{ rawCurl, targetLang }}
+            apply={(s) => {
+              if (typeof s?.rawCurl === "string") setRawCurl(s.rawCurl);
+              if (typeof s?.targetLang === "string") setTargetLang(s.targetLang);
+            }}
+          />
           {/* Sample Presets Dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger

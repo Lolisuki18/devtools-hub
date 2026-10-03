@@ -18,6 +18,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { ToolLayout } from "@/components/layout/tool-layout";
+import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -108,6 +109,20 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
       }
       icon={Icon}
       actions={
+        <>
+          <ShareButton persistKey="db-pk-calculator"
+            value={{ rowCount, engine, avgRowPayloadBytes, secondaryIndexCount, avgSecondaryKeyBytes, storageMode, userFillFactor }}
+            apply={(s) => {
+              const num = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+              if (num(s?.rowCount)) setRowCount(s.rowCount);
+              if (s?.engine === "postgres" || s?.engine === "mysql_innodb") setEngine(s.engine);
+              if (num(s?.avgRowPayloadBytes)) setAvgRowPayloadBytes(s.avgRowPayloadBytes);
+              if (num(s?.secondaryIndexCount)) setSecondaryIndexCount(s.secondaryIndexCount);
+              if (num(s?.avgSecondaryKeyBytes)) setAvgSecondaryKeyBytes(s.avgSecondaryKeyBytes);
+              if (s?.storageMode === "native_binary" || s?.storageMode === "text_string") setStorageMode(s.storageMode);
+              if (num(s?.userFillFactor)) setUserFillFactor(s.userFillFactor);
+            }}
+          />
         <div className="flex items-center gap-2">
           <Button
             variant="outline"
@@ -119,12 +134,13 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
             <span>{isVi ? "Mặc định" : "Reset"}</span>
           </Button>
         </div>
+        </>
       }
       statusBar={
         <>
           <span className="flex items-center gap-1.5 font-medium text-foreground">
             <Layers className="size-3 text-primary" />
-            <span>{rowCount.toLocaleString()} {isVi ? "dòng" : "rows"}</span>
+            <span>{rowCount.toLocaleString("en-US")} {isVi ? "dòng" : "rows"}</span>
           </span>
           <span className="text-muted-foreground/60">•</span>
           <span className="flex items-center gap-1.5">
@@ -254,7 +270,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                     {isVi ? "Số lượng dòng (Row Count)" : "Total Row Count"}
                   </label>
                   <span className="font-mono text-primary font-bold">
-                    {rowCount.toLocaleString()}
+                    {rowCount.toLocaleString("en-US")}
                   </span>
                 </div>
                 <Slider

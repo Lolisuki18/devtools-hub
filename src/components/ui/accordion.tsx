@@ -70,7 +70,7 @@ export function AccordionItem({
     >
       {React.Children.map(children, (child) => {
         if (React.isValidElement(child)) {
-          return React.cloneElement(child, { itemValue: value } as any);
+          return React.cloneElement(child as React.ReactElement<{ itemValue: string }>, { itemValue: value });
         }
         return child;
       })}

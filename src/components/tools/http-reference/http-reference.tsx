@@ -76,7 +76,7 @@ export function HttpReference({ icon }: HttpReferenceProps) {
       description={t.description}
       icon={icon}
       actions={
-        <ShareButton
+        <ShareButton persistKey="http-reference"
           value={{ tab, query }}
           apply={(s) => {
             if (s?.tab === "status" || s?.tab === "headers") setTab(s.tab);

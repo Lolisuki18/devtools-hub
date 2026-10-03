@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/select";
 import { useLanguage } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
+import { useIsClient } from "@/lib/use-is-client";
 import {
   CRON_PRESETS,
   describeCron,
@@ -43,16 +44,20 @@ const EXECUTION_COUNT = 8;
 export function CronVisualizer({ icon }: CronVisualizerProps) {
   const { dict, language } = useLanguage();
 
-  const deviceTimezone = useMemo(() => getDeviceTimezone(), []);
+  // Device timezone only exists in the browser; "UTC" is used for the prerender so hydration matches.
+  const isClient = useIsClient();
+  const deviceTimezone = useMemo(() => (isClient ? getDeviceTimezone() : "UTC"), [isClient]);
   const timezoneOptions = useMemo(() => getTimezoneOptions(deviceTimezone), [deviceTimezone]);
 
   const [expression, setExpression] = useState(DEFAULT_EXPRESSION);
-  const [selectedTz, setSelectedTz] = useState(deviceTimezone);
+  const [tzOverride, setSelectedTz] = useState<string | null>(null);
+  const selectedTz = tzOverride ?? deviceTimezone;
 
   const result = useMemo(() => describeCron(expression, language), [expression, language]);
+  // Depends on "now": computed only in the browser so prerendered HTML never disagrees with hydration.
   const nextExecutions = useMemo(
-    () => (result.isValid ? getNextExecutions(expression, EXECUTION_COUNT) : []),
-    [expression, result.isValid]
+    () => (isClient && result.isValid ? getNextExecutions(expression, EXECUTION_COUNT) : []),
+    [isClient, expression, result.isValid]
   );
 
   function handleCopy() {
@@ -85,7 +90,7 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton
+          <ShareButton persistKey="cron-visualizer"
             value={{ expression, tz: selectedTz }}
             apply={(s) => {
               if (typeof s?.expression === "string") setExpression(s.expression);

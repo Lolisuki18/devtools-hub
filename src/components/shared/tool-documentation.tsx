@@ -22,6 +22,7 @@ import {
   AccordionContent,
 } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
+import { RelatedTools } from "@/components/shared/related-tools";
 
 export interface ToolDocFeature {
   title: string;
@@ -305,6 +306,9 @@ export function ToolDocumentation({
                 ))}
               </Accordion>
             </section>
+
+            {/* 5. Related tools */}
+            <RelatedTools toolId={toolId} />
           </div>
         )}
       </div>

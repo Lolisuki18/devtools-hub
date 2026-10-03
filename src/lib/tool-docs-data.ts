@@ -2562,5 +2562,274 @@ export const TOOL_DOCUMENTATION_MAP: Record<ToolId, Omit<ToolDocumentationProps,
       },
     ],
   },
+
+  // 42. URL Parser & Builder
+  "url-parser": {
+    toolName: "Phân tích & tạo URL (URL Parser & Builder)",
+    category: "Nhóm Văn bản (Text)",
+    overview:
+      "Một URL dài với hàng chục tham số truy vấn, ký tự tiếng Việt đã mã hoá phần trăm và dấu `#` ở cuối rất khó đọc bằng mắt. Công cụ này dùng chính chuẩn `URL` và `URLSearchParams` của trình duyệt để tách URL thành giao thức, tên miền, cổng, đường dẫn, hash và bảng tham số có thể chỉnh sửa trực tiếp — sửa một ô, URL tự được dựng lại. Kèm bộ mã hoá/giải mã `encodeURIComponent` để xử lý nhanh các chuỗi riêng lẻ. Mọi thứ chạy cục bộ nên URL chứa token hay khoá API không rời khỏi máy bạn.",
+    features: [
+      {
+        title: "Tách URL thành từng thành phần",
+        description:
+          "Hiển thị origin, protocol, username/password, hostname, port, path và hash; mỗi giá trị có nút sao chép riêng. Dán cả địa chỉ thiếu `https://` (ví dụ `example.com/a?b=1`) vẫn được nhận dạng.",
+      },
+      {
+        title: "Bảng chỉnh sửa query string",
+        description:
+          "Thêm, sửa, xoá từng tham số trong bảng; công cụ tự mã hoá đúng và dựng lại URL. Tham số lặp khoá (như `tags=a&tags=b`) được giữ nguyên thứ tự.",
+      },
+      {
+        title: "Mã hoá / giải mã chuỗi",
+        description:
+          "Mã hoá bằng `encodeURIComponent` và giải mã chuỗi `%XX` (kể cả dấu `+` thành khoảng trắng); báo rõ khi chuỗi `%` bị hỏng thay vì ném lỗi.",
+      },
+    ],
+    cheatsheet: {
+      title: "Các ký tự cần mã hoá trong URL",
+      description: "Ký tự dành riêng có ý nghĩa cú pháp trong URL nên phải mã hoá khi nằm trong giá trị tham số:",
+      headers: ["Ký tự", "Mã hoá", "Vai trò trong URL"],
+      rows: [
+        ["khoảng trắng", "%20 (hoặc + trong query)", "Không được phép xuất hiện trực tiếp"],
+        ["&", "%26", "Ngăn cách các tham số"],
+        ["=", "%3D", "Ngăn cách khoá và giá trị"],
+        ["?", "%3F", "Bắt đầu query string"],
+        ["#", "%23", "Bắt đầu fragment (hash)"],
+        ["/", "%2F", "Ngăn cách các đoạn của path"],
+      ],
+    },
+    faqs: [
+      {
+        question: "encodeURI và encodeURIComponent khác nhau thế nào?",
+        answer:
+          "`encodeURI` mã hoá cả một URL nên giữ nguyên các ký tự cấu trúc như `:`, `/`, `?`, `&`, `=`, `#`. `encodeURIComponent` mã hoá một thành phần riêng lẻ (giá trị tham số) nên mã hoá luôn cả các ký tự đó. Công cụ này dùng `encodeURIComponent` vì mục đích thường gặp nhất là chèn một giá trị vào URL.",
+      },
+      {
+        question: "Vì sao khoảng trắng đôi khi là %20, đôi khi là +?",
+        answer:
+          "Trong phần query của dạng form (`application/x-www-form-urlencoded`), khoảng trắng được viết là `+`; ở các phần khác của URL và theo RFC 3986, nó là `%20`. Khi giải mã, công cụ chuyển `+` thành khoảng trắng; khi bảng tham số dựng lại URL, `URLSearchParams` dùng `+` cho query.",
+      },
+      {
+        question: "Mật khẩu trong URL (user:pass@host) có an toàn không?",
+        answer:
+          "Không nên. Thông tin đăng nhập trong URL có thể lọt vào lịch sử trình duyệt, log máy chủ và header Referer. Công cụ chỉ hiển thị để bạn kiểm tra; hãy dùng header Authorization hoặc cookie cho xác thực thật.",
+      },
+    ],
+  },
+
+  // 43. Structural JSON Diff
+  "json-diff": {
+    toolName: "So sánh JSON theo cấu trúc (JSON Diff)",
+    category: "Nhóm Dữ liệu (Data)",
+    overview:
+      "So sánh hai JSON bằng công cụ diff theo dòng thường cho kết quả đầy nhiễu: chỉ cần đổi thứ tự khoá hoặc định dạng lại khoảng trắng, mọi dòng đều bị đánh dấu khác biệt. Công cụ này phân tích cả hai tài liệu rồi so sánh theo cấu trúc: từng khoá, từng giá trị, từng phần tử mảng, và liệt kê chính xác đường dẫn kiểu JSONPath (`$.scripts.test`, `$.tags[2]`) của mỗi thay đổi (thêm, xoá, sửa). Rất hợp để đối chiếu phản hồi API giữa hai phiên bản, file cấu hình hay snapshot test.",
+    features: [
+      {
+        title: "Bỏ qua thứ tự khoá và định dạng",
+        description:
+          "`{\"a\":1,\"b\":2}` và `{ \"b\": 2, \"a\": 1 }` được coi là giống hệt. Chỉ thay đổi thực sự về dữ liệu mới được báo cáo.",
+      },
+      {
+        title: "Đường dẫn chính xác cho từng thay đổi",
+        description:
+          "Mỗi dòng kết quả có huy hiệu Thêm / Xoá / Sửa, đường dẫn đầy đủ và giá trị trước → sau với màu phân biệt. Khoá có ký tự đặc biệt được viết dạng `$[\"a-b\"]`.",
+      },
+      {
+        title: "Hai chế độ so sánh mảng",
+        description:
+          "\"Theo vị trí\" so từng phần tử cùng chỉ số; \"Bỏ qua thứ tự\" coi mảng như tập hợp nên `[1,2,3]` và `[3,2,1]` là giống nhau. Nếu một bên không phải JSON hợp lệ, công cụ chỉ rõ bên nào và thông báo lỗi.",
+      },
+    ],
+    cheatsheet: {
+      title: "Cách đọc đường dẫn thay đổi",
+      description: "Đường dẫn dùng cú pháp giống JSONPath, bắt đầu từ gốc `$`:",
+      headers: ["Đường dẫn", "Ý nghĩa", "Ví dụ"],
+      rows: [
+        ["$.name", "Khoá `name` ở cấp gốc", "{\"name\":\"a\"}"],
+        ["$.user.email", "Khoá lồng nhau", "{\"user\":{\"email\":\"…\"}}"],
+        ["$.tags[2]", "Phần tử thứ 3 (chỉ số 2) của mảng", "{\"tags\":[\"a\",\"b\",\"c\"]}"],
+        ["$[\"a-b\"]", "Khoá chứa ký tự không phải định danh", "{\"a-b\":1}"],
+      ],
+    },
+    faqs: [
+      {
+        question: "Khi nào nên dùng chế độ \"Bỏ qua thứ tự\" cho mảng?",
+        answer:
+          "Khi thứ tự không có ý nghĩa — ví dụ danh sách thẻ, quyền, hay kết quả API không đảm bảo thứ tự. Với dữ liệu mà thứ tự quan trọng (các bước theo trình tự, toạ độ), hãy giữ chế độ \"Theo vị trí\". Ở chế độ bỏ qua thứ tự, phần tử được so khớp theo nội dung nên vị trí trong đường dẫn chỉ mang tính tham khảo.",
+      },
+      {
+        question: "Khác gì so với công cụ So sánh văn bản (Text Diff)?",
+        answer:
+          "Text Diff so sánh theo dòng/từ/ký tự nên nhạy với định dạng và thứ tự khoá; công cụ này hiểu cấu trúc JSON và chỉ báo cáo khác biệt về dữ liệu. Dùng Text Diff khi bạn quan tâm đến văn bản gốc, dùng JSON Diff khi quan tâm đến ý nghĩa dữ liệu.",
+      },
+      {
+        question: "Số 1 và 1.0 có bị coi là khác nhau không?",
+        answer:
+          "Không. JSON không phân biệt số nguyên và số thực; cả hai được phân tích thành cùng một số nên được coi là bằng nhau. Chuỗi \"1\" và số 1 thì khác kiểu nên bị báo là thay đổi.",
+      },
+    ],
+  },
+
+  // 44. Number / Byte / Colour Converter
+  "unit-converter": {
+    toolName: "Đổi số, dung lượng & màu (Unit Converter)",
+    category: "Nhóm Dữ liệu (Data)",
+    overview:
+      "Ba phép đổi lặp đi lặp lại trong lập trình gom vào một công cụ: đổi hệ cơ số (nhị phân, bát phân, thập phân, thập lục phân), đổi đơn vị dung lượng (KB so với KiB) và đổi định dạng màu (HEX, RGB, HSL, OKLCH). Số nguyên được xử lý bằng `BigInt` nên không mất độ chính xác với giá trị lớn hơn 2^53; dung lượng được tính bằng số học nguyên nên không dính lỗi dấu phẩy động; màu OKLCH tính theo ma trận OKLab chuẩn của Björn Ottosson — định dạng màu cảm nhận đồng đều mà CSS hiện đại đã hỗ trợ.",
+    features: [
+      {
+        title: "Hệ cơ số với số nguyên lớn",
+        description:
+          "Nhập ở bất kỳ hệ nào (BIN/OCT/DEC/HEX, chấp nhận tiền tố 0x, 0b, 0o, dấu âm và dấu gạch dưới), xem ngay cả bốn dạng cùng độ dài bit — chính xác với cả giá trị 64-bit trở lên.",
+      },
+      {
+        title: "Dung lượng SI và IEC song song",
+        description:
+          "1 GB = 1000 MB còn 1 GiB = 1024 MiB. Bảng hiển thị đồng thời hai hệ để bạn thấy ngay vì sao ổ \"512 GB\" chỉ cho hệ điều hành khoảng 476 GiB; kết quả làm tròn tới 6 chữ số thập phân.",
+      },
+      {
+        title: "Màu qua HEX, RGB, HSL và OKLCH",
+        description:
+          "Dán bất kỳ định dạng nào (kể cả `oklch(62.8% 0.2577 29.23)` hay tên màu CSS như `rebeccapurple`) và nhận lại cả bốn dạng, kèm ô xem trước màu và nút sao chép.",
+      },
+    ],
+    cheatsheet: {
+      title: "SI và IEC: hai cách đếm dung lượng",
+      description: "Tiền tố nhị phân (IEC) dùng luỹ thừa của 1024 để tránh nhầm với tiền tố thập phân (SI):",
+      headers: ["Đơn vị SI", "Giá trị", "Đơn vị IEC", "Giá trị"],
+      rows: [
+        ["KB", "1 000 B", "KiB", "1 024 B"],
+        ["MB", "1 000 000 B", "MiB", "1 048 576 B"],
+        ["GB", "10^9 B", "GiB", "1 073 741 824 B"],
+        ["TB", "10^12 B", "TiB", "1 099 511 627 776 B"],
+      ],
+    },
+    faqs: [
+      {
+        question: "Vì sao dùng BigInt thay vì Number cho đổi cơ số?",
+        answer:
+          "Number của JavaScript là số thực 64-bit nên chỉ biểu diễn chính xác số nguyên tới 2^53. Với giá trị lớn hơn (ID 64-bit, hash, địa chỉ bộ nhớ), Number làm tròn âm thầm. BigInt cho kết quả chính xác với số nguyên lớn tuỳ ý.",
+      },
+      {
+        question: "OKLCH khác HSL ở điểm nào và vì sao nên dùng?",
+        answer:
+          "HSL không cảm nhận đồng đều: hai màu cùng độ sáng L trong HSL có thể trông sáng tối rất khác nhau (vàng so với xanh dương). OKLCH có độ sáng cảm nhận đồng đều nên tạo bảng màu và gradient mượt hơn, và đã được CSS Color Level 4 hỗ trợ, Tailwind v4 cũng dùng nó cho bảng màu mặc định.",
+      },
+      {
+        question: "Vì sao màu OKLCH chuyển lại có thể lệch 1 đơn vị RGB?",
+        answer:
+          "Phép biến đổi qua OKLCH làm tròn hệ số nên khi quy về RGB 8-bit có thể lệch ±1. Màu nằm ngoài gam sRGB (độ bão hoà quá cao) sẽ bị cắt về giá trị biên gần nhất.",
+      },
+    ],
+  },
+
+  // 45. Cron Expression Generator
+  "cron-generator": {
+    toolName: "Tạo biểu thức Cron (Cron Generator)",
+    category: "Nhóm Dữ liệu (Data)",
+    overview:
+      "Viết biểu thức Cron bằng tay dễ nhầm — đặc biệt là thứ tự năm trường và sự khác nhau giữa `*/15` với `15`. Công cụ này đảo ngược quy trình của Cron Visualizer: bạn chọn lịch bằng giao diện (mọi giá trị, mỗi N, giá trị cụ thể hoặc khoảng cho từng trường phút, giờ, ngày, tháng, thứ) và công cụ sinh ra biểu thức, kèm diễn giải bằng ngôn ngữ tự nhiên và năm lần chạy kế tiếp tính theo UTC. Bạn cũng có thể dán một biểu thức có sẵn để chỉnh sửa trực quan.",
+    features: [
+      {
+        title: "Bốn kiểu chọn cho mỗi trường",
+        description:
+          "Mọi giá trị (`*`), mỗi N (`*/N`), giá trị cụ thể (`1,15,30`) hoặc khoảng (`9-17`). Giá trị vượt phạm vi được tự kẹp lại nên biểu thức sinh ra luôn hợp lệ.",
+      },
+      {
+        title: "Diễn giải và lịch chạy kế tiếp",
+        description:
+          "Biểu thức được dịch sang tiếng Việt/Anh dễ đọc và hiển thị năm lần chạy tiếp theo, giúp bạn xác nhận lịch đúng ý trước khi dán vào crontab hay CI.",
+      },
+      {
+        title: "Dán để chỉnh sửa, mẫu có sẵn",
+        description:
+          "Dán biểu thức 5 trường để nạp ngược vào các ô chọn (hỗ trợ `*`, `*/N`, `a-b`, `a,b,c`), hoặc bấm mẫu nhanh như \"Mỗi 15 phút\", \"Giờ hành chính\". Biểu thức dùng cú pháp phức tạp hơn sẽ được báo rõ là chưa hỗ trợ.",
+      },
+    ],
+    cheatsheet: {
+      title: "Năm trường của biểu thức Cron",
+      description: "Thứ tự và phạm vi giá trị của biểu thức Cron chuẩn 5 trường:",
+      headers: ["Vị trí", "Trường", "Phạm vi"],
+      rows: [
+        ["1", "Phút", "0–59"],
+        ["2", "Giờ", "0–23"],
+        ["3", "Ngày trong tháng", "1–31"],
+        ["4", "Tháng", "1–12"],
+        ["5", "Thứ trong tuần", "0–6 (0 = Chủ nhật)"],
+      ],
+    },
+    faqs: [
+      {
+        question: "Vì sao lịch chạy hiển thị theo UTC?",
+        answer:
+          "Hầu hết máy chủ và dịch vụ CI (GitHub Actions, Kubernetes CronJob) chạy Cron theo UTC. Hiển thị theo UTC giúp bạn tránh nhầm lẫn múi giờ; nếu cần xem theo giờ địa phương, hãy dùng công cụ Trình mô phỏng lịch Cron với bộ chọn múi giờ.",
+      },
+      {
+        question: "Nếu chọn cả \"Ngày trong tháng\" và \"Thứ trong tuần\" thì sao?",
+        answer:
+          "Với Cron truyền thống, khi cả hai trường đều không phải `*`, lệnh chạy khi MỘT TRONG HAI điều kiện thoả (phép OR), không phải cả hai. Đây là điểm gây bất ngờ phổ biến; nếu muốn \"thứ Hai đầu tiên của tháng\" hãy kiểm tra thêm trong script.",
+      },
+      {
+        question: "Tôi cần cú pháp như `L`, `#` hay `?` (Quartz) thì sao?",
+        answer:
+          "Công cụ sinh biểu thức Cron chuẩn 5 trường của Unix. Các ký tự mở rộng của Quartz/Spring thuộc dialect khác nên chưa được hỗ trợ ở chế độ chọn trực quan.",
+      },
+    ],
+  },
+
+  // 46. chmod Permission Calculator
+  "chmod-calculator": {
+    toolName: "Máy tính quyền chmod (chmod Calculator)",
+    category: "Nhóm Bảo mật (Security)",
+    overview:
+      "Quyền tệp Unix gồm ba nhóm (chủ sở hữu, nhóm, người khác) và ba quyền (đọc, ghi, thực thi), thường được viết ở dạng bát phân như `755` hoặc ký hiệu như `rwxr-xr-x`. Việc quy đổi trong đầu rất dễ sai, và một con số sai (nổi tiếng là `chmod 777`) có thể mở toang lỗ hổng bảo mật. Công cụ này cho bạn tick ô quyền, đổi qua lại hai dạng biểu diễn theo cả hai chiều, hỗ trợ các bit đặc biệt setuid/setgid/sticky, sinh sẵn lệnh `chmod` và cảnh báo khi cấu hình có rủi ro.",
+    features: [
+      {
+        title: "Đồng bộ hai chiều giữa ô tick, bát phân và ký hiệu",
+        description:
+          "Sửa bất kỳ ô nào — tick, số `755` hay chuỗi `rwxr-xr-x` (có hoặc không ký tự loại tệp đứng đầu như trong `ls -l`) — hai ô còn lại cập nhật theo ngay lập tức.",
+      },
+      {
+        title: "Bit đặc biệt setuid, setgid, sticky",
+        description:
+          "Hiển thị đúng dạng bốn chữ số (`4755`, `1777`) và ký hiệu `s`, `S`, `t`, `T` theo quy ước của `ls`, phân biệt trường hợp có và không có quyền thực thi.",
+      },
+      {
+        title: "Lệnh sẵn dùng và cảnh báo an toàn",
+        description:
+          "Sinh `chmod 755 file.txt` (có tuỳ chọn `-R`, tự đặt dấu nháy khi đường dẫn có ký tự đặc biệt) và nhắc khi người khác có quyền ghi, khi dùng setuid/setgid hay sticky bit.",
+      },
+    ],
+    cheatsheet: {
+      title: "Các mức quyền thường dùng",
+      description: "Mỗi chữ số bát phân là tổng của đọc (4) + ghi (2) + thực thi (1):",
+      headers: ["Bát phân", "Ký hiệu", "Dùng cho"],
+      rows: [
+        ["644", "rw-r--r--", "Tệp thường: chủ ghi được, mọi người đọc được"],
+        ["755", "rwxr-xr-x", "Thư mục và script thực thi"],
+        ["600", "rw-------", "Khoá riêng tư SSH, tệp bí mật"],
+        ["700", "rwx------", "Thư mục chỉ chủ sở hữu được truy cập (~/.ssh)"],
+        ["1777", "rwxrwxrwt", "Thư mục dùng chung như /tmp (sticky bit)"],
+      ],
+    },
+    faqs: [
+      {
+        question: "Vì sao không nên dùng chmod 777?",
+        answer:
+          "777 cấp quyền đọc, ghi và thực thi cho mọi người dùng trên máy. Một tiến trình hoặc tài khoản khác bị chiếm quyền có thể sửa hoặc thay thế tệp của bạn. Hầu như luôn có giải pháp an toàn hơn: đặt đúng chủ sở hữu/nhóm bằng `chown` và dùng 644/755 (hoặc 664/775 khi cần nhóm cùng ghi).",
+      },
+      {
+        question: "Quyền thực thi (x) trên thư mục nghĩa là gì?",
+        answer:
+          "Với thư mục, `x` là quyền \"đi vào\" (truy cập các mục bên trong và `cd`), còn `r` là quyền liệt kê nội dung. Một thư mục có `r` mà thiếu `x` cho phép xem tên tệp nhưng không truy cập được tệp; vì vậy thư mục thường dùng 755 chứ không phải 644.",
+      },
+      {
+        question: "Sticky bit, setuid và setgid dùng khi nào?",
+        answer:
+          "Sticky bit trên thư mục (như /tmp) chỉ cho chủ tệp xoá hoặc đổi tên tệp của mình. setuid/setgid trên tệp thực thi chạy chương trình với quyền của chủ sở hữu/nhóm (ví dụ `passwd`); chúng rất nhạy cảm về bảo mật nên chỉ dùng khi thật cần và với chương trình được kiểm chứng.",
+      },
+    ],
+  },
 };
 

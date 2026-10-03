@@ -3,6 +3,7 @@ import {
   ArrowRightLeft,
   Atom,
   Binary,
+  CalendarCog,
   BrainCircuit,
   Calculator,
   Clock,
@@ -10,7 +11,9 @@ import {
   Container,
   Contrast,
   Database,
+  FileDiff,
   FileJson2,
+  FileLock,
   FileText,
   Fingerprint,
   GitCompareArrows,
@@ -18,10 +21,12 @@ import {
   Image,
   ImageDown,
   KeyRound,
+  Link,
   Network,
   Paintbrush,
   Palette,
   Regex,
+  Ruler,
   ScanText,
   Share2,
   ShieldAlert,
@@ -63,7 +68,12 @@ export type ToolId =
   | "contrast-checker"
   | "data-format-converter"
   | "image-compressor"
-  | "http-reference";
+  | "http-reference"
+  | "url-parser"
+  | "json-diff"
+  | "unit-converter"
+  | "cron-generator"
+  | "chmod-calculator";
 
 export interface ToolDefinition {
   id: ToolId;
@@ -310,6 +320,41 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/image-compressor",
     icon: ImageDown,
     category: "Design",
+    isNew: true,
+  },
+  {
+    id: "json-diff",
+    href: "/json-diff",
+    icon: FileDiff,
+    category: "Data",
+    isNew: true,
+  },
+  {
+    id: "unit-converter",
+    href: "/unit-converter",
+    icon: Ruler,
+    category: "Data",
+    isNew: true,
+  },
+  {
+    id: "cron-generator",
+    href: "/cron-generator",
+    icon: CalendarCog,
+    category: "Data",
+    isNew: true,
+  },
+  {
+    id: "url-parser",
+    href: "/url-parser",
+    icon: Link,
+    category: "Text",
+    isNew: true,
+  },
+  {
+    id: "chmod-calculator",
+    href: "/chmod-calculator",
+    icon: FileLock,
+    category: "Security",
     isNew: true,
   },
 ];

@@ -38,6 +38,7 @@ import {
   type JwtAuditReport,
   type JwtPreset,
 } from "@/lib/jwt-audit-utils";
+import { useIsClient } from "@/lib/use-is-client";
 import { AuditReportCard } from "./audit-report-card";
 import { SignatureVerifier } from "./signature-verifier";
 
@@ -52,40 +53,34 @@ export function JwtSecurityAudit({
 
   const [rawToken, setRawToken] = useState<string>(JWT_PRESETS[0].token);
   const [activePreset, setActivePreset] = useState<string>(JWT_PRESETS[0].id);
-  const [decoded, setDecoded] = useState<DecodedJwt | null>(null);
-  const [auditReport, setAuditReport] = useState<JwtAuditReport | null>(null);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [copiedSection, setCopiedSection] = useState<string | null>(null);
   const [defaultSecret, setDefaultSecret] = useState<string>(
     JWT_PRESETS[0].secretHint || ""
   );
 
-  // Parse and audit on change or mount
-  useEffect(() => {
-    handleProcessToken(rawToken);
-  }, [rawToken]);
+  const isClient = useIsClient();
 
-  const handleProcessToken = (tokenStr: string) => {
-    const trimmed = tokenStr.trim();
-    if (!trimmed) {
-      setDecoded(null);
-      setAuditReport(null);
-      setErrorMsg(null);
-      return;
-    }
-
+  // Parse and audit whenever the token changes (derived state, no effect needed)
+  const { decoded, auditReport, errorMsg } = useMemo<{
+    decoded: DecodedJwt | null;
+    auditReport: JwtAuditReport | null;
+    errorMsg: string | null;
+  }>(() => {
+    const trimmed = rawToken.trim();
+    // The audit depends on the current time and locale, so it only runs in the browser (not in the prerender).
+    if (!isClient || !trimmed) return { decoded: null, auditReport: null, errorMsg: null };
     try {
       const dec = parseJwt(trimmed);
-      const rep = auditJwt(dec);
-      setDecoded(dec);
-      setAuditReport(rep);
-      setErrorMsg(null);
-    } catch (err: any) {
-      setErrorMsg(err?.message || "Không thể phân tích định dạng JWT.");
-      setDecoded(null);
-      setAuditReport(null);
+      return { decoded: dec, auditReport: auditJwt(dec), errorMsg: null };
+    } catch (caught) {
+      const err = caught as Error | undefined;
+      return {
+        decoded: null,
+        auditReport: null,
+        errorMsg: err?.message || "Không thể phân tích định dạng JWT.",
+      };
     }
-  };
+  }, [isClient, rawToken]);
 
   const handleApplyPreset = (preset: JwtPreset) => {
     setActivePreset(preset.id);
@@ -100,9 +95,6 @@ export function JwtSecurityAudit({
 
   const handleClear = () => {
     setRawToken("");
-    setDecoded(null);
-    setAuditReport(null);
-    setErrorMsg(null);
     setActivePreset("");
     setDefaultSecret("");
   };
@@ -159,7 +151,7 @@ export function JwtSecurityAudit({
     }
 
     return items;
-  }, [decoded?.payload, language]);
+  }, [decoded, language]);
 
   return (
     <ToolLayout

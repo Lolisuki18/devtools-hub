@@ -30,14 +30,25 @@ interface PlanTreeViewProps {
 }
 
 // Icon helper by Node Type
-function getNodeIcon(nodeType: string) {
+type NodeIconKind = "scan" | "join" | "sort" | "aggregate" | "limit" | "other";
+
+const NODE_ICONS: Record<NodeIconKind, typeof Database> = {
+  scan: Database,
+  join: ArrowRightLeft,
+  sort: ArrowUpDown,
+  aggregate: Calculator,
+  limit: SlidersHorizontal,
+  other: Layers,
+};
+
+function getNodeIconKind(nodeType: string): NodeIconKind {
   const lower = nodeType.toLowerCase();
-  if (lower.includes("scan")) return Database;
-  if (lower.includes("join") || lower.includes("loop")) return ArrowRightLeft;
-  if (lower.includes("sort")) return ArrowUpDown;
-  if (lower.includes("aggregate") || lower.includes("group")) return Calculator;
-  if (lower.includes("limit")) return SlidersHorizontal;
-  return Layers;
+  if (lower.includes("scan")) return "scan";
+  if (lower.includes("join") || lower.includes("loop")) return "join";
+  if (lower.includes("sort")) return "sort";
+  if (lower.includes("aggregate") || lower.includes("group")) return "aggregate";
+  if (lower.includes("limit")) return "limit";
+  return "other";
 }
 
 // Badge color by Node Type
@@ -84,7 +95,7 @@ function TreeNodeItem({
   const isSelected = selectedNode?.id === node.id;
   const isCollapsed = collapsedIds.has(node.id);
   const hasChildren = node.children.length > 0;
-  const Icon = getNodeIcon(node.nodeType);
+  const Icon = NODE_ICONS[getNodeIconKind(node.nodeType)];
 
   const criticalCount = node.issues.filter((i) => i.type === "critical").length;
   const warningCount = node.issues.filter((i) => i.type === "warning").length;
@@ -221,13 +232,13 @@ function TreeNodeItem({
             {node.actualRows !== undefined ? (
               <span>
                 {language === "vi" ? "Dòng thực tế: " : "Rows: "}
-                <strong className="text-foreground">{node.actualRows.toLocaleString()}</strong>
-                <span className="opacity-70"> ({language === "vi" ? "kế hoạch" : "planned"}: {node.planRows.toLocaleString()})</span>
+                <strong className="text-foreground">{node.actualRows.toLocaleString("en-US")}</strong>
+                <span className="opacity-70"> ({language === "vi" ? "kế hoạch" : "planned"}: {node.planRows.toLocaleString("en-US")})</span>
               </span>
             ) : (
               <span>
                 {language === "vi" ? "Dòng ước lượng: " : "Est. rows: "}
-                <strong className="text-foreground">{node.planRows.toLocaleString()}</strong>
+                <strong className="text-foreground">{node.planRows.toLocaleString("en-US")}</strong>
               </span>
             )}
 
@@ -243,7 +254,7 @@ function TreeNodeItem({
 
             {node.rowsRemovedByFilter !== undefined && node.rowsRemovedByFilter > 0 && (
               <span className="text-amber-500 font-medium">
-                -{node.rowsRemovedByFilter.toLocaleString()} {language === "vi" ? "dòng lọc bỏ" : "filtered"}
+                -{node.rowsRemovedByFilter.toLocaleString("en-US")} {language === "vi" ? "dòng lọc bỏ" : "filtered"}
               </span>
             )}
           </div>

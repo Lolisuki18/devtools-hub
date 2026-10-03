@@ -66,7 +66,7 @@ export function Base64UrlEncoder({ icon }: Base64UrlEncoderProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton
+          <ShareButton persistKey="base64-url-encoder"
             value={{ mode, direction, input }}
             apply={(s) => {
               if (s?.mode === "base64" || s?.mode === "url") setMode(s.mode);

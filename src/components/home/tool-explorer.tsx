@@ -65,10 +65,12 @@ export function ToolExplorer() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [query]);
 
-  // Reset to first page whenever query or category changes
-  useEffect(() => {
+  // Reset to first page whenever query or category changes (adjusted during render, not in an effect)
+  const [prevFilters, setPrevFilters] = useState({ query, category });
+  if (prevFilters.query !== query || prevFilters.category !== category) {
+    setPrevFilters({ query, category });
     setCurrentPage(1);
-  }, [query, category]);
+  }
 
   // Calculate tool count per category
   const categoryCounts = useMemo(() => {
