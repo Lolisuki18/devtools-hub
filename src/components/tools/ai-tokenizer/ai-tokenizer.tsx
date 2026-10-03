@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, useMemo, useRef, useEffect } from "react";
+import { STRINGS } from "./ai-tokenizer.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { useState,useMemo,useRef,useEffect } from "react";
 import {
 Calculator,
 Sparkles,
@@ -16,6 +18,7 @@ import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import {
 AI_MODELS,
 TOKENIZER_PRESETS,
@@ -39,6 +42,8 @@ interface AITokenizerProps {
 }
 
 export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
+  const ui = useToolStrings(STRINGS);
+  const { copy } = useCopy();
   const { language } = useLanguage();
 
   const [inputText, setInputText] = useState(TOKENIZER_PRESETS[0].text);
@@ -96,50 +101,33 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
       if (text) {
         setInputText(text);
         toast.success(
-          language === "vi"
-            ? "Đã dán văn bản từ clipboard"
-            : "Pasted text from clipboard"
+          ui.pastedTextFromClipboard
         );
       }
     } catch {
       toast.error(
-        language === "vi"
-          ? "Không thể đọc từ clipboard"
-          : "Cannot read clipboard"
+        ui.cannotReadClipboard
       );
     }
   };
 
   const handleClear = () => {
     setInputText("");
-    toast.info(language === "vi" ? "Đã xóa nội dung" : "Cleared input");
+    toast.info(ui.clearedInput);
   };
 
   const handleCopyInput = async () => {
     if (!inputText) return;
-    try {
-      await navigator.clipboard.writeText(inputText);
-      toast.success(
-        language === "vi"
-          ? "Đã sao chép văn bản vào clipboard"
-          : "Copied input text to clipboard"
-      );
-    } catch {
-      toast.error(language === "vi" ? "Không thể sao chép." : "Cannot copy.");
-    }
+    await copy(inputText, undefined, ui.copiedInputTextToClipboard);
   };
 
   return (
     <ToolLayout
       title={
-        language === "vi"
-          ? "Đếm Token AI & Tính toán Chi phí API"
-          : "AI Tokenizer & API Cost Calculator"
+        ui.aiTokenizerApiCostCalculator
       }
       description={
-        language === "vi"
-          ? "Phân tích số lượng tokens thời gian thực theo chuẩn bộ mã hóa o200k_base (GPT-4o) và cl100k_base, hiển thị trực quan phân rã từ ngữ và ước tính chính xác chi phí API."
-          : "Real-time token counting with o200k_base (GPT-4o) and cl100k_base encoders, visual word-to-token coloring, and accurate API cost estimation."
+        ui.realTimeTokenCountingWith
       }
       icon={Icon}
       actions={
@@ -165,7 +153,7 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-80 max-h-96 overflow-y-auto">
               <DropdownMenuLabel className="text-xs text-muted-foreground">
-                {language === "vi" ? "Chọn Mô hình AI & Bộ mã hóa" : "Select Model & Encoding"}
+                {ui.selectModelEncoding}
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
 
@@ -235,12 +223,12 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
               render={<Button variant="outline" size="sm" className="gap-1.5" />}
             >
               <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-              <span>{language === "vi" ? "Mẫu văn bản" : "Presets"}</span>
+              <span>{ui.presets}</span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-72">
               <DropdownMenuLabel className="text-xs text-muted-foreground">
-                {language === "vi" ? "Chọn đoạn văn bản mẫu" : "Select Sample Text"}
+                {ui.selectSampleText}
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               {TOKENIZER_PRESETS.map((preset) => (
@@ -284,7 +272,7 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
             <div className="flex items-center gap-2">
               <Cpu className="size-4 text-emerald-700 dark:text-emerald-400" />
               <span className="font-mono text-xs font-bold text-foreground">
-                {language === "vi" ? "Văn bản đầu vào" : "Input Text / Code"}
+                {ui.inputTextCode}
               </span>
               <Badge
                 variant="outline"
@@ -300,9 +288,9 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
                   className="hidden sm:inline font-mono text-[11px] text-muted-foreground mr-1"
                   suppressHydrationWarning
                 >
-                  {inputLines.length} {language === "vi" ? "dòng" : "lines"} •{" "}
+                  {inputLines.length} {ui.lines} •{" "}
                   {inputText.length.toLocaleString("en-US")}{" "}
-                  {language === "vi" ? "ký tự" : "chars"}
+                  {ui.chars}
                 </span>
               )}
 
@@ -312,7 +300,7 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
                 onClick={handlePaste}
                 className="h-7 text-xs text-muted-foreground hover:text-foreground"
               >
-                {language === "vi" ? "Dán" : "Paste"}
+                {ui.paste}
               </Button>
 
               <Button
@@ -322,7 +310,7 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
                 disabled={!inputText}
                 className="h-7 text-xs text-muted-foreground hover:text-foreground"
               >
-                {language === "vi" ? "Sao chép" : "Copy"}
+                {ui.copy}
               </Button>
             </div>
           </div>
@@ -347,9 +335,7 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
               onChange={(e) => setInputText(e.target.value)}
               onScroll={handleSyncScroll}
               placeholder={
-                language === "vi"
-                  ? "Dán đoạn văn bản, câu lệnh prompt hoặc mã nguồn vào đây để đếm tokens và xem phân tách từ ngữ..."
-                  : "Paste your text, system prompt, or source code here to count tokens and inspect word splits..."
+                ui.pasteYourTextSystemPrompt
               }
               spellCheck={false}
               className="min-w-0 flex-1 resize-none bg-transparent p-3 font-mono text-xs leading-relaxed text-foreground placeholder:text-muted-foreground/50 focus:outline-none"

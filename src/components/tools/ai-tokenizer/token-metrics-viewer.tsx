@@ -1,15 +1,17 @@
 "use client";
 
+import { STRINGS } from "./token-metrics-viewer.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState } from "react";
 import {
 Coins,Copy,
 Check,Sparkles,TrendingDown
 } from "lucide-react";
-import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import {
 type TokenizeResult,
 AI_MODELS,
@@ -22,6 +24,8 @@ interface TokenMetricsViewerProps {
 }
 
 export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
+  const ui = useToolStrings(STRINGS);
+  const { copy } = useCopy();
   const { language } = useLanguage();
   const [activeTab, setActiveTab] = useState<"visual" | "raw" | "comparison" | "table">("visual");
   const [copiedTokens, setCopiedTokens] = useState(false);
@@ -45,27 +49,14 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
 
   const handleCopyTokenIds = async () => {
     if (tokens.length === 0) return;
-    try {
-      await navigator.clipboard.writeText(JSON.stringify(tokens));
+    if (await copy(JSON.stringify(tokens), undefined, ui.copiedTokenIdsArray)) {
       setCopiedTokens(true);
       setTimeout(() => setCopiedTokens(false), 2000);
-      toast.success(
-        language === "vi"
-          ? "Đã sao chép mảng Token IDs!"
-          : "Copied Token IDs array!"
-      );
-    } catch {
-      toast.error(language === "vi" ? "Không thể sao chép." : "Cannot copy.");
     }
   };
 
   const handleCopySingleToken = async (id: number) => {
-    try {
-      await navigator.clipboard.writeText(id.toString());
-      toast.success(`Đã sao chép Token ID: ${id}`);
-    } catch {
-      // Fallback
-    }
+    await copy(id.toString(), undefined, `Đã sao chép Token ID: ${id}`);
   };
 
   return (
@@ -75,7 +66,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
         <div className="flex items-center gap-2">
           <Coins className="size-4 text-emerald-700 dark:text-emerald-400" />
           <span className="font-mono text-xs font-bold text-foreground">
-            {language === "vi" ? "Chỉ số & Chi phí Token" : "Token Metrics & Cost"}
+            {ui.tokenMetricsCost}
           </span>
           <Badge
             variant="outline"
@@ -96,7 +87,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            {language === "vi" ? "Trực quan hóa" : "Visual Tokens"}
+            {ui.visualTokens}
           </button>
           <button
             type="button"
@@ -107,7 +98,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            {language === "vi" ? "Mảng ID" : "Raw IDs"}
+            {ui.rawIds}
           </button>
           <button
             type="button"
@@ -118,7 +109,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            {language === "vi" ? "Bảng giá đa mô hình" : "Cost Comparison"}
+            {ui.costComparison}
           </button>
           <button
             type="button"
@@ -129,7 +120,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            {language === "vi" ? "Bảng chi tiết" : "Tokens Table"}
+            {ui.tokensTable}
           </button>
         </div>
       </div>
@@ -139,7 +130,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
         {/* Token Count */}
         <div className="rounded-xl border border-border/70 bg-card p-3 space-y-1">
           <span className="text-[11px] font-medium text-muted-foreground block">
-            {language === "vi" ? "Số lượng Tokens" : "Tokens Count"}
+            {ui.tokensCount}
           </span>
           <div className="flex items-baseline gap-1.5">
             <span className="text-2xl font-black font-mono tracking-tight text-emerald-700 dark:text-emerald-400">
@@ -152,7 +143,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
         {/* Character & Word Count */}
         <div className="rounded-xl border border-border/70 bg-card p-3 space-y-1">
           <span className="text-[11px] font-medium text-muted-foreground block">
-            {language === "vi" ? "Ký tự / Từ" : "Characters / Words"}
+            {ui.charactersWords}
           </span>
           <div className="flex items-baseline gap-1.5">
             <span className="text-xl font-bold font-mono tracking-tight text-foreground">
@@ -167,7 +158,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
         {/* Chars per Token Ratio */}
         <div className="rounded-xl border border-border/70 bg-card p-3 space-y-1">
           <span className="text-[11px] font-medium text-muted-foreground block">
-            {language === "vi" ? "Tỉ lệ nén" : "Chars / Token Ratio"}
+            {ui.charsTokenRatio}
           </span>
           <div className="flex items-baseline gap-1.5">
             <span className="text-xl font-bold font-mono tracking-tight text-foreground">
@@ -180,7 +171,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
         {/* Estimated Input Cost */}
         <div className="rounded-xl border border-border/70 bg-card p-3 space-y-1">
           <span className="text-[11px] font-medium text-muted-foreground block">
-            {language === "vi" ? "Chi phí Input ước tính" : "Estimated Input Cost"}
+            {ui.estimatedInputCost}
           </span>
           <div className="flex items-baseline gap-1.5">
             <span className="text-xl font-bold font-mono tracking-tight text-emerald-700 dark:text-emerald-400">
@@ -196,7 +187,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
         <div className="shrink-0 px-3.5 py-2 border-b border-border/50 bg-muted/20 text-xs flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-muted-foreground text-[11px]">
             <span>
-              {language === "vi" ? "Sử dụng Context Window:" : "Context Window Usage:"}
+              {ui.contextWindowUsage}
             </span>
             <span className="font-mono font-bold text-foreground">
               {tokenCount.toLocaleString("en-US")} / {model.contextWindow.toLocaleString("en-US")} ({contextPct}%)
@@ -219,14 +210,10 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
               <Coins className="size-6 text-emerald-500/50" />
             </div>
             <h4 className="text-sm font-semibold text-foreground">
-              {language === "vi"
-                ? "Dán văn bản để phân tích Token và ước tính chi phí"
-                : "Paste text to analyze tokens and estimate API costs"}
+              {ui.pasteTextToAnalyzeTokens}
             </h4>
             <p className="mt-1 max-w-sm text-xs text-muted-foreground leading-relaxed">
-              {language === "vi"
-                ? "Hỗ trợ tách từ BPE trực quan, bảng giá theo thời gian thực của GPT-4o, Claude 3.5 và Gemini 1.5."
-                : "Interactive BPE visual tokenizer with real-time pricing for GPT-4o, Claude 3.5, and Gemini 1.5."}
+              {ui.interactiveBpeVisualTokenizerWith}
             </p>
           </div>
         ) : activeTab === "visual" ? (
@@ -235,9 +222,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span className="flex items-center gap-1.5">
                 <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-                {language === "vi"
-                  ? "Mỗi khối màu đại diện cho 1 Token riêng biệt (Nhấp để chép ID):"
-                  : "Each colored block represents an individual Token (Click to copy ID):"}
+                {ui.eachColoredBlockRepresentsAn}
               </span>
               <Button
                 variant="ghost"

@@ -1,39 +1,36 @@
 "use client";
 
-import { Bell, CreditCard, TrendingUp, Users } from "lucide-react";
+import { STRINGS } from "./theme-mock-preview.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { Bell,CreditCard,TrendingUp,Users } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
+Card,
+CardContent,
+CardDescription,
+CardHeader,
+CardTitle,
 } from "@/components/ui/card";
 
-interface ThemeMockPreviewProps {
-  language: "vi" | "en";
-}
-
-export function ThemeMockPreview({ language }: ThemeMockPreviewProps) {
+export function ThemeMockPreview() {
+  const ui = useToolStrings(STRINGS);
   const t = {
-    revenue: language === "vi" ? "Doanh thu" : "Revenue",
-    users: language === "vi" ? "Người dùng" : "Users",
-    growth: language === "vi" ? "Tăng trưởng" : "Growth",
-    newUser: language === "vi" ? "Người dùng mới" : "New user",
-    inviteTitle: language === "vi" ? "Mời thành viên" : "Invite teammate",
+    revenue: ui.revenue,
+    users: ui.users,
+    growth: ui.growth,
+    newUser: ui.newUser,
+    inviteTitle: ui.inviteTeammate,
     inviteDesc:
-      language === "vi"
-        ? "Gửi lời mời qua email để thêm người vào workspace."
-        : "Send an email invite to add someone to this workspace.",
+      ui.sendAnEmailInviteTo,
     emailPlaceholder: "teammate@example.com",
-    sendInvite: language === "vi" ? "Gửi lời mời" : "Send invite",
-    cancel: language === "vi" ? "Hủy" : "Cancel",
-    notifications: language === "vi" ? "Thông báo email" : "Email notifications",
-    active: language === "vi" ? "Đang hoạt động" : "Active",
+    sendInvite: ui.sendInvite,
+    cancel: ui.cancel,
+    notifications: ui.emailNotifications,
+    active: ui.active,
     pro: "Pro",
   };
 
@@ -49,10 +46,10 @@ export function ThemeMockPreview({ language }: ThemeMockPreviewProps) {
           <Badge variant="secondary">{t.pro}</Badge>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon-sm" aria-label={language === "vi" ? "Thông báo" : "Notifications"}>
+          <Button variant="ghost" size="icon-sm" aria-label={ui.notifications}>
             <Bell className="size-4" />
           </Button>
-          <Button size="sm">{language === "vi" ? "Nâng cấp" : "Upgrade"}</Button>
+          <Button size="sm">{ui.upgrade}</Button>
         </div>
       </div>
 
@@ -111,22 +108,22 @@ export function ThemeMockPreview({ language }: ThemeMockPreviewProps) {
 
           <div className="flex items-center justify-between rounded-[var(--radius-md)] border border-border px-3 py-2">
             <span className="text-sm">{t.notifications}</span>
-            <Switch defaultChecked aria-label={language === "vi" ? "Bật thông báo" : "Enable notifications"} />
+            <Switch defaultChecked aria-label={ui.enableNotifications} />
           </div>
 
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <Button>{t.sendInvite}</Button>
             <Button variant="outline">{t.cancel}</Button>
-            <Button variant="secondary">{language === "vi" ? "Lưu nháp" : "Save draft"}</Button>
-            <Button variant="ghost">{language === "vi" ? "Bỏ qua" : "Skip"}</Button>
-            <Button variant="destructive">{language === "vi" ? "Xóa" : "Delete"}</Button>
+            <Button variant="secondary">{ui.saveDraft}</Button>
+            <Button variant="ghost">{ui.skip}</Button>
+            <Button variant="destructive">{ui.delete}</Button>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
             <Badge>{t.active}</Badge>
             <Badge variant="secondary">Beta</Badge>
             <Badge variant="outline">v2.1.0</Badge>
-            <Badge variant="destructive">{language === "vi" ? "Hết hạn" : "Expired"}</Badge>
+            <Badge variant="destructive">{ui.expired}</Badge>
           </div>
         </CardContent>
       </Card>

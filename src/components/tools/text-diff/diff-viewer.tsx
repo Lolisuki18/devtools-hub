@@ -1,12 +1,14 @@
 "use client";
 
-import { CheckCircle2, FileQuestion, PencilLine, Sparkles } from "lucide-react";
+import { STRINGS } from "./diff-viewer.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { CheckCircle2,FileQuestion,PencilLine,Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type {
-  DiffViewMode,
-  SplitDiffRow,
-  UnifiedDiffLine,
-  DiffStats,
+DiffViewMode,
+SplitDiffRow,
+UnifiedDiffLine,
+DiffStats,
 } from "@/lib/diff-utils";
 import { useLanguage } from "@/components/language-provider";
 import { Button } from "@/components/ui/button";
@@ -28,6 +30,7 @@ export function DiffViewer({
   onLoadSample,
   onSwitchToEdit,
 }: DiffViewerProps) {
+  const ui = useToolStrings(STRINGS);
   const { language } = useLanguage();
 
   // 1. Empty state (no input on either side)
@@ -38,12 +41,10 @@ export function DiffViewer({
           <FileQuestion className="size-7 opacity-75" />
         </div>
         <h3 className="text-base font-semibold text-foreground">
-          {language === "vi" ? "Chưa có dữ liệu để so sánh" : "No text to compare"}
+          {ui.noTextToCompare}
         </h3>
         <p className="mt-1.5 max-w-md text-xs text-muted-foreground leading-relaxed">
-          {language === "vi"
-            ? "Hãy nhập hoặc dán nội dung vào hai khung văn bản gốc và văn bản đã sửa, hoặc nạp ngay một mẫu thử nghiệm có sẵn."
-            : "Enter or paste text into the original and modified panes, or load a sample dataset to see differences."}
+          {ui.enterOrPasteTextInto}
         </p>
         <div className="mt-5 flex items-center gap-2.5">
           {onLoadSample && (
@@ -53,7 +54,7 @@ export function DiffViewer({
               className="gap-1.5 bg-emerald-700 hover:bg-emerald-700 text-white shadow-xs"
             >
               <Sparkles className="size-3.5" />
-              <span>{language === "vi" ? "Chèn mẫu thử ngay" : "Load sample"}</span>
+              <span>{ui.loadSample}</span>
             </Button>
           )}
           {onSwitchToEdit && (
@@ -63,7 +64,7 @@ export function DiffViewer({
               onClick={onSwitchToEdit}
               className="gap-1.5"
             >
-              <span>{language === "vi" ? "Soạn thảo văn bản" : "Open editor"}</span>
+              <span>{ui.openEditor}</span>
             </Button>
           )}
         </div>
@@ -79,9 +80,7 @@ export function DiffViewer({
           <CheckCircle2 className="size-7" />
         </div>
         <h3 className="text-base font-semibold text-emerald-700 dark:text-emerald-300">
-          {language === "vi"
-            ? "Hai văn bản hoàn toàn trùng khớp"
-            : "Texts are completely identical"}
+          {ui.textsAreCompletelyIdentical}
         </h3>
         <p className="mt-1.5 max-w-md text-xs text-muted-foreground leading-relaxed">
           {language === "vi"
@@ -95,7 +94,7 @@ export function DiffViewer({
             onClick={onSwitchToEdit}
             className="mt-5 text-xs"
           >
-            {language === "vi" ? "Chỉnh sửa thêm" : "Edit texts"}
+            {ui.editTexts}
           </Button>
         )}
       </div>
@@ -111,31 +110,31 @@ export function DiffViewer({
           <div className="flex items-center justify-between px-3 py-1.5">
             <span className="flex items-center gap-1.5">
               <span className="size-2 rounded-full bg-rose-500/80" />
-              <span>{language === "vi" ? "Văn bản gốc (Original)" : "Original Text"}</span>
+              <span>{ui.originalText}</span>
             </span>
             <span className="font-mono text-[10px] text-muted-foreground">
-              {stats.originalLines} {language === "vi" ? "dòng" : "lines"}
+              {stats.originalLines} {ui.lines}
             </span>
           </div>
 
           <div className="flex items-center justify-between px-3 py-1.5">
             <span className="flex items-center gap-1.5">
               <span className="size-2 rounded-full bg-emerald-500/80" />
-              <span>{language === "vi" ? "Văn bản đã sửa (Modified)" : "Modified Text"}</span>
+              <span>{ui.modifiedText}</span>
             </span>
             <div className="flex items-center gap-2">
               <span className="font-mono text-[10px] text-muted-foreground">
-                {stats.modifiedLines} {language === "vi" ? "dòng" : "lines"}
+                {stats.modifiedLines} {ui.lines}
               </span>
               {onSwitchToEdit && (
                 <button
                   type="button"
                   onClick={onSwitchToEdit}
                   className="flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-emerald-800 dark:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-colors cursor-pointer"
-                  title={language === "vi" ? "Quay lại soạn thảo (Ctrl+E)" : "Back to editor"}
+                  title={ui.backToEditor}
                 >
                   <PencilLine className="size-3" />
-                  <span>{language === "vi" ? "Sửa văn bản" : "Edit"}</span>
+                  <span>{ui.edit}</span>
                 </button>
               )}
             </div>
@@ -261,7 +260,7 @@ export function DiffViewer({
         <div className="flex items-center gap-3">
           <span className="flex items-center gap-1.5">
             <span className="size-2 rounded-full bg-emerald-500/80" />
-            <span>{language === "vi" ? "Chế độ hợp nhất (Unified Diff)" : "Unified Diff"}</span>
+            <span>{ui.unifiedDiff}</span>
           </span>
           <span className="text-muted-foreground/50">•</span>
           <span>
@@ -270,17 +269,17 @@ export function DiffViewer({
         </div>
         <div className="flex items-center gap-2">
           <span className="text-[10px] text-muted-foreground">
-            {unifiedLines.length} {language === "vi" ? "dòng hiển thị" : "rows"}
+            {unifiedLines.length} {ui.rows}
           </span>
           {onSwitchToEdit && (
             <button
               type="button"
               onClick={onSwitchToEdit}
               className="flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-emerald-800 dark:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-colors cursor-pointer"
-              title={language === "vi" ? "Quay lại soạn thảo (Ctrl+E)" : "Back to editor"}
+              title={ui.backToEditor}
             >
               <PencilLine className="size-3" />
-              <span>{language === "vi" ? "Sửa văn bản" : "Edit"}</span>
+              <span>{ui.edit}</span>
             </button>
           )}
         </div>

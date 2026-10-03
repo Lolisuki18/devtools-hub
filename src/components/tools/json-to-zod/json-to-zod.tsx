@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./json-to-zod.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo,useEffect,useCallback,useRef } from "react";
 import {
 AlertCircle,
@@ -17,6 +19,7 @@ import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import {
 generateSchemas,
 DEFAULT_OPTIONS,
@@ -42,6 +45,8 @@ interface JsonToZodProps {
 type ActiveTab = "zod" | "yup";
 
 export function JsonToZod({ icon }: JsonToZodProps) {
+  const ui = useToolStrings(STRINGS);
+  const { copy } = useCopy();
   const { dict, language } = useLanguage();
 
   const initialPreset = JSON_TO_ZOD_PRESETS[0];
@@ -123,12 +128,10 @@ export function JsonToZod({ icon }: JsonToZodProps) {
     try {
       const parsed = JSON.parse(rawJson);
       setRawJson(JSON.stringify(parsed, null, 2));
-      toast.success(language === "vi" ? "Đã định dạng JSON" : "Formatted JSON");
+      toast.success(ui.formattedJson);
     } catch {
       toast.error(
-        language === "vi"
-          ? "Không thể format: JSON có lỗi cú pháp"
-          : "Cannot format: Invalid JSON syntax"
+        ui.cannotFormatInvalidJsonSyntax
       );
     }
   };
@@ -139,7 +142,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
       if (text) {
         setRawJson(text.trim());
         toast.success(
-          language === "vi" ? "Đã dán JSON từ clipboard" : "Pasted JSON from clipboard"
+          ui.pastedJsonFromClipboard
         );
       }
     } catch {
@@ -159,12 +162,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
 
   const handleCopyActive = async () => {
     if (!activeCode) return;
-    try {
-      await navigator.clipboard.writeText(activeCode);
-      toast.success(dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
-    }
+    await copy(activeCode);
   };
 
   const handleDownloadActive = () => {
@@ -185,7 +183,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
       );
     } catch {
       toast.error(
-        language === "vi" ? "Không thể tải tệp tin." : "Cannot download file."
+        ui.cannotDownloadFile
       );
     }
   };
@@ -193,14 +191,10 @@ export function JsonToZod({ icon }: JsonToZodProps) {
   return (
     <ToolLayout
       title={
-        language === "vi"
-          ? "JSON sang Schema Validation"
-          : "JSON to Validation Schema"
+        ui.jsonToValidationSchema
       }
       description={
-        language === "vi"
-          ? "Tự động sinh schema Zod & Yup từ JSON. Suy luận thông minh email, URL, UUID, datetime."
-          : "Auto-generate strict Zod & Yup schemas from JSON. Smart inference for email, URL, UUID & datetime."
+        ui.autoGenerateStrictZodYup
       }
       icon={icon}
       actions={
@@ -219,12 +213,12 @@ export function JsonToZod({ icon }: JsonToZodProps) {
               render={<Button variant="outline" size="sm" className="gap-1.5" />}
             >
               <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-              <span>{language === "vi" ? "JSON mẫu" : "Load Sample"}</span>
+              <span>{ui.loadSample}</span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-64">
               <DropdownMenuLabel className="text-xs text-muted-foreground">
-                {language === "vi" ? "Chọn mẫu JSON thử nghiệm" : "Select Sample JSON"}
+                {ui.selectSampleJson}
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               {JSON_TO_ZOD_PRESETS.map((preset) => (
@@ -254,7 +248,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
           >
             <Copy className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             <span className="hidden sm:inline">
-              {language === "vi" ? "Sao chép Schema" : "Copy Schema"}
+              {ui.copySchema}
             </span>
           </Button>
 
@@ -268,7 +262,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
           >
             <Download className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             <span className="hidden sm:inline">
-              {language === "vi" ? "Tải về" : "Download"}
+              {ui.download}
             </span>
           </Button>
 
@@ -289,17 +283,17 @@ export function JsonToZod({ icon }: JsonToZodProps) {
           <div className="flex items-center gap-3">
             {jsonValidation.isEmpty ? (
               <span className="text-muted-foreground">
-                {language === "vi" ? "Chờ nhập dữ liệu JSON..." : "Waiting for JSON..."}
+                {ui.waitingForJson}
               </span>
             ) : jsonValidation.isValid ? (
               <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
                 <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>{language === "vi" ? "JSON hợp lệ" : "Valid JSON"}</span>
+                <span>{ui.validJson}</span>
               </div>
             ) : (
               <div className="flex items-center gap-1.5 text-rose-700 dark:text-rose-400 font-medium">
                 <span className="size-2 rounded-full bg-rose-500 animate-pulse" />
-                <span>{language === "vi" ? "Lỗi cú pháp JSON" : "Invalid JSON"}</span>
+                <span>{ui.invalidJson}</span>
               </div>
             )}
             <span className="text-muted-foreground/40">•</span>
@@ -308,12 +302,12 @@ export function JsonToZod({ icon }: JsonToZodProps) {
               suppressHydrationWarning
             >
               {rawJson.length.toLocaleString("en-US")} {dict.common.chars} (
-              {inputLines.length} {language === "vi" ? "dòng" : "lines"})
+              {inputLines.length} {ui.lines})
             </span>
           </div>
           <div className="flex items-center gap-2">
             <span className="text-muted-foreground">
-              {language === "vi" ? "Schema:" : "Schema:"}
+              {ui.schema}
             </span>
             <Badge
               variant="outline"
@@ -331,7 +325,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
           {/* Schema name */}
           <div className="flex items-center gap-1.5">
             <label className="text-[11px] font-medium text-muted-foreground whitespace-nowrap">
-              {language === "vi" ? "Tên Schema:" : "Schema Name:"}
+              {ui.schemaName}
             </label>
             <input
               type="text"
@@ -360,7 +354,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
               className="size-3.5 accent-emerald-600 cursor-pointer"
             />
             <span className="text-xs text-foreground font-medium">
-              {language === "vi" ? "Tất cả optional" : "All optional"}
+              {ui.allOptional}
             </span>
           </label>
 
@@ -375,7 +369,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
               className="size-3.5 accent-emerald-600 cursor-pointer"
             />
             <span className="text-xs text-foreground font-medium">
-              {language === "vi" ? "Ép kiểu (Coerce)" : "Coerce types"}
+              {ui.coerceTypes}
             </span>
           </label>
 
@@ -410,7 +404,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
               <div className="flex items-center gap-2">
                 <Braces className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <h3 className="text-xs font-semibold text-foreground">
-                  {language === "vi" ? "Dữ liệu JSON đầu vào" : "Raw JSON Input"}
+                  {ui.rawJsonInput}
                 </h3>
               </div>
               <div className="flex items-center gap-1">
@@ -431,7 +425,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
                   onClick={handlePaste}
                   className="h-7 text-xs text-muted-foreground hover:text-foreground"
                 >
-                  <span>{language === "vi" ? "Dán" : "Paste"}</span>
+                  <span>{ui.paste}</span>
                 </Button>
               </div>
             </div>
@@ -458,9 +452,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
                   onChange={(e) => setRawJson(e.target.value)}
                   onScroll={handleSyncScroll}
                   placeholder={
-                    language === "vi"
-                      ? '{"id": 1, "email": "user@example.com", "isActive": true}'
-                      : '{"id": 1, "email": "user@example.com", "isActive": true}'
+                    ui.id1EmailUserExample
                   }
                   spellCheck={false}
                   className="min-h-0 flex-1 resize-none bg-transparent p-3 font-mono text-xs leading-relaxed text-foreground placeholder:text-muted-foreground/45 outline-none overflow-auto"

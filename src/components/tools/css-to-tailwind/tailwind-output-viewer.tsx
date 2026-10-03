@@ -1,14 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { STRINGS } from "./tailwind-output-viewer.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { useMemo } from "react";
 import hljs from "@/lib/highlight";
-import { Check, Copy, Paintbrush } from "lucide-react";
-import { toast } from "sonner";
+import { Check,Copy,Paintbrush } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
-import { formatOutput, type OutputFormat } from "@/lib/css-to-tailwind-utils";
+import { formatOutput,type OutputFormat } from "@/lib/css-to-tailwind-utils";
 
 interface TailwindOutputViewerProps {
   classes: string[];
@@ -21,8 +22,9 @@ export function TailwindOutputViewer({
   format,
   onSelectFormat,
 }: TailwindOutputViewerProps) {
-  const { language } = useLanguage();
-  const [copied, setCopied] = useState(false);
+  const ui = useToolStrings(STRINGS);
+  const { copy, copiedKey } = useCopy(2000);
+  const copied = copiedKey === "main";
 
   const code = useMemo(() => formatOutput(classes, format), [classes, format]);
   const highlightLang = format === "classString" ? "plaintext" : "xml";
@@ -42,7 +44,7 @@ export function TailwindOutputViewer({
   const FORMATS: Array<{ id: OutputFormat; label: string }> = [
     {
       id: "classString",
-      label: language === "vi" ? "Chuỗi class" : "Class string",
+      label: ui.classString,
     },
     { id: "htmlElement", label: "HTML" },
     { id: "jsxElement", label: "JSX" },
@@ -50,19 +52,8 @@ export function TailwindOutputViewer({
 
   async function handleCopy() {
     if (!code) return;
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-      toast.success(
-        language === "vi"
-          ? "Đã sao chép class Tailwind"
-          : "Copied Tailwind classes",
-      );
-    } catch {
-      toast.error(language === "vi" ? "Không thể sao chép" : "Failed to copy");
-    }
-  }
+    await copy(code, "main", ui.copiedTailwindClasses);
+}
 
   return (
     <div className="flex h-full min-h-0 flex-1 flex-col gap-2 rounded-xl border border-input bg-card/60 p-3 shadow-xs">
@@ -102,12 +93,8 @@ export function TailwindOutputViewer({
           )}
           <span>
             {copied
-              ? language === "vi"
-                ? "Đã chép"
-                : "Copied"
-              : language === "vi"
-                ? "Sao chép"
-                : "Copy"}
+              ? ui.copied
+              : ui.copy}
           </span>
         </Button>
       </div>
@@ -117,9 +104,7 @@ export function TailwindOutputViewer({
           <div className="flex h-full flex-col items-center justify-center p-6 text-center text-muted-foreground gap-2">
             <Paintbrush className="size-8 text-muted-foreground/30" />
             <p className="text-xs">
-              {language === "vi"
-                ? "Nhập CSS vào khung bên trái để sinh class Tailwind tương ứng."
-                : "Enter CSS on the left to generate the matching Tailwind classes."}
+              {ui.enterCssOnTheLeft}
             </p>
           </div>
         ) : (
@@ -135,7 +120,7 @@ export function TailwindOutputViewer({
       {code && (
         <div className="flex items-center justify-between text-[11px] text-muted-foreground px-1">
           <span className="font-mono">
-            {classes.length} {language === "vi" ? "class" : "classes"}
+            {classes.length} {ui.classes}
           </span>
         </div>
       )}

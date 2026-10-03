@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./similarity-output-viewer.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState } from "react";
 import {
 BrainCircuit,
@@ -10,11 +12,11 @@ ChevronUp,
 Activity,
 Sparkles
 } from "lucide-react";
-import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import {
 type SimilarityResult,
 getSimilarityLevel,
@@ -30,6 +32,8 @@ export function SimilarityOutputViewer({
   result,
   isComputing,
 }: SimilarityOutputViewerProps) {
+  const ui = useToolStrings(STRINGS);
+  const { copy } = useCopy();
   const { language } = useLanguage();
   const [showFullVectorA, setShowFullVectorA] = useState(false);
   const [showFullVectorB, setShowFullVectorB] = useState(false);
@@ -41,8 +45,9 @@ export function SimilarityOutputViewer({
   const percentage = result ? Math.max(0, Math.min(100, Math.round(result.similarity * 1000) / 10)) : 0;
 
   const handleCopyVector = async (vector: number[], which: "A" | "B") => {
-    try {
-      await navigator.clipboard.writeText(JSON.stringify(vector, null, 2));
+    if (await copy(JSON.stringify(vector, null, 2), undefined, language === "vi"
+          ? `Đã sao chép mảng Vector ${which} (384 số thực)`
+          : `Copied Vector ${which} array (384 float dimensions)`)) {
       if (which === "A") {
         setCopiedA(true);
         setTimeout(() => setCopiedA(false), 2000);
@@ -50,13 +55,6 @@ export function SimilarityOutputViewer({
         setCopiedB(true);
         setTimeout(() => setCopiedB(false), 2000);
       }
-      toast.success(
-        language === "vi"
-          ? `Đã sao chép mảng Vector ${which} (384 số thực)`
-          : `Copied Vector ${which} array (384 float dimensions)`
-      );
-    } catch {
-      toast.error(language === "vi" ? "Không thể sao chép." : "Cannot copy.");
     }
   };
 
@@ -71,17 +69,9 @@ Thời gian suy luận: ${result.executionTimeMs}ms
 Vector A (5 số đầu): ${formatVectorPreview(result.vectorA, 5)}
 Vector B (5 số đầu): ${formatVectorPreview(result.vectorB, 5)}
 `;
-    try {
-      await navigator.clipboard.writeText(report);
+    if (await copy(report, undefined, ui.copiedSimilarityReport)) {
       setCopiedReport(true);
       setTimeout(() => setCopiedReport(false), 2000);
-      toast.success(
-        language === "vi"
-          ? "Đã sao chép báo cáo tương đồng!"
-          : "Copied similarity report!"
-      );
-    } catch {
-      toast.error(language === "vi" ? "Không thể sao chép." : "Cannot copy.");
     }
   };
 
@@ -92,7 +82,7 @@ Vector B (5 số đầu): ${formatVectorPreview(result.vectorB, 5)}
         <div className="flex items-center gap-2">
           <BrainCircuit className="size-4 text-emerald-700 dark:text-emerald-400" />
           <span className="font-mono text-xs font-bold text-foreground">
-            {language === "vi" ? "Kết quả Cosine Similarity" : "Cosine Similarity Result"}
+            {ui.cosineSimilarityResult}
           </span>
           <Badge
             variant="outline"
@@ -121,12 +111,8 @@ Vector B (5 số đầu): ${formatVectorPreview(result.vectorB, 5)}
             )}
             <span className="hidden sm:inline">
               {copiedReport
-                ? language === "vi"
-                  ? "Đã sao chép!"
-                  : "Copied!"
-                : language === "vi"
-                ? "Sao chép báo cáo"
-                : "Copy Report"}
+                ? ui.copied
+                : ui.copyReport}
             </span>
           </Button>
         )}
@@ -140,14 +126,10 @@ Vector B (5 số đầu): ${formatVectorPreview(result.vectorB, 5)}
               <Activity className="size-6 animate-spin" />
             </div>
             <h4 className="text-sm font-semibold text-foreground">
-              {language === "vi"
-                ? "Đang tính toán vector embeddings..."
-                : "Computing vector embeddings..."}
+              {ui.computingVectorEmbeddings}
             </h4>
             <p className="mt-1 text-xs text-muted-foreground">
-              {language === "vi"
-                ? "Thực thi mạng nơ-ron Transformer trực tiếp trên WebAssembly worker."
-                : "Running Transformer neural network directly in WebAssembly worker."}
+              {ui.runningTransformerNeuralNetworkDirectly}
             </p>
           </div>
         ) : !result ? (
@@ -156,14 +138,10 @@ Vector B (5 số đầu): ${formatVectorPreview(result.vectorB, 5)}
               <Sparkles className="size-6 text-emerald-500/50" />
             </div>
             <h4 className="text-sm font-semibold text-foreground">
-              {language === "vi"
-                ? "Chưa có dữ liệu so sánh"
-                : "No comparison data yet"}
+              {ui.noComparisonDataYet}
             </h4>
             <p className="mt-1 max-w-sm text-xs text-muted-foreground leading-relaxed">
-              {language === "vi"
-                ? "Nhập hai đoạn văn bản A và B ở khung bên trái hoặc chọn một mẫu có sẵn, sau đó bấm 'Tạo Embeddings & So sánh'."
-                : "Enter Text A and Text B on the left or pick a sample preset, then click 'Generate & Compare'."}
+              {ui.enterTextAAndText}
             </p>
           </div>
         ) : (
@@ -173,7 +151,7 @@ Vector B (5 số đầu): ${formatVectorPreview(result.vectorB, 5)}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-1">
                   <span className="text-xs text-muted-foreground font-medium uppercase tracking-wider">
-                    {language === "vi" ? "Độ tương đồng ngữ nghĩa" : "Semantic Similarity"}
+                    {ui.semanticSimilarity}
                   </span>
                   <div className="flex items-baseline gap-2.5">
                     <span className="text-3xl sm:text-4xl font-black font-mono tracking-tight text-foreground">
@@ -224,19 +202,15 @@ Vector B (5 số đầu): ${formatVectorPreview(result.vectorB, 5)}
               <div className="rounded-lg bg-muted/40 p-3 text-xs text-muted-foreground leading-relaxed border border-border/40">
                 <p>
                   <strong className="text-foreground">
-                    {language === "vi" ? "Nhận xét:" : "Interpretation:"}{" "}
+                    {ui.interpretation}{" "}
                   </strong>
                   {language === "vi"
                     ? levelInfo?.descriptionVi
                     : levelInfo?.descriptionEn}
                   .{" "}
                   {percentage >= 75
-                    ? language === "vi"
-                      ? "Hai văn bản này rất phù hợp để làm tài liệu đối sánh ngữ nghĩa trong hệ thống tìm kiếm Vector Search hoặc RAG (Retrieval-Augmented Generation)."
-                      : "These two texts share strong contextual semantics, making them high-confidence matches in Vector Search or RAG pipelines."
-                    : language === "vi"
-                    ? "Hai văn bản có sự phân hóa rõ rệt về mặt ngữ nghĩa trong không gian vector đa chiều."
-                    : "The texts are well-separated in the 384-dimensional embedding space."}
+                    ? ui.theseTwoTextsShareStrong
+                    : ui.theTextsAreWellSeparated}
                 </p>
               </div>
             </div>
@@ -247,9 +221,7 @@ Vector B (5 số đầu): ${formatVectorPreview(result.vectorB, 5)}
                 <h4 className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                   <Layers className="size-3.5 text-emerald-700 dark:text-emerald-400" />
                   <span>
-                    {language === "vi"
-                      ? "Không gian Vector 384 chiều (Dense Vectors)"
-                      : "384-Dimensional Dense Vectors"}
+                    {ui.text384DimensionalDenseVectors}
                   </span>
                 </h4>
                 <span className="text-[11px] text-muted-foreground">

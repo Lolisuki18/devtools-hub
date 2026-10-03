@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./uuid-generator-tab.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useCallback,useEffect } from "react";
 import {
 Check,
@@ -18,10 +20,13 @@ generateBatchIdentifiers,
 } from "@/lib/uuid-hash-utils";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 
 const QUICK_COUNTS = [1, 5, 10, 25, 50, 100];
 
 export function UuidGeneratorTab() {
+  const ui = useToolStrings(STRINGS);
+  const { copy } = useCopy();
   const { language } = useLanguage();
 
   const [version, setVersion] = useState<UuidVersion>("v4");
@@ -51,32 +56,20 @@ export function UuidGeneratorTab() {
 
   // Copy single item
   const handleCopySingle = async (text: string, idx: number) => {
-    try {
-      await navigator.clipboard.writeText(text);
+    if (await copy(text, undefined, ui.copiedIdentifier)) {
       setCopiedIndex(idx);
-      toast.success(
-        language === "vi" ? "Đã sao chép định danh" : "Copied identifier"
-      );
       setTimeout(() => setCopiedIndex(null), 1500);
-    } catch {
-      toast.error(language === "vi" ? "Không thể sao chép" : "Failed to copy");
     }
   };
 
   // Copy all items
   const handleCopyAll = async () => {
     if (identifiers.length === 0) return;
-    try {
-      await navigator.clipboard.writeText(identifiers.join("\n"));
-      setCopiedAll(true);
-      toast.success(
-        language === "vi"
+    if (await copy(identifiers.join("\n"), undefined, language === "vi"
           ? `Đã sao chép ${identifiers.length} định danh vào clipboard`
-          : `Copied ${identifiers.length} identifiers to clipboard`
-      );
+          : `Copied ${identifiers.length} identifiers to clipboard`)) {
+      setCopiedAll(true);
       setTimeout(() => setCopiedAll(false), 2000);
-    } catch {
-      toast.error(language === "vi" ? "Không thể sao chép" : "Failed to copy");
     }
   };
 
@@ -95,10 +88,10 @@ export function UuidGeneratorTab() {
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       toast.success(
-        language === "vi" ? "Đã tải file danh sách về máy" : "Downloaded identifiers list"
+        ui.downloadedIdentifiersList
       );
     } catch {
-      toast.error(language === "vi" ? "Không thể tải file" : "Failed to download");
+      toast.error(ui.failedToDownload);
     }
   };
 
@@ -110,7 +103,7 @@ export function UuidGeneratorTab() {
           {/* Version Selector Tabs */}
           <div className="flex items-center gap-1.5 flex-wrap">
             <span className="text-xs font-semibold text-foreground mr-1">
-              {language === "vi" ? "Phiên bản:" : "Format:"}
+              {ui.format}
             </span>
             <div className="inline-flex rounded-lg border border-border/80 bg-muted/50 p-1 text-xs shadow-2xs">
               <button
@@ -172,7 +165,7 @@ export function UuidGeneratorTab() {
               className="gap-1.5 bg-emerald-700 hover:bg-emerald-700 text-white shadow-xs font-semibold"
             >
               <RefreshCw className="size-3.5" />
-              <span>{language === "vi" ? "Tạo mới" : "Generate"}</span>
+              <span>{ui.generate}</span>
             </Button>
           </div>
         </div>
@@ -182,11 +175,11 @@ export function UuidGeneratorTab() {
           {/* Quantity Controls */}
           <div className="flex items-center gap-2">
             <span className="text-muted-foreground whitespace-nowrap">
-              {language === "vi" ? "Số lượng (1–500):" : "Quantity (1–500):"}
+              {ui.quantity1500}
             </span>
             <input
               type="number"
-              aria-label={language === "vi" ? "Số lượng" : "Quantity"}
+              aria-label={ui.quantity}
               min={1}
               max={500}
               value={count}
@@ -222,7 +215,7 @@ export function UuidGeneratorTab() {
                 onChange={(e) => setOptions({ ...options, uppercase: e.target.checked })}
                 className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
               />
-              <span>{language === "vi" ? "Chữ hoa (UPPERCASE)" : "Uppercase"}</span>
+              <span>{ui.uppercase}</span>
             </label>
 
             {version !== "ulid" && (
@@ -233,7 +226,7 @@ export function UuidGeneratorTab() {
                   onChange={(e) => setOptions({ ...options, noHyphens: e.target.checked })}
                   className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
                 />
-                <span>{language === "vi" ? "Bỏ dấu gạch ngang (-)" : "No Hyphens"}</span>
+                <span>{ui.noHyphens}</span>
               </label>
             )}
 
@@ -244,7 +237,7 @@ export function UuidGeneratorTab() {
                 onChange={(e) => setOptions({ ...options, braces: e.target.checked })}
                 className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
               />
-              <span>{language === "vi" ? "Dấu ngoặc nhọn {…}" : "Braces {…}"}</span>
+              <span>{ui.braces}</span>
             </label>
           </div>
         </div>
@@ -257,10 +250,10 @@ export function UuidGeneratorTab() {
           <div className="flex items-center gap-2">
             <Hash className="size-4 text-emerald-700 dark:text-emerald-400" />
             <h3 className="text-xs font-semibold text-foreground">
-              {language === "vi" ? "Danh sách định danh được tạo" : "Generated Identifiers"}
+              {ui.generatedIdentifiers}
             </h3>
             <Badge variant="outline" className="font-mono text-[10px] bg-muted/60">
-              {identifiers.length} {language === "vi" ? "mã" : "items"}
+              {identifiers.length} {ui.items}
             </Badge>
           </div>
 
@@ -276,7 +269,7 @@ export function UuidGeneratorTab() {
               ) : (
                 <Copy className="size-3" />
               )}
-              <span>{copiedAll ? (language === "vi" ? "Đã chép" : "Copied") : (language === "vi" ? "Sao chép tất cả" : "Copy All")}</span>
+              <span>{copiedAll ? (ui.copied) : (ui.copyAll)}</span>
             </Button>
 
             <Button
@@ -286,7 +279,7 @@ export function UuidGeneratorTab() {
               className="h-7 gap-1 text-xs text-muted-foreground hover:text-foreground"
             >
               <Download className="size-3" />
-              <span className="hidden sm:inline">{language === "vi" ? "Tải .txt" : "Download .txt"}</span>
+              <span className="hidden sm:inline">{ui.downloadTxt}</span>
             </Button>
           </div>
         </div>
@@ -313,7 +306,7 @@ export function UuidGeneratorTab() {
                   size="xs"
                   onClick={() => handleCopySingle(item, idx)}
                   className="h-6 w-6 p-0 text-muted-foreground group-hover:text-foreground opacity-60 group-hover:opacity-100 transition-opacity cursor-pointer shrink-0"
-                  title={language === "vi" ? "Sao chép mã này" : "Copy this identifier"}
+                  title={ui.copyThisIdentifier}
                 >
                   {copiedIndex === idx ? (
                     <Check className="size-3 text-emerald-700 dark:text-emerald-400" />

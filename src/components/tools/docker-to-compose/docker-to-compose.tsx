@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./docker-to-compose.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo,useEffect,useCallback,useRef } from "react";
 import {
 Terminal,
@@ -16,6 +18,7 @@ import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import {
 parseDockerRunCommands,
 DEFAULT_DOCKER_OPTIONS,
@@ -39,6 +42,8 @@ interface DockerToComposeProps {
 }
 
 export function DockerToCompose({ icon }: DockerToComposeProps) {
+  const ui = useToolStrings(STRINGS);
+  const { copy } = useCopy();
   const { dict, language } = useLanguage();
 
   const initialPreset = DOCKER_PRESETS[0];
@@ -97,9 +102,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
       if (text) {
         setRawCommand(text.trim());
         toast.success(
-          language === "vi"
-            ? "Đã dán lệnh từ clipboard"
-            : "Pasted command from clipboard"
+          ui.pastedCommandFromClipboard
         );
       }
     } catch {
@@ -120,12 +123,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
 
   const handleCopyActive = async () => {
     if (!result.yaml) return;
-    try {
-      await navigator.clipboard.writeText(result.yaml);
-      toast.success(dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
-    }
+    await copy(result.yaml);
   };
 
   const handleDownloadActive = () => {
@@ -146,7 +144,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
       );
     } catch {
       toast.error(
-        language === "vi" ? "Không thể tải tệp tin." : "Cannot download file."
+        ui.cannotDownloadFile
       );
     }
   };
@@ -167,7 +165,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
 
     setRawCommand(formatted);
     toast.success(
-      language === "vi" ? "Đã căn chỉnh lệnh với gạch chéo \\" : "Formatted with backslashes"
+      ui.formattedWithBackslashes
     );
   };
 
@@ -176,14 +174,10 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
   return (
     <ToolLayout
       title={
-        language === "vi"
-          ? "Docker Run sang Docker Compose"
-          : "Docker Run to Docker Compose"
+        ui.dockerRunToDockerCompose
       }
       description={
-        language === "vi"
-          ? "Chuyển đổi lệnh 'docker run' CLI dài và phức tạp thành file cấu hình 'docker-compose.yml' chuẩn xác, 100% trong trình duyệt."
-          : "Convert complex 'docker run' CLI commands into formatted, production-ready 'docker-compose.yml' files instantly."
+        ui.convertComplexDockerRunCli
       }
       icon={icon}
       actions={
@@ -201,12 +195,12 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
               render={<Button variant="outline" size="sm" className="gap-1.5" />}
             >
               <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-              <span>{language === "vi" ? "Lệnh mẫu" : "Sample Commands"}</span>
+              <span>{ui.sampleCommands}</span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-64">
               <DropdownMenuLabel className="text-xs text-muted-foreground">
-                {language === "vi" ? "Chọn mẫu container thử nghiệm" : "Select Sample"}
+                {ui.selectSample}
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               {DOCKER_PRESETS.map((preset) => (
@@ -233,7 +227,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
           >
             <Copy className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             <span className="hidden sm:inline">
-              {language === "vi" ? "Sao chép YAML" : "Copy YAML"}
+              {ui.copyYaml}
             </span>
           </Button>
 
@@ -247,7 +241,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
           >
             <Download className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             <span className="hidden sm:inline">
-              {language === "vi" ? "Tải về" : "Download"}
+              {ui.download}
             </span>
           </Button>
 
@@ -268,9 +262,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
           <div className="flex items-center gap-3">
             {!rawCommand.trim() ? (
               <span className="text-muted-foreground">
-                {language === "vi"
-                  ? "Chờ nhập lệnh docker run..."
-                  : "Waiting for docker run command..."}
+                {ui.waitingForDockerRunCommand}
               </span>
             ) : isValidCommand ? (
               <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
@@ -285,7 +277,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
               <div className="flex items-center gap-1.5 text-rose-700 dark:text-rose-400 font-medium">
                 <span className="size-2 rounded-full bg-rose-500 animate-pulse" />
                 <span>
-                  {language === "vi" ? "Cần điều chỉnh cú pháp" : "Syntax error"}
+                  {ui.syntaxError}
                 </span>
               </div>
             )}
@@ -295,7 +287,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
               suppressHydrationWarning
             >
               {rawCommand.length.toLocaleString("en-US")} {dict.common.chars} (
-              {inputLines.length} {language === "vi" ? "dòng" : "lines"})
+              {inputLines.length} {ui.lines})
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -330,7 +322,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
               className="h-7 rounded-md border border-input bg-background/80 px-2 font-mono text-xs font-semibold text-foreground outline-none focus:border-emerald-500/60 shadow-2xs cursor-pointer"
             >
               <option value="none">
-                {language === "vi" ? "Chuẩn mới (Bỏ qua version)" : "Modern Spec (No version)"}
+                {ui.modernSpecNoVersion}
               </option>
               <option value="3.8">v3.8 (Phổ biến)</option>
               <option value="3">v3.0</option>
@@ -343,7 +335,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
           {/* Environment format */}
           <div className="flex items-center gap-1.5">
             <label className="text-[11px] font-medium text-muted-foreground whitespace-nowrap">
-              {language === "vi" ? "Định dạng Env:" : "Env Format:"}
+              {ui.envFormat}
             </label>
             <div className="flex items-center rounded-md border border-border/80 bg-background/80 p-0.5 shadow-2xs">
               <button
@@ -384,7 +376,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
               className="size-3.5 accent-emerald-600 cursor-pointer"
             />
             <span className="text-xs text-foreground font-medium">
-              {language === "vi" ? "Tự khai báo named volumes" : "Auto declare volumes"}
+              {ui.autoDeclareVolumes}
             </span>
           </label>
 
@@ -399,7 +391,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
               className="size-3.5 accent-emerald-600 cursor-pointer"
             />
             <span className="text-xs text-foreground font-medium">
-              {language === "vi" ? "Tự khai báo networks" : "Auto declare networks"}
+              {ui.autoDeclareNetworks}
             </span>
           </label>
         </div>
@@ -413,9 +405,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
               <div className="flex items-center gap-2">
                 <Terminal className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <h3 className="text-xs font-semibold text-foreground">
-                  {language === "vi"
-                    ? "Câu lệnh Docker Run CLI đầu vào"
-                    : "Raw Docker Run CLI"}
+                  {ui.rawDockerRunCli}
                 </h3>
               </div>
               <div className="flex items-center gap-1">
@@ -429,7 +419,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
                 >
                   <Sparkles className="size-3" />
                   <span className="hidden sm:inline">
-                    {language === "vi" ? "Căn dòng" : "Format"}
+                    {ui.format}
                   </span>
                 </Button>
                 <Button
@@ -438,7 +428,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
                   onClick={handlePaste}
                   className="h-7 text-xs text-muted-foreground hover:text-foreground"
                 >
-                  <span>{language === "vi" ? "Dán" : "Paste"}</span>
+                  <span>{ui.paste}</span>
                 </Button>
               </div>
             </div>
@@ -479,7 +469,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
             {/* Quick tips */}
             <div className="flex flex-wrap items-center gap-1.5 shrink-0 text-[10px] text-muted-foreground">
               <span className="font-semibold text-foreground/80">
-                {language === "vi" ? "Hỗ trợ:" : "Supports:"}
+                {ui.supports}
               </span>
               <span className="rounded bg-muted/60 px-1.5 py-0.5 font-mono">--name</span>
               <span className="rounded bg-muted/60 px-1.5 py-0.5 font-mono">-p / -v / -e</span>
@@ -487,7 +477,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
               <span className="rounded bg-muted/60 px-1.5 py-0.5 font-mono">--restart</span>
               <span className="rounded bg-muted/60 px-1.5 py-0.5 font-mono">--memory / --cpus</span>
               <span className="rounded bg-muted/60 px-1.5 py-0.5 font-mono">
-                {language === "vi" ? "Nhiều lệnh cùng lúc" : "Multi-command"}
+                {ui.multiCommand}
               </span>
             </div>
           </div>

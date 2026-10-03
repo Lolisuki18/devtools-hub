@@ -1,15 +1,17 @@
 "use client";
 
-import React, { useState } from "react";
+import { STRINGS } from "./pqc-playground.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { useState } from "react";
 import {
-  Atom,
-  Key,
-  FileSignature,
-  Layers,
-  ShieldAlert,
-  Cpu,
-  ShieldCheck,
-  type LucideIcon,
+Atom,
+Key,
+FileSignature,
+Layers,
+ShieldAlert,
+Cpu,
+ShieldCheck,
+type LucideIcon,
 } from "lucide-react";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { Badge } from "@/components/ui/badge";
@@ -24,6 +26,7 @@ interface PqcPlaygroundProps {
 }
 
 export function PqcPlayground({ icon: Icon = Atom }: PqcPlaygroundProps) {
+  const ui = useToolStrings(STRINGS);
   const { language } = useLanguage();
   const isVi = language === "vi";
 
@@ -32,14 +35,10 @@ export function PqcPlayground({ icon: Icon = Atom }: PqcPlaygroundProps) {
   return (
     <ToolLayout
       title={
-        isVi
-          ? "Sân chơi Mật mã Kháng Lượng tử (Post-Quantum Cryptography)"
-          : "Post-Quantum Cryptography Playground"
+        ui.postQuantumCryptographyPlayground
       }
       description={
-        isVi
-          ? "Mô phỏng và thực thi thuật toán NIST FIPS 203 (ML-KEM / Kyber) và FIPS 204 (ML-DSA / Dilithium) 100% trong RAM trình duyệt"
-          : "Interactive sandbox for NIST FIPS 203 (ML-KEM / Kyber) & FIPS 204 (ML-DSA / Dilithium) running 100% client-side"
+        ui.interactiveSandboxForNistFips
       }
       icon={Icon}
       actions={
@@ -58,12 +57,12 @@ export function PqcPlayground({ icon: Icon = Atom }: PqcPlaygroundProps) {
           <span className="text-muted-foreground">•</span>
           <span className="flex items-center gap-1.5 text-sky-700 dark:text-sky-400">
             <Cpu className="size-3" />
-            <span>{isVi ? "Thực thi 100% Client RAM (0 Network Calls)" : "100% In-Memory RAM (0 Calls)"}</span>
+            <span>{ui.text100InMemoryRam0}</span>
           </span>
           <span className="text-muted-foreground">•</span>
           <span className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold">
             <ShieldCheck className="size-3" />
-            <span>{isVi ? "Shor-Resistant Lattice" : "Shor-Resistant Lattice"}</span>
+            <span>{ui.shorResistantLattice}</span>
           </span>
         </>
       }
@@ -83,7 +82,7 @@ export function PqcPlayground({ icon: Icon = Atom }: PqcPlaygroundProps) {
                 }`}
               >
                 <Key className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-                <span>{isVi ? "Đóng gói Khóa (ML-KEM / Kyber)" : "Key Encapsulation (ML-KEM)"}</span>
+                <span>{ui.keyEncapsulationMlKem}</span>
               </button>
 
               <button
@@ -96,7 +95,7 @@ export function PqcPlayground({ icon: Icon = Atom }: PqcPlaygroundProps) {
                 }`}
               >
                 <FileSignature className="size-3.5 text-sky-700 dark:text-sky-400" />
-                <span>{isVi ? "Chữ ký Số (ML-DSA / Dilithium)" : "Digital Signatures (ML-DSA)"}</span>
+                <span>{ui.digitalSignaturesMlDsa}</span>
               </button>
 
               <button
@@ -109,7 +108,7 @@ export function PqcPlayground({ icon: Icon = Atom }: PqcPlaygroundProps) {
                 }`}
               >
                 <Layers className="size-3.5 text-indigo-700 dark:text-indigo-400" />
-                <span>{isVi ? "So sánh Kích thước & Phân mảnh Gói tin" : "Size Matrix & MTU Fragmentation"}</span>
+                <span>{ui.sizeMatrixMtuFragmentation}</span>
               </button>
 
               <button
@@ -122,7 +121,7 @@ export function PqcPlayground({ icon: Icon = Atom }: PqcPlaygroundProps) {
                 }`}
               >
                 <ShieldAlert className="size-3.5 text-rose-700 dark:text-rose-400" />
-                <span>{isVi ? "Mối đe dọa HNDL & Shor" : "Quantum Threats & HNDL"}</span>
+                <span>{ui.quantumThreatsHndl}</span>
               </button>
             </div>
           </div>

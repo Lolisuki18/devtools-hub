@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./node-detail-panel.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import {
 Flame,
 AlertTriangle,
@@ -23,6 +25,7 @@ export function NodeDetailPanel({
   node,
   onClose,
 }: NodeDetailPanelProps) {
+  const ui = useToolStrings(STRINGS);
   const { language } = useLanguage();
 
   if (!node) {
@@ -30,12 +33,10 @@ export function NodeDetailPanel({
       <div className="h-full flex flex-col items-center justify-center p-8 text-center border rounded-xl border-dashed border-border bg-card/30 text-muted-foreground">
         <Layers className="w-10 h-10 stroke-1 opacity-40 mb-3" />
         <p className="text-sm font-medium text-foreground">
-          {language === "vi" ? "Chưa chọn nút thực thi nào" : "No Plan Node Selected"}
+          {ui.noPlanNodeSelected}
         </p>
         <p className="text-xs text-muted-foreground mt-1 max-w-xs">
-          {language === "vi"
-            ? "Nhấp vào bất kỳ nút nào trên sơ đồ cây bên trái để xem chi tiết chi phí, thời gian, bộ đệm RAM/đĩa và gợi ý tối ưu."
-            : "Click on any operation node in the plan tree to view cost, timings, buffer usage, and tuning advice."}
+          {ui.clickOnAnyOperationNode}
         </p>
       </div>
     );
@@ -84,7 +85,7 @@ export function NodeDetailPanel({
           <div className="space-y-2">
             <div className="font-semibold text-foreground flex items-center gap-1.5 text-xs">
               <Lightbulb className="w-4 h-4 text-amber-700 dark:text-amber-400" />
-              <span>{language === "vi" ? "Gợi ý tối ưu hóa (Optimization Tips)" : "Actionable Tuning Tips"}</span>
+              <span>{ui.actionableTuningTips}</span>
             </div>
 
             {node.issues.map((issue, idx) => (
@@ -107,7 +108,7 @@ export function NodeDetailPanel({
                 <p className="leading-relaxed">{language === "vi" ? issue.descriptionVi : issue.descriptionEn}</p>
                 <div className="pt-1 border-t border-current/20 flex items-start gap-1 font-medium">
                   <span className="font-bold text-[11px] shrink-0">
-                    {language === "vi" ? "Giải pháp: " : "Action: "}
+                    {ui.action}
                   </span>
                   <span className="font-mono text-[11px] leading-relaxed select-all">
                     {language === "vi" ? issue.recommendationVi : issue.recommendationEn}
@@ -122,30 +123,30 @@ export function NodeDetailPanel({
         <div className="space-y-2">
           <div className="font-semibold text-foreground flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5 text-primary" />
-            <span>{language === "vi" ? "Thời gian thực thi (Actual Timings)" : "Actual Timings"}</span>
+            <span>{ui.actualTimings}</span>
           </div>
 
           <div className="grid grid-cols-2 gap-2 bg-muted/40 p-2.5 rounded-lg border border-border/60">
             <div>
-              <div className="text-[11px] text-muted-foreground">{language === "vi" ? "Thời gian riêng (Exclusive)" : "Exclusive Time"}</div>
+              <div className="text-[11px] text-muted-foreground">{ui.exclusiveTime}</div>
               <div className="font-mono font-bold text-sm text-foreground">
                 {node.exclusiveTime.toFixed(2)} ms
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-muted-foreground">{language === "vi" ? "Tỷ lệ trên tổng truy vấn" : "% of Query Time"}</div>
+              <div className="text-[11px] text-muted-foreground">{ui.ofQueryTime}</div>
               <div className={`font-mono font-bold text-sm ${node.percentOfTotal >= 30 ? "text-red-700 dark:text-red-400" : "text-foreground"}`}>
                 {node.percentOfTotal.toFixed(1)}%
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-muted-foreground">{language === "vi" ? "Tổng thời gian (Inclusive)" : "Inclusive Time"}</div>
+              <div className="text-[11px] text-muted-foreground">{ui.inclusiveTime}</div>
               <div className="font-mono text-xs text-muted-foreground">
                 {node.inclusiveTime.toFixed(2)} ms
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-muted-foreground">{language === "vi" ? "Số vòng lặp (Loops)" : "Loops Count"}</div>
+              <div className="text-[11px] text-muted-foreground">{ui.loopsCount}</div>
               <div className="font-mono text-xs text-muted-foreground">
                 {node.actualLoops || 1}
               </div>
@@ -158,30 +159,30 @@ export function NodeDetailPanel({
           <div className="font-semibold text-foreground flex items-center justify-between">
             <span className="flex items-center gap-1.5">
               <Database className="w-3.5 h-3.5 text-primary" />
-              <span>{language === "vi" ? "Độ chính xác ước lượng số dòng" : "Row Estimation Accuracy"}</span>
+              <span>{ui.rowEstimationAccuracy}</span>
             </span>
             {node.isStaleStats && (
               <Badge variant="outline" className="border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-400 text-[10px] h-4.5 px-1.5">
-                {language === "vi" ? "Cần chạy ANALYZE" : "Stale Stats"}
+                {ui.staleStats}
               </Badge>
             )}
           </div>
 
           <div className="grid grid-cols-3 gap-2 bg-muted/40 p-2.5 rounded-lg border border-border/60 text-center font-mono">
             <div>
-              <div className="text-[10px] text-muted-foreground">{language === "vi" ? "Kế hoạch (Plan)" : "Planned"}</div>
+              <div className="text-[10px] text-muted-foreground">{ui.planned}</div>
               <div className="text-xs font-semibold text-foreground mt-0.5">
                 {node.planRows.toLocaleString("en-US")}
               </div>
             </div>
             <div>
-              <div className="text-[10px] text-muted-foreground">{language === "vi" ? "Thực tế (Actual)" : "Actual"}</div>
+              <div className="text-[10px] text-muted-foreground">{ui.actual}</div>
               <div className="text-xs font-semibold text-foreground mt-0.5">
                 {node.actualRows !== undefined ? node.actualRows.toLocaleString("en-US") : "N/A"}
               </div>
             </div>
             <div>
-              <div className="text-[10px] text-muted-foreground">{language === "vi" ? "Chênh lệch" : "Multiplier"}</div>
+              <div className="text-[10px] text-muted-foreground">{ui.multiplier}</div>
               <div className={`text-xs font-bold mt-0.5 ${node.isStaleStats ? "text-amber-700 dark:text-amber-400" : "text-emerald-700 dark:text-emerald-400"}`}>
                 {node.actualRows !== undefined ? `${node.estimationFactor.toFixed(1)}x` : "1.0x"}
               </div>
@@ -195,7 +196,7 @@ export function NodeDetailPanel({
             <div className="font-semibold text-foreground flex items-center justify-between">
               <span className="flex items-center gap-1.5">
                 <HardDrive className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" />
-                <span>{language === "vi" ? "Bộ đệm I/O & Tỷ lệ trúng RAM (Buffers)" : "Buffer I/O & Cache Hit"}</span>
+                <span>{ui.bufferIOCacheHit}</span>
               </span>
               <span className="font-mono text-xs font-bold text-foreground">
                 {node.buffers.hitRatio.toFixed(1)}% RAM
@@ -234,13 +235,13 @@ export function NodeDetailPanel({
           <div className="space-y-2">
             <div className="font-semibold text-foreground flex items-center gap-1.5">
               <Filter className="w-3.5 h-3.5 text-primary" />
-              <span>{language === "vi" ? "Điều kiện lọc & Chỉ mục (Predicates)" : "Predicates & Indexes"}</span>
+              <span>{ui.predicatesIndexes}</span>
             </div>
 
             <div className="space-y-2 bg-muted/30 p-2.5 rounded-lg border border-border/60">
               {node.indexName && (
                 <div>
-                  <span className="text-[10px] text-muted-foreground block">{language === "vi" ? "Tên chỉ mục (Index Name):" : "Index Name:"}</span>
+                  <span className="text-[10px] text-muted-foreground block">{ui.indexName}</span>
                   <code className="text-[11px] font-mono font-semibold text-primary">{node.indexName}</code>
                 </div>
               )}
@@ -258,9 +259,9 @@ export function NodeDetailPanel({
                   <code className="text-[11px] font-mono text-foreground break-all">{node.filter}</code>
                   {node.rowsRemovedByFilter !== undefined && (
                     <div className="text-[11px] text-red-700 dark:text-red-400 mt-1 font-medium">
-                      ⚠️ {language === "vi" ? "Đã loại bỏ " : "Removed "}
+                      ⚠️ {ui.removed}
                       <strong>{node.rowsRemovedByFilter.toLocaleString("en-US")}</strong>
-                      {language === "vi" ? " dòng không thỏa mãn điều kiện Filter" : " rows by Filter"}
+                      {ui.rowsByFilter}
                     </div>
                   )}
                 </div>

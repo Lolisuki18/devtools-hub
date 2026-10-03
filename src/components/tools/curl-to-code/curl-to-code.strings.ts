@@ -1,0 +1,40 @@
+import { defineToolStrings } from "@/lib/i18n/tool-strings";
+
+export const STRINGS = defineToolStrings(
+  {
+    cannotFormatInvalidCurlCommand: "Không thể format: Lệnh cURL chưa hợp lệ",
+    formattedCurlCommand: "Đã định dạng lệnh cURL",
+    pastedCurlFromClipboard: "Đã dán lệnh cURL từ clipboard",
+    curlToCodeConverter: "Chuyển đổi cURL sang Code",
+    convertRawCurlCommandsInto: "Chuyển lệnh cURL thành mã gọi API cho JavaScript (Fetch, Axios), C# HttpClient, Dart và Python.",
+    loadSample: "Chèn cURL mẫu",
+    selectSampleCurl: "Chọn lệnh cURL mẫu",
+    copyCode: "Sao chép mã",
+    waitingForCurlCommand: "Chờ nhập lệnh cURL...",
+    validCurl: "cURL hợp lệ",
+    invalidCurlSyntax: "Lỗi cú pháp cURL",
+    lines: "dòng",
+    target: "Ngôn ngữ đích:",
+    rawCurlCommand: "Lệnh cURL đầu vào",
+    paste: "Dán",
+    pasteCurlCommandHereE: 'Dán lệnh cURL vào đây (ví dụ: curl -X POST "https://api.example.com/data" -H "Content-Type: application/json" -d \'{"id": 1}\')...',
+  },
+  {
+    cannotFormatInvalidCurlCommand: "Cannot format: Invalid cURL command",
+    formattedCurlCommand: "Formatted cURL command",
+    pastedCurlFromClipboard: "Pasted cURL from clipboard",
+    curlToCodeConverter: "cURL to Code Converter",
+    convertRawCurlCommandsInto: "Convert raw cURL commands into idiomatic API request code for JavaScript (Fetch, Axios), C# HttpClient, Dart, and Python.",
+    loadSample: "Load Sample",
+    selectSampleCurl: "Select Sample cURL",
+    copyCode: "Copy Code",
+    waitingForCurlCommand: "Waiting for cURL command...",
+    validCurl: "Valid cURL",
+    invalidCurlSyntax: "Invalid cURL Syntax",
+    lines: "lines",
+    target: "Target:",
+    rawCurlCommand: "Raw cURL Command",
+    paste: "Paste",
+    pasteCurlCommandHereE: 'Paste cURL command here (e.g. curl -X POST "https://api.example.com/data" -H "Content-Type: application/json" -d \'{"id": 1}\')...',
+  }
+);

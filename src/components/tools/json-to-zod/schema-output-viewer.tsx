@@ -1,20 +1,23 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { STRINGS } from "./schema-output-viewer.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { useMemo } from "react";
 import hljs from "@/lib/highlight";
 import {
-  Check,
-  Copy,
-  Download,
-  FileCode2,
-  Loader2,
-  ShieldCheck,
+Check,
+Copy,
+Download,
+FileCode2,
+Loader2,
+ShieldCheck,
 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 
 interface SchemaOutputViewerProps {
   code: string;
@@ -31,8 +34,10 @@ export function SchemaOutputViewer({
   isGenerating = false,
   error,
 }: SchemaOutputViewerProps) {
-  const { dict, language } = useLanguage();
-  const [copied, setCopied] = useState(false);
+  const ui = useToolStrings(STRINGS);
+  const { language } = useLanguage();
+  const { copy, copiedKey } = useCopy(2000);
+  const copied = copiedKey === "main";
 
   const lines = useMemo(() => {
     if (!code) return [];
@@ -53,15 +58,8 @@ export function SchemaOutputViewer({
 
   const handleCopy = async () => {
     if (!code) return;
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-      toast.success(dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
-    }
-  };
+    await copy(code, "main");
+};
 
   const handleDownload = () => {
     if (!code) return;
@@ -81,7 +79,7 @@ export function SchemaOutputViewer({
       );
     } catch {
       toast.error(
-        language === "vi" ? "Không thể tải tệp tin." : "Cannot download file."
+        ui.cannotDownloadFile
       );
     }
   };
@@ -110,7 +108,7 @@ export function SchemaOutputViewer({
           {isGenerating && (
             <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
               <Loader2 className="size-3 animate-spin text-emerald-700 dark:text-emerald-400" />
-              <span>{language === "vi" ? "Đang tạo..." : "Generating..."}</span>
+              <span>{ui.generating}</span>
             </div>
           )}
         </div>
@@ -121,9 +119,9 @@ export function SchemaOutputViewer({
               className="hidden sm:inline font-mono text-[11px] text-muted-foreground mr-1"
               suppressHydrationWarning
             >
-              {lines.length} {language === "vi" ? "dòng" : "lines"} •{" "}
+              {lines.length} {ui.lines} •{" "}
               {code.length.toLocaleString("en-US")}{" "}
-              {language === "vi" ? "ký tự" : "chars"}
+              {ui.chars}
             </span>
           )}
 
@@ -137,7 +135,7 @@ export function SchemaOutputViewer({
           >
             <Download className="size-3.5" />
             <span className="hidden sm:inline">
-              {language === "vi" ? "Tải về" : "Download"}
+              {ui.download}
             </span>
           </Button>
 
@@ -155,12 +153,8 @@ export function SchemaOutputViewer({
             )}
             <span>
               {copied
-                ? language === "vi"
-                  ? "Đã sao chép!"
-                  : "Copied!"
-                : language === "vi"
-                ? "Sao chép"
-                : "Copy"}
+                ? ui.copied
+                : ui.copy}
             </span>
           </Button>
         </div>
@@ -174,7 +168,7 @@ export function SchemaOutputViewer({
               <ShieldCheck className="size-5" />
             </div>
             <h4 className="text-sm font-semibold text-foreground">
-              {language === "vi" ? "Không thể tạo schema" : "Cannot generate schema"}
+              {ui.cannotGenerateSchema}
             </h4>
             <p className="mt-1 max-w-md text-xs text-muted-foreground font-mono leading-relaxed">
               {error}
@@ -184,9 +178,7 @@ export function SchemaOutputViewer({
           <div className="flex h-full flex-col items-center justify-center p-6 text-center text-muted-foreground">
             <ShieldCheck className="size-8 opacity-40 mb-2" />
             <p className="text-xs">
-              {language === "vi"
-                ? "Dán JSON vào khung bên trái để tự động tạo schema validation."
-                : "Paste JSON on the left to automatically generate a validation schema."}
+              {ui.pasteJsonOnTheLeft}
             </p>
           </div>
         ) : (

@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./sql-explain.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo } from "react";
 import {
 Network,
@@ -24,6 +26,7 @@ import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import {
 DropdownMenu,
 DropdownMenuContent,
@@ -50,6 +53,7 @@ interface SqlExplainVisualizerProps {
 export function SqlExplainVisualizer({
   icon: Icon = Network,
 }: SqlExplainVisualizerProps) {
+  const ui = useToolStrings(STRINGS);
   const { language } = useLanguage();
 
   const [rawInput, setRawInput] = useState<string>(EXPLAIN_PRESETS[0].query);
@@ -67,7 +71,8 @@ export function SqlExplainVisualizer({
   const [selectedNode, setSelectedNode] = useState<ExplainNode | null>(initialParse.node);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<"tree" | "issues" | "detail">("tree");
-  const [copied, setCopied] = useState(false);
+  const { copy, copiedKey } = useCopy(2000);
+  const copied = copiedKey === "main";
 
   // Auto detect format (JSON vs TEXT)
   const detectedFormat = useMemo(() => {
@@ -102,9 +107,7 @@ export function SqlExplainVisualizer({
       const err = caught as Error | undefined;
       setErrorMsg(
         err?.message ||
-          (language === "vi"
-            ? "Không thể phân tích kết quả EXPLAIN. Vui lòng kiểm tra lại định dạng."
-            : "Failed to parse EXPLAIN plan. Please check the format.")
+          (ui.failedToParseExplainPlan)
       );
       setParsedResult(null);
       setSelectedNode(null);
@@ -132,29 +135,16 @@ export function SqlExplainVisualizer({
 
   const handleCopyInput = async () => {
     if (!rawInput) return;
-    try {
-      await navigator.clipboard.writeText(rawInput);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-      toast.success(
-        language === "vi" ? "Đã sao chép vào clipboard" : "Copied to clipboard"
-      );
-    } catch {
-      toast.error(language === "vi" ? "Không thể sao chép" : "Failed to copy");
-    }
-  };
+    await copy(rawInput, "main", ui.copiedToClipboard);
+};
 
   return (
     <ToolLayout
       title={
-        language === "vi"
-          ? "Trực quan hóa PostgreSQL EXPLAIN ANALYZE"
-          : "PostgreSQL EXPLAIN ANALYZE Visualizer"
+        ui.postgresqlExplainAnalyzeVisualizer
       }
       description={
-        language === "vi"
-          ? "Phân tích cú pháp kế hoạch thực thi EXPLAIN (JSON hoặc Text), trực quan hóa sơ đồ cây, phát hiện điểm nghẽn (Bottlenecks) và đưa ra gợi ý tối ưu chỉ mục (Index) tức thì."
-          : "Parse PostgreSQL EXPLAIN ANALYZE (JSON/Text), visualize execution plan tree, highlight primary bottlenecks, buffer cache hits, and get actionable tuning advice."
+        ui.parsePostgresqlExplainAnalyzeJson
       }
       icon={Icon}
       actions={
@@ -174,14 +164,12 @@ export function SqlExplainVisualizer({
               render={<Button variant="outline" size="sm" className="gap-1.5" />}
             >
               <Sparkles className="size-3.5 text-primary" />
-              <span>{language === "vi" ? "Mẫu kế hoạch" : "Sample Plans"}</span>
+              <span>{ui.samplePlans}</span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-80">
               <DropdownMenuLabel className="text-xs text-muted-foreground">
-                {language === "vi"
-                  ? "Chọn mẫu kịch bản truy vấn để kiểm thử"
-                  : "Select Sample Execution Plan"}
+                {ui.selectSampleExecutionPlan}
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               {EXPLAIN_PRESETS.map((preset) => (
@@ -213,7 +201,7 @@ export function SqlExplainVisualizer({
             onClick={handleCopyInput}
             disabled={!rawInput}
             className="h-8 px-2 text-muted-foreground hover:text-foreground"
-            title={language === "vi" ? "Sao chép kế hoạch" : "Copy plan text"}
+            title={ui.copyPlanText}
           >
             {copied ? <Check className="size-3.5 text-emerald-700 dark:text-emerald-400" /> : <Copy className="size-3.5" />}
           </Button>
@@ -225,7 +213,7 @@ export function SqlExplainVisualizer({
             onClick={handleClear}
             disabled={!rawInput && !parsedResult}
             className="h-8 px-2 text-muted-foreground hover:text-foreground"
-            title={language === "vi" ? "Xóa nội dung" : "Clear content"}
+            title={ui.clearContent}
           >
             <Eraser className="size-3.5" />
           </Button>
@@ -242,7 +230,7 @@ export function SqlExplainVisualizer({
               <div className="flex items-center gap-2">
                 <FileCode2 className="size-4 text-primary" />
                 <span className="font-mono text-xs font-bold text-foreground">
-                  {language === "vi" ? "Đầu vào EXPLAIN (Text / JSON)" : "EXPLAIN Output"}
+                  {ui.explainOutput}
                 </span>
               </div>
 
@@ -258,7 +246,7 @@ export function SqlExplainVisualizer({
             {/* Quick Preset Chips */}
             <div className="shrink-0 border-b border-border/50 bg-background/40 px-3 py-2 flex items-center gap-1.5 overflow-x-auto">
               <span className="text-[11px] text-muted-foreground whitespace-nowrap mr-1">
-                {language === "vi" ? "Mẫu nhanh:" : "Presets:"}
+                {ui.presets}
               </span>
               {EXPLAIN_PRESETS.map((preset) => {
                 const isSelected = activePreset === preset.id;
@@ -288,9 +276,7 @@ export function SqlExplainVisualizer({
                   setActivePreset("");
                 }}
                 placeholder={
-                  language === "vi"
-                    ? "Dán kết quả lệnh EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON/TEXT) vào đây..."
-                    : "Paste PostgreSQL EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON/TEXT) output here..."
+                  ui.pastePostgresqlExplainAnalyzeBuffers
                 }
                 className="h-full min-h-[260px] w-full resize-none font-mono text-xs leading-relaxed text-foreground placeholder:text-muted-foreground/60 bg-transparent focus:outline-none"
               />
@@ -313,7 +299,7 @@ export function SqlExplainVisualizer({
               >
                 <Play className="size-4 fill-current" />
                 <span>
-                  {language === "vi" ? "Phân tích & Trực quan hóa" : "Parse & Visualize Plan"}
+                  {ui.parseVisualizePlan}
                 </span>
               </Button>
             </div>
@@ -349,7 +335,7 @@ export function SqlExplainVisualizer({
                         }`}
                       >
                         <Layers className="size-3.5 text-primary" />
-                        <span>{language === "vi" ? "Sơ đồ cây (Tree)" : "Plan Tree"}</span>
+                        <span>{ui.planTree}</span>
                       </button>
 
                       <button
@@ -362,7 +348,7 @@ export function SqlExplainVisualizer({
                         }`}
                       >
                         <AlertTriangle className="size-3.5 text-amber-700 dark:text-amber-400" />
-                        <span>{language === "vi" ? "Vấn đề & Cảnh báo" : "Issues"}</span>
+                        <span>{ui.issues}</span>
                         {parsedResult.summary.allIssues.length > 0 && (
                           <Badge variant="outline" className="font-mono text-[10px] h-4 px-1 ml-0.5">
                             {parsedResult.summary.allIssues.length}
@@ -380,7 +366,7 @@ export function SqlExplainVisualizer({
                         }`}
                       >
                         <SlidersHorizontal className="size-3.5 text-primary" />
-                        <span>{language === "vi" ? "Chi tiết nút" : "Node Detail"}</span>
+                        <span>{ui.nodeDetail}</span>
                         {selectedNode && (
                           <span className="text-[10px] text-muted-foreground font-mono truncate max-w-[100px]">
                             ({selectedNode.nodeType})
@@ -395,7 +381,7 @@ export function SqlExplainVisualizer({
                         onClick={() => setActiveTab("detail")}
                         className="text-[11px] text-primary hover:underline font-medium"
                       >
-                        {language === "vi" ? "Xem chi tiết nút đã chọn →" : "Inspect selected →"}
+                        {ui.inspectSelected}
                       </button>
                     )}
                   </div>
@@ -428,12 +414,10 @@ export function SqlExplainVisualizer({
                           <div className="p-8 text-center text-muted-foreground">
                             <Sparkles className="size-8 mx-auto text-emerald-700 dark:text-emerald-400 opacity-60 mb-2" />
                             <p className="text-sm font-semibold text-foreground">
-                              {language === "vi" ? "Kế hoạch thực thi rất tốt!" : "Excellent Execution Plan!"}
+                              {ui.excellentExecutionPlan}
                             </p>
                             <p className="text-xs text-muted-foreground mt-1">
-                              {language === "vi"
-                                ? "Không phát hiện thấy Seq Scan lớn, Stale Statistics hoặc Disk Spill nào."
-                                : "No large Seq Scans, Stale Statistics, or Disk Spills detected."}
+                              {ui.noLargeSeqScansStale}
                             </p>
                           </div>
                         ) : (
@@ -494,12 +478,10 @@ export function SqlExplainVisualizer({
               <div className="h-full flex flex-col items-center justify-center p-8 text-center rounded-xl border border-dashed border-border bg-card/30">
                 <Network className="size-12 text-muted-foreground/40 mb-3 stroke-1" />
                 <p className="text-sm font-semibold text-foreground">
-                  {language === "vi" ? "Chưa có kế hoạch nào được nạp" : "No Execution Plan Loaded"}
+                  {ui.noExecutionPlanLoaded}
                 </p>
                 <p className="text-xs text-muted-foreground mt-1 max-w-sm">
-                  {language === "vi"
-                    ? "Dán kết quả PostgreSQL EXPLAIN ANALYZE ở khung bên trái hoặc chọn một mẫu kịch bản có sẵn để bắt đầu."
-                    : "Paste PostgreSQL EXPLAIN ANALYZE output on the left or select a sample preset to begin."}
+                  {ui.pastePostgresqlExplainAnalyzeOutput}
                 </p>
               </div>
             )}

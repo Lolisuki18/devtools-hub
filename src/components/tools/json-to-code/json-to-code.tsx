@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./json-to-code.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo,useRef,useEffect,useCallback } from "react";
 import {
 AlertCircle,
@@ -13,6 +15,7 @@ import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import {
 convertJsonToCode,
 DEFAULT_CONVERTER_OPTIONS,
@@ -38,6 +41,8 @@ interface JsonToCodeProps {
 }
 
 export function JsonToCode({ icon }: JsonToCodeProps) {
+  const ui = useToolStrings(STRINGS);
+  const { copy } = useCopy();
   const { dict, language } = useLanguage();
 
   // Load first sample preset as initial state
@@ -138,13 +143,11 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
       const parsed = JSON.parse(rawJson);
       setRawJson(JSON.stringify(parsed, null, 2));
       toast.success(
-        language === "vi" ? "Đã định dạng JSON" : "Formatted JSON"
+        ui.formattedJson
       );
     } catch {
       toast.error(
-        language === "vi"
-          ? "Không thể format: JSON đang có lỗi cú pháp"
-          : "Cannot format: Invalid JSON syntax"
+        ui.cannotFormatInvalidJsonSyntax
       );
     }
   };
@@ -155,9 +158,7 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
       if (text) {
         setRawJson(text.trim());
         toast.success(
-          language === "vi"
-            ? "Đã dán JSON từ clipboard"
-            : "Pasted JSON from clipboard"
+          ui.pastedJsonFromClipboard
         );
       }
     } catch {
@@ -174,12 +175,7 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
 
   const handleCopyGeneratedCode = async () => {
     if (!generatedCode) return;
-    try {
-      await navigator.clipboard.writeText(generatedCode);
-      toast.success(dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
-    }
+    await copy(generatedCode);
   };
 
   const langDisplayName = getLanguageDisplayName(options.targetLanguage);
@@ -188,14 +184,10 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
   return (
     <ToolLayout
       title={
-        language === "vi"
-          ? "Chuyển đổi JSON sang Code"
-          : "JSON to Code Converter"
+        ui.jsonToCodeConverter
       }
       description={
-        language === "vi"
-          ? "Tự động sinh model, interface và class (TypeScript, C#, Java, Dart) từ chuỗi JSON thô."
-          : "Generate strongly typed models, interfaces, and classes (TypeScript, C#, Java, Dart) from JSON."
+        ui.generateStronglyTypedModelsInterfaces
       }
       icon={icon}
       actions={
@@ -214,13 +206,13 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
             >
               <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>
-                {language === "vi" ? "Chèn JSON mẫu" : "Load Sample"}
+                {ui.loadSample}
               </span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-64">
               <DropdownMenuLabel className="text-xs text-muted-foreground">
-                {language === "vi" ? "Chọn mẫu JSON thử nghiệm" : "Select Sample JSON"}
+                {ui.selectSampleJson}
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               {JSON_CODE_PRESETS.map((preset) => (
@@ -250,7 +242,7 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
           >
             <Copy className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             <span className="hidden sm:inline">
-              {language === "vi" ? "Sao chép mã" : "Copy Code"}
+              {ui.copyCode}
             </span>
           </Button>
 
@@ -272,20 +264,20 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
             {/* JSON Validation Status */}
             {jsonValidation.isEmpty ? (
               <span className="text-muted-foreground">
-                {language === "vi" ? "Chờ nhập dữ liệu JSON..." : "Waiting for JSON..."}
+                {ui.waitingForJson}
               </span>
             ) : jsonValidation.isValid ? (
               <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
                 <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>
-                  {language === "vi" ? "JSON hợp lệ" : "Valid JSON"}
+                  {ui.validJson}
                 </span>
               </div>
             ) : (
               <div className="flex items-center gap-1.5 text-rose-700 dark:text-rose-400 font-medium">
                 <span className="size-2 rounded-full bg-rose-500 animate-pulse" />
                 <span>
-                  {language === "vi" ? "Lỗi cú pháp JSON" : "Invalid JSON"}
+                  {ui.invalidJson}
                 </span>
               </div>
             )}
@@ -293,13 +285,13 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
             <span className="text-muted-foreground/40">•</span>
 
             <span className="font-mono text-muted-foreground text-[11px]" suppressHydrationWarning>
-              {rawJson.length.toLocaleString("en-US")} {dict.common.chars} ({inputLines.length} {language === "vi" ? "dòng" : "lines"})
+              {rawJson.length.toLocaleString("en-US")} {dict.common.chars} ({inputLines.length} {ui.lines})
             </span>
           </div>
 
           <div className="flex items-center gap-2">
             <span className="text-muted-foreground">
-              {language === "vi" ? "Ngôn ngữ đích:" : "Target:"}
+              {ui.target}
             </span>
             <Badge
               variant="outline"
@@ -321,14 +313,14 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
               <div className="flex items-center gap-2">
                 <Braces className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <h3 className="text-xs font-semibold text-foreground">
-                  {language === "vi" ? "Dữ liệu JSON đầu vào" : "Raw JSON Input"}
+                  {ui.rawJsonInput}
                 </h3>
               </div>
 
               {/* Root Type Name Input */}
               <div className="flex items-center gap-1.5">
                 <label className="text-[11px] font-medium text-muted-foreground whitespace-nowrap">
-                  {language === "vi" ? "Tên Model:" : "Type Name:"}
+                  {ui.typeName}
                 </label>
                 <input
                   type="text"
@@ -363,7 +355,7 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
                   onClick={handlePasteClipboard}
                   className="h-7 text-xs text-muted-foreground hover:text-foreground"
                 >
-                  <span>{language === "vi" ? "Dán" : "Paste"}</span>
+                  <span>{ui.paste}</span>
                 </Button>
               </div>
             </div>
@@ -391,9 +383,7 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
                   onChange={(e) => setRawJson(e.target.value)}
                   onScroll={handleSyncScroll}
                   placeholder={
-                    language === "vi"
-                      ? 'Dán hoặc gõ chuỗi JSON vào đây (ví dụ: {"id": 1, "name": "DevForge"})...'
-                      : 'Paste or type JSON here (e.g. {"id": 1, "name": "DevForge"})...'
+                    ui.pasteOrTypeJsonHere
                   }
                   spellCheck={false}
                   className="min-h-0 flex-1 resize-none bg-transparent p-3 font-mono text-xs leading-relaxed text-foreground placeholder:text-muted-foreground/45 outline-none overflow-auto"

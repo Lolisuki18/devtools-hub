@@ -1,6 +1,8 @@
 "use client";
 
-import { useMemo,useState } from "react";
+import { STRINGS } from "./compose-output-viewer.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { useMemo } from "react";
 import hljs from "@/lib/highlight";
 import {
 Check,
@@ -15,6 +17,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 
 interface ComposeOutputViewerProps {
   yaml: string;
@@ -29,8 +32,10 @@ export function ComposeOutputViewer({
   warnings = [],
   errors = [],
 }: ComposeOutputViewerProps) {
-  const { dict, language } = useLanguage();
-  const [copied, setCopied] = useState(false);
+  const ui = useToolStrings(STRINGS);
+  const { language } = useLanguage();
+  const { copy, copiedKey } = useCopy(2000);
+  const copied = copiedKey === "main";
 
   const lines = useMemo(() => {
     if (!yaml) return [];
@@ -51,15 +56,8 @@ export function ComposeOutputViewer({
 
   const handleCopy = async () => {
     if (!yaml) return;
-    try {
-      await navigator.clipboard.writeText(yaml);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-      toast.success(dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
-    }
-  };
+    await copy(yaml, "main");
+};
 
   const handleDownload = () => {
     if (!yaml) return;
@@ -79,7 +77,7 @@ export function ComposeOutputViewer({
       );
     } catch {
       toast.error(
-        language === "vi" ? "Không thể tải tệp tin." : "Cannot download file."
+        ui.cannotDownloadFile
       );
     }
   };
@@ -101,7 +99,7 @@ export function ComposeOutputViewer({
           </Badge>
           {servicesCount > 0 && (
             <span className="text-[11px] text-muted-foreground hidden sm:inline">
-              ({servicesCount} {language === "vi" ? "dịch vụ" : "services"})
+              ({servicesCount} {ui.services})
             </span>
           )}
         </div>
@@ -112,9 +110,9 @@ export function ComposeOutputViewer({
               className="hidden sm:inline font-mono text-[11px] text-muted-foreground mr-1"
               suppressHydrationWarning
             >
-              {lines.length} {language === "vi" ? "dòng" : "lines"} •{" "}
+              {lines.length} {ui.lines} •{" "}
               {yaml.length.toLocaleString("en-US")}{" "}
-              {language === "vi" ? "ký tự" : "chars"}
+              {ui.chars}
             </span>
           )}
 
@@ -128,7 +126,7 @@ export function ComposeOutputViewer({
           >
             <Download className="size-3.5" />
             <span className="hidden sm:inline">
-              {language === "vi" ? "Tải về" : "Download"}
+              {ui.download}
             </span>
           </Button>
 
@@ -146,12 +144,8 @@ export function ComposeOutputViewer({
             )}
             <span>
               {copied
-                ? language === "vi"
-                  ? "Đã sao chép!"
-                  : "Copied!"
-                : language === "vi"
-                ? "Sao chép"
-                : "Copy"}
+                ? ui.copied
+                : ui.copy}
             </span>
           </Button>
         </div>
@@ -177,9 +171,7 @@ export function ComposeOutputViewer({
               <AlertTriangle className="size-5" />
             </div>
             <h4 className="text-sm font-semibold text-foreground">
-              {language === "vi"
-                ? "Không thể chuyển đổi lệnh Docker"
-                : "Cannot convert Docker command"}
+              {ui.cannotConvertDockerCommand}
             </h4>
             <div className="mt-2 max-w-md space-y-1 text-xs text-muted-foreground leading-relaxed">
               {errors.map((err, idx) => (
@@ -193,9 +185,7 @@ export function ComposeOutputViewer({
           <div className="flex h-full flex-col items-center justify-center p-6 text-center text-muted-foreground">
             <Container className="size-8 opacity-40 mb-2" />
             <p className="text-xs">
-              {language === "vi"
-                ? "Dán lệnh 'docker run' vào khung bên trái để tự động tạo file docker-compose.yml."
-                : "Paste a 'docker run' command on the left to generate docker-compose.yml."}
+              {ui.pasteADockerRunCommand}
             </p>
           </div>
         ) : (

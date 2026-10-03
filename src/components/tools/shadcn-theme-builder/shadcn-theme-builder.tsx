@@ -1,36 +1,37 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { STRINGS } from "./shadcn-theme-builder.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { useMemo,useState } from "react";
 import {
-  Check,
-  Code2,
-  Moon,
-  Palette,
-  Sun,
-  type LucideIcon,
+Check,
+Code2,
+Moon,
+Palette,
+Sun,
+type LucideIcon,
 } from "lucide-react";
-import { toast } from "sonner";
 
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
+Dialog,
+DialogContent,
+DialogDescription,
+DialogFooter,
+DialogHeader,
+DialogTitle,
 } from "@/components/ui/dialog";
-import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
 import {
-  generateTheme,
-  isValidHexColor,
-  themeToCssBlock,
-  themeToPreviewVars,
-  type ThemeStyleVariant,
+generateTheme,
+isValidHexColor,
+themeToCssBlock,
+themeToPreviewVars,
+type ThemeStyleVariant,
 } from "@/lib/shadcn-theme-utils";
 import { ThemeMockPreview } from "@/components/tools/shadcn-theme-builder/theme-mock-preview";
 
@@ -49,7 +50,9 @@ const PRESET_COLORS = [
 ];
 
 export function ShadcnThemeBuilder({ icon }: ShadcnThemeBuilderProps) {
-  const { dict, language } = useLanguage();
+  const ui = useToolStrings(STRINGS);
+  const { copy } = useCopy();
+  
 
   const [primaryHex, setPrimaryHex] = useState("#6366f1");
   const [hexText, setHexText] = useState("#6366f1");
@@ -84,44 +87,33 @@ export function ShadcnThemeBuilder({ icon }: ShadcnThemeBuilderProps) {
   }
 
   async function handleCopyCss() {
-    try {
-      await navigator.clipboard.writeText(cssBlock);
-      toast.success(dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
-    }
+    await copy(cssBlock);
   }
 
   const t = {
-    title: language === "vi" ? "Trình tạo Theme shadcn/ui" : "shadcn/ui Theme Builder",
+    title: ui.shadcnUiThemeBuilder,
     description:
-      language === "vi"
-        ? "Chọn một màu chủ đạo, sinh trọn bộ biến CSS HSL cho theme shadcn/ui, đảm bảo tương phản chuẩn WCAG."
-        : "Pick a primary color and generate a full shadcn/ui HSL theme with guaranteed WCAG contrast.",
-    viewCode: language === "vi" ? "Xem mã CSS" : "View Code",
-    primaryColor: language === "vi" ? "Màu chủ đạo (Primary)" : "Primary Color",
-    hexLabel: language === "vi" ? "Mã HEX" : "HEX code",
-    invalidHex: language === "vi" ? "Mã HEX không hợp lệ" : "Invalid HEX code",
-    presets: language === "vi" ? "Màu gợi ý" : "Presets",
-    radiusLabel: language === "vi" ? "Độ bo góc (Radius)" : "Radius",
-    styleVariant: language === "vi" ? "Kiểu nền (Style)" : "Style variant",
-    styleDefault: language === "vi" ? "Mặc định" : "Default",
-    styleZinc: language === "vi" ? "Zinc / Trung tính" : "Zinc / Neutral",
-    preview: language === "vi" ? "Xem trước trực tiếp" : "Live Preview",
-    light: language === "vi" ? "Sáng" : "Light",
-    dark: language === "vi" ? "Tối" : "Dark",
+      ui.pickAPrimaryColorAnd,
+    viewCode: ui.viewCode,
+    primaryColor: ui.primaryColor,
+    hexLabel: ui.hexCode,
+    invalidHex: ui.invalidHexCode,
+    presets: ui.presets,
+    radiusLabel: ui.radius,
+    styleVariant: ui.styleVariant,
+    styleDefault: ui.default,
+    styleZinc: ui.zincNeutral,
+    preview: ui.livePreview,
+    light: ui.light,
+    dark: ui.dark,
     codeModalTitle:
-      language === "vi" ? "CSS theme đã tạo (@layer base)" : "Generated theme CSS (@layer base)",
+      ui.generatedThemeCssLayerBase,
     codeModalDesc:
-      language === "vi"
-        ? "Dán khối này vào globals.css của dự án shadcn/ui (dùng cấu hình HSL kinh điển)."
-        : "Paste this block into your shadcn/ui project's globals.css (classic HSL setup).",
-    copyCss: language === "vi" ? "Sao chép CSS" : "Copy CSS",
-    close: language === "vi" ? "Đóng" : "Close",
+      ui.pasteThisBlockIntoYour,
+    copyCss: ui.copyCss,
+    close: ui.close,
     contrastNote:
-      language === "vi"
-        ? "Đã tự động hiệu chỉnh để đạt tối thiểu tỷ lệ tương phản WCAG AA (4.5:1) cho chữ trên nền Primary và Destructive."
-        : "Automatically adjusted to guarantee at least WCAG AA (4.5:1) contrast for text on Primary and Destructive surfaces.",
+      ui.automaticallyAdjustedToGuaranteeAt,
   };
 
   return (
@@ -316,7 +308,7 @@ export function ShadcnThemeBuilder({ icon }: ShadcnThemeBuilderProps) {
               )}
               style={previewVars as React.CSSProperties}
             >
-              <ThemeMockPreview language={language} />
+              <ThemeMockPreview />
             </div>
           </div>
         </div>

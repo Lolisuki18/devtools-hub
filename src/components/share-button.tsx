@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect,useRef } from "react";
 import { Link2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
 import { validateShareState } from "@/lib/share-schemas";
+import { useCopy } from "@/lib/use-copy";
 
 // "z" = deflate-compressed state, "s" = legacy uncompressed state (still decoded for old links).
 const COMPRESSED_KEY = "z";
@@ -111,6 +112,7 @@ export function clearPersistedToolState() {
 /** Copies a link whose #hash carries the (compressed) tool state — client-side only, nothing is uploaded. */
 export function ShareButton<T>({ value, apply, persistKey }: ShareButtonProps<T>) {
   const { language } = useLanguage();
+  const { copy } = useCopy();
   const applyRef = useRef(apply);
   const restoredRef = useRef(false);
 
@@ -147,12 +149,7 @@ export function ShareButton<T>({ value, apply, persistKey }: ShareButtonProps<T>
       return;
     }
     const url = `${window.location.origin}${window.location.pathname}#${hash}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      toast.success(language === "vi" ? "Đã sao chép liên kết chia sẻ" : "Share link copied");
-    } catch {
-      toast.error(language === "vi" ? "Không thể sao chép liên kết" : "Failed to copy link");
-    }
+    await copy(url, undefined, language === "vi" ? "Đã sao chép liên kết chia sẻ" : "Share link copied");
   }
 
   return (

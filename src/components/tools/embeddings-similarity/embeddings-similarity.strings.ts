@@ -1,0 +1,42 @@
+import { defineToolStrings } from "@/lib/i18n/tool-strings";
+
+export const STRINGS = defineToolStrings(
+  {
+    pleaseProvideBothTextA: "Vui lòng nhập cả hai văn bản A và B.",
+    webWorkerNotReadyTry: "Web Worker chưa sẵn sàng. Hãy thử tải lại trang.",
+    swappedTextAAndB: "Đã hoán đổi Văn bản A và B",
+    clearedText: "Đã xóa nội dung",
+    localTextEmbeddingsCosineSimilarity: "Trích xuất Embeddings & Đo tương đồng Cosine",
+    runTransformerAiAllMinilm: "Chạy mô hình Transformer (all-MiniLM-L6-v2) 100% trên trình duyệt qua WebAssembly để trích xuất vector 384 chiều và tính toán độ tương đồng ngữ nghĩa.",
+    presets: "Mẫu so sánh",
+    selectComparisonScenario: "Chọn kịch bản so sánh ngữ nghĩa",
+    swap: "Hoán đổi",
+    downloadingAiModelToBrowser: "Đang tải mô hình AI vào bộ nhớ trình duyệt (chỉ một lần duy nhất, ~22MB)...",
+    inputTexts: "Đầu vào văn bản",
+    modelReady: "AI Model sẵn sàng",
+    chars: "ký tự",
+    enterFirstTextToExtract: "Nhập đoạn văn bản thứ nhất để tạo vector ngữ nghĩa...",
+    enterSecondTextToCompare: "Nhập đoạn văn bản thứ hai để so sánh độ tương đồng...",
+    inferencing: "Đang suy luận AI...",
+    generateCompare: "Tạo Embeddings & So sánh",
+  },
+  {
+    pleaseProvideBothTextA: "Please provide both Text A and Text B.",
+    webWorkerNotReadyTry: "Web Worker not ready. Try refreshing.",
+    swappedTextAAndB: "Swapped Text A and B",
+    clearedText: "Cleared text",
+    localTextEmbeddingsCosineSimilarity: "Local Text Embeddings & Cosine Similarity",
+    runTransformerAiAllMinilm: "Run Transformer AI (all-MiniLM-L6-v2) 100% client-side via WebAssembly to extract 384-dimensional dense vectors and compute semantic cosine similarity.",
+    presets: "Presets",
+    selectComparisonScenario: "Select Comparison Scenario",
+    swap: "Swap",
+    downloadingAiModelToBrowser: "Downloading AI model to browser cache (one-time only, ~22MB)...",
+    inputTexts: "Input Texts",
+    modelReady: "Model Ready",
+    chars: "chars",
+    enterFirstTextToExtract: "Enter first text to extract semantic vector...",
+    enterSecondTextToCompare: "Enter second text to compare semantic similarity...",
+    inferencing: "Inferencing...",
+    generateCompare: "Generate & Compare",
+  }
+);

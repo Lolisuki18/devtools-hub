@@ -1,18 +1,20 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { STRINGS } from "./embeddings-similarity.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { useState,useEffect,useRef } from "react";
 import {
-  BrainCircuit,
-  Sparkles,
-  ArrowDownUp,
-  Eraser,
-  Play,
-  ChevronDown,
-  Loader2,
-  Cpu,
-  CheckCircle2,
-  AlertCircle,
-  type LucideIcon,
+BrainCircuit,
+Sparkles,
+ArrowDownUp,
+Eraser,
+Play,
+ChevronDown,
+Loader2,
+Cpu,
+CheckCircle2,
+AlertCircle,
+type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -22,18 +24,18 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
 import {
-  EMBEDDING_PRESETS,
-  type EmbeddingPreset,
-  type SimilarityResult,
+EMBEDDING_PRESETS,
+type EmbeddingPreset,
+type SimilarityResult,
 } from "@/lib/embeddings-similarity-utils";
 import { SimilarityOutputViewer } from "@/components/tools/embeddings-similarity/similarity-output-viewer";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
+DropdownMenu,
+DropdownMenuContent,
+DropdownMenuItem,
+DropdownMenuLabel,
+DropdownMenuSeparator,
+DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
 interface EmbeddingsSimilarityProps {
@@ -43,6 +45,7 @@ interface EmbeddingsSimilarityProps {
 export function EmbeddingsSimilarity({
   icon: Icon = BrainCircuit,
 }: EmbeddingsSimilarityProps) {
+  const ui = useToolStrings(STRINGS);
   const { language } = useLanguage();
 
   const [textA, setTextA] = useState(EMBEDDING_PRESETS[0].textA);
@@ -140,18 +143,14 @@ export function EmbeddingsSimilarity({
   const handleRunComparison = () => {
     if (!textA.trim() || !textB.trim()) {
       toast.warning(
-        language === "vi"
-          ? "Vui lòng nhập cả hai văn bản A và B."
-          : "Please provide both Text A and Text B."
+        ui.pleaseProvideBothTextA
       );
       return;
     }
 
     if (!workerRef.current) {
       toast.error(
-        language === "vi"
-          ? "Web Worker chưa sẵn sàng. Hãy thử tải lại trang."
-          : "Web Worker not ready. Try refreshing."
+        ui.webWorkerNotReadyTry
       );
       return;
     }
@@ -180,27 +179,23 @@ export function EmbeddingsSimilarity({
     const temp = textA;
     setTextA(textB);
     setTextB(temp);
-    toast.info(language === "vi" ? "Đã hoán đổi Văn bản A và B" : "Swapped Text A and B");
+    toast.info(ui.swappedTextAAndB);
   };
 
   const handleClear = () => {
     setTextA("");
     setTextB("");
     setResult(null);
-    toast.info(language === "vi" ? "Đã xóa nội dung" : "Cleared text");
+    toast.info(ui.clearedText);
   };
 
   return (
     <ToolLayout
       title={
-        language === "vi"
-          ? "Trích xuất Embeddings & Đo tương đồng Cosine"
-          : "Local Text Embeddings & Cosine Similarity"
+        ui.localTextEmbeddingsCosineSimilarity
       }
       description={
-        language === "vi"
-          ? "Chạy mô hình Transformer (all-MiniLM-L6-v2) 100% trên trình duyệt qua WebAssembly để trích xuất vector 384 chiều và tính toán độ tương đồng ngữ nghĩa."
-          : "Run Transformer AI (all-MiniLM-L6-v2) 100% client-side via WebAssembly to extract 384-dimensional dense vectors and compute semantic cosine similarity."
+        ui.runTransformerAiAllMinilm
       }
       icon={Icon}
       actions={
@@ -218,14 +213,12 @@ export function EmbeddingsSimilarity({
               render={<Button variant="outline" size="sm" className="gap-1.5" />}
             >
               <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-              <span>{language === "vi" ? "Mẫu so sánh" : "Presets"}</span>
+              <span>{ui.presets}</span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-72">
               <DropdownMenuLabel className="text-xs text-muted-foreground">
-                {language === "vi"
-                  ? "Chọn kịch bản so sánh ngữ nghĩa"
-                  : "Select Comparison Scenario"}
+                {ui.selectComparisonScenario}
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               {EMBEDDING_PRESETS.map((preset) => (
@@ -258,7 +251,7 @@ export function EmbeddingsSimilarity({
           >
             <ArrowDownUp className="size-3.5" />
             <span className="hidden sm:inline">
-              {language === "vi" ? "Hoán đổi" : "Swap"}
+              {ui.swap}
             </span>
           </Button>
 
@@ -284,9 +277,7 @@ export function EmbeddingsSimilarity({
               <div className="flex items-center gap-2 font-medium">
                 <Loader2 className="size-4 animate-spin text-blue-700 dark:text-blue-400 shrink-0" />
                 <span>
-                  {language === "vi"
-                    ? "Đang tải mô hình AI vào bộ nhớ trình duyệt (chỉ một lần duy nhất, ~22MB)..."
-                    : "Downloading AI model to browser cache (one-time only, ~22MB)..."}
+                  {ui.downloadingAiModelToBrowser}
                 </span>
               </div>
               {downloadProgress?.progress !== undefined && (
@@ -330,7 +321,7 @@ export function EmbeddingsSimilarity({
               <div className="flex items-center gap-2">
                 <Cpu className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <span className="font-mono text-xs font-bold text-foreground">
-                  {language === "vi" ? "Đầu vào văn bản" : "Input Texts"}
+                  {ui.inputTexts}
                 </span>
               </div>
 
@@ -338,7 +329,7 @@ export function EmbeddingsSimilarity({
                 <div className="flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
                   <CheckCircle2 className="size-3" />
                   <span className="hidden sm:inline">
-                    {language === "vi" ? "AI Model sẵn sàng" : "Model Ready"}
+                    {ui.modelReady}
                   </span>
                 </div>
               )}
@@ -355,16 +346,14 @@ export function EmbeddingsSimilarity({
                     </Badge>
                   </div>
                   <span className="font-mono text-[10px] text-muted-foreground">
-                    {textA.length} {language === "vi" ? "ký tự" : "chars"}
+                    {textA.length} {ui.chars}
                   </span>
                 </div>
                 <textarea
                   value={textA}
                   onChange={(e) => setTextA(e.target.value)}
                   placeholder={
-                    language === "vi"
-                      ? "Nhập đoạn văn bản thứ nhất để tạo vector ngữ nghĩa..."
-                      : "Enter first text to extract semantic vector..."
+                    ui.enterFirstTextToExtract
                   }
                   className="min-h-[85px] flex-1 resize-none bg-transparent text-xs leading-relaxed text-foreground placeholder:text-muted-foreground/60 focus:outline-none"
                 />
@@ -379,16 +368,14 @@ export function EmbeddingsSimilarity({
                     </Badge>
                   </div>
                   <span className="font-mono text-[10px] text-muted-foreground">
-                    {textB.length} {language === "vi" ? "ký tự" : "chars"}
+                    {textB.length} {ui.chars}
                   </span>
                 </div>
                 <textarea
                   value={textB}
                   onChange={(e) => setTextB(e.target.value)}
                   placeholder={
-                    language === "vi"
-                      ? "Nhập đoạn văn bản thứ hai để so sánh độ tương đồng..."
-                      : "Enter second text to compare semantic similarity..."
+                    ui.enterSecondTextToCompare
                   }
                   className="min-h-[85px] flex-1 resize-none bg-transparent text-xs leading-relaxed text-foreground placeholder:text-muted-foreground/60 focus:outline-none"
                 />
@@ -405,16 +392,14 @@ export function EmbeddingsSimilarity({
                   <>
                     <Loader2 className="size-4 animate-spin" />
                     <span>
-                      {language === "vi" ? "Đang suy luận AI..." : "Inferencing..."}
+                      {ui.inferencing}
                     </span>
                   </>
                 ) : (
                   <>
                     <Play className="size-4 fill-current" />
                     <span>
-                      {language === "vi"
-                        ? "Tạo Embeddings & So sánh"
-                        : "Generate & Compare"}
+                      {ui.generateCompare}
                     </span>
                   </>
                 )}

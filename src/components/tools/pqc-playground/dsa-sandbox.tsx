@@ -1,31 +1,34 @@
 "use client";
 
-import React, { useState } from "react";
+import { STRINGS } from "./dsa-sandbox.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { useState } from "react";
 import {
-  FileSignature,
-  ShieldCheck,
-  ShieldAlert,
-  Copy,
-  Check,
-  RefreshCw,
-  Sparkles,
-  AlertTriangle,
-  Cpu,
-  Layers,
-  Lock,
-  Unlock,
+FileSignature,
+ShieldCheck,
+ShieldAlert,
+Copy,
+Check,
+RefreshCw,
+Sparkles,
+AlertTriangle,
+Cpu,
+Layers,
+Lock,
+Unlock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card,CardContent,CardHeader,CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
+import { useCopy } from "@/lib/use-copy";
 import {
-  generateDsaKeypair,
-  signDsaMessage,
-  verifyDsaSignature,
-  truncateMiddle,
-  type DsaKeyPair,
-  type DsaSignatureResult,
+generateDsaKeypair,
+signDsaMessage,
+verifyDsaSignature,
+truncateMiddle,
+type DsaKeyPair,
+type DsaSignatureResult,
 } from "@/lib/pqc-utils";
 
 interface DsaSandboxProps {
@@ -39,6 +42,7 @@ const PRESET_MESSAGES = [
 ];
 
 export function DsaSandbox({ isVi }: DsaSandboxProps) {
+  const ui = useToolStrings(STRINGS);
   const [format, setFormat] = useState<"hex" | "base64">("hex");
   const [keyPair, setKeyPair] = useState<DsaKeyPair | null>(null);
   const [message, setMessage] = useState<string>(PRESET_MESSAGES[0]);
@@ -47,13 +51,10 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
   const [keyGenTimeMs, setKeyGenTimeMs] = useState<number | null>(null);
   const [signTimeMs, setSignTimeMs] = useState<number | null>(null);
   const [verifyTimeMs, setVerifyTimeMs] = useState<number | null>(null);
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const { copy, copiedKey } = useCopy(2000);
 
   const copyToClipboard = (text: string, label: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedKey(label);
-    toast.success(isVi ? `Đã sao chép ${label}` : `Copied ${label} to clipboard`);
-    setTimeout(() => setCopiedKey(null), 2000);
+    void copy(text, label, isVi ? `Đã sao chép ${label}` : `Copied ${label} to clipboard`);
   };
 
   const handleGenerateKeypair = () => {
@@ -93,7 +94,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
     const tampered = message + " [TAMPERED_BYTE_0x99]";
     setMessage(tampered);
     handleVerify(tampered);
-    toast.error(isVi ? "Đã sửa đổi 1 ký tự trong thông điệp để thử nghiệm tấn công!" : "Tampered message with extra bytes!");
+    toast.error(ui.tamperedMessageWithExtraBytes);
   };
 
   return (
@@ -110,9 +111,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
             </h3>
           </div>
           <p className="mt-1 text-xs text-muted-foreground">
-            {isVi
-              ? "Chữ ký số kháng lượng tử FIPS 204, bảo vệ tính toàn vẹn và chống giả mạo danh tính trước máy tính lượng tử"
-              : "NIST FIPS 204 post-quantum digital signature algorithm protecting integrity against Shor's algorithm"}
+            {ui.nistFips204PostQuantum}
           </p>
         </div>
 
@@ -144,7 +143,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
             className="gap-1.5 bg-emerald-700 hover:bg-emerald-700 text-white"
           >
             <RefreshCw className="size-3.5" />
-            <span>{isVi ? "Tạo cặp khóa mới (KeyGen)" : "Generate Keypair"}</span>
+            <span>{ui.generateKeypair}</span>
           </Button>
         </div>
       </div>
@@ -155,16 +154,14 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
             <FileSignature className="size-7" />
           </div>
           <h4 className="text-base font-semibold text-foreground">
-            {isVi ? "Chưa có cặp khóa ML-DSA nào được tạo" : "No ML-DSA keypair generated yet"}
+            {ui.noMlDsaKeypairGenerated}
           </h4>
           <p className="mt-1 max-w-md text-xs text-muted-foreground">
-            {isVi
-              ? "Bấm vào 'Tạo cặp khóa mới' để khởi tạo cặp khóa ML-DSA-65 (1,952 bytes Public Key và 4,032 bytes Secret Key) hoàn toàn trong RAM trình duyệt."
-              : "Click 'Generate Keypair' to compute an ML-DSA-65 keypair (1,952 bytes Public Key and 4,032 bytes Secret Key) in browser RAM."}
+            {ui.clickGenerateKeypairToCompute}
           </p>
           <Button onClick={handleGenerateKeypair} className="mt-4 gap-2 bg-emerald-700 hover:bg-emerald-700 text-white">
             <Sparkles className="size-4" />
-            <span>{isVi ? "Bắt đầu KeyGen" : "Start KeyGen"}</span>
+            <span>{ui.startKeygen}</span>
           </Button>
         </div>
       ) : (
@@ -177,7 +174,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
                   <div className="flex size-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-400 font-bold text-xs">
                     1
                   </div>
-                  <span>{isVi ? "Cặp khóa ML-DSA-65 của Người ký (Signer)" : "ML-DSA-65 Signer Keypair"}</span>
+                  <span>{ui.mlDsa65SignerKeypair}</span>
                 </CardTitle>
                 {keyGenTimeMs !== null && (
                   <Badge variant="outline" className="font-mono text-[11px] gap-1">
@@ -255,7 +252,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
                   <div className="flex size-6 items-center justify-center rounded-full bg-sky-500/20 text-sky-800 dark:text-sky-400 font-bold text-xs">
                     2
                   </div>
-                  <span>{isVi ? "Ký Thông điệp (Message Signing)" : "Sign Message"}</span>
+                  <span>{ui.signMessage}</span>
                 </CardTitle>
                 {signTimeMs !== null && (
                   <Badge variant="outline" className="font-mono text-[11px] gap-1">
@@ -269,7 +266,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between">
                   <label className="font-medium text-foreground">
-                    {isVi ? "Nội dung cần ký điện tử:" : "Message to sign:"}
+                    {ui.messageToSign}
                   </label>
                   <div className="flex gap-1">
                     {PRESET_MESSAGES.map((msg, i) => (
@@ -303,7 +300,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
               <div className="flex items-center gap-3">
                 <Button onClick={handleSign} className="gap-2 bg-sky-600 hover:bg-sky-700 text-white">
                   <FileSignature className="size-3.5" />
-                  <span>{isVi ? "Thực hiện Ký số (Sign)" : "Compute Signature"}</span>
+                  <span>{ui.computeSignature}</span>
                 </Button>
 
                 {signatureResult && (
@@ -356,7 +353,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
                     <div className="flex size-6 items-center justify-center rounded-full bg-indigo-500/20 text-indigo-700 dark:text-indigo-400 font-bold text-xs">
                       3
                     </div>
-                    <span>{isVi ? "Xác minh Chữ ký & Thử nghiệm Tấn công Giả mạo" : "Verify & Tamper Attack Test"}</span>
+                    <span>{ui.verifyTamperAttackTest}</span>
                   </CardTitle>
                   {verifyTimeMs !== null && (
                     <Badge variant="outline" className="font-mono text-[11px] gap-1">
@@ -370,7 +367,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
                 <div className="flex flex-wrap items-center gap-3">
                   <Button onClick={() => handleVerify()} className="gap-2 bg-indigo-600 hover:bg-indigo-700 text-white">
                     <ShieldCheck className="size-3.5" />
-                    <span>{isVi ? "Kiểm tra Chữ ký (Verify)" : "Verify Signature"}</span>
+                    <span>{ui.verifySignature}</span>
                   </Button>
 
                   <Button
@@ -379,7 +376,7 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
                     className="gap-1.5 border-rose-500/40 text-rose-700 hover:bg-rose-500/10 hover:text-rose-700 dark:text-rose-400"
                   >
                     <AlertTriangle className="size-3.5" />
-                    <span>{isVi ? "Mô phỏng Giả mạo Nội dung (Tamper)" : "Simulate Tampering Attack"}</span>
+                    <span>{ui.simulateTamperingAttack}</span>
                   </Button>
                 </div>
 
@@ -388,12 +385,10 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
                     <ShieldCheck className="size-6 shrink-0" />
                     <div>
                       <div className="font-bold text-sm">
-                        {isVi ? "Chữ ký Hợp lệ 100%! (Signature Verified)" : "Signature Valid & Verified!"}
+                        {ui.signatureValidVerified}
                       </div>
                       <p className="text-xs text-emerald-600/90 dark:text-emerald-400/90 mt-0.5">
-                        {isVi
-                          ? "Thông điệp hoàn toàn nguyên vẹn và được xác thực chắc chắn ký bởi chủ sở hữu Public Key ML-DSA-65."
-                          : "Message integrity is proven and authenticated by the ML-DSA-65 public key owner."}
+                        {ui.messageIntegrityIsProvenAnd}
                       </p>
                     </div>
                   </div>
@@ -404,12 +399,10 @@ export function DsaSandbox({ isVi }: DsaSandboxProps) {
                     <ShieldAlert className="size-6 shrink-0" />
                     <div>
                       <div className="font-bold text-sm">
-                        {isVi ? "CẢNH BÁO: Chữ ký Không Hợp lệ! (Tampering Detected)" : "ALERT: Invalid Signature Detected!"}
+                        {ui.alertInvalidSignatureDetected}
                       </div>
                       <p className="text-xs text-rose-600/90 dark:text-rose-400/90 mt-0.5">
-                        {isVi
-                          ? "Phát hiện nội dung thông điệp hoặc chữ ký đã bị chỉnh sửa, hoặc người ký không sở hữu Secret Key tương ứng."
-                          : "Message or signature has been modified, or signer does not hold the matching private key."}
+                        {ui.messageOrSignatureHasBeen}
                       </p>
                     </div>
                   </div>

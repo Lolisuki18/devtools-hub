@@ -1,0 +1,40 @@
+import { defineToolStrings } from "@/lib/i18n/tool-strings";
+
+export const STRINGS = defineToolStrings(
+  {
+    copiedIdentifier: "Đã sao chép định danh",
+    downloadedIdentifiersList: "Đã tải file danh sách về máy",
+    failedToDownload: "Không thể tải file",
+    format: "Phiên bản:",
+    generate: "Tạo mới",
+    quantity1500: "Số lượng (1–500):",
+    quantity: "Số lượng",
+    uppercase: "Chữ hoa (UPPERCASE)",
+    noHyphens: "Bỏ dấu gạch ngang (-)",
+    braces: "Dấu ngoặc nhọn {…}",
+    generatedIdentifiers: "Danh sách định danh được tạo",
+    items: "mã",
+    copied: "Đã chép",
+    copyAll: "Sao chép tất cả",
+    downloadTxt: "Tải .txt",
+    copyThisIdentifier: "Sao chép mã này",
+  },
+  {
+    copiedIdentifier: "Copied identifier",
+    downloadedIdentifiersList: "Downloaded identifiers list",
+    failedToDownload: "Failed to download",
+    format: "Format:",
+    generate: "Generate",
+    quantity1500: "Quantity (1–500):",
+    quantity: "Quantity",
+    uppercase: "Uppercase",
+    noHyphens: "No Hyphens",
+    braces: "Braces {…}",
+    generatedIdentifiers: "Generated Identifiers",
+    items: "items",
+    copied: "Copied",
+    copyAll: "Copy All",
+    downloadTxt: "Download .txt",
+    copyThisIdentifier: "Copy this identifier",
+  }
+);

@@ -1,23 +1,24 @@
 "use client";
 
-import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
+import { useEffect,useMemo,useState,type KeyboardEvent } from "react";
 import {
-  AlertCircle,
-  CheckCircle2,
-  ClipboardCopy,
-  Eraser,
-  Wand2,
-  type LucideIcon,
+AlertCircle,
+CheckCircle2,
+ClipboardCopy,
+Eraser,
+Wand2,
+type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { ShareButton } from "@/components/share-button";
 import { Textarea } from "@/components/ui/textarea";
-import { safeParseJson, type ParseResult } from "@/lib/json-utils";
+import { safeParseJson,type ParseResult } from "@/lib/json-utils";
 import { JsonTree } from "@/components/tools/json-formatter/json-tree";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 
 const SAMPLE_JSON = `{
   "name": "devforge",
@@ -40,6 +41,7 @@ interface JsonFormatterProps {
 }
 
 export function JsonFormatter({ icon }: JsonFormatterProps) {
+  const { copy } = useCopy();
   const { dict } = useLanguage();
   const t = dict.jsonFormatter;
   const [input, setInput] = useState(SAMPLE_JSON);
@@ -91,12 +93,7 @@ export function JsonFormatter({ icon }: JsonFormatterProps) {
 
   async function handleCopy() {
     if (!formattedOutput) return;
-    try {
-      await navigator.clipboard.writeText(formattedOutput);
-      toast.success(dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
-    }
+    await copy(formattedOutput);
   }
 
   function handleTextareaKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {

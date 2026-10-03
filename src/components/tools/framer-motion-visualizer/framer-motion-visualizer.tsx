@@ -1,9 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { motion, useAnimationControls } from "framer-motion";
-import { Check, Copy, Play, Sparkles, type LucideIcon } from "lucide-react";
-import { toast } from "sonner";
+import { useMemo,useState } from "react";
+import { motion,useAnimationControls } from "framer-motion";
+import { Check,Copy,Play,Sparkles,type LucideIcon } from "lucide-react";
 import hljs from "@/lib/highlight";
 
 import { STRINGS } from "./framer-motion-visualizer.strings";
@@ -12,11 +11,11 @@ import { ToolLayout } from "@/components/layout/tool-layout";
 import { Button } from "@/components/ui/button";
 import { ShareButton } from "@/components/share-button";
 import { Slider } from "@/components/ui/slider";
-import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import {
-  DEFAULT_SPRING,
-  generateSpringCode,
-  type SpringConfig,
+DEFAULT_SPRING,
+generateSpringCode,
+type SpringConfig,
 } from "@/lib/spring-utils";
 import { SpringCurveGraph } from "@/components/tools/framer-motion-visualizer/spring-curve-graph";
 
@@ -34,11 +33,12 @@ interface SliderFieldConfig {
 }
 
 export function FramerMotionVisualizer({ icon }: FramerMotionVisualizerProps) {
-  const { dict } = useLanguage();
+  
   const controls = useAnimationControls();
 
   const [config, setConfig] = useState<SpringConfig>(DEFAULT_SPRING);
-  const [copied, setCopied] = useState(false);
+  const { copy, copiedKey } = useCopy(2000);
+  const copied = copiedKey === "main";
 
   const code = useMemo(() => generateSpringCode(config), [config]);
   const highlightedCode = useMemo(() => {
@@ -68,15 +68,8 @@ export function FramerMotionVisualizer({ icon }: FramerMotionVisualizerProps) {
   }
 
   async function handleCopy() {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-      toast.success(dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
-    }
-  }
+    await copy(code, "main");
+}
 
   const t = useToolStrings(STRINGS);
 

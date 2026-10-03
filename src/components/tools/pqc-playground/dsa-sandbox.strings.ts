@@ -1,0 +1,42 @@
+import { defineToolStrings } from "@/lib/i18n/tool-strings";
+
+export const STRINGS = defineToolStrings(
+  {
+    tamperedMessageWithExtraBytes: "Đã sửa đổi 1 ký tự trong thông điệp để thử nghiệm tấn công!",
+    nistFips204PostQuantum: "Chữ ký số kháng lượng tử FIPS 204, bảo vệ tính toàn vẹn và chống giả mạo danh tính trước máy tính lượng tử",
+    generateKeypair: "Tạo cặp khóa mới (KeyGen)",
+    noMlDsaKeypairGenerated: "Chưa có cặp khóa ML-DSA nào được tạo",
+    clickGenerateKeypairToCompute: "Bấm vào 'Tạo cặp khóa mới' để khởi tạo cặp khóa ML-DSA-65 (1,952 bytes Public Key và 4,032 bytes Secret Key) hoàn toàn trong RAM trình duyệt.",
+    startKeygen: "Bắt đầu KeyGen",
+    mlDsa65SignerKeypair: "Cặp khóa ML-DSA-65 của Người ký (Signer)",
+    signMessage: "Ký Thông điệp (Message Signing)",
+    messageToSign: "Nội dung cần ký điện tử:",
+    computeSignature: "Thực hiện Ký số (Sign)",
+    verifyTamperAttackTest: "Xác minh Chữ ký & Thử nghiệm Tấn công Giả mạo",
+    verifySignature: "Kiểm tra Chữ ký (Verify)",
+    simulateTamperingAttack: "Mô phỏng Giả mạo Nội dung (Tamper)",
+    signatureValidVerified: "Chữ ký Hợp lệ 100%! (Signature Verified)",
+    messageIntegrityIsProvenAnd: "Thông điệp hoàn toàn nguyên vẹn và được xác thực chắc chắn ký bởi chủ sở hữu Public Key ML-DSA-65.",
+    alertInvalidSignatureDetected: "CẢNH BÁO: Chữ ký Không Hợp lệ! (Tampering Detected)",
+    messageOrSignatureHasBeen: "Phát hiện nội dung thông điệp hoặc chữ ký đã bị chỉnh sửa, hoặc người ký không sở hữu Secret Key tương ứng.",
+  },
+  {
+    tamperedMessageWithExtraBytes: "Tampered message with extra bytes!",
+    nistFips204PostQuantum: "NIST FIPS 204 post-quantum digital signature algorithm protecting integrity against Shor's algorithm",
+    generateKeypair: "Generate Keypair",
+    noMlDsaKeypairGenerated: "No ML-DSA keypair generated yet",
+    clickGenerateKeypairToCompute: "Click 'Generate Keypair' to compute an ML-DSA-65 keypair (1,952 bytes Public Key and 4,032 bytes Secret Key) in browser RAM.",
+    startKeygen: "Start KeyGen",
+    mlDsa65SignerKeypair: "ML-DSA-65 Signer Keypair",
+    signMessage: "Sign Message",
+    messageToSign: "Message to sign:",
+    computeSignature: "Compute Signature",
+    verifyTamperAttackTest: "Verify & Tamper Attack Test",
+    verifySignature: "Verify Signature",
+    simulateTamperingAttack: "Simulate Tampering Attack",
+    signatureValidVerified: "Signature Valid & Verified!",
+    messageIntegrityIsProvenAnd: "Message integrity is proven and authenticated by the ML-DSA-65 public key owner.",
+    alertInvalidSignatureDetected: "ALERT: Invalid Signature Detected!",
+    messageOrSignatureHasBeen: "Message or signature has been modified, or signer does not hold the matching private key.",
+  }
+);

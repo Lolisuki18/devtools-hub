@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./csp-builder.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo } from "react";
 import {
 Sparkles,
@@ -43,6 +45,7 @@ interface CspBuilderProps {
 type DirectiveFilter = "all" | "core" | "resource" | "navigation";
 
 export function CspBuilder({ icon }: CspBuilderProps) {
+  const ui = useToolStrings(STRINGS);
   const { dict, language } = useLanguage();
   const [state, setState] = useState<CspState>(createInitialCspState());
   const [activeCategory, setActiveCategory] = useState<DirectiveFilter>("all");
@@ -60,7 +63,7 @@ export function CspBuilder({ icon }: CspBuilderProps) {
 
   const handleReset = () => {
     setState(createInitialCspState());
-    toast.info(language === "vi" ? "Đã khôi phục cấu hình mặc định" : "Reset to default");
+    toast.info(ui.resetToDefault);
   };
 
   // Keyword toggle
@@ -181,14 +184,10 @@ export function CspBuilder({ icon }: CspBuilderProps) {
   return (
     <ToolLayout
       title={
-        language === "vi"
-          ? "Trình tạo Content Security Policy (CSP Builder)"
-          : "Content Security Policy (CSP) Builder"
+        ui.contentSecurityPolicyCspBuilder
       }
       description={
-        language === "vi"
-          ? "Thiết lập các chỉ thị CSP an toàn, ngăn chặn tấn công XSS, Clickjacking và sinh code chuẩn xác cho Next.js, Nginx và Header HTTP."
-          : "Visually generate secure Content Security Policy headers without syntax errors. Outputs raw headers, next.config.js, and Nginx formats."
+        ui.visuallyGenerateSecureContentSecurity
       }
       icon={icon}
       actions={
@@ -206,12 +205,12 @@ export function CspBuilder({ icon }: CspBuilderProps) {
               render={<Button variant="outline" size="sm" className="gap-1.5" />}
             >
               <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-              <span>{language === "vi" ? "Cấu hình mẫu" : "Presets"}</span>
+              <span>{ui.presets}</span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-72">
               <DropdownMenuLabel className="text-xs text-muted-foreground">
-                {language === "vi" ? "Chọn mẫu chính sách bảo mật" : "Select CSP Preset"}
+                {ui.selectCspPreset}
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               {CSP_PRESETS.map((preset) => (
@@ -266,12 +265,12 @@ export function CspBuilder({ icon }: CspBuilderProps) {
               <span className="size-2 rounded-full bg-emerald-500" />
               <span>
                 {stats.activeDirectivesCount} / {DIRECTIVES_METADATA.length}{" "}
-                {language === "vi" ? "chỉ thị đang bật" : "active directives"}
+                {ui.activeDirectives}
               </span>
             </div>
             <span className="text-muted-foreground/40">•</span>
             <span className="font-mono text-muted-foreground text-[11px]">
-              {stats.customDomainsCount} {language === "vi" ? "domain tùy chỉnh" : "custom domains"}
+              {stats.customDomainsCount} {ui.customDomains}
             </span>
           </div>
 
@@ -297,9 +296,9 @@ export function CspBuilder({ icon }: CspBuilderProps) {
               {/* Category tabs */}
               <div className="flex items-center gap-1">
                 {[
-                  { id: "all", label: language === "vi" ? "Tất cả" : "All" },
+                  { id: "all", label: ui.all },
                   { id: "core", label: "Core" },
-                  { id: "resource", label: language === "vi" ? "Tài nguyên" : "Resources" },
+                  { id: "resource", label: ui.resources },
                   { id: "navigation", label: "Navigation" },
                 ].map((cat) => (
                   <button
@@ -375,7 +374,7 @@ export function CspBuilder({ icon }: CspBuilderProps) {
                           onClick={() => handleClearDirective(meta.key)}
                           className="text-[10px] text-muted-foreground hover:text-destructive transition-colors cursor-pointer"
                         >
-                          {language === "vi" ? "Xóa" : "Clear"}
+                          {ui.clear}
                         </button>
                       )}
                     </div>
@@ -476,7 +475,7 @@ export function CspBuilder({ icon }: CspBuilderProps) {
                             className="h-7 text-xs gap-1 border-border/80 hover:border-emerald-500/40"
                           >
                             <Plus className="size-3" />
-                            <span>{language === "vi" ? "Thêm" : "Add"}</span>
+                            <span>{ui.add}</span>
                           </Button>
                         </div>
                       </div>

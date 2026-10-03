@@ -1,12 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo,useState } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkBreaks from "remark-breaks";
 import rehypeHighlight from "rehype-highlight";
-import { ClipboardCopy, Eraser, Eye, PenLine, type LucideIcon } from "lucide-react";
-import { toast } from "sonner";
+import { ClipboardCopy,Eraser,Eye,PenLine,type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 import { Button } from "@/components/ui/button";
@@ -14,6 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 
 const SAMPLE_MARKDOWN = `# DevForge
 
@@ -49,6 +49,7 @@ interface MarkdownEditorProps {
 }
 
 export function MarkdownEditor({ icon }: MarkdownEditorProps) {
+  const { copy } = useCopy();
   const { dict } = useLanguage();
   const t = dict.markdownEditor;
   const [input, setInput] = useState(SAMPLE_MARKDOWN);
@@ -67,12 +68,7 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
 
   async function handleCopy() {
     if (!input) return;
-    try {
-      await navigator.clipboard.writeText(input);
-      toast.success(dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
-    }
+    await copy(input);
   }
 
   const previewPanel = (

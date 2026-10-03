@@ -1,0 +1,40 @@
+import { defineToolStrings } from "@/lib/i18n/tool-strings";
+
+export const STRINGS = defineToolStrings(
+  {
+    pleaseEnterASecretKey: "Vui lòng nhập Secret Key để xác thực!",
+    signatureIs100Valid: "Chữ ký hợp lệ 100%!",
+    signatureMismatchedOrIncorrectSecret: "Chữ ký không khớp hoặc secret sai!",
+    pleaseEnterASecretKey2: "Vui lòng nhập Secret Key trước khi ký!",
+    generatedAndAppliedNewSignature: "Đã ký và cập nhật chữ ký số mới!",
+    signatureSuccessfullyGeneratedAndVerified: "Chữ ký vừa được sinh và xác thực thành công với Secret Key.",
+    defensiveSignatureVerificationSandbox: "Môi trường kiểm thử chữ ký số (Web Crypto API)",
+    hmacSecretKey: "Khóa bí mật (HMAC Secret Key):",
+    enterSecretKeyEG: "Nhập secret key của bạn (ví dụ: devforge-secret-key-2026)...",
+    signatureValidVerified: "Chữ ký hợp lệ (Signature Valid)",
+    signatureInvalidKeyMismatch: "Chữ ký không hợp lệ (Signature Invalid / Mismatched)",
+    thisTokenUsesAlgNone: "Token này có `alg: none`, không chứa chữ ký mã hóa.",
+    verifying: "Đang xác thực...",
+    verifySignature: "Xác thực chữ ký (Verify)",
+    signWithThisSecret: "Ký lại token với Secret này",
+    signToken: "Ký lại (Sign Token)",
+  },
+  {
+    pleaseEnterASecretKey: "Please enter a Secret Key to verify!",
+    signatureIs100Valid: "Signature is 100% valid!",
+    signatureMismatchedOrIncorrectSecret: "Signature mismatched or incorrect secret!",
+    pleaseEnterASecretKey2: "Please enter a Secret Key before signing!",
+    generatedAndAppliedNewSignature: "Generated and applied new signature!",
+    signatureSuccessfullyGeneratedAndVerified: "Signature successfully generated and verified against the Secret Key.",
+    defensiveSignatureVerificationSandbox: "Defensive Signature Verification Sandbox",
+    hmacSecretKey: "HMAC Secret Key:",
+    enterSecretKeyEG: "Enter secret key (e.g. your-256-bit-secret)...",
+    signatureValidVerified: "Signature Valid & Verified",
+    signatureInvalidKeyMismatch: "Signature Invalid / Key Mismatch",
+    thisTokenUsesAlgNone: "This token uses `alg: none` and has no cryptographic signature.",
+    verifying: "Verifying...",
+    verifySignature: "Verify Signature",
+    signWithThisSecret: "Sign with this Secret",
+    signToken: "Sign Token",
+  }
+);

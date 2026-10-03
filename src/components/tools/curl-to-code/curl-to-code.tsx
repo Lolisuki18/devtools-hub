@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./curl-to-code.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo,useRef,useCallback } from "react";
 import {
 AlertCircle,ChevronDown,
@@ -16,6 +18,7 @@ import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import {
 parseCurl,
 formatCurlCommand,
@@ -41,6 +44,8 @@ interface CurlToCodeProps {
 }
 
 export function CurlToCode({ icon }: CurlToCodeProps) {
+  const ui = useToolStrings(STRINGS);
+  const { copy } = useCopy();
   const { dict, language } = useLanguage();
 
   // Load first sample preset as initial state
@@ -88,16 +93,14 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
   const handleFormatCurl = () => {
     if (!parsed.isValid) {
       toast.error(
-        language === "vi"
-          ? "Không thể format: Lệnh cURL chưa hợp lệ"
-          : "Cannot format: Invalid cURL command"
+        ui.cannotFormatInvalidCurlCommand
       );
       return;
     }
     const formatted = formatCurlCommand(parsed);
     setRawCurl(formatted);
     toast.success(
-      language === "vi" ? "Đã định dạng lệnh cURL" : "Formatted cURL command"
+      ui.formattedCurlCommand
     );
   };
 
@@ -107,9 +110,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
       if (text) {
         setRawCurl(text.trim());
         toast.success(
-          language === "vi"
-            ? "Đã dán lệnh cURL từ clipboard"
-            : "Pasted cURL from clipboard"
+          ui.pastedCurlFromClipboard
         );
       }
     } catch {
@@ -124,12 +125,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
 
   const handleCopyGeneratedCode = async () => {
     if (!generatedCode || !parsed.isValid) return;
-    try {
-      await navigator.clipboard.writeText(generatedCode);
-      toast.success(dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
-    }
+    await copy(generatedCode);
   };
 
   const handleUpdateUrl = useCallback(
@@ -150,14 +146,10 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
   return (
     <ToolLayout
       title={
-        language === "vi"
-          ? "Chuyển đổi cURL sang Code"
-          : "cURL to Code Converter"
+        ui.curlToCodeConverter
       }
       description={
-        language === "vi"
-          ? "Chuyển lệnh cURL thành mã gọi API cho JavaScript (Fetch, Axios), C# HttpClient, Dart và Python."
-          : "Convert raw cURL commands into idiomatic API request code for JavaScript (Fetch, Axios), C# HttpClient, Dart, and Python."
+        ui.convertRawCurlCommandsInto
       }
       icon={icon}
       actions={
@@ -176,13 +168,13 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
             >
               <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>
-                {language === "vi" ? "Chèn cURL mẫu" : "Load Sample"}
+                {ui.loadSample}
               </span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-72">
               <DropdownMenuLabel className="text-xs text-muted-foreground">
-                {language === "vi" ? "Chọn lệnh cURL mẫu" : "Select Sample cURL"}
+                {ui.selectSampleCurl}
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               {CURL_PRESETS.map((preset) => (
@@ -212,7 +204,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
           >
             <Copy className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             <span className="hidden sm:inline">
-              {language === "vi" ? "Sao chép mã" : "Copy Code"}
+              {ui.copyCode}
             </span>
           </Button>
 
@@ -234,13 +226,13 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
             {/* cURL Validity */}
             {!rawCurl.trim() ? (
               <span className="text-muted-foreground">
-                {language === "vi" ? "Chờ nhập lệnh cURL..." : "Waiting for cURL command..."}
+                {ui.waitingForCurlCommand}
               </span>
             ) : parsed.isValid ? (
               <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
                 <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>
-                  {language === "vi" ? "cURL hợp lệ" : "Valid cURL"}
+                  {ui.validCurl}
                 </span>
                 <Badge variant="outline" className="font-mono text-[10px] ml-1 font-bold">
                   {parsed.method}
@@ -250,7 +242,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
               <div className="flex items-center gap-1.5 text-rose-700 dark:text-rose-400 font-medium">
                 <span className="size-2 rounded-full bg-rose-500 animate-pulse" />
                 <span>
-                  {language === "vi" ? "Lỗi cú pháp cURL" : "Invalid cURL Syntax"}
+                  {ui.invalidCurlSyntax}
                 </span>
               </div>
             )}
@@ -258,13 +250,13 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
             <span className="text-muted-foreground/40">•</span>
 
             <span className="font-mono text-muted-foreground text-[11px]" suppressHydrationWarning>
-              {rawCurl.length.toLocaleString("en-US")} {dict.common.chars} ({inputLines.length} {language === "vi" ? "dòng" : "lines"})
+              {rawCurl.length.toLocaleString("en-US")} {dict.common.chars} ({inputLines.length} {ui.lines})
             </span>
           </div>
 
           <div className="flex items-center gap-2">
             <span className="text-muted-foreground">
-              {language === "vi" ? "Ngôn ngữ đích:" : "Target:"}
+              {ui.target}
             </span>
             <Badge
               variant="outline"
@@ -286,7 +278,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
               <div className="flex items-center gap-2">
                 <Terminal className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <h3 className="text-xs font-semibold text-foreground">
-                  {language === "vi" ? "Lệnh cURL đầu vào" : "Raw cURL Command"}
+                  {ui.rawCurlCommand}
                 </h3>
               </div>
 
@@ -309,7 +301,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
                   onClick={handlePasteClipboard}
                   className="h-7 text-xs text-muted-foreground hover:text-foreground"
                 >
-                  <span>{language === "vi" ? "Dán" : "Paste"}</span>
+                  <span>{ui.paste}</span>
                 </Button>
               </div>
             </div>
@@ -337,9 +329,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
                   onChange={(e) => setRawCurl(e.target.value)}
                   onScroll={handleSyncScroll}
                   placeholder={
-                    language === "vi"
-                      ? 'Dán lệnh cURL vào đây (ví dụ: curl -X POST "https://api.example.com/data" -H "Content-Type: application/json" -d \'{"id": 1}\')...'
-                      : 'Paste cURL command here (e.g. curl -X POST "https://api.example.com/data" -H "Content-Type: application/json" -d \'{"id": 1}\')...'
+                    ui.pasteCurlCommandHereE
                   }
                   spellCheck={false}
                   className="min-h-0 flex-1 resize-none bg-transparent p-3 font-mono text-xs leading-relaxed text-foreground placeholder:text-muted-foreground/45 outline-none overflow-auto"

@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./uuid-hash-container.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState } from "react";
 import {
 Fingerprint,
@@ -19,6 +21,7 @@ interface UuidHashContainerProps {
 }
 
 export function UuidHashContainer({ icon }: UuidHashContainerProps) {
+  const ui = useToolStrings(STRINGS);
   const { language } = useLanguage();
   const [activeTab, setActiveTab] = useState<"uuid" | "hash">("uuid");
 
@@ -27,14 +30,10 @@ export function UuidHashContainer({ icon }: UuidHashContainerProps) {
   return (
     <ToolLayout
       title={
-        language === "vi"
-          ? "Tạo UUID / ULID & Mã băm"
-          : "UUID / ULID & Hash Generator"
+        ui.uuidUlidHashGenerator
       }
       description={
-        language === "vi"
-          ? "Tạo định danh duy nhất (v4, v7, ULID) và tính toán mã băm (MD5, SHA-256, HMAC) an toàn trên trình duyệt."
-          : "Generate unique identifiers (UUID v4/v7, ULID) and compute cryptographic hashes (MD5, SHA-256, HMAC) locally in-browser."
+        ui.generateUniqueIdentifiersUuidV4
       }
       icon={icon}
       actions={
@@ -50,7 +49,7 @@ export function UuidHashContainer({ icon }: UuidHashContainerProps) {
             )}
           >
             <Fingerprint className="size-3.5" />
-            <span>{language === "vi" ? "Tạo UUID / ULID" : "UUID / ULID"}</span>
+            <span>{ui.uuidUlid}</span>
           </button>
 
           <button
@@ -64,7 +63,7 @@ export function UuidHashContainer({ icon }: UuidHashContainerProps) {
             )}
           >
             <Hash className="size-3.5" />
-            <span>{language === "vi" ? "Mã băm & Checksum" : "Hashes & Checksums"}</span>
+            <span>{ui.hashesChecksums}</span>
           </button>
         </div>
       }
@@ -85,9 +84,7 @@ export function UuidHashContainer({ icon }: UuidHashContainerProps) {
             <span className="text-muted-foreground/40">•</span>
 
             <span className="text-muted-foreground font-mono text-[11px]">
-              {language === "vi"
-                ? "Môi trường bảo mật 100% Client-Side"
-                : "100% Client-Side Secure Environment"}
+              {ui.text100ClientSideSecureEnvironment}
             </span>
           </div>
 

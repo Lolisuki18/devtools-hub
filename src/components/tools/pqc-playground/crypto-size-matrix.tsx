@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./crypto-size-matrix.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState } from "react";
 import {
 Layers,
@@ -19,6 +21,7 @@ interface CryptoSizeMatrixProps {
 }
 
 export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
+  const ui = useToolStrings(STRINGS);
   const [selectedAlgoId, setSelectedAlgoId] = useState<string>("ml_kem_768");
   const [mtuSize, setMtuSize] = useState<number>(1500); // 1500 standard ethernet
   const [tlsOverhead, setTlsOverhead] = useState<number>(250); // bytes
@@ -45,15 +48,11 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
               <CardTitle className="text-base font-bold text-foreground flex items-center gap-2">
                 <Layers className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <span>
-                  {isVi
-                    ? "So sánh Kích thước: Mật mã Cổ điển vs Kháng Lượng tử"
-                    : "Footprint Comparison: Classical vs Post-Quantum"}
+                  {ui.footprintComparisonClassicalVsPost}
                 </span>
               </CardTitle>
               <p className="text-xs text-muted-foreground mt-0.5">
-                {isVi
-                  ? "Sự đánh đổi cơ bản của Mật mã Mạng lưới (Lattice-based PQC): Kháng lượng tử tuyệt đối nhưng kích thước khóa và chữ ký phình to gấp 15x - 50x lần."
-                  : "The fundamental lattice trade-off: Absolute quantum resistance at the cost of 15x - 50x larger keys and signatures."}
+                {ui.theFundamentalLatticeTradeOff}
               </p>
             </div>
             <Badge variant="outline" className="text-xs font-mono">
@@ -97,12 +96,12 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
                       {isPqc ? (
                         <span className="flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-800 dark:text-emerald-400 border border-emerald-500/20">
                           <ShieldCheck className="size-3" />
-                          <span>{isVi ? "Kháng Lượng tử" : "Quantum-Safe"}</span>
+                          <span>{ui.quantumSafe}</span>
                         </span>
                       ) : (
                         <span className="flex items-center gap-1 rounded bg-rose-500/10 px-2 py-0.5 text-[11px] font-medium text-rose-800 dark:text-rose-400 border border-rose-500/20">
                           <ShieldAlert className="size-3" />
-                          <span>{isVi ? "Bị Shor bẻ gãy (0-bit)" : "Broken by Shor's"}</span>
+                          <span>{ui.brokenByShorS}</span>
                         </span>
                       )}
                     </div>
@@ -165,9 +164,7 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
               <CardTitle className="text-base font-bold text-foreground flex items-center gap-2">
                 <Network className="size-4 text-sky-700 dark:text-sky-400" />
                 <span>
-                  {isVi
-                    ? "Mô phỏng Phân mảnh Gói tin TCP (MTU 1500 Bytes Limit)"
-                    : "TCP MTU Packet Fragmentation Simulator"}
+                  {ui.tcpMtuPacketFragmentationSimulator}
                 </span>
               </CardTitle>
               <p className="text-xs text-muted-foreground mt-0.5">
@@ -182,7 +179,7 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
                 variant={fragmentationModel.packetCount > 1 ? "destructive" : "secondary"}
                 className="text-xs font-mono"
               >
-                {fragmentationModel.packetCount} {isVi ? "Gói TCP" : "TCP Packets"}
+                {fragmentationModel.packetCount} {ui.tcpPackets}
               </Badge>
             </div>
           </div>
@@ -232,7 +229,7 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
           {/* Packets Visualization Grid */}
           <div className="flex flex-col gap-3">
             <div className="text-xs font-semibold text-foreground">
-              {isVi ? "Cấu trúc Phân bổ trên các Gói tin TCP:" : "Packet Segmentation Distribution:"}
+              {ui.packetSegmentationDistribution}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -250,7 +247,7 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
                       {isVi ? `Gói TCP #${pkt.packetNumber}` : `TCP Packet #${pkt.packetNumber}`}
                     </span>
                     <Badge variant={pkt.isSpillover ? "outline" : "secondary"} className="text-[10px]">
-                      {pkt.isSpillover ? (isVi ? "Gói tràn (Spillover)" : "Spillover") : "Initial Packet"}
+                      {pkt.isSpillover ? (ui.spillover) : "Initial Packet"}
                     </Badge>
                   </div>
 
@@ -286,9 +283,7 @@ export function CryptoSizeMatrix({ isVi }: CryptoSizeMatrixProps) {
             <div className="font-semibold text-foreground flex items-center gap-1.5 mb-1.5">
               <Zap className="size-4 text-sky-700 dark:text-sky-400" />
               <span>
-                {isVi
-                  ? "Tác động Kỹ thuật Mạng Thực tế của Mật mã Kháng Lượng tử (PQC Network Impact)"
-                  : "Real-world Network Engineering Impact of PQC"}
+                {ui.realWorldNetworkEngineeringImpact}
               </span>
             </div>
             {selectedAlgo.family.includes("Post-Quantum") ? (

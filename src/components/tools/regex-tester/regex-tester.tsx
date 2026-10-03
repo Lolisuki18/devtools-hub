@@ -1,18 +1,20 @@
 "use client";
 
-import { useState, useMemo, useRef } from "react";
+import { STRINGS } from "./regex-tester.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { useState,useMemo,useRef } from "react";
 import {
-  AlertCircle,
-  BookOpen,
-  Check,
-  CheckCircle2,
-  Copy,
-  Eraser,
-  HelpCircle,
-  Layers,
-  Replace,
-  Sparkles,
-  type LucideIcon,
+AlertCircle,
+BookOpen,
+Check,
+CheckCircle2,
+Copy,
+Eraser,
+HelpCircle,
+Layers,
+Replace,
+Sparkles,
+type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -22,12 +24,13 @@ import { ShareButton } from "@/components/share-button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/language-provider";
-import { REGEX_PRESETS, type RegexPreset } from "@/lib/regex-presets";
+import { useCopy } from "@/lib/use-copy";
+import { REGEX_PRESETS,type RegexPreset } from "@/lib/regex-presets";
 import {
-  executeRegex,
-  executeSubstitution,
-  createHighlightSegments,
-  type RegexMatchGroup,
+executeRegex,
+executeSubstitution,
+createHighlightSegments,
+type RegexMatchGroup,
 } from "@/lib/regex-utils";
 import { explainRegexPattern } from "@/lib/regex-explainer";
 
@@ -44,6 +47,8 @@ const AVAILABLE_FLAGS = [
 ] as const;
 
 export function RegexTester({ icon }: RegexTesterProps) {
+  const ui = useToolStrings(STRINGS);
+  const { copy } = useCopy();
   const { dict, language } = useLanguage();
   const t = dict.regexTester;
 
@@ -114,42 +119,23 @@ export function RegexTester({ icon }: RegexTesterProps) {
 
   const handleCopyMatchesJson = async () => {
     if (!parseResult.matches.length) return;
-    try {
-      await navigator.clipboard.writeText(JSON.stringify(parseResult.matches, null, 2));
-      toast.success(dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
-    }
+    await copy(JSON.stringify(parseResult.matches, null, 2));
   };
 
   const handleCopySubstitutedText = async () => {
-    try {
-      await navigator.clipboard.writeText(substitutionResult.result);
-      toast.success(dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
-    }
+    await copy(substitutionResult.result);
   };
 
   const handleCopyRegexLiteral = async () => {
-    try {
-      await navigator.clipboard.writeText(`/${pattern}/${flags}`);
-      toast.success(dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
-    }
+    await copy(`/${pattern}/${flags}`);
   };
 
   const handleCopyText = async (text: string, key?: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
+    if (await copy(text)) {
       if (key) {
         setCopiedGroupKey(key);
         setTimeout(() => setCopiedGroupKey(null), 1500);
       }
-      toast.success(dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
     }
   };
 
@@ -217,7 +203,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
             </span>
             <span className="text-muted-foreground">•</span>
             <span className="text-muted-foreground">
-              {testString.split("\n").length} {language === "vi" ? "dòng" : "lines"}
+              {testString.split("\n").length} {ui.lines}
             </span>
           </div>
 
@@ -291,9 +277,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
               <div className="flex items-center gap-1.5 min-w-0">
                 <AlertCircle className="size-3.5 shrink-0 text-amber-700 dark:text-amber-400" />
                 <span className="truncate">
-                  {language === "vi"
-                    ? "Cờ g (Global) đang tắt — Regex chỉ dừng lại ở kết quả đầu tiên."
-                    : "Global flag (g) is off — Regex will only match the first occurrence."}
+                  {ui.globalFlagGIsOff}
                 </span>
               </div>
               <button
@@ -301,7 +285,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
                 onClick={() => toggleFlag("g")}
                 className="shrink-0 font-semibold underline underline-offset-2 hover:opacity-80 text-amber-900 dark:text-amber-100 cursor-pointer"
               >
-                {language === "vi" ? "Bật cờ g ngay" : "Turn on 'g'"}
+                {ui.turnOnG}
               </button>
             </div>
           )}
@@ -493,9 +477,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
                         <div className="flex items-center gap-2 min-w-0">
                           <AlertCircle className="size-4 shrink-0 text-amber-700 dark:text-amber-400" />
                           <span className="truncate">
-                            {language === "vi"
-                              ? "Cờ g (Global) chưa bật: Biểu thức chỉ tìm 1 kết quả đầu tiên."
-                              : "Global flag (g) is off: Regex only matched the first occurrence."}
+                            {ui.globalFlagGIsOff2}
                           </span>
                         </div>
                         <button
@@ -503,7 +485,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
                           onClick={() => toggleFlag("g")}
                           className="shrink-0 rounded bg-amber-500/20 px-2.5 py-1 font-semibold text-amber-900 dark:text-amber-100 hover:bg-amber-500/30 transition-colors cursor-pointer"
                         >
-                          {language === "vi" ? "Bật cờ g để quét toàn bộ" : "Enable 'g' flag"}
+                          {ui.enableGFlag}
                         </button>
                       </div>
                     )}

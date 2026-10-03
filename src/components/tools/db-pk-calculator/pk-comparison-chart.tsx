@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./pk-comparison-chart.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import {
 Layers,
 Database,
@@ -16,6 +18,7 @@ interface PkComparisonChartProps {
 }
 
 export function PkComparisonChart({ results, engine, isVi }: PkComparisonChartProps) {
+  const ui = useToolStrings(STRINGS);
   // Find maximum total storage to compute relative percentages for stacked bars
   const maxStorageMb = Math.max(...results.map((r) => r.totalStorageMb), 1);
 
@@ -27,19 +30,19 @@ export function PkComparisonChart({ results, engine, isVi }: PkComparisonChartPr
           <div className="flex items-center gap-1.5">
             <span className="size-3 rounded-sm bg-sky-500/80 dark:bg-sky-400" />
             <span className="font-medium text-muted-foreground">
-              {isVi ? "Dữ liệu bảng (Heap / Clustered)" : "Table Data (Heap / Clustered)"}
+              {ui.tableDataHeapClustered}
             </span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="size-3 rounded-sm bg-indigo-500/80 dark:bg-indigo-400" />
             <span className="font-medium text-muted-foreground">
-              {isVi ? "Chỉ mục Primary Key (B-Tree)" : "Primary Key Index (B-Tree)"}
+              {ui.primaryKeyIndexBTree}
             </span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="size-3 rounded-sm bg-amber-500/80 dark:bg-amber-400" />
             <span className="font-medium text-muted-foreground">
-              {isVi ? "Chỉ mục phụ (Secondary Indexes)" : "Secondary Indexes"}
+              {ui.secondaryIndexes}
             </span>
           </div>
         </div>
@@ -81,12 +84,12 @@ export function PkComparisonChart({ results, engine, isVi }: PkComparisonChartPr
                   </span>
                   {isGoldStandard && (
                     <Badge variant="outline" className="border-emerald-500/50 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 text-[10px]">
-                      {isVi ? "Khuyên dùng (Gold Standard)" : "Recommended (Gold Standard)"}
+                      {ui.recommendedGoldStandard}
                     </Badge>
                   )}
                   {isBaseline && (
                     <Badge variant="secondary" className="text-[10px]">
-                      {isVi ? "Mốc chuẩn (Baseline)" : "Baseline"}
+                      {ui.baseline}
                     </Badge>
                   )}
                 </div>
@@ -95,7 +98,7 @@ export function PkComparisonChart({ results, engine, isVi }: PkComparisonChartPr
                   {/* B-Tree Depth */}
                   <span className="flex items-center gap-1 rounded bg-muted/60 px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
                     <Layers className="size-3 text-primary" />
-                    <span>{item.pkTreeDepth} {isVi ? "tầng B-Tree" : "B-Tree levels"}</span>
+                    <span>{item.pkTreeDepth} {ui.bTreeLevels}</span>
                   </span>
 
                   {/* Page Split Probability */}
@@ -143,19 +146,19 @@ export function PkComparisonChart({ results, engine, isVi }: PkComparisonChartPr
                   <div
                     style={{ width: `${(tablePercent / (totalWidthPercent || 1)) * 100}%` }}
                     className="h-full bg-sky-500 transition-all hover:opacity-90"
-                    title={`${isVi ? "Dữ liệu bảng" : "Table Data"}: ${item.tableDataSizeMb} MB`}
+                    title={`${ui.tableData}: ${item.tableDataSizeMb} MB`}
                   />
                   {/* PK Index */}
                   <div
                     style={{ width: `${(pkPercent / (totalWidthPercent || 1)) * 100}%` }}
                     className="h-full bg-indigo-500 transition-all hover:opacity-90"
-                    title={`${isVi ? "Chỉ mục Primary Key" : "PK Index"}: ${item.pkIndexSizeMb} MB`}
+                    title={`${ui.pkIndex}: ${item.pkIndexSizeMb} MB`}
                   />
                   {/* Secondary Indexes */}
                   <div
                     style={{ width: `${(secPercent / (totalWidthPercent || 1)) * 100}%` }}
                     className="h-full bg-amber-500 transition-all hover:opacity-90"
-                    title={`${isVi ? "Chỉ mục phụ" : "Secondary Indexes"}: ${item.secondaryIndexesTotalSizeMb} MB`}
+                    title={`${ui.secondaryIndexes2}: ${item.secondaryIndexesTotalSizeMb} MB`}
                   />
                 </div>
               </div>
@@ -164,7 +167,7 @@ export function PkComparisonChart({ results, engine, isVi }: PkComparisonChartPr
               <div className="grid grid-cols-2 gap-2 text-[11px] sm:grid-cols-4">
                 <div className="flex flex-col">
                   <span className="text-muted-foreground">
-                    {isVi ? "Kích thước Key / Tuple:" : "Key Size / Tuple:"}
+                    {ui.keySizeTuple}
                   </span>
                   <span className="font-mono font-medium text-foreground">
                     {item.effectiveKeyBytes} bytes ({item.pkType.category === "string" ? "Text" : "Binary"})
@@ -173,16 +176,16 @@ export function PkComparisonChart({ results, engine, isVi }: PkComparisonChartPr
 
                 <div className="flex flex-col">
                   <span className="text-muted-foreground">
-                    {isVi ? "Mật độ lấp đầy Page (Density):" : "Page Fill Density:"}
+                    {ui.pageFillDensity}
                   </span>
                   <span className={`font-mono font-medium ${item.pkPageFillRatio < 70 ? "text-amber-700 dark:text-amber-400 font-bold" : "text-foreground"}`}>
-                    {item.pkPageFillRatio}% {item.pkPageFillRatio < 70 ? (isVi ? "(Lãng phí 35% do Split)" : "(~35% wasted)") : ""}
+                    {item.pkPageFillRatio}% {item.pkPageFillRatio < 70 ? (ui.text35Wasted) : ""}
                   </span>
                 </div>
 
                 <div className="flex flex-col">
                   <span className="text-muted-foreground">
-                    {isVi ? "Index phụ bị phình (Secondary Bloat):" : "Secondary Bloat:"}
+                    {ui.secondaryBloat}
                   </span>
                   <span className={`font-mono font-medium ${item.secondaryIndexBloatMultiplier > 1.2 ? "text-rose-700 dark:text-rose-400 font-bold" : "text-foreground"}`}>
                     {item.secondaryIndexesTotalSizeMb} MB ({item.secondaryIndexBloatMultiplier}x)
@@ -191,7 +194,7 @@ export function PkComparisonChart({ results, engine, isVi }: PkComparisonChartPr
 
                 <div className="flex flex-col">
                   <span className="text-muted-foreground">
-                    {isVi ? "Nguy cơ Cache Miss (RAM Working Set):" : "Cache Miss Risk (RAM Set):"}
+                    {ui.cacheMissRiskRamSet}
                   </span>
                   <span className="flex items-center gap-1 font-mono font-medium text-foreground">
                     <Cpu className="size-3 text-muted-foreground" />

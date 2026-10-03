@@ -1,0 +1,42 @@
+import { defineToolStrings } from "@/lib/i18n/tool-strings";
+
+export const STRINGS = defineToolStrings(
+  {
+    revenue: "Doanh thu",
+    users: "Người dùng",
+    growth: "Tăng trưởng",
+    newUser: "Người dùng mới",
+    inviteTeammate: "Mời thành viên",
+    sendAnEmailInviteTo: "Gửi lời mời qua email để thêm người vào workspace.",
+    sendInvite: "Gửi lời mời",
+    cancel: "Hủy",
+    emailNotifications: "Thông báo email",
+    active: "Đang hoạt động",
+    notifications: "Thông báo",
+    upgrade: "Nâng cấp",
+    enableNotifications: "Bật thông báo",
+    saveDraft: "Lưu nháp",
+    skip: "Bỏ qua",
+    delete: "Xóa",
+    expired: "Hết hạn",
+  },
+  {
+    revenue: "Revenue",
+    users: "Users",
+    growth: "Growth",
+    newUser: "New user",
+    inviteTeammate: "Invite teammate",
+    sendAnEmailInviteTo: "Send an email invite to add someone to this workspace.",
+    sendInvite: "Send invite",
+    cancel: "Cancel",
+    emailNotifications: "Email notifications",
+    active: "Active",
+    notifications: "Notifications",
+    upgrade: "Upgrade",
+    enableNotifications: "Enable notifications",
+    saveDraft: "Save draft",
+    skip: "Skip",
+    delete: "Delete",
+    expired: "Expired",
+  }
+);

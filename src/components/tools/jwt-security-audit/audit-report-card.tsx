@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./audit-report-card.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState } from "react";
 import {
 Flame,
@@ -19,6 +21,7 @@ interface AuditReportCardProps {
 }
 
 export function AuditReportCard({ report }: AuditReportCardProps) {
+  const ui = useToolStrings(STRINGS);
   const { language } = useLanguage();
   const [filterSeverity, setFilterSeverity] = useState<AuditSeverity | "all">("all");
 
@@ -34,9 +37,9 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
   };
 
   const getScoreLabel = (score: number) => {
-    if (score >= 80) return language === "vi" ? "Đạt chuẩn an toàn (Secure)" : "Secure Standard";
-    if (score >= 50) return language === "vi" ? "Cần cải thiện (Warning)" : "Needs Attention";
-    return language === "vi" ? "Nguy hiểm (High Risk)" : "Critical Risk";
+    if (score >= 80) return ui.secureStandard;
+    if (score >= 50) return ui.needsAttention;
+    return ui.criticalRisk;
   };
 
   return (
@@ -59,7 +62,7 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-sm font-bold text-foreground">
-                {language === "vi" ? "Đánh giá bảo mật Token (Security Audit)" : "Token Security Audit"}
+                {ui.tokenSecurityAudit}
               </h3>
               <Badge
                 variant="outline"
@@ -75,9 +78,7 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
                 ? language === "vi"
                   ? `Phát hiện ${report.criticalCount} vấn đề nghiêm trọng cần khắc phục ngay.`
                   : `Found ${report.criticalCount} critical vulnerabilities to fix immediately.`
-                : language === "vi"
-                ? "Không phát hiện lỗ hổng nghiêm trọng nào."
-                : "No critical vulnerabilities detected."}
+                : ui.noCriticalVulnerabilitiesDetected}
             </p>
           </div>
         </div>
@@ -94,9 +95,7 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
                 : language === "vi"
                 ? `Thời hạn: ${report.expiration.humanTimeRemainingVi}`
                 : `Validity: ${report.expiration.humanTimeRemainingEn}`
-              : language === "vi"
-              ? "Không có trường exp"
-              : "No exp claim"}
+              : ui.noExpClaim}
           </span>
         </div>
       </div>
@@ -112,7 +111,7 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
               : "text-muted-foreground hover:bg-muted"
           }`}
         >
-          {language === "vi" ? "Tất cả" : "All"} ({report.findings.length})
+          {ui.all} ({report.findings.length})
         </button>
 
         {report.criticalCount > 0 && (
@@ -126,7 +125,7 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
             }`}
           >
             <Flame className="size-3 fill-current" />
-            <span>{language === "vi" ? "Nghiêm trọng" : "Critical"} ({report.criticalCount})</span>
+            <span>{ui.critical} ({report.criticalCount})</span>
           </button>
         )}
 
@@ -141,7 +140,7 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
             }`}
           >
             <AlertTriangle className="size-3" />
-            <span>{language === "vi" ? "Cảnh báo" : "Warnings"} ({report.warningCount})</span>
+            <span>{ui.warnings} ({report.warningCount})</span>
           </button>
         )}
 
@@ -155,7 +154,7 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
           }`}
         >
           <CheckCircle2 className="size-3" />
-          <span>{language === "vi" ? "Đạt chuẩn" : "Passed"} ({report.passCount})</span>
+          <span>{ui.passed} ({report.passCount})</span>
         </button>
       </div>
 
@@ -213,7 +212,7 @@ export function AuditReportCard({ report }: AuditReportCardProps) {
 
               <div className="mt-1.5 pl-6 pt-1 border-t border-border/40 text-[11px] text-foreground font-mono flex items-start gap-1.5">
                 <span className="font-bold text-primary shrink-0">
-                  {language === "vi" ? "Khuyến nghị: " : "Action: "}
+                  {ui.action}
                 </span>
                 <span className="leading-relaxed select-all">
                   {language === "vi" ? finding.recommendationVi : finding.recommendationEn}

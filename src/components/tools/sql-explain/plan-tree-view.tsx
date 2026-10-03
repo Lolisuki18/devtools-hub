@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./plan-tree-view.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState } from "react";
 import {
 ChevronRight,
@@ -13,7 +15,6 @@ Calculator,
 SlidersHorizontal
 } from "lucide-react";
 import { type ExplainNode } from "@/lib/sql-explain-utils";
-import { useLanguage } from "@/components/language-provider";
 
 interface PlanTreeViewProps {
   rootNode: ExplainNode;
@@ -84,7 +85,7 @@ function TreeNodeItem({
   totalQueryTime,
   depth = 0,
 }: TreeNodeItemProps) {
-  const { language } = useLanguage();
+  const ui = useToolStrings(STRINGS);
   const isSelected = selectedNode?.id === node.id;
   const isCollapsed = collapsedIds.has(node.id);
   const hasChildren = node.children.length > 0;
@@ -176,7 +177,7 @@ function TreeNodeItem({
             {isBottleneck && (
               <span className="inline-flex items-center gap-1 rounded-full border border-red-500/40 bg-red-500/15 px-2 py-0.5 text-[10px] font-bold text-red-800 dark:text-red-400">
                 <Flame className="size-3 fill-current animate-pulse" />
-                <span>{language === "vi" ? "Điểm nghẽn" : "Bottleneck"}</span>
+                <span>{ui.bottleneck}</span>
               </span>
             )}
 
@@ -200,12 +201,12 @@ function TreeNodeItem({
             <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground">
               <div className="flex items-center gap-2">
                 <span>
-                  {language === "vi" ? "Riêng: " : "Exclusive: "}
+                  {ui.exclusive}
                   <strong className="text-foreground">{node.exclusiveTime.toFixed(2)} ms</strong>
                 </span>
                 {node.inclusiveTime > node.exclusiveTime && (
                   <span className="text-[10px] opacity-70">
-                    ({language === "vi" ? "kèm con: " : "total: "}{node.inclusiveTime.toFixed(2)} ms)
+                    ({ui.total}{node.inclusiveTime.toFixed(2)} ms)
                   </span>
                 )}
               </div>
@@ -227,13 +228,13 @@ function TreeNodeItem({
           <div className="flex flex-wrap items-center gap-3 text-[10px] font-mono text-muted-foreground pt-0.5">
             {node.actualRows !== undefined ? (
               <span>
-                {language === "vi" ? "Dòng thực tế: " : "Rows: "}
+                {ui.rows}
                 <strong className="text-foreground">{node.actualRows.toLocaleString("en-US")}</strong>
-                <span> ({language === "vi" ? "kế hoạch" : "planned"}: {node.planRows.toLocaleString("en-US")})</span>
+                <span> ({ui.planned}: {node.planRows.toLocaleString("en-US")})</span>
               </span>
             ) : (
               <span>
-                {language === "vi" ? "Dòng ước lượng: " : "Est. rows: "}
+                {ui.estRows}
                 <strong className="text-foreground">{node.planRows.toLocaleString("en-US")}</strong>
               </span>
             )}
@@ -250,7 +251,7 @@ function TreeNodeItem({
 
             {node.rowsRemovedByFilter !== undefined && node.rowsRemovedByFilter > 0 && (
               <span className="text-amber-800 dark:text-amber-400 font-medium">
-                -{node.rowsRemovedByFilter.toLocaleString("en-US")} {language === "vi" ? "dòng lọc bỏ" : "filtered"}
+                -{node.rowsRemovedByFilter.toLocaleString("en-US")} {ui.filtered}
               </span>
             )}
           </div>
@@ -284,7 +285,7 @@ export function PlanTreeView({
   onSelectNode,
   totalQueryTime,
 }: PlanTreeViewProps) {
-  const { language } = useLanguage();
+  const ui = useToolStrings(STRINGS);
   const [collapsedIds, setCollapsedIds] = useState<Set<string>>(new Set());
 
   const handleToggleCollapse = (id: string) => {
@@ -320,7 +321,7 @@ export function PlanTreeView({
         <div className="flex items-center gap-2">
           <Layers className="size-4 text-primary" />
           <span className="font-mono text-xs font-bold text-foreground">
-            {language === "vi" ? "Sơ đồ cây các thao tác (Plan Tree)" : "Plan Tree Hierarchy"}
+            {ui.planTreeHierarchy}
           </span>
         </div>
 
@@ -330,7 +331,7 @@ export function PlanTreeView({
             onClick={handleExpandAll}
             className="px-2 py-0.5 rounded text-[11px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
           >
-            {language === "vi" ? "Mở rộng tất cả" : "Expand All"}
+            {ui.expandAll}
           </button>
           <span className="text-border">|</span>
           <button
@@ -338,7 +339,7 @@ export function PlanTreeView({
             onClick={handleCollapseAll}
             className="px-2 py-0.5 rounded text-[11px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
           >
-            {language === "vi" ? "Thu gọn" : "Collapse All"}
+            {ui.collapseAll}
           </button>
         </div>
       </div>

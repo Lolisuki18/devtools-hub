@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./kem-sandbox.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState } from "react";
 import {
 Key,
@@ -16,7 +18,7 @@ Layers
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card,CardContent,CardHeader,CardTitle } from "@/components/ui/card";
-import { toast } from "sonner";
+import { useCopy } from "@/lib/use-copy";
 import {
 generateKemKeypair,
 encapsulateSecret,
@@ -32,6 +34,7 @@ interface KemSandboxProps {
 }
 
 export function KemSandbox({ isVi }: KemSandboxProps) {
+  const ui = useToolStrings(STRINGS);
   const [format, setFormat] = useState<"hex" | "base64">("hex");
   const [keyPair, setKeyPair] = useState<KemKeyPair | null>(null);
   const [encapResult, setEncapResult] = useState<KemEncapsulationResult | null>(null);
@@ -39,13 +42,10 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
   const [keyGenTimeMs, setKeyGenTimeMs] = useState<number | null>(null);
   const [encapTimeMs, setEncapTimeMs] = useState<number | null>(null);
   const [decapTimeMs, setDecapTimeMs] = useState<number | null>(null);
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const { copy, copiedKey } = useCopy(2000);
 
   const copyToClipboard = (text: string, label: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedKey(label);
-    toast.success(isVi ? `Đã sao chép ${label}` : `Copied ${label} to clipboard`);
-    setTimeout(() => setCopiedKey(null), 2000);
+    void copy(text, label, isVi ? `Đã sao chép ${label}` : `Copied ${label} to clipboard`);
   };
 
   // Step 1: Alice generates Keypair
@@ -104,9 +104,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
             </h3>
           </div>
           <p className="mt-1 text-xs text-muted-foreground">
-            {isVi
-              ? "Cơ chế đóng gói khóa kháng lượng tử chuẩn hóa bởi NIST (2024), thay thế cho RSA và ECDH trong TLS 1.3"
-              : "NIST-standardized post-quantum key encapsulation replacing RSA and ECDH in modern TLS 1.3 handshakes"}
+            {ui.nistStandardizedPostQuantumKey}
           </p>
         </div>
 
@@ -139,7 +137,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
             className="gap-1.5 bg-emerald-700 hover:bg-emerald-700 text-white"
           >
             <RefreshCw className="size-3.5" />
-            <span>{isVi ? "Tạo cặp khóa mới (KeyGen)" : "Generate Keypair"}</span>
+            <span>{ui.generateKeypair}</span>
           </Button>
         </div>
       </div>
@@ -150,16 +148,14 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
             <Key className="size-7" />
           </div>
           <h4 className="text-base font-semibold text-foreground">
-            {isVi ? "Chưa có cặp khóa ML-KEM nào được tạo" : "No ML-KEM keypair generated yet"}
+            {ui.noMlKemKeypairGenerated}
           </h4>
           <p className="mt-1 max-w-md text-xs text-muted-foreground">
-            {isVi
-              ? "Bấm vào 'Tạo cặp khóa mới' để khởi tạo cặp khóa ML-KEM-768 (1,184 bytes Public Key và 2,400 bytes Secret Key) hoàn toàn trong RAM trình duyệt của bạn."
-              : "Click 'Generate Keypair' to compute an ML-KEM-768 keypair (1,184 bytes Public Key and 2,400 bytes Secret Key) 100% inside your browser RAM."}
+            {ui.clickGenerateKeypairToCompute}
           </p>
           <Button onClick={handleGenerateKeypair} className="mt-4 gap-2 bg-emerald-700 hover:bg-emerald-700 text-white">
             <Sparkles className="size-4" />
-            <span>{isVi ? "Bắt đầu KeyGen" : "Start KeyGen"}</span>
+            <span>{ui.startKeygen}</span>
           </Button>
         </div>
       ) : (
@@ -173,7 +169,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
                     1
                   </div>
                   <CardTitle className="text-sm font-semibold">
-                    {isVi ? "Bước 1: Cặp khóa của Alice (Key Generation)" : "Step 1: Alice's Keypair (Key Generation)"}
+                    {ui.step1AliceSKeypair}
                   </CardTitle>
                 </div>
                 {keyGenTimeMs !== null && (
@@ -261,9 +257,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
                     2
                   </div>
                   <CardTitle className="text-sm font-semibold">
-                    {isVi
-                      ? "Bước 2: Bob Đóng gói Khóa (Encapsulation)"
-                      : "Step 2: Bob Encapsulates Shared Secret"}
+                    {ui.step2BobEncapsulatesShared}
                   </CardTitle>
                 </div>
                 {encapTimeMs !== null && (
@@ -276,15 +270,13 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
             </CardHeader>
             <CardContent className="space-y-4 text-xs">
               <p className="text-muted-foreground">
-                {isVi
-                  ? "Bob nhận Public Key của Alice và chạy thuật toán Encapsulate. Quá trình này sinh ra một Khóa bí mật chung (32 bytes) và bản mã Ciphertext (1,088 bytes) để gửi ngược lại cho Alice qua mạng."
-                  : "Bob takes Alice's Public Key and computes Encapsulate(). This derives a 32-byte Shared Secret and a 1,088-byte Ciphertext to send back to Alice over untrusted networks."}
+                {ui.bobTakesAliceSPublic}
               </p>
 
               {!encapResult ? (
                 <Button onClick={handleEncapsulate} className="gap-2 bg-sky-600 hover:bg-sky-700 text-white">
                   <Lock className="size-3.5" />
-                  <span>{isVi ? "Bob: Thực hiện Đóng gói (Encapsulate)" : "Bob: Run Encapsulate()"}</span>
+                  <span>{ui.bobRunEncapsulate}</span>
                 </Button>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -293,7 +285,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-foreground flex items-center gap-1.5">
                         <Layers className="size-3.5 text-sky-700 dark:text-sky-400" />
-                        <span>Ciphertext (ct) - {isVi ? "Gửi qua mạng" : "Sent over network"}</span>
+                        <span>Ciphertext (ct) - {ui.sentOverNetwork}</span>
                       </span>
                       <Badge variant="secondary" className="font-mono text-[10px]">
                         1,088 bytes
@@ -334,9 +326,7 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
                       3
                     </div>
                     <CardTitle className="text-sm font-semibold">
-                      {isVi
-                        ? "Bước 3: Alice Mở gói Khóa (Decapsulation)"
-                        : "Step 3: Alice Decapsulates Shared Secret"}
+                      {ui.step3AliceDecapsulatesShared}
                     </CardTitle>
                   </div>
                   {decapTimeMs !== null && (
@@ -349,15 +339,13 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
               </CardHeader>
               <CardContent className="space-y-4 text-xs">
                 <p className="text-muted-foreground">
-                  {isVi
-                    ? "Alice nhận Ciphertext từ Bob và dùng Secret Key của mình để giải mã (Decapsulate). Nếu thuật toán chính xác, Alice sẽ trích xuất được đúng Khóa bí mật mà Bob đã tạo."
-                    : "Alice receives the Ciphertext and uses her Secret Key to run Decapsulate(). If successful, Alice derives the exact identical 256-bit key Bob generated."}
+                  {ui.aliceReceivesTheCiphertextAnd}
                 </p>
 
                 {!decapsulatedSecretHex ? (
                   <Button onClick={handleDecapsulate} className="gap-2 bg-indigo-600 hover:bg-indigo-700 text-white">
                     <Unlock className="size-3.5" />
-                    <span>{isVi ? "Alice: Thực hiện Mở gói (Decapsulate)" : "Alice: Run Decapsulate()"}</span>
+                    <span>{ui.aliceRunDecapsulate}</span>
                   </Button>
                 ) : (
                   <div className="flex flex-col gap-3">
@@ -382,14 +370,10 @@ export function KemSandbox({ isVi }: KemSandboxProps) {
                         <ShieldCheck className="size-6 shrink-0" />
                         <div>
                           <div className="font-bold text-sm">
-                            {isVi
-                              ? "Xác thực Khóa Bí mật Trùng khớp 100%! (Key Agreement Proven)"
-                              : "100% Identical Shared Secret Established!"}
+                            {ui.text100IdenticalSharedSecretEstablished}
                           </div>
                           <p className="text-xs text-emerald-600/90 dark:text-emerald-400/90 mt-0.5">
-                            {isVi
-                              ? "Alice và Bob đã thiết lập thành công khóa đối xứng 256-bit kháng lượng tử (AES-256-GCM) mà không bao giờ gửi khóa này qua đường truyền công khai."
-                              : "Alice & Bob now hold identical 256-bit symmetric keys for AES-256-GCM without exposing the key on the wire."}
+                            {ui.aliceBobNowHoldIdentical}
                           </p>
                         </div>
                       </div>

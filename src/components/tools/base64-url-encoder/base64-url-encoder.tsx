@@ -1,15 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ArrowLeftRight, ClipboardCopy, Eraser, type LucideIcon } from "lucide-react";
-import { toast } from "sonner";
+import { useMemo,useState } from "react";
+import { ArrowLeftRight,ClipboardCopy,Eraser,type LucideIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { ShareButton } from "@/components/share-button";
 import { Textarea } from "@/components/ui/textarea";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { useLanguage } from "@/components/language-provider";
-import { transform, type CodecDirection, type CodecMode } from "@/lib/base64-url-utils";
+import { useCopy } from "@/lib/use-copy";
+import { transform,type CodecDirection,type CodecMode } from "@/lib/base64-url-utils";
 import { cn } from "@/lib/utils";
 
 interface Base64UrlEncoderProps {
@@ -17,6 +17,7 @@ interface Base64UrlEncoderProps {
 }
 
 export function Base64UrlEncoder({ icon }: Base64UrlEncoderProps) {
+  const { copy } = useCopy();
   const { dict } = useLanguage();
   const t = dict.base64UrlEncoder;
 
@@ -49,12 +50,7 @@ export function Base64UrlEncoder({ icon }: Base64UrlEncoderProps) {
 
   async function handleCopy() {
     if (!result?.success) return;
-    try {
-      await navigator.clipboard.writeText(result.data);
-      toast.success(dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
-    }
+    await copy(result.data);
   }
 
   const charCount = input.length;

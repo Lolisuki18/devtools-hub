@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./csp-output-viewer.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useMemo,useState } from "react";
 import hljs from "@/lib/highlight";
 import {
@@ -15,6 +17,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import {
 generateRawHeader,
 generateNextJsConfig,
@@ -32,9 +35,11 @@ interface CspOutputViewerProps {
 }
 
 export function CspOutputViewer({ state }: CspOutputViewerProps) {
-  const { dict, language } = useLanguage();
+  const ui = useToolStrings(STRINGS);
+  const { language } = useLanguage();
   const [activeFormat, setActiveFormat] = useState<OutputFormat>("raw");
-  const [copied, setCopied] = useState(false);
+  const { copy, copiedKey } = useCopy(2000);
+  const copied = copiedKey === "main";
   const [showAuditDetails, setShowAuditDetails] = useState(false);
 
   const securityAudit = useMemo(
@@ -94,15 +99,8 @@ export function CspOutputViewer({ state }: CspOutputViewerProps) {
 
   const handleCopy = async () => {
     if (!outputCode) return;
-    try {
-      await navigator.clipboard.writeText(outputCode);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-      toast.success(dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
-    }
-  };
+    await copy(outputCode, "main");
+};
 
   const handleDownload = () => {
     if (!outputCode) return;
@@ -137,7 +135,7 @@ export function CspOutputViewer({ state }: CspOutputViewerProps) {
       );
     } catch {
       toast.error(
-        language === "vi" ? "Không thể tải tệp tin." : "Cannot download file."
+        ui.cannotDownloadFile
       );
     }
   };
@@ -182,7 +180,7 @@ export function CspOutputViewer({ state }: CspOutputViewerProps) {
           >
             <Download className="size-3.5" />
             <span className="hidden sm:inline">
-              {language === "vi" ? "Tải về" : "Download"}
+              {ui.download}
             </span>
           </Button>
 
@@ -200,12 +198,8 @@ export function CspOutputViewer({ state }: CspOutputViewerProps) {
             )}
             <span>
               {copied
-                ? language === "vi"
-                  ? "Đã sao chép!"
-                  : "Copied!"
-                : language === "vi"
-                ? "Sao chép"
-                : "Copy"}
+                ? ui.copied
+                : ui.copy}
             </span>
           </Button>
         </div>
@@ -215,7 +209,7 @@ export function CspOutputViewer({ state }: CspOutputViewerProps) {
       <div className="flex shrink-0 items-center justify-between border-b border-border/60 bg-card/80 px-3.5 py-1.5 text-xs">
         <div className="flex items-center gap-2">
           <span className="text-[11px] font-medium text-muted-foreground">
-            {language === "vi" ? "Điểm đánh giá bảo mật:" : "Security Rating:"}
+            {ui.securityRating}
           </span>
           <Badge
             variant="outline"
@@ -227,7 +221,7 @@ export function CspOutputViewer({ state }: CspOutputViewerProps) {
             <span className="flex items-center gap-1 text-[11px] text-amber-700 dark:text-amber-400 font-medium hidden sm:flex">
               <AlertTriangle className="size-3.5" />
               <span>
-                {securityAudit.warnings.length} {language === "vi" ? "cảnh báo" : "warnings"}
+                {securityAudit.warnings.length} {ui.warnings}
               </span>
             </span>
           )}
@@ -240,12 +234,8 @@ export function CspOutputViewer({ state }: CspOutputViewerProps) {
         >
           <span>
             {showAuditDetails
-              ? language === "vi"
-                ? "Ẩn phân tích"
-                : "Hide Audit"
-              : language === "vi"
-              ? "Xem chi tiết bảo mật"
-              : "Audit Details"}
+              ? ui.hideAudit
+              : ui.auditDetails}
           </span>
           {showAuditDetails ? (
             <ChevronUp className="size-3" />
@@ -262,7 +252,7 @@ export function CspOutputViewer({ state }: CspOutputViewerProps) {
             <div className="space-y-1">
               <span className="font-semibold text-rose-700 dark:text-rose-400 flex items-center gap-1">
                 <AlertTriangle className="size-3.5" />
-                {language === "vi" ? "Cần lưu ý / Cảnh báo:" : "Warnings:"}
+                {ui.warnings2}
               </span>
               <ul className="list-disc list-inside space-y-0.5 pl-1 text-muted-foreground leading-relaxed text-[11px]">
                 {securityAudit.warnings.map((w, i) => (
@@ -276,7 +266,7 @@ export function CspOutputViewer({ state }: CspOutputViewerProps) {
             <div className="space-y-1">
               <span className="font-semibold text-sky-700 dark:text-sky-400 flex items-center gap-1">
                 <Info className="size-3.5" />
-                {language === "vi" ? "Khuyến nghị cải thiện:" : "Recommendations:"}
+                {ui.recommendations}
               </span>
               <ul className="list-disc list-inside space-y-0.5 pl-1 text-muted-foreground leading-relaxed text-[11px]">
                 {securityAudit.recommendations.map((r, i) => (
@@ -289,7 +279,7 @@ export function CspOutputViewer({ state }: CspOutputViewerProps) {
           <div className="space-y-1">
             <span className="font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
               <ShieldCheck className="size-3.5" />
-              {language === "vi" ? "Điểm mạnh đã cấu hình:" : "Passed checks:"}
+              {ui.passedChecks}
             </span>
             <ul className="list-disc list-inside space-y-0.5 pl-1 text-muted-foreground leading-relaxed text-[11px]">
               {securityAudit.passes.map((p, i) => (

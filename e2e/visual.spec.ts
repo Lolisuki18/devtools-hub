@@ -24,6 +24,7 @@ for (const colorScheme of ["light", "dark"] as const) {
       test(name, async ({ page }) => {
         await page.goto(path);
         await page.waitForLoadState("networkidle");
+        await page.evaluate(() => document.fonts.ready); // web fonts must be loaded or text metrics shift
         // Next.js dev/prod toasts and the sidebar footer version are stable, but caret blink and focus rings are not.
         await page.addStyleTag({ content: "*{caret-color:transparent!important}" });
         await expect(page).toHaveScreenshot(`${name}-${colorScheme}.png`, {

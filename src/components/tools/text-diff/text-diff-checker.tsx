@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./text-diff-checker.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo,useRef,useCallback } from "react";
 import {
 ArrowLeftRight,ChevronDown,
@@ -23,6 +25,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import {
 calculateDiff,
 DIFF_PRESETS,
@@ -47,6 +50,8 @@ interface TextDiffCheckerProps {
 }
 
 export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
+  const ui = useToolStrings(STRINGS);
+  const { copy } = useCopy();
   const { dict, language } = useLanguage();
   const t = dict.textDiffChecker;
 
@@ -113,9 +118,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
     setOriginalText(modifiedText);
     setModifiedText(temp);
     toast.success(
-      language === "vi"
-        ? "Đã hoán đổi vị trí hai văn bản"
-        : "Swapped original and modified texts"
+      ui.swappedOriginalAndModifiedTexts
     );
   };
 
@@ -138,15 +141,10 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
 
   const handleCopyUnifiedDiff = async () => {
     if (!diffResult.unifiedPatch) {
-      toast.error(language === "vi" ? "Chưa có nội dung khác biệt" : "No diff to copy");
+      toast.error(ui.noDiffToCopy);
       return;
     }
-    try {
-      await navigator.clipboard.writeText(diffResult.unifiedPatch);
-      toast.success(t.copiedUnified);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
-    }
+    await copy(diffResult.unifiedPatch, undefined, t.copiedUnified);
   };
 
   const originalLineCount = originalText ? originalText.split("\n").length : 0;
@@ -200,7 +198,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-64">
               <DropdownMenuLabel className="text-xs text-muted-foreground">
-                {language === "vi" ? "Chọn mẫu thử nghiệm" : "Select Sample Preset"}
+                {ui.selectSamplePreset}
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               {DIFF_PRESETS.map((preset) => {
@@ -259,23 +257,17 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
             <DiffStatsBadge stats={diffResult.stats} />
             <span className="text-muted-foreground/50">•</span>
             <span className="text-muted-foreground">
-              {originalLineCount} {language === "vi" ? "dòng gốc" : "original lines"} / {modifiedLineCount} {language === "vi" ? "dòng mới" : "modified lines"}
+              {originalLineCount} {ui.originalLines} / {modifiedLineCount} {ui.modifiedLines}
             </span>
           </div>
 
           <div className="flex items-center gap-2">
             <span className="font-mono text-[11px] text-muted-foreground">
               {granularity === "lines"
-                ? language === "vi"
-                  ? "Từng dòng"
-                  : "Line diff"
+                ? ui.lineDiff
                 : granularity === "words"
-                ? language === "vi"
-                  ? "Từng từ"
-                  : "Word diff"
-                : language === "vi"
-                ? "Từng ký tự"
-                : "Char diff"}
+                ? ui.wordDiff
+                : ui.charDiff}
             </span>
           </div>
         </div>
@@ -483,10 +475,10 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                         variant="outline"
                         onClick={() => setActiveTab("diff")}
                         className="h-5 px-1.5 text-[10px] gap-1 border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/20 font-medium cursor-pointer"
-                        title={language === "vi" ? "Xem kết quả so sánh (Ctrl+Enter)" : "View diff results (Ctrl+Enter)"}
+                        title={ui.viewDiffResultsCtrlEnter}
                       >
                         <GitCompare className="size-2.5" />
-                        <span>{language === "vi" ? "So sánh →" : "Diff →"}</span>
+                        <span>{ui.diff}</span>
                       </Button>
                     </div>
                   </div>
@@ -521,7 +513,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                   </span>
                   <span className="hidden sm:inline text-muted-foreground/50">•</span>
                   <span className="hidden sm:inline text-muted-foreground">
-                    {language === "vi" ? "Phím tắt:" : "Shortcut:"}{" "}
+                    {ui.shortcut}{" "}
                     <kbd className="rounded border border-border/80 bg-muted px-1.5 py-0.5 font-mono text-[10px] font-semibold text-foreground">
                       Ctrl + Enter
                     </kbd>
@@ -534,7 +526,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
                   className="gap-2 bg-emerald-700 hover:bg-emerald-700 text-white font-semibold shadow-xs cursor-pointer px-4 h-8 transition-transform active:scale-95"
                 >
                   <GitCompare className="size-3.5" />
-                  <span>{language === "vi" ? "Xem kết quả so sánh" : "View Comparison"}</span>
+                  <span>{ui.viewComparison}</span>
                   {diffResult.stats.totalChanges > 0 && (
                     <span className="rounded-full bg-emerald-800/80 px-1.5 py-0.2 text-[11px] font-mono">
                       +{diffResult.stats.added} -{diffResult.stats.removed}

@@ -1,10 +1,11 @@
 "use client";
 
-import { CheckCircle2, Minus, Plus } from "lucide-react";
+import { STRINGS } from "./diff-stats.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { CheckCircle2,Minus,Plus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import type { DiffStats } from "@/lib/diff-utils";
-import { useLanguage } from "@/components/language-provider";
 
 interface DiffStatsProps {
   stats: DiffStats;
@@ -13,12 +14,12 @@ interface DiffStatsProps {
 }
 
 export function DiffStatsBadge({ stats, className, compact = false }: DiffStatsProps) {
-  const { language } = useLanguage();
+  const ui = useToolStrings(STRINGS);
 
   if (stats.isEmpty) {
     return (
       <span className={cn("text-xs text-muted-foreground", className)}>
-        {language === "vi" ? "Chưa có nội dung" : "No content"}
+        {ui.noContent}
       </span>
     );
   }
@@ -28,9 +29,7 @@ export function DiffStatsBadge({ stats, className, compact = false }: DiffStatsP
       <div className={cn("flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400 font-medium", className)}>
         <CheckCircle2 className="size-3.5" />
         <span>
-          {language === "vi"
-            ? "Hai văn bản trùng khớp (0 khác biệt)"
-            : "Texts are identical (0 differences)"}
+          {ui.textsAreIdentical0Differences}
         </span>
       </div>
     );
@@ -45,7 +44,7 @@ export function DiffStatsBadge({ stats, className, compact = false }: DiffStatsP
       >
         <Plus className="size-3" />
         <span>
-          {stats.added} {compact ? "" : language === "vi" ? "thêm" : "added"}
+          {stats.added} {compact ? "" : ui.added}
         </span>
       </Badge>
 
@@ -56,7 +55,7 @@ export function DiffStatsBadge({ stats, className, compact = false }: DiffStatsP
       >
         <Minus className="size-3" />
         <span>
-          {stats.removed} {compact ? "" : language === "vi" ? "xóa" : "removed"}
+          {stats.removed} {compact ? "" : ui.removed}
         </span>
       </Badge>
 
@@ -67,7 +66,7 @@ export function DiffStatsBadge({ stats, className, compact = false }: DiffStatsP
           className="h-5 px-1.5 border-border/70 bg-muted/40 text-muted-foreground font-normal"
         >
           <span>
-            {stats.unchanged} {language === "vi" ? "không đổi" : "unchanged"}
+            {stats.unchanged} {ui.unchanged}
           </span>
         </Badge>
       )}

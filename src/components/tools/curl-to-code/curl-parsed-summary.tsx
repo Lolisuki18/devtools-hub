@@ -1,22 +1,22 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState,useEffect,useRef } from "react";
 import {
-  ChevronDown,
-  ChevronRight,
-  Copy,
-  Eye,
-  EyeOff,
-  Globe,
-  KeyRound,
-  Layers,
-  ListFilter,
-  Plus,
-  ShieldAlert,
-  Trash2,
-  FileText,
+ChevronDown,
+ChevronRight,
+Copy,
+Eye,
+EyeOff,
+Globe,
+KeyRound,
+Layers,
+ListFilter,
+Plus,
+ShieldAlert,
+Trash2,
+FileText,
 } from "lucide-react";
-import { toast } from "sonner";
+import { useCopy } from "@/lib/use-copy";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { type ParsedCurl } from "@/lib/curl-to-code-utils";
@@ -35,6 +35,7 @@ interface CurlParsedSummaryProps {
 }
 
 export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProps) {
+  const { copy } = useCopy();
   const [isOpen, setIsOpen] = useState(true);
   const [showBody, setShowBody] = useState(false);
   const [showAuthToken, setShowAuthToken] = useState(false);
@@ -243,8 +244,7 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
                   onClick={() => {
                     const textToCopy = parsed.auth?.token || parsed.auth?.raw || "";
                     if (textToCopy) {
-                      navigator.clipboard.writeText(textToCopy);
-                      toast.success("Đã sao chép token vào clipboard");
+                      void copy(textToCopy, undefined, "Đã sao chép token vào clipboard");
                     }
                   }}
                   className="h-6 w-6 p-0 text-amber-800 dark:text-amber-300 hover:bg-amber-500/20 cursor-pointer"

@@ -1,20 +1,22 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useCallback } from "react";
+import { STRINGS } from "./image-ocr.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+import React,{ useState,useRef,useEffect,useCallback } from "react";
 import {
-  ScanText,
-  UploadCloud,
-  FileImage,
-  ClipboardPaste,
-  Sparkles,
-  Play,
-  Languages,
-  ChevronDown,
-  Eraser,
-  type LucideIcon,
-  Trash2,
-  Loader2,
-  AlertCircle,
+ScanText,
+UploadCloud,
+FileImage,
+ClipboardPaste,
+Sparkles,
+Play,
+Languages,
+ChevronDown,
+Eraser,
+type LucideIcon,
+Trash2,
+Loader2,
+AlertCircle,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -23,18 +25,18 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
+DropdownMenu,
+DropdownMenuContent,
+DropdownMenuItem,
+DropdownMenuLabel,
+DropdownMenuSeparator,
+DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
-  OCR_LANGUAGES,
-  SAMPLE_PRESETS,
-  type OCRProgress,
-  type OCRResult,
+OCR_LANGUAGES,
+SAMPLE_PRESETS,
+type OCRProgress,
+type OCRResult,
 } from "@/lib/image-ocr-utils";
 import { OCROutputViewer } from "./ocr-output-viewer";
 
@@ -43,6 +45,7 @@ interface ImageOcrProps {
 }
 
 export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
+  const ui = useToolStrings(STRINGS);
   const { language } = useLanguage();
 
   const [selectedLang, setSelectedLang] = useState<string>("eng+vie");
@@ -87,9 +90,7 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
     (file: File) => {
       if (!file.type.startsWith("image/")) {
         const msg =
-          language === "vi"
-            ? "Vui lòng chọn hoặc dán một tệp hình ảnh hợp lệ (PNG, JPG, WebP, BMP...)"
-            : "Please select or paste a valid image file (PNG, JPG, WebP, BMP...)";
+          ui.pleaseSelectOrPasteA;
         setErrorMsg(msg);
         toast.error(msg);
         return;
@@ -113,14 +114,14 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
             height: img.naturalHeight,
           });
           toast.success(
-            language === "vi" ? "Đã nạp hình ảnh thành công!" : "Image loaded successfully!"
+            ui.imageLoadedSuccessfully
           );
         };
         img.src = dataUrl;
       };
       reader.readAsDataURL(file);
     },
-    [language]
+    [ui]
   );
 
   // Global paste handler for screenshots directly from clipboard
@@ -221,9 +222,7 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
   const runOCR = async () => {
     if (!imageSrc) {
       toast.warning(
-        language === "vi"
-          ? "Vui lòng chọn hoặc dán hình ảnh trước khi quét!"
-          : "Please select or paste an image first!"
+        ui.pleaseSelectOrPasteAn
       );
       return;
     }
@@ -232,7 +231,7 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
     setErrorMsg(null);
     setResult(null);
     setProgress({
-      status: language === "vi" ? "Khởi tạo Tesseract WASM..." : "Initializing Tesseract WASM...",
+      status: ui.initializingTesseractWasm,
       progress: 0.05,
     });
 
@@ -294,9 +293,7 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
       console.error("[Tesseract OCR Error]", err);
       const errMsg =
         err?.message ||
-        (language === "vi"
-          ? "Không thể nhận dạng văn bản. Vui lòng thử lại với ảnh rõ nét hơn hoặc chọn ngôn ngữ phù hợp."
-          : "Failed to recognize text. Please try with a clearer image or choose appropriate language.");
+        (ui.failedToRecognizeTextPlease);
       setErrorMsg(errMsg);
       toast.error(errMsg);
     } finally {
@@ -308,14 +305,10 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
   return (
     <ToolLayout
       title={
-        language === "vi"
-          ? "Trích xuất chữ từ ảnh (Image OCR - Image to Text)"
-          : "Client-side Image OCR (Image to Text)"
+        ui.clientSideImageOcrImage
       }
       description={
-        language === "vi"
-          ? "Quét và chuyển đổi hình ảnh, ảnh chụp màn hình hoặc tài liệu thành văn bản 100% trên trình duyệt qua WebAssembly Tesseract.js, bảo mật tuyệt đối không gửi ảnh ra ngoài."
-          : "Extract and convert text from screenshots, documents, and photos 100% in-browser using Tesseract.js WASM. Private, secure, with zero server uploads."
+        ui.extractAndConvertTextFrom
       }
       icon={Icon}
       actions={
@@ -326,12 +319,12 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
               render={<Button variant="outline" size="sm" className="gap-1.5" />}
             >
               <Sparkles className="size-3.5 text-primary" />
-              <span>{language === "vi" ? "Ảnh mẫu" : "Sample Presets"}</span>
+              <span>{ui.samplePresets}</span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-72">
               <DropdownMenuLabel className="text-xs text-muted-foreground">
-                {language === "vi" ? "Chọn ảnh mẫu kiểm thử nhanh" : "Select Sample Test Image"}
+                {ui.selectSampleTestImage}
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               {SAMPLE_PRESETS.map((preset) => (
@@ -363,7 +356,7 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
             onClick={handleClear}
             disabled={!imageSrc && !result}
             className="h-8 px-2 text-muted-foreground hover:text-foreground"
-            title={language === "vi" ? "Xóa ảnh & kết quả" : "Clear image & result"}
+            title={ui.clearImageResult}
           >
             <Eraser className="size-3.5" />
           </Button>
@@ -381,16 +374,14 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
               100% Client-Side WASM
             </Badge>
             <span className="text-xs text-muted-foreground">
-              {language === "vi"
-                ? "Dữ liệu ảnh không bao giờ rời khỏi thiết bị của bạn."
-                : "Image data never leaves your local browser."}
+              {ui.imageDataNeverLeavesYour}
             </span>
           </div>
 
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono bg-muted/50 border border-border/60 px-2.5 py-1 rounded-md">
             <ClipboardPaste className="w-3.5 h-3.5 text-primary" />
             <span>
-              {language === "vi" ? "Chụp màn hình rồi nhấn " : "Capture screenshot & press "}
+              {ui.captureScreenshotPress}
               <kbd className="px-1 py-0.5 text-[10px] rounded bg-background border shadow-xs font-sans">
                 Ctrl
               </kbd>{" "}
@@ -411,13 +402,13 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
               <div className="flex items-center gap-2">
                 <Languages className="size-4 text-primary" />
                 <span className="font-mono text-xs font-bold text-foreground">
-                  {language === "vi" ? "Ngôn ngữ nhận dạng:" : "OCR Language:"}
+                  {ui.ocrLanguage}
                 </span>
               </div>
 
               <select
                 id="ocr-lang-select"
-                aria-label={language === "vi" ? "Ngôn ngữ nhận dạng" : "OCR language"}
+                aria-label={ui.ocrLanguage2}
                 value={selectedLang}
                 onChange={(e) => setSelectedLang(e.target.value)}
                 disabled={isLoading}
@@ -434,7 +425,7 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
             {/* Quick Sample Chips */}
             <div className="shrink-0 border-b border-border/50 bg-background/40 px-3 py-2 flex items-center gap-1.5 overflow-x-auto">
               <span className="text-[11px] text-muted-foreground whitespace-nowrap mr-1">
-                {language === "vi" ? "Mẫu nhanh:" : "Quick samples:"}
+                {ui.quickSamples}
               </span>
               {SAMPLE_PRESETS.map((preset) => {
                 const isSelected = activePreset === preset.id;
@@ -524,7 +515,7 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
                         className="gap-1.5 text-xs h-7.5"
                       >
                         <UploadCloud className="size-3.5" />
-                        <span>{language === "vi" ? "Chọn ảnh khác" : "Change image"}</span>
+                        <span>{ui.changeImage}</span>
                       </Button>
                       <Button
                         type="button"
@@ -538,7 +529,7 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
                         className="gap-1.5 text-xs h-7.5 text-destructive hover:bg-destructive/10 border-destructive/30"
                       >
                         <Trash2 className="size-3.5" />
-                        <span>{language === "vi" ? "Xóa" : "Clear"}</span>
+                        <span>{ui.clear}</span>
                       </Button>
                     </div>
                   </div>
@@ -550,20 +541,16 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
                     </div>
                     <div className="space-y-1">
                       <p className="text-sm font-semibold text-foreground">
-                        {language === "vi"
-                          ? "Kéo thả ảnh vào đây, hoặc click để chọn tệp"
-                          : "Drag & drop image here, or click to browse"}
+                        {ui.dragDropImageHereOr}
                       </p>
                       <p className="text-xs text-muted-foreground max-w-sm mx-auto">
-                        {language === "vi"
-                          ? "Hỗ trợ PNG, JPG, WebP, BMP, GIF hoặc chụp màn hình rồi dán trực tiếp (Ctrl+V)"
-                          : "Supports PNG, JPG, WebP, BMP, GIF or paste directly from clipboard (Ctrl+V)"}
+                        {ui.supportsPngJpgWebpBmp}
                       </p>
                     </div>
                     <div className="pt-2">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-primary text-primary-foreground shadow-xs">
                         <FileImage className="w-3.5 h-3.5" />
-                        {language === "vi" ? "Chọn ảnh từ máy" : "Browse from device"}
+                        {ui.browseFromDevice}
                       </span>
                     </div>
                   </div>
@@ -591,18 +578,14 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
                   <>
                     <Loader2 className="size-4 animate-spin" />
                     <span>
-                      {language === "vi"
-                        ? "Đang nhận dạng văn bản (WASM)..."
-                        : "Recognizing text (WASM)..."}
+                      {ui.recognizingTextWasm}
                     </span>
                   </>
                 ) : (
                   <>
                     <Play className="size-4 fill-current" />
                     <span>
-                      {language === "vi"
-                        ? "Bắt đầu quét văn bản (Run OCR)"
-                        : "Start Text Extraction (Run OCR)"}
+                      {ui.startTextExtractionRunOcr}
                     </span>
                   </>
                 )}

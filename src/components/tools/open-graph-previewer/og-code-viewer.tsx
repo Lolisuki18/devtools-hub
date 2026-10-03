@@ -1,15 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { STRINGS } from "./og-code-viewer.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { useMemo,useState } from "react";
 import hljs from "@/lib/highlight";
-import { Check, Copy } from "lucide-react";
-import { toast } from "sonner";
+import { Check,Copy } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
 import type { OgMetadata } from "@/lib/og-preview-utils";
-import { generateMetaTagsHtml, generateNextMetadataCode } from "@/lib/og-preview-utils";
+import { generateMetaTagsHtml,generateNextMetadataCode } from "@/lib/og-preview-utils";
 
 interface OgCodeViewerProps {
   data: OgMetadata;
@@ -18,9 +19,10 @@ interface OgCodeViewerProps {
 type CodeTab = "html" | "nextjs";
 
 export function OgCodeViewer({ data }: OgCodeViewerProps) {
-  const { language } = useLanguage();
+  const ui = useToolStrings(STRINGS);
   const [tab, setTab] = useState<CodeTab>("nextjs");
-  const [copied, setCopied] = useState(false);
+  const { copy, copiedKey } = useCopy(2000);
+  const copied = copiedKey === "main";
 
   const htmlCode = useMemo(() => generateMetaTagsHtml(data), [data]);
   const nextCode = useMemo(() => generateNextMetadataCode(data), [data]);
@@ -36,18 +38,11 @@ export function OgCodeViewer({ data }: OgCodeViewerProps) {
   }, [code, highlightLang]);
 
   async function handleCopy() {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-      toast.success(language === "vi" ? "Đã sao chép mã" : "Copied code");
-    } catch {
-      toast.error(language === "vi" ? "Không thể sao chép" : "Failed to copy");
-    }
-  }
+    await copy(code, "main", ui.copiedCode);
+}
 
   const TABS: Array<{ id: CodeTab; label: string }> = [
-    { id: "html", label: language === "vi" ? "Thẻ <meta> HTML" : "HTML <meta> tags" },
+    { id: "html", label: ui.htmlMetaTags },
     { id: "nextjs", label: "Next.js Metadata" },
   ];
 
@@ -77,7 +72,7 @@ export function OgCodeViewer({ data }: OgCodeViewerProps) {
           ) : (
             <Copy className="size-3" />
           )}
-          <span>{copied ? (language === "vi" ? "Đã chép" : "Copied") : language === "vi" ? "Sao chép" : "Copy"}</span>
+          <span>{copied ? (ui.copied) : ui.copy}</span>
         </Button>
       </div>
 

@@ -1,21 +1,24 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { STRINGS } from "./sql-output-viewer.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { useMemo } from "react";
 import hljs from "@/lib/highlight";
 import {
-  Check,
-  Copy,
-  Download,
-  Database,
-  Table,
-  Columns3,
-  AlertTriangle,
+Check,
+Copy,
+Download,
+Database,
+Table,
+Columns3,
+AlertTriangle,
 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import type { ParsedEntity } from "@/lib/ef-core-to-sql-utils";
 
 interface SqlOutputViewerProps {
@@ -35,8 +38,10 @@ export function SqlOutputViewer({
   warnings = [],
   errors = [],
 }: SqlOutputViewerProps) {
-  const { dict, language } = useLanguage();
-  const [copied, setCopied] = useState(false);
+  const ui = useToolStrings(STRINGS);
+  const { language } = useLanguage();
+  const { copy, copiedKey } = useCopy(2000);
+  const copied = copiedKey === "main";
 
   const lines = useMemo(() => {
     if (!sql) return [];
@@ -57,15 +62,8 @@ export function SqlOutputViewer({
 
   const handleCopy = async () => {
     if (!sql) return;
-    try {
-      await navigator.clipboard.writeText(sql);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-      toast.success(dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
-    }
-  };
+    await copy(sql, "main");
+};
 
   const handleDownload = () => {
     if (!sql) return;
@@ -88,7 +86,7 @@ export function SqlOutputViewer({
       );
     } catch {
       toast.error(
-        language === "vi" ? "Không thể tải tệp tin." : "Cannot download file."
+        ui.cannotDownloadFile
       );
     }
   };
@@ -112,12 +110,12 @@ export function SqlOutputViewer({
             <div className="hidden sm:flex items-center gap-2 text-[11px] text-muted-foreground ml-1">
               <span className="flex items-center gap-1">
                 <Table className="size-3" />
-                {tablesCount} {language === "vi" ? "bảng" : "tables"}
+                {tablesCount} {ui.tables}
               </span>
               <span>•</span>
               <span className="flex items-center gap-1">
                 <Columns3 className="size-3" />
-                {columnsCount} {language === "vi" ? "cột" : "columns"}
+                {columnsCount} {ui.columns}
               </span>
             </div>
           )}
@@ -129,7 +127,7 @@ export function SqlOutputViewer({
               className="hidden md:inline font-mono text-[11px] text-muted-foreground mr-1"
               suppressHydrationWarning
             >
-              {lines.length} {language === "vi" ? "dòng" : "lines"}
+              {lines.length} {ui.lines}
             </span>
           )}
 
@@ -143,7 +141,7 @@ export function SqlOutputViewer({
           >
             <Download className="size-3.5" />
             <span className="hidden sm:inline">
-              {language === "vi" ? "Tải về .sql" : "Download .sql"}
+              {ui.downloadSql}
             </span>
           </Button>
 
@@ -161,12 +159,8 @@ export function SqlOutputViewer({
             )}
             <span>
               {copied
-                ? language === "vi"
-                  ? "Đã sao chép!"
-                  : "Copied!"
-                : language === "vi"
-                ? "Sao chép SQL"
-                : "Copy SQL"}
+                ? ui.copied
+                : ui.copySql}
             </span>
           </Button>
         </div>
@@ -192,9 +186,7 @@ export function SqlOutputViewer({
               <AlertTriangle className="size-5" />
             </div>
             <h4 className="text-sm font-semibold text-foreground">
-              {language === "vi"
-                ? "Không thể tạo mã SQL từ Entity"
-                : "Cannot generate SQL from Entity"}
+              {ui.cannotGenerateSqlFromEntity}
             </h4>
             <div className="mt-2 max-w-md space-y-1 text-xs text-muted-foreground leading-relaxed">
               {errors.map((err, idx) => (
@@ -208,9 +200,7 @@ export function SqlOutputViewer({
           <div className="flex h-full flex-col items-center justify-center p-6 text-center text-muted-foreground">
             <Database className="size-8 opacity-40 mb-2" />
             <p className="text-xs">
-              {language === "vi"
-                ? "Dán lớp C# Entity vào khung bên trái để sinh câu lệnh PostgreSQL CREATE TABLE."
-                : "Paste a C# Entity class on the left to generate PostgreSQL CREATE TABLE statements."}
+              {ui.pasteACEntityClass}
             </p>
           </div>
         ) : (

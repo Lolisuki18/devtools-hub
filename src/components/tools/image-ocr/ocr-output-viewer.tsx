@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { STRINGS } from "./ocr-output-viewer.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import {
 FileText,
 Copy,
@@ -14,6 +15,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import type { OCRProgress,OCRResult } from "@/lib/image-ocr-utils";
 
 interface OCROutputViewerProps {
@@ -29,24 +31,15 @@ export function OCROutputViewer({
   isProcessing,
   onTextChange,
 }: OCROutputViewerProps) {
+  const ui = useToolStrings(STRINGS);
   const { language } = useLanguage();
-  const [copied, setCopied] = useState(false);
+  const { copy, copiedKey } = useCopy(2000);
+  const copied = copiedKey === "main";
 
   const handleCopy = async () => {
     if (!result?.text) return;
-    try {
-      await navigator.clipboard.writeText(result.text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-      toast.success(
-        language === "vi"
-          ? "Đã sao chép văn bản vào clipboard"
-          : "Copied extracted text to clipboard"
-      );
-    } catch {
-      toast.error(language === "vi" ? "Không thể sao chép." : "Cannot copy.");
-    }
-  };
+    await copy(result.text, "main", ui.copiedExtractedTextToClipboard);
+};
 
   const handleDownload = () => {
     if (!result?.text) return;
@@ -66,7 +59,7 @@ export function OCROutputViewer({
       );
     } catch {
       toast.error(
-        language === "vi" ? "Không thể tải tệp tin." : "Cannot download file."
+        ui.cannotDownloadFile
       );
     }
   };
@@ -99,7 +92,7 @@ export function OCROutputViewer({
         <div className="flex items-center gap-2">
           <FileText className="size-4 text-emerald-700 dark:text-emerald-400" />
           <span className="font-mono text-xs font-bold text-foreground">
-            {language === "vi" ? "Văn bản trích xuất" : "Extracted Text"}
+            {ui.extractedText}
           </span>
           {confidenceBadge && (
             <Badge
@@ -119,7 +112,7 @@ export function OCROutputViewer({
         <div className="flex items-center gap-1.5">
           {result?.text && (
             <span className="hidden md:inline font-mono text-[11px] text-muted-foreground mr-1">
-              {result.charsCount.toLocaleString("en-US")} {language === "vi" ? "ký tự" : "chars"}
+              {result.charsCount.toLocaleString("en-US")} {ui.chars}
             </span>
           )}
 
@@ -133,7 +126,7 @@ export function OCROutputViewer({
           >
             <Download className="size-3.5" />
             <span className="hidden sm:inline">
-              {language === "vi" ? "Tải về .txt" : "Download"}
+              {ui.download}
             </span>
           </Button>
 
@@ -151,12 +144,8 @@ export function OCROutputViewer({
             )}
             <span>
               {copied
-                ? language === "vi"
-                  ? "Đã sao chép!"
-                  : "Copied!"
-                : language === "vi"
-                ? "Sao chép"
-                : "Copy Text"}
+                ? ui.copied
+                : ui.copyText}
             </span>
           </Button>
         </div>
@@ -201,14 +190,10 @@ export function OCROutputViewer({
               <ScanText className="size-6 animate-pulse" />
             </div>
             <h4 className="text-sm font-semibold text-foreground">
-              {language === "vi"
-                ? "Đang nhận diện ký tự từ hình ảnh..."
-                : "Recognizing characters from image..."}
+              {ui.recognizingCharactersFromImage}
             </h4>
             <p className="mt-1 text-xs text-muted-foreground">
-              {language === "vi"
-                ? "Quá trình chạy 100% bằng WebAssembly trong trình duyệt của bạn."
-                : "Processing 100% locally via browser WebAssembly."}
+              {ui.processing100LocallyViaBrowser}
             </p>
           </div>
         ) : !result?.text ? (
@@ -217,12 +202,10 @@ export function OCROutputViewer({
               <ScanText className="size-6 text-muted-foreground" />
             </div>
             <h4 className="text-sm font-semibold text-foreground">
-              {language === "vi" ? "Chưa có văn bản trích xuất" : "No Extracted Text Yet"}
+              {ui.noExtractedTextYet}
             </h4>
             <p className="mt-1 max-w-sm text-xs text-muted-foreground leading-relaxed">
-              {language === "vi"
-                ? "Kéo thả ảnh, tải lên file hoặc nhấn Ctrl+V để dán ảnh chụp màn hình trực tiếp từ clipboard."
-                : "Drag & drop an image, upload a file, or press Ctrl+V to paste a screenshot directly from clipboard."}
+              {ui.dragDropAnImageUpload}
             </p>
           </div>
         ) : (
@@ -232,9 +215,7 @@ export function OCROutputViewer({
             spellCheck={false}
             className="w-full h-full resize-none bg-transparent p-4 font-mono text-xs leading-relaxed text-foreground placeholder:text-muted-foreground/50 focus:outline-none"
             placeholder={
-              language === "vi"
-                ? "Văn bản trích xuất sẽ hiển thị tại đây..."
-                : "Extracted text will appear here..."
+              ui.extractedTextWillAppearHere
             }
           />
         )}

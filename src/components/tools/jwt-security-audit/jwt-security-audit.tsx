@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./jwt-security-audit.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo } from "react";
 import {
 ShieldCheck,
@@ -17,6 +19,7 @@ import { ToolLayout } from "@/components/layout/tool-layout";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import {
 DropdownMenu,
 DropdownMenuContent,
@@ -44,6 +47,8 @@ interface JwtSecurityAuditProps {
 export function JwtSecurityAudit({
   icon: Icon = ShieldCheck,
 }: JwtSecurityAuditProps) {
+  const ui = useToolStrings(STRINGS);
+  const { copy } = useCopy();
   const { language } = useLanguage();
 
   const [rawToken, setRawToken] = useState<string>(JWT_PRESETS[0].token);
@@ -95,15 +100,9 @@ export function JwtSecurityAudit({
   };
 
   const handleCopy = async (text: string, section: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
+    if (await copy(text, undefined, ui.copiedToClipboard)) {
       setCopiedSection(section);
       setTimeout(() => setCopiedSection(null), 2000);
-      toast.success(
-        language === "vi" ? "Đã sao chép vào clipboard" : "Copied to clipboard"
-      );
-    } catch {
-      toast.error(language === "vi" ? "Không thể sao chép" : "Failed to copy");
     }
   };
 
@@ -115,10 +114,10 @@ export function JwtSecurityAudit({
     if (typeof decoded.payload.iat === "number") {
       items.push({
         claim: "iat",
-        label: language === "vi" ? "Thời điểm phát hành (Issued At)" : "Issued At",
+        label: ui.issuedAt,
         unix: decoded.payload.iat,
         human: new Date(decoded.payload.iat * 1000).toLocaleString(
-          language === "vi" ? "vi-VN" : "en-US"
+          (language === "vi" ? "vi-VN" : "en-US")
         ),
       });
     }
@@ -126,10 +125,10 @@ export function JwtSecurityAudit({
     if (typeof decoded.payload.nbf === "number") {
       items.push({
         claim: "nbf",
-        label: language === "vi" ? "Hiệu lực từ (Not Before)" : "Not Before",
+        label: ui.notBefore,
         unix: decoded.payload.nbf,
         human: new Date(decoded.payload.nbf * 1000).toLocaleString(
-          language === "vi" ? "vi-VN" : "en-US"
+          (language === "vi" ? "vi-VN" : "en-US")
         ),
       });
     }
@@ -137,28 +136,24 @@ export function JwtSecurityAudit({
     if (typeof decoded.payload.exp === "number") {
       items.push({
         claim: "exp",
-        label: language === "vi" ? "Thời điểm hết hạn (Expires At)" : "Expires At",
+        label: ui.expiresAt,
         unix: decoded.payload.exp,
         human: new Date(decoded.payload.exp * 1000).toLocaleString(
-          language === "vi" ? "vi-VN" : "en-US"
+          (language === "vi" ? "vi-VN" : "en-US")
         ),
       });
     }
 
     return items;
-  }, [decoded, language]);
+  }, [decoded, language, ui]);
 
   return (
     <ToolLayout
       title={
-        language === "vi"
-          ? "Kiểm toán bảo mật JWT & Xác thực chữ ký số"
-          : "JWT Security Audit & Signature Simulator"
+        ui.jwtSecurityAuditSignatureSimulator
       }
       description={
-        language === "vi"
-          ? "Công cụ phân tích phòng thủ chuyên sâu cho JSON Web Tokens 100% trên trình duyệt: phát hiện lỗ hổng alg: none, kiểm tra hạn sử dụng, dò quét rò rỉ dữ liệu và xác thực chữ ký HMAC-SHA256 qua Web Crypto API."
-          : "Interactive educational and defensive auditing tool for JSON Web Tokens: detects alg: none, checks claim expiration, flags sensitive data leaks, and validates HMAC-SHA256 signatures via Web Crypto API."
+        ui.interactiveEducationalAndDefensiveAuditing
       }
       icon={Icon}
       actions={
@@ -169,14 +164,12 @@ export function JwtSecurityAudit({
               render={<Button variant="outline" size="sm" className="gap-1.5" />}
             >
               <Sparkles className="size-3.5 text-primary" />
-              <span>{language === "vi" ? "Mẫu kiểm thử" : "Test Presets"}</span>
+              <span>{ui.testPresets}</span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-80">
               <DropdownMenuLabel className="text-xs text-muted-foreground">
-                {language === "vi"
-                  ? "Chọn kịch bản token để kiểm toán bảo mật"
-                  : "Select Token Scenario for Security Audit"}
+                {ui.selectTokenScenarioForSecurity}
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               {JWT_PRESETS.map((preset) => (
@@ -208,7 +201,7 @@ export function JwtSecurityAudit({
             onClick={() => handleCopy(rawToken, "full-token")}
             disabled={!rawToken}
             className="h-8 px-2 text-muted-foreground hover:text-foreground"
-            title={language === "vi" ? "Sao chép JWT" : "Copy JWT"}
+            title={ui.copyJwt}
           >
             {copiedSection === "full-token" ? (
               <Check className="size-3.5 text-emerald-700 dark:text-emerald-400" />
@@ -224,7 +217,7 @@ export function JwtSecurityAudit({
             onClick={handleClear}
             disabled={!rawToken && !decoded}
             className="h-8 px-2 text-muted-foreground hover:text-foreground"
-            title={language === "vi" ? "Xóa nội dung" : "Clear content"}
+            title={ui.clearContent}
           >
             <Eraser className="size-3.5" />
           </Button>
@@ -241,7 +234,7 @@ export function JwtSecurityAudit({
               <div className="flex items-center gap-2">
                 <FileCode2 className="size-4 text-primary" />
                 <span className="font-mono text-xs font-bold text-foreground">
-                  {language === "vi" ? "Đầu vào JWT (Mã hóa Base64URL)" : "Encoded JWT Input"}
+                  {ui.encodedJwtInput}
                 </span>
               </div>
 
@@ -257,7 +250,7 @@ export function JwtSecurityAudit({
             {/* Quick Presets Bar */}
             <div className="shrink-0 border-b border-border/50 bg-background/40 px-3 py-2 flex items-center gap-1.5 overflow-x-auto">
               <span className="text-[11px] text-muted-foreground whitespace-nowrap mr-1">
-                {language === "vi" ? "Mẫu nhanh:" : "Presets:"}
+                {ui.presets}
               </span>
               {JWT_PRESETS.map((p) => {
                 const isSelected = activePreset === p.id;
@@ -283,7 +276,7 @@ export function JwtSecurityAudit({
               {/* Raw JWT Input with Character Counter */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                  <span>{language === "vi" ? "Chuỗi Token nguyên bản:" : "Raw Token String:"}</span>
+                  <span>{ui.rawTokenString}</span>
                   <span className="font-mono">{rawToken.length} chars</span>
                 </div>
 
@@ -389,7 +382,7 @@ export function JwtSecurityAudit({
                   <div className="rounded-lg border border-cyan-500/30 bg-cyan-500/5 p-2.5 font-mono text-xs text-cyan-950 dark:text-cyan-100 break-all leading-relaxed">
                     {decoded.signatureB64 || (
                       <span className="text-muted-foreground italic">
-                        {language === "vi" ? "[Không có chữ ký số]" : "[No Signature]"}
+                        {ui.noSignature}
                       </span>
                     )}
                   </div>
@@ -402,9 +395,7 @@ export function JwtSecurityAudit({
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                       <Calendar className="size-3.5 text-primary" />
-                      {language === "vi"
-                        ? "Giải mã mốc thời gian (Decoded Timestamps)"
-                        : "Decoded Timestamps"}
+                      {ui.decodedTimestamps}
                     </span>
                     <span className="text-[10px] text-muted-foreground font-mono">Unix → Local</span>
                   </div>
@@ -440,9 +431,7 @@ export function JwtSecurityAudit({
               <div className="flex items-center gap-2">
                 <ShieldCheck className="size-4 text-primary" />
                 <span className="font-mono text-xs font-bold text-foreground">
-                  {language === "vi"
-                    ? "Kiểm toán bảo mật & Xác thực chữ ký"
-                    : "Security Audit & Signature Verification"}
+                  {ui.securityAuditSignatureVerification}
                 </span>
               </div>
 
@@ -484,12 +473,10 @@ export function JwtSecurityAudit({
                 <div className="flex h-full flex-col items-center justify-center p-8 text-center rounded-xl border border-dashed border-border bg-card/30">
                   <ShieldCheck className="size-12 text-muted-foreground/40 mb-3 stroke-1" />
                   <p className="text-sm font-semibold text-foreground">
-                    {language === "vi" ? "Chưa có token nào được nạp" : "No JWT Loaded"}
+                    {ui.noJwtLoaded}
                   </p>
                   <p className="text-xs text-muted-foreground mt-1 max-w-sm">
-                    {language === "vi"
-                      ? "Dán chuỗi JWT ở khung bên trái hoặc chọn một kịch bản mẫu để thực hiện kiểm toán bảo mật."
-                      : "Paste a JWT token on the left or select a sample preset to run security audit."}
+                    {ui.pasteAJwtTokenOn}
                   </p>
                 </div>
               )}

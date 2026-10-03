@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./hash-calculator-tab.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useEffect,useRef,useCallback } from "react";
 import {
 Check,Copy,
@@ -10,7 +12,6 @@ Lock,
 ShieldCheck,UploadCloud,
 X
 } from "lucide-react";
-import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -20,8 +21,11 @@ computeAllHashes
 } from "@/lib/uuid-hash-utils";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 
 export function HashCalculatorTab() {
+  const ui = useToolStrings(STRINGS);
+  const { copy } = useCopy();
   const { language } = useLanguage();
 
   const [inputMode, setInputMode] = useState<"text" | "file">("text");
@@ -81,17 +85,11 @@ export function HashCalculatorTab() {
   // Copy handler
   const handleCopyHash = async (hashVal: string, keyName: string) => {
     const textToCopy = uppercase ? hashVal.toUpperCase() : hashVal.toLowerCase();
-    try {
-      await navigator.clipboard.writeText(textToCopy);
-      setCopiedKey(keyName);
-      toast.success(
-        language === "vi"
+    if (await copy(textToCopy, undefined, language === "vi"
           ? `Đã sao chép mã ${keyName} vào clipboard`
-          : `Copied ${keyName} hash to clipboard`
-      );
+          : `Copied ${keyName} hash to clipboard`)) {
+      setCopiedKey(keyName);
       setTimeout(() => setCopiedKey(null), 1500);
-    } catch {
-      toast.error(language === "vi" ? "Không thể sao chép" : "Failed to copy");
     }
   };
 
@@ -141,7 +139,7 @@ export function HashCalculatorTab() {
                 )}
               >
                 <FileText className="size-3.5" />
-                <span>{language === "vi" ? "Nhập văn bản (Text)" : "Text String"}</span>
+                <span>{ui.textString}</span>
               </button>
 
               <button
@@ -155,7 +153,7 @@ export function HashCalculatorTab() {
                 )}
               >
                 <FileCheck2 className="size-3.5" />
-                <span>{language === "vi" ? "Kiểm tra tệp tin (File)" : "File Checksum"}</span>
+                <span>{ui.fileChecksum}</span>
               </button>
             </div>
 
@@ -167,7 +165,7 @@ export function HashCalculatorTab() {
                 onChange={(e) => setUppercase(e.target.checked)}
                 className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
               />
-              <span>{language === "vi" ? "Chữ hoa (HEX)" : "Uppercase"}</span>
+              <span>{ui.uppercase}</span>
             </label>
           </div>
 
@@ -175,9 +173,9 @@ export function HashCalculatorTab() {
           {inputMode === "text" && (
             <div className="flex flex-1 flex-col gap-2 min-h-0">
               <div className="flex items-center justify-between text-xs text-muted-foreground">
-                <span>{language === "vi" ? "Văn bản đầu vào:" : "Input text:"}</span>
+                <span>{ui.inputText}</span>
                 <span className="font-mono text-[11px]" suppressHydrationWarning>
-                  {rawText.length.toLocaleString("en-US")} {language === "vi" ? "ký tự" : "characters"} ({new TextEncoder().encode(rawText).length} bytes)
+                  {rawText.length.toLocaleString("en-US")} {ui.characters} ({new TextEncoder().encode(rawText).length} bytes)
                 </span>
               </div>
 
@@ -185,9 +183,7 @@ export function HashCalculatorTab() {
                 value={rawText}
                 onChange={(e) => setRawText(e.target.value)}
                 placeholder={
-                  language === "vi"
-                    ? "Nhập hoặc dán chuỗi văn bản cần tính mã băm..."
-                    : "Enter or paste text to compute hashes..."
+                  ui.enterOrPasteTextTo
                 }
                 className="min-h-[140px] flex-1 resize-none rounded-lg border border-border/80 bg-background/80 p-3 font-mono text-xs leading-relaxed text-foreground placeholder:text-muted-foreground/45 outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 transition-all overflow-auto"
               />
@@ -223,14 +219,10 @@ export function HashCalculatorTab() {
                 >
                   <UploadCloud className="size-10 text-muted-foreground/50" />
                   <div className="text-xs font-semibold text-foreground">
-                    {language === "vi"
-                      ? "Kéo và thả tệp tin vào đây hoặc nhấn để chọn"
-                      : "Drag & drop a file here, or click to browse"}
+                    {ui.dragDropAFileHere}
                   </div>
                   <p className="text-[11px] text-muted-foreground max-w-xs">
-                    {language === "vi"
-                      ? "Tính checksum 100% trong bộ nhớ trình duyệt, không tải tệp lên máy chủ."
-                      : "Checksum calculated entirely in-browser memory without server upload."}
+                    {ui.checksumCalculatedEntirelyInBrowser}
                   </p>
                 </div>
               ) : (
@@ -273,7 +265,7 @@ export function HashCalculatorTab() {
                   className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
                 />
                 <KeyRound className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-                <span>{language === "vi" ? "Chế độ HMAC (Mã xác thực có khóa bí mật)" : "HMAC Mode (Keyed-Hash)"}</span>
+                <span>{ui.hmacModeKeyedHash}</span>
               </label>
 
               {enableHmac && (
@@ -304,7 +296,7 @@ export function HashCalculatorTab() {
             <div className="flex items-center gap-2">
               <ShieldCheck className="size-4 text-emerald-700 dark:text-emerald-400" />
               <h3 className="text-xs font-semibold text-foreground">
-                {language === "vi" ? "Kết quả mã băm (Cryptographic Hashes)" : "Cryptographic Hashes"}
+                {ui.cryptographicHashes}
               </h3>
             </div>
             <span className="text-[10px] text-muted-foreground font-mono">

@@ -1,25 +1,25 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import hljs from "@/lib/highlight";
 import {
-  Check,
-  Copy,
-  Download,
-  FileCode2,
-  Loader2,
-  Terminal,
+Check,
+Copy,
+Download,
+FileCode2,
+Loader2,
+Terminal,
 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
-  type TargetLanguageId,
-  getLanguageDisplayName,
-  getLanguageFileExtension,
+type TargetLanguageId,
+getLanguageDisplayName,
+getLanguageFileExtension,
 } from "@/lib/json-to-code-utils";
-import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 
 interface CodeOutputViewerProps {
   code: string;
@@ -36,8 +36,9 @@ export function CodeOutputViewer({
   isGenerating = false,
   error,
 }: CodeOutputViewerProps) {
-  const { dict } = useLanguage();
-  const [copied, setCopied] = useState(false);
+  
+  const { copy, copiedKey } = useCopy(2000);
+  const copied = copiedKey === "main";
 
   // Split lines for line numbers and syntax highlighting
   const lines = useMemo(() => {
@@ -61,15 +62,8 @@ export function CodeOutputViewer({
   // Copy code to clipboard
   const handleCopy = async () => {
     if (!code) return;
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-      toast.success(dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
-    }
-  };
+    await copy(code, "main");
+};
 
   // Download code as file
   const handleDownload = () => {

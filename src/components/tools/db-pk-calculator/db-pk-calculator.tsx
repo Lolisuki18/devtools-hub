@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./db-pk-calculator.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo } from "react";
 import {
 Database,
@@ -38,6 +40,7 @@ const PRESET_ROW_COUNTS = [
 ];
 
 export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
+  const ui = useToolStrings(STRINGS);
   const { language } = useLanguage();
   const isVi = language === "vi";
 
@@ -91,14 +94,10 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
   return (
     <ToolLayout
       title={
-        isVi
-          ? "Máy tính Dung lượng Primary Key & Chỉ mục B-Tree"
-          : "Primary Key & B-Tree Storage Calculator"
+        ui.primaryKeyBTreeStorage
       }
       description={
-        isVi
-          ? "Mô hình hóa dung lượng lưu trữ, độ sâu B-Tree và phân mảnh Page Split giữa BIGINT, UUID v7, ULID và UUID v4"
-          : "Model storage footprint, B-Tree depth, and page split fragmentation across BIGINT, UUID v7, ULID, and UUID v4"
+        ui.modelStorageFootprintBTree
       }
       icon={Icon}
       actions={
@@ -124,7 +123,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
             className="h-8 gap-1.5 text-xs text-muted-foreground hover:text-foreground"
           >
             <RotateCcw className="size-3.5" />
-            <span>{isVi ? "Mặc định" : "Reset"}</span>
+            <span>{ui.reset}</span>
           </Button>
         </div>
         </>
@@ -133,7 +132,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
         <>
           <span className="flex items-center gap-1.5 font-medium text-foreground">
             <Layers className="size-3 text-primary" />
-            <span>{rowCount.toLocaleString("en-US")} {isVi ? "dòng" : "rows"}</span>
+            <span>{rowCount.toLocaleString("en-US")} {ui.rows}</span>
           </span>
           <span className="text-muted-foreground">•</span>
           <span className="flex items-center gap-1.5">
@@ -154,7 +153,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
             <Card className="border bg-card/60 shadow-sm">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between text-xs text-muted-foreground">
-                  <span>{isVi ? "BIGINT (Nhỏ nhất)" : "BIGINT (Baseline)"}</span>
+                  <span>{ui.bigintBaseline}</span>
                   <Badge variant="outline" className="text-[10px]">8 bytes</Badge>
                 </div>
                 <div className="mt-2 text-2xl font-bold font-mono text-foreground">
@@ -163,7 +162,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                     : `${bigintResult.totalStorageMb} MB`}
                 </div>
                 <p className="mt-1 text-[11px] text-muted-foreground">
-                  {isVi ? "100% tuần tự, 0% phân mảnh" : "100% sequential, 0% page split"}
+                  {ui.text100Sequential0PageSplit}
                 </p>
               </CardContent>
             </Card>
@@ -173,7 +172,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                 <div className="flex items-center justify-between text-xs text-emerald-700 dark:text-emerald-400 font-medium">
                   <span className="flex items-center gap-1">
                     <Sparkles className="size-3" />
-                    <span>{isVi ? "UUID v7 (Khuyên dùng)" : "UUID v7 (Recommended)"}</span>
+                    <span>{ui.uuidV7Recommended}</span>
                   </span>
                   <Badge className="bg-emerald-700 text-white dark:bg-emerald-700 text-[10px]">16 bytes</Badge>
                 </div>
@@ -193,7 +192,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                 <div className="flex items-center justify-between text-xs text-rose-700 dark:text-rose-400 font-medium">
                   <span className="flex items-center gap-1">
                     <ShieldAlert className="size-3" />
-                    <span>{isVi ? "UUID v4 Text (Tồi tệ nhất)" : "UUID v4 Text (Worst-case)"}</span>
+                    <span>{ui.uuidV4TextWorstCase}</span>
                   </span>
                   <Badge variant="destructive" className="text-[10px]">36 bytes</Badge>
                 </div>
@@ -213,14 +212,14 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
             <Card className="border bg-card/60 shadow-sm">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between text-xs text-muted-foreground">
-                  <span>{isVi ? "Working Set RAM ước tính" : "RAM Buffer Pool Set"}</span>
+                  <span>{ui.ramBufferPoolSet}</span>
                   <Cpu className="size-3.5 text-primary" />
                 </div>
                 <div className="mt-2 text-2xl font-bold font-mono text-foreground">
                   ~{uuidv7Result.bufferPoolRamNeededMb} MB
                 </div>
                 <p className="mt-1 text-[11px] text-muted-foreground">
-                  {isVi ? "Cần thiết để giữ Index & Hot Data trong RAM" : "Needed in RAM for 0-disk latency"}
+                  {ui.neededInRamFor0}
                 </p>
               </CardContent>
             </Card>
@@ -232,14 +231,14 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
               <div className="flex items-center gap-2">
                 <Sliders className="size-4 text-primary" />
                 <h2 className="text-sm font-semibold text-foreground">
-                  {isVi ? "Tham số Cấu hình Cơ sở Dữ liệu" : "Database Simulation Parameters"}
+                  {ui.databaseSimulationParameters}
                 </h2>
               </div>
 
               {/* Presets */}
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="text-xs text-muted-foreground hidden md:inline">
-                  {isVi ? "Mẫu nhanh:" : "Presets:"}
+                  {ui.presets}
                 </span>
                 {PRESET_ROW_COUNTS.map((p) => (
                   <Button
@@ -260,7 +259,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between text-xs font-medium">
                   <label className="text-foreground">
-                    {isVi ? "Số lượng dòng (Row Count)" : "Total Row Count"}
+                    {ui.totalRowCount}
                   </label>
                   <span className="font-mono text-primary font-bold">
                     {rowCount.toLocaleString("en-US")}
@@ -283,7 +282,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
               {/* Engine Selector */}
               <div className="flex flex-col gap-2">
                 <label className="text-xs font-medium text-foreground">
-                  {isVi ? "Hệ quản trị CSDL (Engine)" : "Database Engine"}
+                  {ui.databaseEngine}
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
@@ -317,7 +316,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
               {/* Storage Mode */}
               <div className="flex flex-col gap-2">
                 <label className="text-xs font-medium text-foreground">
-                  {isVi ? "Định dạng lưu UUID / ULID" : "UUID / ULID Storage Type"}
+                  {ui.uuidUlidStorageType}
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
@@ -329,7 +328,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                         : "border-input bg-background text-muted-foreground hover:bg-muted"
                     }`}
                   >
-                    <span>{isVi ? "Binary (16B / Native)" : "Binary (16B / Native)"}</span>
+                    <span>{ui.binary16bNative}</span>
                   </button>
 
                   <button
@@ -341,7 +340,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                         : "border-input bg-background text-muted-foreground hover:bg-muted"
                     }`}
                   >
-                    <span>{isVi ? "Chuỗi Text (36B String)" : "Text (36B String)"}</span>
+                    <span>{ui.text36bString}</span>
                   </button>
                 </div>
               </div>
@@ -350,10 +349,10 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between text-xs font-medium">
                   <label className="text-foreground">
-                    {isVi ? "Số chỉ mục phụ (Secondary Indexes)" : "Secondary Indexes Count"}
+                    {ui.secondaryIndexesCount}
                   </label>
                   <span className="font-mono text-primary font-bold">
-                    {secondaryIndexCount} {isVi ? "chỉ mục" : "indexes"}
+                    {secondaryIndexCount} {ui.indexes}
                   </span>
                 </div>
                 <Slider label="Secondary index count"
@@ -369,7 +368,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between text-xs font-medium">
                   <label className="text-foreground">
-                    {isVi ? "Kích thước payload dòng (Bytes)" : "Avg Non-PK Payload (Bytes)"}
+                    {ui.avgNonPkPayloadBytes}
                   </label>
                   <span className="font-mono text-primary font-bold">
                     {avgRowPayloadBytes} bytes
@@ -388,7 +387,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between text-xs font-medium">
                   <label className="text-foreground">
-                    {isVi ? "Hệ số lấp đầy trang (Fill Factor)" : "B-Tree Fill Factor"}
+                    {ui.bTreeFillFactor}
                   </label>
                   <span className="font-mono text-primary font-bold">
                     {userFillFactor}%
@@ -419,7 +418,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                   }`}
                 >
                   <BarChart3 className="size-3.5" />
-                  <span>{isVi ? "Biểu đồ So sánh Dung lượng" : "Storage Visual Chart"}</span>
+                  <span>{ui.storageVisualChart}</span>
                 </button>
 
                 <button
@@ -432,7 +431,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                   }`}
                 >
                   <TableIcon className="size-3.5" />
-                  <span>{isVi ? "Bảng Thông số Chi tiết" : "Detailed Metrics Table"}</span>
+                  <span>{ui.detailedMetricsTable}</span>
                 </button>
 
                 <button
@@ -445,7 +444,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                   }`}
                 >
                   <Lightbulb className="size-3.5" />
-                  <span>{isVi ? "Khuyến nghị Kiến trúc" : "Architect Insights"}</span>
+                  <span>{ui.architectInsights}</span>
                 </button>
               </div>
             </div>
@@ -467,15 +466,15 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                 <table className="w-full text-left text-xs">
                   <thead>
                     <tr className="border-b text-muted-foreground">
-                      <th className="pb-3 font-semibold">{isVi ? "Loại Khóa Chính" : "Primary Key Type"}</th>
-                      <th className="pb-3 font-semibold">{isVi ? "Bytes / Tuple" : "Key Bytes"}</th>
-                      <th className="pb-3 font-semibold">{isVi ? "Độ sâu B-Tree" : "Tree Depth"}</th>
-                      <th className="pb-3 font-semibold">{isVi ? "Mật độ Page" : "Page Density"}</th>
-                      <th className="pb-3 font-semibold">{isVi ? "Chỉ mục PK" : "PK Index Size"}</th>
-                      <th className="pb-3 font-semibold">{isVi ? "Chỉ mục Phụ" : "Secondary Indexes"}</th>
-                      <th className="pb-3 font-semibold">{isVi ? "Tổng Dung lượng" : "Total Size"}</th>
-                      <th className="pb-3 font-semibold">{isVi ? "Tỷ lệ vs BIGINT" : "Bloat Multiplier"}</th>
-                      <th className="pb-3 font-semibold">{isVi ? "Nguy cơ Page Split" : "Page Split Risk"}</th>
+                      <th className="pb-3 font-semibold">{ui.primaryKeyType}</th>
+                      <th className="pb-3 font-semibold">{ui.keyBytes}</th>
+                      <th className="pb-3 font-semibold">{ui.treeDepth}</th>
+                      <th className="pb-3 font-semibold">{ui.pageDensity}</th>
+                      <th className="pb-3 font-semibold">{ui.pkIndexSize}</th>
+                      <th className="pb-3 font-semibold">{ui.secondaryIndexes}</th>
+                      <th className="pb-3 font-semibold">{ui.totalSize}</th>
+                      <th className="pb-3 font-semibold">{ui.bloatMultiplier}</th>
+                      <th className="pb-3 font-semibold">{ui.pageSplitRisk}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/60 text-foreground">
@@ -495,7 +494,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                             <span>{row.pkType.name}</span>
                             {row.pkType.id === "uuid_v7" && (
                               <Badge className="bg-emerald-700 text-white dark:bg-emerald-700 text-[10px]">
-                                {isVi ? "Tối ưu" : "Best"}
+                                {ui.best}
                               </Badge>
                             )}
                           </div>
@@ -537,7 +536,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
 
             {/* TAB 3: Recommendations */}
             {activeTab === "recommendation" && (
-              <PkRecommendationCard engine={engine} isVi={isVi} />
+              <PkRecommendationCard engine={engine} />
             )}
           </div>
         </div>

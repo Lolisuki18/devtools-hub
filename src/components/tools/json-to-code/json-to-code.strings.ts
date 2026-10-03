@@ -1,0 +1,42 @@
+import { defineToolStrings } from "@/lib/i18n/tool-strings";
+
+export const STRINGS = defineToolStrings(
+  {
+    formattedJson: "Đã định dạng JSON",
+    cannotFormatInvalidJsonSyntax: "Không thể format: JSON đang có lỗi cú pháp",
+    pastedJsonFromClipboard: "Đã dán JSON từ clipboard",
+    jsonToCodeConverter: "Chuyển đổi JSON sang Code",
+    generateStronglyTypedModelsInterfaces: "Tự động sinh model, interface và class (TypeScript, C#, Java, Dart) từ chuỗi JSON thô.",
+    loadSample: "Chèn JSON mẫu",
+    selectSampleJson: "Chọn mẫu JSON thử nghiệm",
+    copyCode: "Sao chép mã",
+    waitingForJson: "Chờ nhập dữ liệu JSON...",
+    validJson: "JSON hợp lệ",
+    invalidJson: "Lỗi cú pháp JSON",
+    lines: "dòng",
+    target: "Ngôn ngữ đích:",
+    rawJsonInput: "Dữ liệu JSON đầu vào",
+    typeName: "Tên Model:",
+    paste: "Dán",
+    pasteOrTypeJsonHere: 'Dán hoặc gõ chuỗi JSON vào đây (ví dụ: {"id": 1, "name": "DevForge"})...',
+  },
+  {
+    formattedJson: "Formatted JSON",
+    cannotFormatInvalidJsonSyntax: "Cannot format: Invalid JSON syntax",
+    pastedJsonFromClipboard: "Pasted JSON from clipboard",
+    jsonToCodeConverter: "JSON to Code Converter",
+    generateStronglyTypedModelsInterfaces: "Generate strongly typed models, interfaces, and classes (TypeScript, C#, Java, Dart) from JSON.",
+    loadSample: "Load Sample",
+    selectSampleJson: "Select Sample JSON",
+    copyCode: "Copy Code",
+    waitingForJson: "Waiting for JSON...",
+    validJson: "Valid JSON",
+    invalidJson: "Invalid JSON",
+    lines: "lines",
+    target: "Target:",
+    rawJsonInput: "Raw JSON Input",
+    typeName: "Type Name:",
+    paste: "Paste",
+    pasteOrTypeJsonHere: 'Paste or type JSON here (e.g. {"id": 1, "name": "DevForge"})...',
+  }
+);

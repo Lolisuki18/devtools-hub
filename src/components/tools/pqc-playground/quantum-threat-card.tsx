@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./quantum-threat-card.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import {
 ShieldAlert,
 Clock,
@@ -13,6 +15,7 @@ interface QuantumThreatCardProps {
 }
 
 export function QuantumThreatCard({ isVi }: QuantumThreatCardProps) {
+  const ui = useToolStrings(STRINGS);
   return (
     <div className="flex flex-col gap-6">
       {/* HNDL Critical Alert Card */}
@@ -24,57 +27,47 @@ export function QuantumThreatCard({ isVi }: QuantumThreatCardProps) {
                 <ShieldAlert className="size-4" />
               </div>
               <CardTitle className="text-base font-bold text-foreground">
-                {isVi
-                  ? "Mối đe dọa Cấp bách: Thu thập Ngay, Giải mã Sau (Harvest Now, Decrypt Later - HNDL)"
-                  : "Immediate Threat: Harvest Now, Decrypt Later (HNDL)"}
+                {ui.immediateThreatHarvestNowDecrypt}
               </CardTitle>
             </div>
             <Badge variant="destructive" className="text-xs">
-              {isVi ? "Mối đe dọa Hiện tại (Active Threat)" : "Active Threat"}
+              {ui.activeThreat}
             </Badge>
           </div>
         </CardHeader>
         <CardContent className="space-y-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
           <p>
-            {isVi
-              ? "Nhiều tổ chức an ninh quốc gia và tin tặc đang tích cực lưu trữ lượng lớn lưu lượng truy cập Internet được mã hóa ngày nay (bí mật nhà nước, hồ sơ y tế, tài chính doanh nghiệp). Mặc dù dữ liệu này hiện an toàn với RSA-2048 hoặc ECC, nhưng ngay khi Máy tính Lượng tử có liên quan mật mã (CRQC) ra đời trong tương lai, toàn bộ dữ liệu đã lưu trữ sẽ bị giải mã hồi tố."
-              : "Nation-state adversaries and threat actors are actively recording encrypted traffic today. Even though it is currently secure against classical brute-force, once a Cryptographically Relevant Quantum Computer (CRQC) emerges, all archived ciphertext will be decrypted retroactively."}
+            {ui.nationStateAdversariesAndThreat}
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
             <div className="rounded-lg border bg-background/60 p-3">
               <div className="flex items-center gap-1.5 font-semibold text-foreground mb-1">
                 <Clock className="size-4 text-amber-700 dark:text-amber-400" />
-                <span>{isVi ? "Thời hạn Bí mật (Shelf Life)" : "Information Shelf Life"}</span>
+                <span>{ui.informationShelfLife}</span>
               </div>
               <p className="text-xs">
-                {isVi
-                  ? "Dữ liệu y tế, tài chính, quân sự cần được bảo mật từ 20 đến 50 năm. Nếu CRQC xuất hiện năm 2035, dữ liệu mã hóa từ năm 2015-2025 đã gặp nguy hiểm."
-                  : "Healthcare, financial, and state secrets require 20-50 years of confidentiality, making current traffic vulnerable to future quantum interception."}
+                {ui.healthcareFinancialAndStateSecrets}
               </p>
             </div>
 
             <div className="rounded-lg border bg-background/60 p-3">
               <div className="flex items-center gap-1.5 font-semibold text-foreground mb-1">
                 <Cpu className="size-4 text-rose-700 dark:text-rose-400" />
-                <span>{isVi ? "Thuật toán Shor (1994)" : "Shor's Algorithm (1994)"}</span>
+                <span>{ui.shorSAlgorithm1994}</span>
               </div>
               <p className="text-xs">
-                {isVi
-                  ? "Bẻ gãy hoàn toàn RSA, ECC, Diffie-Hellman trong thời gian đa thức O(log³ N). Nhân thừa số nguyên và logarit rời rạc không còn là rào cản."
-                  : "Solves integer factorization and discrete logarithms in polynomial time, completely destroying RSA, ECC, and classical Diffie-Hellman."}
+                {ui.solvesIntegerFactorizationAndDiscrete}
               </p>
             </div>
 
             <div className="rounded-lg border bg-background/60 p-3">
               <div className="flex items-center gap-1.5 font-semibold text-foreground mb-1">
                 <Sparkles className="size-4 text-emerald-700 dark:text-emerald-400" />
-                <span>{isVi ? "Thuật toán Grover (1996)" : "Grover's Algorithm (1996)"}</span>
+                <span>{ui.groverSAlgorithm1996}</span>
               </div>
               <p className="text-xs">
-                {isVi
-                  ? "Tăng tốc tìm kiếm căn bậc 2 O(√N). Giảm độ an toàn của AES-128 xuống 64-bit (không an toàn). AES-256 giảm xuống 128-bit (vẫn an toàn tuyệt đối)."
-                  : "Provides quadratic speedup for brute-force searches. Halves symmetric key security (AES-128 drops to 64-bit; AES-256 retains 128-bit safe security)."}
+                {ui.providesQuadraticSpeedupForBrute}
               </p>
             </div>
           </div>
@@ -87,7 +80,7 @@ export function QuantumThreatCard({ isVi }: QuantumThreatCardProps) {
           <CardTitle className="text-sm font-semibold text-foreground flex items-center gap-2">
             <Clock className="size-4 text-primary" />
             <span>
-              {isVi ? "Lộ trình Chuyển dịch Sang Mật mã Kháng Lượng tử (PQC Migration)" : "PQC Migration Roadmap"}
+              {ui.pqcMigrationRoadmap}
             </span>
           </CardTitle>
         </CardHeader>
@@ -96,7 +89,7 @@ export function QuantumThreatCard({ isVi }: QuantumThreatCardProps) {
             <div className="relative">
               <div className="absolute -left-[31px] top-0 size-4 rounded-full border-2 border-emerald-500 bg-background" />
               <div className="font-bold text-foreground">
-                {isVi ? "2024: NIST Ban hành Tiêu chuẩn FIPS Chính thức" : "2024: NIST Releases Official FIPS Standards"}
+                {ui.text2024NistReleasesOfficialFips}
               </div>
               <p className="text-muted-foreground mt-0.5">
                 {isVi ? (
@@ -114,7 +107,7 @@ export function QuantumThreatCard({ isVi }: QuantumThreatCardProps) {
             <div className="relative">
               <div className="absolute -left-[31px] top-0 size-4 rounded-full border-2 border-sky-500 bg-background" />
               <div className="font-bold text-foreground">
-                {isVi ? "2026 - 2028: Áp dụng Bắt buộc cho Hạ tầng Chính phủ & Ngân hàng" : "2026 - 2028: Mandates for Government & Financial Infrastructure"}
+                {ui.text20262028MandatesForGovernment}
               </div>
               <p className="text-muted-foreground mt-0.5">
                 {isVi ? (
@@ -132,7 +125,7 @@ export function QuantumThreatCard({ isVi }: QuantumThreatCardProps) {
             <div className="relative">
               <div className="absolute -left-[31px] top-0 size-4 rounded-full border-2 border-amber-500 bg-background" />
               <div className="font-bold text-foreground">
-                {isVi ? "2030: Loại bỏ Hoàn toàn Thuật toán Cổ điển 128-bit" : "2030: Deprecation of Classical 128-bit Algorithms"}
+                {ui.text2030DeprecationOfClassical128}
               </div>
               <p className="text-muted-foreground mt-0.5">
                 {isVi ? (
@@ -150,7 +143,7 @@ export function QuantumThreatCard({ isVi }: QuantumThreatCardProps) {
             <div className="relative">
               <div className="absolute -left-[31px] top-0 size-4 rounded-full border-2 border-rose-500 bg-background" />
               <div className="font-bold text-foreground">
-                {isVi ? "2035+: Ngày 'Q-Day' (Sự xuất hiện của CRQC)" : "2035+: 'Q-Day' (Emergence of CRQCs)"}
+                {ui.text2035QDayEmergenceOf}
               </div>
               <p className="text-muted-foreground mt-0.5">
                 {isVi ? (

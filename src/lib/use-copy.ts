@@ -6,8 +6,13 @@ import { toast } from "sonner";
 import { useLanguage } from "@/components/language-provider";
 
 /**
- * Clipboard helper shared by every tool: copies text, shows the localized toast and tracks which
- * item was copied last (`copiedKey`) so buttons can flash a check mark for ~1.5s.
+ * Clipboard helper shared by every tool: copies text, shows a localized toast and tracks which item was
+ * copied last (`copiedKey`) so buttons can flash a check mark for `resetMs`.
+ *
+ *   const { copy, copiedKey } = useCopy();
+ *   copy(text);                         // default "Copied" toast
+ *   copy(text, "output");               // + copiedKey === "output" for ~1.5s
+ *   copy(text, "output", "Copied TSX"); // + custom success message
  */
 export function useCopy(resetMs = 1500) {
   const { dict } = useLanguage();
@@ -22,10 +27,10 @@ export function useCopy(resetMs = 1500) {
   );
 
   const copy = useCallback(
-    async (text: string, key?: string): Promise<boolean> => {
+    async (text: string, key?: string, successMessage?: string): Promise<boolean> => {
       try {
         await navigator.clipboard.writeText(text);
-        toast.success(dict.common.copiedToast);
+        toast.success(successMessage ?? dict.common.copiedToast);
         if (key !== undefined) {
           setCopiedKey(key);
           if (timer.current) clearTimeout(timer.current);

@@ -1,24 +1,27 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { STRINGS } from "./curl-code-viewer.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { useMemo } from "react";
 import hljs from "@/lib/highlight";
 import {
-  Check,
-  Code2,
-  Copy,
-  Download,
-  FileCode2,
-  Sparkles,
+Check,
+Code2,
+Copy,
+Download,
+FileCode2,
+Sparkles,
 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
-  type CurlTargetLanguage,
-  getTargetLanguageMetadata,
+type CurlTargetLanguage,
+getTargetLanguageMetadata,
 } from "@/lib/curl-to-code-utils";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
 
 interface CurlCodeViewerProps {
@@ -48,8 +51,10 @@ export function CurlCodeViewer({
   isValid,
   error,
 }: CurlCodeViewerProps) {
+  const ui = useToolStrings(STRINGS);
   const { language: uiLang } = useLanguage();
-  const [copied, setCopied] = useState(false);
+  const { copy, copiedKey } = useCopy(2000);
+  const copied = copiedKey === "main";
 
   const meta = useMemo(() => getTargetLanguageMetadata(targetLanguage), [targetLanguage]);
 
@@ -74,19 +79,10 @@ export function CurlCodeViewer({
   // Copy handler
   const handleCopy = async () => {
     if (!code) return;
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      toast.success(
-        uiLang === "vi"
+    await copy(code, "main", uiLang === "vi"
           ? `Đã sao chép mã ${meta.name} vào clipboard`
-          : `Copied ${meta.name} code to clipboard`
-      );
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      toast.error(uiLang === "vi" ? "Không thể sao chép" : "Failed to copy");
-    }
-  };
+          : `Copied ${meta.name} code to clipboard`);
+};
 
   // Download handler
   const handleDownload = () => {
@@ -105,7 +101,7 @@ export function CurlCodeViewer({
         uiLang === "vi" ? `Đã tải xuống file ${meta.filename}` : `Downloaded ${meta.filename}`
       );
     } catch {
-      toast.error(uiLang === "vi" ? "Không thể tải file" : "Failed to download");
+      toast.error(ui.failedToDownload);
     }
   };
 
@@ -171,7 +167,7 @@ export function CurlCodeViewer({
             ) : (
               <Copy className="size-3" />
             )}
-            <span>{copied ? (uiLang === "vi" ? "Đã chép" : "Copied") : (uiLang === "vi" ? "Sao chép" : "Copy")}</span>
+            <span>{copied ? (ui.copied) : (ui.copy)}</span>
           </Button>
 
           {/* Download Button */}
@@ -184,7 +180,7 @@ export function CurlCodeViewer({
             title="Download file"
           >
             <Download className="size-3" />
-            <span className="hidden sm:inline">{uiLang === "vi" ? "Tải về" : "Download"}</span>
+            <span className="hidden sm:inline">{ui.download}</span>
           </Button>
         </div>
       </div>
@@ -199,7 +195,7 @@ export function CurlCodeViewer({
             </div>
             <div className="max-w-md">
               <h4 className="font-semibold text-foreground text-sm mb-1">
-                {uiLang === "vi" ? "Chưa thể sinh mã" : "Cannot generate code"}
+                {ui.cannotGenerateCode}
               </h4>
               <p className="text-xs text-rose-700 dark:text-rose-400 font-mono">
                 {error}
@@ -210,9 +206,7 @@ export function CurlCodeViewer({
           <div className="flex h-full flex-col items-center justify-center p-6 text-center text-muted-foreground gap-2">
             <Sparkles className="size-8 text-muted-foreground/30 animate-pulse" />
             <p className="text-xs">
-              {uiLang === "vi"
-                ? "Dán lệnh cURL vào khung bên trái để tự động tạo mã gọi API"
-                : "Paste a cURL command on the left to generate API client code"}
+              {ui.pasteACurlCommandOn}
             </p>
           </div>
         ) : (
@@ -244,8 +238,8 @@ export function CurlCodeViewer({
       {code && isValid && (
         <div className="flex items-center justify-between text-[11px] text-muted-foreground px-1 pt-1">
           <span className="font-mono" suppressHydrationWarning>
-            {lines.length} {uiLang === "vi" ? "dòng" : "lines"} • {code.length.toLocaleString("en-US")}{" "}
-            {uiLang === "vi" ? "ký tự" : "characters"}
+            {lines.length} {ui.lines} • {code.length.toLocaleString("en-US")}{" "}
+            {ui.characters}
           </span>
           <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">
             Ready to use

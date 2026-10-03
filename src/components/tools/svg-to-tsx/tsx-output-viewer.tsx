@@ -1,12 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { STRINGS } from "./tsx-output-viewer.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { useMemo } from "react";
 import hljs from "@/lib/highlight";
-import { AlertCircle, Check, Copy, Download, FileCode2 } from "lucide-react";
+import { AlertCircle,Check,Copy,Download,FileCode2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 
 interface TsxOutputViewerProps {
   code: string;
@@ -15,8 +18,10 @@ interface TsxOutputViewerProps {
 }
 
 export function TsxOutputViewer({ code, error, componentName }: TsxOutputViewerProps) {
+  const ui = useToolStrings(STRINGS);
   const { language } = useLanguage();
-  const [copied, setCopied] = useState(false);
+  const { copy, copiedKey } = useCopy(2000);
+  const copied = copiedKey === "main";
 
   const lines = useMemo(() => (code ? code.split("\n") : []), [code]);
 
@@ -31,15 +36,8 @@ export function TsxOutputViewer({ code, error, componentName }: TsxOutputViewerP
 
   async function handleCopy() {
     if (!code) return;
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-      toast.success(language === "vi" ? "Đã sao chép mã TSX" : "Copied TSX code");
-    } catch {
-      toast.error(language === "vi" ? "Không thể sao chép" : "Failed to copy");
-    }
-  }
+    await copy(code, "main", ui.copiedTsxCode);
+}
 
   function handleDownload() {
     if (!code) return;
@@ -56,7 +54,7 @@ export function TsxOutputViewer({ code, error, componentName }: TsxOutputViewerP
       URL.revokeObjectURL(url);
       toast.success(language === "vi" ? `Đã tải về ${filename}` : `Downloaded ${filename}`);
     } catch {
-      toast.error(language === "vi" ? "Không thể tải tệp" : "Failed to download");
+      toast.error(ui.failedToDownload);
     }
   }
 
@@ -78,7 +76,7 @@ export function TsxOutputViewer({ code, error, componentName }: TsxOutputViewerP
             className="h-7 gap-1 text-xs text-muted-foreground hover:text-foreground"
           >
             <Download className="size-3" />
-            <span className="hidden sm:inline">{language === "vi" ? "Tải về" : "Download"}</span>
+            <span className="hidden sm:inline">{ui.download}</span>
           </Button>
           <Button
             variant="outline"
@@ -92,7 +90,7 @@ export function TsxOutputViewer({ code, error, componentName }: TsxOutputViewerP
             ) : (
               <Copy className="size-3" />
             )}
-            <span>{copied ? (language === "vi" ? "Đã chép" : "Copied") : language === "vi" ? "Sao chép" : "Copy"}</span>
+            <span>{copied ? (ui.copied) : ui.copy}</span>
           </Button>
         </div>
       </div>
@@ -107,9 +105,7 @@ export function TsxOutputViewer({ code, error, componentName }: TsxOutputViewerP
           <div className="flex h-full flex-col items-center justify-center p-6 text-center text-muted-foreground gap-2">
             <FileCode2 className="size-8 text-muted-foreground/30" />
             <p className="text-xs">
-              {language === "vi"
-                ? "Dán mã SVG vào khung bên trái để sinh component React."
-                : "Paste SVG markup on the left to generate a React component."}
+              {ui.pasteSvgMarkupOnThe}
             </p>
           </div>
         ) : (

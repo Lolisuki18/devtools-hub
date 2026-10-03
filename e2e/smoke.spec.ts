@@ -184,3 +184,14 @@ test.describe("new tools behave", () => {
     await expect(page.getByText("api.example.com").first()).toBeVisible();
   });
 });
+test.describe("migrated tool strings follow the language setting", () => {
+  test("db-pk-calculator shows Vietnamese by default and English when selected", async ({ page }) => {
+    await page.goto("/db-pk-calculator");
+    await expect(page.getByText("Tham số Cấu hình Cơ sở Dữ liệu")).toBeVisible();
+
+    await page.addInitScript(() => localStorage.setItem("devtools-hub-language", "en"));
+    await page.goto("/db-pk-calculator");
+    await expect(page.getByText("Database Simulation Parameters")).toBeVisible();
+    await expect(page.getByText("Tham số Cấu hình Cơ sở Dữ liệu")).toHaveCount(0);
+  });
+});

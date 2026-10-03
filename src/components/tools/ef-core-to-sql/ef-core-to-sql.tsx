@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./ef-core-to-sql.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo,useEffect,useCallback,useRef } from "react";
 import {
 Sparkles,
@@ -20,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import {
 parseEFCoreEntities,
 DEFAULT_EF_CORE_OPTIONS,
@@ -45,7 +48,9 @@ interface EFCoreToSqlProps {
 }
 
 export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
-  const { dict, language } = useLanguage();
+  const ui = useToolStrings(STRINGS);
+  const { copy } = useCopy();
+  const { language } = useLanguage();
 
   const [rawCode, setRawCode] = useState(EF_CORE_PRESETS[0].code);
   const [options, setOptions] = useState<EFCoreToSqlOptions>(DEFAULT_EF_CORE_OPTIONS);
@@ -125,43 +130,29 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
       if (text) {
         setRawCode(text);
         toast.success(
-          language === "vi"
-            ? "Đã dán mã từ clipboard"
-            : "Pasted code from clipboard"
+          ui.pastedCodeFromClipboard
         );
       }
     } catch {
       toast.error(
-        language === "vi"
-          ? "Không thể đọc từ clipboard"
-          : "Cannot read clipboard"
+        ui.cannotReadClipboard
       );
     }
   };
 
   const handleClear = () => {
     setRawCode("");
-    toast.info(language === "vi" ? "Đã xóa nội dung" : "Cleared input");
+    toast.info(ui.clearedInput);
   };
 
   const handleCopyInput = async () => {
     if (!rawCode) return;
-    try {
-      await navigator.clipboard.writeText(rawCode);
-      toast.success(dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
-    }
+    await copy(rawCode);
   };
 
   const handleCopyActive = async () => {
     if (!result.sql) return;
-    try {
-      await navigator.clipboard.writeText(result.sql);
-      toast.success(dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
-    }
+    await copy(result.sql);
   };
 
   const handleDownloadActive = () => {
@@ -185,7 +176,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
       );
     } catch {
       toast.error(
-        language === "vi" ? "Không thể tải tệp tin." : "Cannot download file."
+        ui.cannotDownloadFile
       );
     }
   };
@@ -193,14 +184,10 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
   return (
     <ToolLayout
       title={
-        language === "vi"
-          ? "C# EF Core Entity sang PostgreSQL DDL"
-          : "C# EF Core Entity to PostgreSQL DDL"
+        ui.cEfCoreEntityTo
       }
       description={
-        language === "vi"
-          ? "Chuyển đổi các lớp C# POCO Entity Framework Core thành câu lệnh SQL CREATE TABLE cho PostgreSQL với kiểu dữ liệu, khóa chính, khóa ngoại và chỉ mục chính xác."
-          : "Convert C# POCO classes with EF Core Data Annotations into raw PostgreSQL CREATE TABLE DDL with exact types, constraints, and indexes."
+        ui.convertCPocoClassesWith
       }
       icon={Icon}
       actions={
@@ -238,12 +225,12 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
               render={<Button variant="outline" size="sm" className="gap-1.5" />}
             >
               <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-              <span>{language === "vi" ? "Mẫu Entity" : "Entity Presets"}</span>
+              <span>{ui.entityPresets}</span>
               <ChevronDown className="size-3 opacity-60" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-72">
               <DropdownMenuLabel className="text-xs text-muted-foreground">
-                {language === "vi" ? "Chọn thực thể mẫu có sẵn" : "Select Sample Entity"}
+                {ui.selectSampleEntity}
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               {EF_CORE_PRESETS.map((preset) => (
@@ -278,7 +265,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
           >
             <Settings2 className="size-3.5" />
             <span className="hidden sm:inline">
-              {language === "vi" ? "Tùy chọn SQL" : "SQL Options"}
+              {ui.sqlOptions}
             </span>
           </Button>
 
@@ -292,7 +279,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
           >
             <Copy className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             <span className="hidden sm:inline">
-              {language === "vi" ? "Sao chép SQL" : "Copy SQL"}
+              {ui.copySql}
             </span>
           </Button>
 
@@ -306,7 +293,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
           >
             <Download className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             <span className="hidden sm:inline">
-              {language === "vi" ? "Tải về .sql" : "Download .sql"}
+              {ui.downloadSql}
             </span>
           </Button>
 
@@ -332,9 +319,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
               <div className="flex items-center gap-2">
                 <Settings2 className="size-4 text-emerald-700 dark:text-emerald-400" />
                 <span className="text-xs font-semibold text-foreground">
-                  {language === "vi"
-                    ? "Cấu hình chuyển đổi DDL PostgreSQL"
-                    : "PostgreSQL DDL Generation Settings"}
+                  {ui.postgresqlDdlGenerationSettings}
                 </span>
               </div>
               <Button
@@ -343,7 +328,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
                 onClick={() => setOptions(DEFAULT_EF_CORE_OPTIONS)}
                 className="h-6 text-[11px] text-muted-foreground hover:text-foreground"
               >
-                {language === "vi" ? "Đặt lại mặc định" : "Reset defaults"}
+                {ui.resetDefaults}
               </Button>
             </div>
 
@@ -351,7 +336,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
               {/* Naming Convention */}
               <div className="space-y-1.5">
                 <label className="font-medium text-foreground block">
-                  {language === "vi" ? "Quy chuẩn đặt tên (Casing)" : "Naming Convention"}
+                  {ui.namingConvention}
                 </label>
                 <select
                   value={options.namingConvention}
@@ -373,7 +358,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
               {/* Identity Style */}
               <div className="space-y-1.5">
                 <label className="font-medium text-foreground block">
-                  {language === "vi" ? "Khóa chính tự tăng (Identity)" : "Identity Style"}
+                  {ui.identityStyle}
                 </label>
                 <select
                   value={options.identityStyle}
@@ -417,7 +402,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-muted-foreground">
-                    {language === "vi" ? "Tự động số nhiều tên bảng" : "Pluralize table names"}
+                    {ui.pluralizeTableNames}
                   </span>
                   <Switch
                     size="sm"
@@ -433,7 +418,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-muted-foreground">
-                    {language === "vi" ? "Tạo Index (CREATE INDEX)" : "Generate Indexes"}
+                    {ui.generateIndexes}
                   </span>
                   <Switch
                     size="sm"
@@ -445,7 +430,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-muted-foreground">
-                    {language === "vi" ? "Khóa ngoại (FOREIGN KEY)" : "Foreign Keys"}
+                    {ui.foreignKeys}
                   </span>
                   <Switch
                     size="sm"
@@ -457,7 +442,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-muted-foreground">
-                    {language === "vi" ? "UUID gen_random_uuid()" : "UUID defaults"}
+                    {ui.uuidDefaults}
                   </span>
                   <Switch
                     size="sm"
@@ -497,9 +482,9 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
                     className="hidden sm:inline font-mono text-[11px] text-muted-foreground mr-1"
                     suppressHydrationWarning
                   >
-                    {inputLines.length} {language === "vi" ? "dòng" : "lines"} •{" "}
+                    {inputLines.length} {ui.lines} •{" "}
                     {rawCode.length.toLocaleString("en-US")}{" "}
-                    {language === "vi" ? "ký tự" : "chars"}
+                    {ui.chars}
                   </span>
                 )}
 
@@ -509,7 +494,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
                   onClick={handlePaste}
                   className="h-7 text-xs text-muted-foreground hover:text-foreground"
                 >
-                  {language === "vi" ? "Dán" : "Paste"}
+                  {ui.paste}
                 </Button>
 
                 <Button
@@ -519,7 +504,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
                   disabled={!rawCode}
                   className="h-7 text-xs text-muted-foreground hover:text-foreground"
                 >
-                  {language === "vi" ? "Sao chép" : "Copy"}
+                  {ui.copy}
                 </Button>
               </div>
             </div>
@@ -545,9 +530,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
                 onScroll={handleSyncScroll}
                 onKeyDown={handleKeyDown}
                 placeholder={
-                  language === "vi"
-                    ? "Dán mã lớp C# Entity vào đây (ví dụ: public class User { [Key] public int Id { get; set; } })..."
-                    : "Paste C# POCO class code here (e.g. public class User { [Key] public int Id { get; set; } })..."
+                  ui.pasteCPocoClassCode
                 }
                 spellCheck={false}
                 className="min-w-0 flex-1 resize-none bg-transparent p-3 font-mono text-xs leading-relaxed text-foreground placeholder:text-muted-foreground/50 focus:outline-none"
@@ -571,7 +554,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
           <div className="shrink-0 flex items-center gap-2 overflow-x-auto py-1 px-1 text-xs text-muted-foreground">
             <span className="font-semibold text-foreground shrink-0 flex items-center gap-1">
               <Table className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-              {language === "vi" ? "Bảng phát hiện:" : "Detected Tables:"}
+              {ui.detectedTables}
             </span>
             {result.entities.map((ent, idx) => (
               <Badge

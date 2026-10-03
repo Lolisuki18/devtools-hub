@@ -1,28 +1,30 @@
 "use client";
 
-import { useState, useMemo, useRef, useEffect, useSyncExternalStore } from "react";
+import { STRINGS } from "./jwt-decoder.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { useState,useMemo,useRef,useEffect,useSyncExternalStore } from "react";
 import {
-  AlertCircle,
-  Calendar,
-  Check,
-  CheckCircle2,
-  ChevronDown,
-  Clock,
-  Code2,
-  Copy,
-  Eraser,
-  Eye,
-  EyeOff,
-  FileKey2,
-  FolderTree,
-  KeyRound,
-  Layers,
-  ShieldCheck,
-  ShieldX,
-  Sparkles,
-  Table,
-  User,
-  type LucideIcon,
+AlertCircle,
+Calendar,
+Check,
+CheckCircle2,
+ChevronDown,
+Clock,
+Code2,
+Copy,
+Eraser,
+Eye,
+EyeOff,
+FileKey2,
+FolderTree,
+KeyRound,
+Layers,
+ShieldCheck,
+ShieldX,
+Sparkles,
+Table,
+User,
+type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -31,21 +33,22 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/language-provider";
+import { useCopy } from "@/lib/use-copy";
 import { JsonTree } from "@/components/tools/json-formatter/json-tree";
 import type { JsonValue } from "@/lib/json-utils";
 import {
-  decodeJwt,
-  verifyJwtSignature,
-  JWT_PRESETS,
-  type JwtPreset,
+decodeJwt,
+verifyJwtSignature,
+JWT_PRESETS,
+type JwtPreset,
 } from "@/lib/jwt-utils";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
+DropdownMenu,
+DropdownMenuContent,
+DropdownMenuItem,
+DropdownMenuLabel,
+DropdownMenuSeparator,
+DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
 interface JwtDecoderProps {
@@ -53,6 +56,8 @@ interface JwtDecoderProps {
 }
 
 export function JwtDecoder({ icon }: JwtDecoderProps) {
+  const ui = useToolStrings(STRINGS);
+  const { copy } = useCopy();
   const { dict, language } = useLanguage();
   const t = dict.jwtDecoder;
 
@@ -163,13 +168,9 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
   };
 
   const handleCopyText = async (text: string, keyName: string, successMsg?: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
+    if (await copy(text, undefined, successMsg || dict.common.copiedToast)) {
       setCopiedKey(keyName);
       setTimeout(() => setCopiedKey(null), 1500);
-      toast.success(successMsg || dict.common.copiedToast);
-    } catch {
-      toast.error(dict.common.copyErrorToast);
     }
   };
 
@@ -179,7 +180,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
       if (text) {
         setRawToken(text.trim());
         toast.success(
-          language === "vi" ? "Đã dán token từ clipboard" : "Pasted token from clipboard"
+          ui.pastedTokenFromClipboard
         );
       }
     } catch {
@@ -224,7 +225,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-72">
               <DropdownMenuLabel className="text-xs text-muted-foreground">
-                {language === "vi" ? "Chọn mẫu Token thử nghiệm" : "Select Sample Token"}
+                {ui.selectSampleToken}
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               {JWT_PRESETS.map((preset) => (
@@ -303,7 +304,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                   className="h-5 px-2 gap-1.5 border-rose-500/50 bg-rose-500/15 text-rose-800 dark:text-rose-400 font-bold shadow-2xs"
                 >
                   <span className="size-1.5 rounded-full bg-rose-500 animate-pulse" />
-                  <span>{language === "vi" ? "HẾT HẠN" : "EXPIRED"}</span>
+                  <span>{ui.expired}</span>
                   <span suppressHydrationWarning className="font-normal font-sans text-[10px]">
                     ({language === "vi" ? decodeResult.timeRemainingVi : decodeResult.timeRemainingEn})
                   </span>
@@ -314,7 +315,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                   className="h-5 px-2 gap-1.5 border-emerald-500/50 bg-emerald-500/15 text-emerald-800 dark:text-emerald-400 font-bold shadow-2xs"
                 >
                   <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>{language === "vi" ? "CÒN HIỆU LỰC" : "ACTIVE"}</span>
+                  <span>{ui.active}</span>
                   <span suppressHydrationWarning className="font-normal font-sans text-[10px]">
                     ({language === "vi" ? decodeResult.timeRemainingVi : decodeResult.timeRemainingEn})
                   </span>
@@ -322,7 +323,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
               )
             ) : (
               <Badge variant="outline" className="h-5 px-2 text-muted-foreground text-[10px]">
-                {language === "vi" ? "Không có thời hạn (No exp)" : "No exp claim"}
+                {ui.noExpClaim}
               </Badge>
             )}
           </div>
@@ -472,7 +473,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-[11px] font-medium text-foreground flex items-center gap-1.5">
                       <KeyRound className="size-3 text-rose-700 dark:text-rose-400" />
-                      <span>{language === "vi" ? "Public Key (chuẩn PEM)" : "Public Key (PEM format)"}</span>
+                      <span>{ui.publicKeyPemFormat}</span>
                     </span>
                     {secret && (
                       <Button
@@ -509,7 +510,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                       type="button"
                       onClick={() => setShowSecret(!showSecret)}
                       className="absolute right-2 p-1 text-muted-foreground hover:text-foreground cursor-pointer"
-                      title={showSecret ? (language === "vi" ? "Ẩn secret" : "Hide secret") : (language === "vi" ? "Hiện secret" : "Show secret")}
+                      title={showSecret ? (ui.hideSecret) : (ui.showSecret)}
                     >
                       {showSecret ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
                     </button>
@@ -542,7 +543,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                   </label>
                 ) : (
                   <span className="text-[10px] text-muted-foreground font-mono">
-                    {language === "vi" ? "Định dạng: SPKI / PKCS#8 PEM" : "Format: SPKI / PKCS#8 PEM"}
+                    {ui.formatSpkiPkcs8Pem}
                   </span>
                 )}
 
@@ -622,10 +623,10 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                           ? "bg-card text-foreground shadow-2xs font-semibold border border-border/80"
                           : "text-muted-foreground hover:text-foreground"
                       )}
-                      title={language === "vi" ? "Chế độ xem Cây JSON có thể thu gọn" : "Collapsible JSON Tree view"}
+                      title={ui.collapsibleJsonTreeView}
                     >
                       <FolderTree className="size-3 text-purple-700 dark:text-purple-400" />
-                      <span>{language === "vi" ? "Cây JSON" : "Tree"}</span>
+                      <span>{ui.tree}</span>
                     </button>
                     <button
                       type="button"
@@ -636,10 +637,10 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                           ? "bg-card text-foreground shadow-2xs font-semibold border border-border/80"
                           : "text-muted-foreground hover:text-foreground"
                       )}
-                      title={language === "vi" ? "Chế độ xem Mã thô" : "Raw JSON code view"}
+                      title={ui.rawJsonCodeView}
                     >
                       <Code2 className="size-3 text-sky-700 dark:text-sky-400" />
-                      <span>{language === "vi" ? "Mã thô" : "Raw"}</span>
+                      <span>{ui.raw}</span>
                     </button>
                   </div>
                 )}
@@ -694,12 +695,8 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                           <div className="min-w-0">
                             <p className="text-xs font-bold leading-tight">
                               {decodeResult.isExpired
-                                ? language === "vi"
-                                  ? "CẢNH BÁO: TOKEN ĐÃ HẾT HẠN!"
-                                  : "WARNING: TOKEN HAS EXPIRED!"
-                                : language === "vi"
-                                  ? "TOKEN ĐANG CÒN HIỆU LỰC"
-                                  : "TOKEN IS VALID & ACTIVE"}
+                                ? ui.warningTokenHasExpired
+                                : ui.tokenIsValidActive}
                             </p>
                             <p suppressHydrationWarning className="text-[11px] opacity-80 truncate font-medium mt-0.5">
                               {language === "vi"
@@ -722,12 +719,8 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                           )}
                         >
                           {decodeResult.isExpired
-                            ? language === "vi"
-                              ? "HẾT HẠN"
-                              : "EXPIRED"
-                            : language === "vi"
-                              ? "CÒN HIỆU LỰC"
-                              : "ACTIVE"}
+                            ? ui.expired
+                            : ui.active}
                         </Badge>
                       </div>
                     )}
@@ -827,7 +820,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                           <JsonTree data={decodeResult.payload as JsonValue} />
                         ) : (
                           <span className="text-muted-foreground italic text-xs font-mono">
-                            {language === "vi" ? "Chưa có dữ liệu payload." : "No payload data."}
+                            {ui.noPayloadData}
                           </span>
                         )}
                       </div>
@@ -835,7 +828,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                       <div className="relative rounded-lg border border-border/70 bg-background/70 p-3.5 font-mono text-xs leading-relaxed text-foreground whitespace-pre overflow-x-auto shadow-2xs">
                         {decodeResult.payloadJsonFormatted || (
                           <span className="text-muted-foreground italic">
-                            {language === "vi" ? "Chưa có dữ liệu payload." : "No payload data."}
+                            {ui.noPayloadData}
                           </span>
                         )}
                       </div>
@@ -850,7 +843,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                     <div className="grid grid-cols-2 gap-2.5">
                       <div className="rounded-lg border border-border/70 bg-card/70 p-2.5">
                         <span className="text-[10px] text-muted-foreground uppercase font-semibold">
-                          {language === "vi" ? "Thuật toán (Algorithm)" : "Algorithm"}
+                          {ui.algorithm}
                         </span>
                         <p className="font-mono text-sm font-bold text-rose-700 dark:text-rose-400">
                           {decodeResult.algorithm}
@@ -859,7 +852,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
 
                       <div className="rounded-lg border border-border/70 bg-card/70 p-2.5">
                         <span className="text-[10px] text-muted-foreground uppercase font-semibold">
-                          {language === "vi" ? "Loại Token (Type)" : "Token Type"}
+                          {ui.tokenType}
                         </span>
                         <p className="font-mono text-sm font-bold text-foreground">
                           {decodeResult.tokenType}
@@ -874,7 +867,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                           <JsonTree data={decodeResult.header as JsonValue} />
                         ) : (
                           <span className="text-muted-foreground italic text-xs font-mono">
-                            {language === "vi" ? "Chưa có dữ liệu header." : "No header data."}
+                            {ui.noHeaderData}
                           </span>
                         )}
                       </div>
@@ -882,7 +875,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                       <div className="relative rounded-lg border border-border/70 bg-background/70 p-3.5 font-mono text-xs leading-relaxed text-foreground whitespace-pre overflow-x-auto shadow-2xs">
                         {decodeResult.headerJsonFormatted || (
                           <span className="text-muted-foreground italic">
-                            {language === "vi" ? "Chưa có dữ liệu header." : "No header data."}
+                            {ui.noHeaderData}
                           </span>
                         )}
                       </div>
@@ -894,9 +887,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
                 {activeTab === "breakdown" && (
                   <div className="space-y-3">
                     <p className="text-xs text-muted-foreground">
-                      {language === "vi"
-                        ? "Giải thích chi tiết các thuộc tính chuẩn RFC 7519 và thuộc tính tùy biến có trong token:"
-                        : "Detailed RFC 7519 standard and custom claims contained in this token:"}
+                      {ui.detailedRfc7519StandardAnd}
                     </p>
 
                     <div className="space-y-2">

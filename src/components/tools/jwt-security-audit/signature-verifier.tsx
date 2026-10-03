@@ -1,5 +1,7 @@
 "use client";
 
+import { STRINGS } from "./signature-verifier.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState } from "react";
 import {
 KeyRound,
@@ -31,6 +33,7 @@ export function SignatureVerifier({
   defaultSecret = "",
   onTokenUpdated,
 }: SignatureVerifierProps) {
+  const ui = useToolStrings(STRINGS);
   const { language } = useLanguage();
   const [secretKey, setSecretKey] = useState<string>(defaultSecret);
   const [showSecret, setShowSecret] = useState(false);
@@ -60,9 +63,7 @@ export function SignatureVerifier({
     if (!decoded) return;
     if (!secretKey.trim()) {
       toast.warning(
-        language === "vi"
-          ? "Vui lòng nhập Secret Key để xác thực!"
-          : "Please enter a Secret Key to verify!"
+        ui.pleaseEnterASecretKey
       );
       return;
     }
@@ -85,13 +86,11 @@ export function SignatureVerifier({
 
       if (res.isValid) {
         toast.success(
-          language === "vi" ? "Chữ ký hợp lệ 100%!" : "Signature is 100% valid!"
+          ui.signatureIs100Valid
         );
       } else {
         toast.error(
-          language === "vi"
-            ? "Chữ ký không khớp hoặc secret sai!"
-            : "Signature mismatched or incorrect secret!"
+          ui.signatureMismatchedOrIncorrectSecret
         );
       }
     } catch (caught) {
@@ -113,9 +112,7 @@ export function SignatureVerifier({
     if (!decoded) return;
     if (!secretKey.trim()) {
       toast.warning(
-        language === "vi"
-          ? "Vui lòng nhập Secret Key trước khi ký!"
-          : "Please enter a Secret Key before signing!"
+        ui.pleaseEnterASecretKey2
       );
       return;
     }
@@ -130,17 +127,13 @@ export function SignatureVerifier({
       if (onTokenUpdated) {
         onTokenUpdated(signedToken);
         toast.success(
-          language === "vi"
-            ? "Đã ký và cập nhật chữ ký số mới!"
-            : "Generated and applied new signature!"
+          ui.generatedAndAppliedNewSignature
         );
       }
 
       setVerificationResult({
         isValid: true,
-        message: language === "vi"
-          ? "Chữ ký vừa được sinh và xác thực thành công với Secret Key."
-          : "Signature successfully generated and verified against the Secret Key.",
+        message: ui.signatureSuccessfullyGeneratedAndVerified,
         checked: true,
       });
     } catch (caught) {
@@ -157,9 +150,7 @@ export function SignatureVerifier({
         <div className="flex items-center gap-2">
           <KeyRound className="size-4 text-primary" />
           <h3 className="text-xs font-bold text-foreground">
-            {language === "vi"
-              ? "Môi trường kiểm thử chữ ký số (Web Crypto API)"
-              : "Defensive Signature Verification Sandbox"}
+            {ui.defensiveSignatureVerificationSandbox}
           </h3>
         </div>
         <Badge
@@ -173,7 +164,7 @@ export function SignatureVerifier({
       {/* Secret Input */}
       <div className="space-y-1.5">
         <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-          <span>{language === "vi" ? "Khóa bí mật (HMAC Secret Key):" : "HMAC Secret Key:"}</span>
+          <span>{ui.hmacSecretKey}</span>
           <span className="font-mono text-[10px]">SHA-256</span>
         </div>
 
@@ -186,9 +177,7 @@ export function SignatureVerifier({
               setVerificationResult({ isValid: null, message: "", checked: false });
             }}
             placeholder={
-              language === "vi"
-                ? "Nhập secret key của bạn (ví dụ: devforge-secret-key-2026)..."
-                : "Enter secret key (e.g. your-256-bit-secret)..."
+              ui.enterSecretKeyEG
             }
             className="w-full rounded-lg border border-border bg-background px-3 py-2 pr-10 text-xs font-mono text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
           />
@@ -220,12 +209,8 @@ export function SignatureVerifier({
           <div className="space-y-0.5">
             <div className="font-bold">
               {verificationResult.isValid
-                ? language === "vi"
-                  ? "Chữ ký hợp lệ (Signature Valid)"
-                  : "Signature Valid & Verified"
-                : language === "vi"
-                ? "Chữ ký không hợp lệ (Signature Invalid / Mismatched)"
-                : "Signature Invalid / Key Mismatch"}
+                ? ui.signatureValidVerified
+                : ui.signatureInvalidKeyMismatch}
             </div>
             <div className="text-[11px] leading-relaxed opacity-90">
               {verificationResult.message}
@@ -238,9 +223,7 @@ export function SignatureVerifier({
         <div className="p-2.5 rounded-lg border border-red-500/30 bg-red-500/10 text-red-800 dark:text-red-400 text-xs flex items-center gap-2">
           <ShieldAlert className="size-4 shrink-0" />
           <span>
-            {language === "vi"
-              ? "Token này có `alg: none`, không chứa chữ ký mã hóa."
-              : "This token uses `alg: none` and has no cryptographic signature."}
+            {ui.thisTokenUsesAlgNone}
           </span>
         </div>
       )}
@@ -256,12 +239,8 @@ export function SignatureVerifier({
           <ShieldCheck className="size-3.5" />
           <span>
             {isVerifying
-              ? language === "vi"
-                ? "Đang xác thực..."
-                : "Verifying..."
-              : language === "vi"
-              ? "Xác thực chữ ký (Verify)"
-              : "Verify Signature"}
+              ? ui.verifying
+              : ui.verifySignature}
           </span>
         </Button>
 
@@ -271,10 +250,10 @@ export function SignatureVerifier({
           onClick={handleSignNew}
           disabled={!decoded || isAlgNone}
           className="w-full sm:w-auto gap-1.5 text-xs h-8.5"
-          title={language === "vi" ? "Ký lại token với Secret này" : "Sign with this Secret"}
+          title={ui.signWithThisSecret}
         >
           <Sparkles className="size-3.5 text-primary" />
-          <span>{language === "vi" ? "Ký lại (Sign Token)" : "Sign Token"}</span>
+          <span>{ui.signToken}</span>
         </Button>
       </div>
     </div>
