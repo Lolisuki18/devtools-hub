@@ -38,14 +38,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export type ToolCategory =
-  | "Data"
-  | "Encoding"
-  | "Text"
-  | "Design"
-  | "Security"
-  | "AI";
-/** Every tool id. Add new tools here (the `new-tool` script does it for you) - ToolId is derived from this list. */
+export type ToolCategory = "Data" | "Encoding" | "Text" | "Design" | "Security" | "AI";
+/** Every tool id. Add new tools here (the `new-tool` script does it for you) — ToolId is derived from this list. */
 export const TOOL_IDS = [
   "json-formatter",
   "base64-url-encoder",
@@ -368,11 +362,4 @@ export const toolsRegistry: ToolDefinition[] = [
   // @new-tool-entry
 ];
 
-export const toolCategories: ToolCategory[] = [
-  "Data",
-  "Encoding",
-  "Text",
-  "Design",
-  "Security",
-  "AI",
-];
+export const toolCategories: ToolCategory[] = ["Data", "Encoding", "Text", "Design", "Security", "AI"];

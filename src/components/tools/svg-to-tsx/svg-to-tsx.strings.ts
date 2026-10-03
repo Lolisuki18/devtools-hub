@@ -3,8 +3,7 @@ import { defineToolStrings } from "@/lib/i18n/tool-strings";
 export const STRINGS = defineToolStrings(
   {
     title: "Chuyển đổi SVG sang React Component",
-    description:
-      "Dán mã SVG, nhận ngay component React/TSX có kiểu dữ liệu đầy đủ - xử lý hoàn toàn trên trình duyệt.",
+    description: "Dán mã SVG, nhận ngay component React/TSX có kiểu dữ liệu đầy đủ — xử lý hoàn toàn trên trình duyệt.",
     inputLabel: "Mã SVG đầu vào",
     paste: "Dán",
     dropHint: "Hoặc kéo-thả tệp .svg vào đây",
@@ -22,8 +21,7 @@ export const STRINGS = defineToolStrings(
   },
   {
     title: "SVG to React Component",
-    description:
-      "Paste SVG markup and get a fully typed React/TSX component - fully processed in your browser.",
+    description: "Paste SVG markup and get a fully typed React/TSX component — fully processed in your browser.",
     inputLabel: "Raw SVG input",
     paste: "Paste",
     dropHint: "or drag & drop a .svg file here",
@@ -38,5 +36,5 @@ export const STRINGS = defineToolStrings(
     syntaxError: "Syntax error",
     converted: "Converted",
     loaded: "Loaded {name}",
-  },
+  }
 );

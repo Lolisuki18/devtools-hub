@@ -3,8 +3,7 @@ import { defineToolStrings } from "@/lib/i18n/tool-strings";
 export const STRINGS = defineToolStrings(
   {
     title: "So sánh JSON theo cấu trúc",
-    description:
-      "So sánh hai JSON theo khóa và giá trị - bỏ qua thứ tự khóa, định dạng và khoảng trắng.",
+    description: "So sánh hai JSON theo khóa và giá trị — bỏ qua thứ tự khóa, định dạng và khoảng trắng.",
     original: "JSON gốc (trái)",
     modified: "JSON mới (phải)",
     swap: "Đổi chỗ",
@@ -22,8 +21,7 @@ export const STRINGS = defineToolStrings(
   },
   {
     title: "Structural JSON Diff",
-    description:
-      "Compare two JSON documents by key and value - ignoring key order, formatting and whitespace.",
+    description: "Compare two JSON documents by key and value — ignoring key order, formatting and whitespace.",
     original: "Original JSON (left)",
     modified: "Modified JSON (right)",
     swap: "Swap",
@@ -38,5 +36,5 @@ export const STRINGS = defineToolStrings(
     rightError: "Right JSON is invalid",
     differences: "Differences",
     invalidJson: "Invalid JSON",
-  },
+  }
 );

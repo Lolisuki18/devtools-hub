@@ -2,7 +2,7 @@
 
 import { STRINGS } from "./share-button.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
-import { useEffect, useRef } from "react";
+import { useEffect,useRef } from "react";
 import { Link2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -18,10 +18,7 @@ const MAX_ENCODED_LENGTH = 16000;
 function bytesToBase64Url(bytes: Uint8Array): string {
   let binary = "";
   bytes.forEach((b) => (binary += String.fromCharCode(b)));
-  return btoa(binary)
-    .replace(/\+/g, "-")
-    .replace(/\//g, "_")
-    .replace(/=+$/, "");
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
 function base64UrlToBytes(encoded: string): Uint8Array {
@@ -30,36 +27,26 @@ function base64UrlToBytes(encoded: string): Uint8Array {
   return Uint8Array.from(binary, (c) => c.charCodeAt(0));
 }
 
-async function transform(
-  bytes: Uint8Array,
-  stream: CompressionStream | DecompressionStream,
-): Promise<Uint8Array> {
+async function transform(bytes: Uint8Array, stream: CompressionStream | DecompressionStream): Promise<Uint8Array> {
   const writer = stream.writable.getWriter();
   void writer.write(bytes as BufferSource);
   void writer.close();
   return new Uint8Array(await new Response(stream.readable).arrayBuffer());
 }
 
-const supportsCompression = () =>
-  typeof CompressionStream !== "undefined" &&
-  typeof DecompressionStream !== "undefined";
+const supportsCompression = () => typeof CompressionStream !== "undefined" && typeof DecompressionStream !== "undefined";
 
 /** Returns the hash fragment (without "#") carrying `value`. */
 export async function encodeShareState(value: unknown): Promise<string> {
   const raw = new TextEncoder().encode(JSON.stringify(value));
   if (supportsCompression()) {
-    const compressed = await transform(
-      raw,
-      new CompressionStream("deflate-raw"),
-    );
+    const compressed = await transform(raw, new CompressionStream("deflate-raw"));
     return `${COMPRESSED_KEY}=${bytesToBase64Url(compressed)}`;
   }
   return `${PLAIN_KEY}=${bytesToBase64Url(raw)}`;
 }
 
-export async function decodeShareState<T>(
-  hash: string,
-): Promise<T | undefined> {
+export async function decodeShareState<T>(hash: string): Promise<T | undefined> {
   try {
     const params = new URLSearchParams(hash.replace(/^#/, ""));
     const compressed = params.get(COMPRESSED_KEY);
@@ -67,10 +54,7 @@ export async function decodeShareState<T>(
     let bytes: Uint8Array;
     if (compressed) {
       if (!supportsCompression()) return undefined;
-      bytes = await transform(
-        base64UrlToBytes(compressed),
-        new DecompressionStream("deflate-raw"),
-      );
+      bytes = await transform(base64UrlToBytes(compressed), new DecompressionStream("deflate-raw"));
     } else if (plain) {
       bytes = base64UrlToBytes(plain);
     } else {
@@ -94,12 +78,8 @@ interface ShareButtonProps<T> {
   persistKey: string;
 }
 
-/** Copies a link whose #hash carries the (compressed) tool state - client-side only, nothing is uploaded. */
-export function ShareButton<T>({
-  value,
-  apply,
-  persistKey,
-}: ShareButtonProps<T>) {
+/** Copies a link whose #hash carries the (compressed) tool state — client-side only, nothing is uploaded. */
+export function ShareButton<T>({ value, apply, persistKey }: ShareButtonProps<T>) {
   const ui = useToolStrings(STRINGS);
   const { copy } = useCopy();
   const applyRef = useRef(apply);
@@ -114,15 +94,9 @@ export function ShareButton<T>({
     // Async, so restoring state is never a synchronous setState inside the effect body.
     // A share link in the URL always wins over locally remembered state.
     // The zod schemas are loaded on demand so they stay out of every page's initial bundle.
-    Promise.all([
-      decodeShareState<T>(window.location.hash),
-      import("@/lib/share-schemas"),
-    ]).then(([shared, { validateShareState }]) => {
+    Promise.all([decodeShareState<T>(window.location.hash), import("@/lib/share-schemas")]).then(([shared, { validateShareState }]) => {
       if (cancelled) return;
-      const restored = validateShareState<T>(
-        persistKey,
-        shared ?? readPersisted<unknown>(persistKey),
-      );
+      const restored = validateShareState<T>(persistKey, shared ?? readPersisted<unknown>(persistKey));
       if (restored !== undefined) applyRef.current(restored);
       restoredRef.current = true;
     });

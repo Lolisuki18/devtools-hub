@@ -50,10 +50,7 @@ export default function GlobalError({
 
   useEffect(() => {
     // Keep a local record of this crash (never leaves the browser unless the visitor opted in).
-    reportRef.current = captureError(
-      error,
-      document.documentElement.lang || "vi",
-    );
+    reportRef.current = captureError(error, document.documentElement.lang || "vi");
     const id = setTimeout(() => setReportConsent_(hasReportConsent()), 0);
     return () => clearTimeout(id);
   }, [error]);
@@ -66,9 +63,7 @@ export default function GlobalError({
 
   const handleCopyLog = async () => {
     try {
-      await navigator.clipboard.writeText(
-        JSON.stringify(getLocalErrors(), null, 2),
-      );
+      await navigator.clipboard.writeText(JSON.stringify(getLocalErrors(), null, 2));
       setCopiedLog(true);
       setTimeout(() => setCopiedLog(false), 2000);
     } catch {
@@ -80,10 +75,8 @@ export default function GlobalError({
     console.error("[DevForge Error Boundary]", error);
   }, [error]);
 
-  const currentUrl =
-    typeof window !== "undefined" ? window.location.href : "N/A";
-  const userAgent =
-    typeof navigator !== "undefined" ? navigator.userAgent : "N/A";
+  const currentUrl = typeof window !== "undefined" ? window.location.href : "N/A";
+  const userAgent = typeof navigator !== "undefined" ? navigator.userAgent : "N/A";
   const timestamp = new Date().toLocaleString("vi-VN", {
     timeZoneName: "short",
   });
@@ -121,7 +114,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
   // Construct mailto URI
   const mailtoLink = useMemo(() => {
     return `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
-      emailSubject,
+      emailSubject
     )}&body=${encodeURIComponent(emailTemplate)}`;
   }, [emailSubject, emailTemplate]);
 
@@ -168,7 +161,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                 {ui.heading}
               </h1>
               <p className="text-xs text-muted-foreground">
-                Runtime Error - DevForge Error Boundary
+                Runtime Error — DevForge Error Boundary
               </p>
             </div>
             {error.digest && (
@@ -265,7 +258,9 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
               onChange={(e) => handleConsentChange(e.target.checked)}
               className="mt-0.5 size-3.5 accent-emerald-700"
             />
-            <span>{ui.consent}</span>
+            <span>
+              {ui.consent}
+            </span>
           </label>
         )}
 
@@ -293,7 +288,9 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                   <h3 className="text-sm font-bold text-foreground">
                     {ui.modalTitle}
                   </h3>
-                  <p className="text-xs text-muted-foreground">{ui.modalSub}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {ui.modalSub}
+                  </p>
                 </div>
               </div>
               <button
@@ -311,9 +308,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
               {/* Recipient info */}
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/70 bg-muted/20 px-3.5 py-2.5 text-xs">
                 <div className="flex items-center gap-1.5 text-muted-foreground">
-                  <span className="font-semibold text-foreground">
-                    {ui.sendTo}
-                  </span>
+                  <span className="font-semibold text-foreground">{ui.sendTo}</span>
                   <code className="font-mono text-emerald-700 dark:text-emerald-400 font-bold">
                     {SUPPORT_EMAIL}
                   </code>

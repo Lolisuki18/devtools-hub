@@ -93,7 +93,7 @@ function computeIntraLineParts(
   oldLine: string,
   newLine: string,
   granularity: DiffGranularity,
-  caseSensitive: boolean,
+  caseSensitive: boolean
 ): { leftParts?: DiffPart[]; rightParts?: DiffPart[] } {
   if (granularity === "lines") {
     return {};
@@ -127,7 +127,7 @@ function computeIntraLineParts(
 export function calculateDiff(
   oldText: string,
   newText: string,
-  options: DiffOptions,
+  options: DiffOptions
 ): DiffResult {
   const isOldEmpty = !oldText || oldText.trim().length === 0;
   const isNewEmpty = !newText || newText.trim().length === 0;
@@ -153,12 +153,8 @@ export function calculateDiff(
 
   // To support caseSensitive option while preserving original casing,
   // we compute the line diff matching using normalized texts if not case-sensitive.
-  const textForDiffOld = options.caseSensitive
-    ? oldText
-    : oldText.toLowerCase();
-  const textForDiffNew = options.caseSensitive
-    ? newText
-    : newText.toLowerCase();
+  const textForDiffOld = options.caseSensitive ? oldText : oldText.toLowerCase();
+  const textForDiffNew = options.caseSensitive ? newText : newText.toLowerCase();
 
   const rawChanges: Change[] = diffLines(textForDiffOld, textForDiffNew, {
     ignoreWhitespace: options.ignoreWhitespace,
@@ -192,18 +188,11 @@ export function calculateDiff(
     const isModification = current.removed && next && next.added;
 
     if (isModification && next) {
-      const removedCountInBlock =
-        current.count ?? splitIntoLines(current.value).length;
+      const removedCountInBlock = current.count ?? splitIntoLines(current.value).length;
       const addedCountInBlock = next.count ?? splitIntoLines(next.value).length;
 
-      const removedLines = originalLines.slice(
-        oldLineIdx,
-        oldLineIdx + removedCountInBlock,
-      );
-      const addedLines = modifiedLines.slice(
-        newLineIdx,
-        newLineIdx + addedCountInBlock,
-      );
+      const removedLines = originalLines.slice(oldLineIdx, oldLineIdx + removedCountInBlock);
+      const addedLines = modifiedLines.slice(newLineIdx, newLineIdx + addedCountInBlock);
 
       oldLineIdx += removedCountInBlock;
       newLineIdx += addedCountInBlock;
@@ -229,7 +218,7 @@ export function calculateDiff(
             leftText,
             rightText,
             options.granularity,
-            options.caseSensitive,
+            options.caseSensitive
           );
           leftParts = parts.leftParts;
           rightParts = parts.rightParts;
@@ -261,8 +250,7 @@ export function calculateDiff(
 
         splitRows.push({
           id: `row-${rowId}`,
-          type:
-            hasLeft && hasRight ? "modified" : hasLeft ? "removed" : "added",
+          type: hasLeft && hasRight ? "modified" : hasLeft ? "removed" : "added",
           left: leftLine,
           right: rightLine,
         });
@@ -278,7 +266,7 @@ export function calculateDiff(
             leftText,
             rightText,
             options.granularity,
-            options.caseSensitive,
+            options.caseSensitive
           ).leftParts;
         }
 
@@ -300,7 +288,7 @@ export function calculateDiff(
             leftText,
             rightText,
             options.granularity,
-            options.caseSensitive,
+            options.caseSensitive
           ).rightParts;
         }
 
@@ -441,7 +429,7 @@ export function calculateDiff(
     {
       ignoreWhitespace: options.ignoreWhitespace,
       stripTrailingCr: true,
-    },
+    }
   );
 
   return {
@@ -469,10 +457,8 @@ export const DIFF_PRESETS: DiffPreset[] = [
     id: "typescript-code",
     titleVi: "Mã nguồn TypeScript / JS",
     titleEn: "TypeScript / JS Code",
-    descriptionVi:
-      "So sánh tái cấu trúc hàm fetch API từ callback sang async/await và bắt lỗi",
-    descriptionEn:
-      "Refactor API handler from legacy callback to typed async/await with error handling",
+    descriptionVi: "So sánh tái cấu trúc hàm fetch API từ callback sang async/await và bắt lỗi",
+    descriptionEn: "Refactor API handler from legacy callback to typed async/await with error handling",
     original: `function fetchUserData(userId) {
   // Legacy callback implementation
   console.log("Fetching user: " + userId);
@@ -522,10 +508,8 @@ export async function fetchUserData(userId: string): Promise<UserData | null> {
     id: "json-package",
     titleVi: "Cấu hình JSON (package.json)",
     titleEn: "JSON Config (package.json)",
-    descriptionVi:
-      "Nâng cấp phiên bản thư viện và bổ sung các script kiểm tra mã nguồn",
-    descriptionEn:
-      "Upgrade dependencies and add production build and linting scripts",
+    descriptionVi: "Nâng cấp phiên bản thư viện và bổ sung các script kiểm tra mã nguồn",
+    descriptionEn: "Upgrade dependencies and add production build and linting scripts",
     original: `{
   "name": "my-awesome-app",
   "version": "1.0.0",
@@ -565,10 +549,8 @@ export async function fetchUserData(userId: string): Promise<UserData | null> {
     id: "markdown-doc",
     titleVi: "Tài liệu Markdown",
     titleEn: "Markdown Documentation",
-    descriptionVi:
-      "Biên tập đoạn giới thiệu sản phẩm và bổ sung danh sách tính năng",
-    descriptionEn:
-      "Documentation revision with improved typography and detailed feature list",
+    descriptionVi: "Biên tập đoạn giới thiệu sản phẩm và bổ sung danh sách tính năng",
+    descriptionEn: "Documentation revision with improved typography and detailed feature list",
     original: `# Dự án DevTools Hub
 
 Một công cụ tiện ích nhỏ chạy trên web để phục vụ lập trình viên.
@@ -579,7 +561,7 @@ Một công cụ tiện ích nhỏ chạy trên web để phục vụ lập trì
 * Viết Markdown
 
 Lưu ý: Dữ liệu có thể được lưu tạm thời.`,
-    modified: `# DevTools Hub - Bộ Công Cụ Lập Trình Viên
+    modified: `# DevTools Hub — Bộ Công Cụ Lập Trình Viên
 
 DevTools Hub là không gian tập trung gồm các công cụ thiết yếu dành cho lập trình viên hiện đại, hoạt động **100% offline ngay trên trình duyệt**.
 

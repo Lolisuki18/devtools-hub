@@ -27,21 +27,12 @@ const descVi = arg("desc-vi", "TODO: mô tả ngắn bằng tiếng Việt");
 const descEn = arg("desc-en", "TODO: short English description");
 const category = arg("category", "Data");
 const icon = arg("icon", "Wrench");
-const related = (arg("related", "") || "")
-  .split(",")
-  .map((s) => s.trim())
-  .filter(Boolean);
+const related = (arg("related", "") || "").split(",").map((s) => s.trim()).filter(Boolean);
 
-if (!id || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id))
-  die("--id must be kebab-case, e.g. slug-maker");
-if (!titleVi || !titleEn)
-  die('--vi "<Vietnamese title>" and --en "<English title>" are required');
-if (
-  !["Data", "Encoding", "Text", "Design", "Security", "AI"].includes(category)
-)
-  die("--category must be Data|Encoding|Text|Design|Security|AI");
-if (!/^[A-Z][A-Za-z0-9]*$/.test(icon))
-  die("--icon must be a lucide-react icon name, e.g. Wrench");
+if (!id || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) die("--id must be kebab-case, e.g. slug-maker");
+if (!titleVi || !titleEn) die('--vi "<Vietnamese title>" and --en "<English title>" are required');
+if (!["Data", "Encoding", "Text", "Design", "Security", "AI"].includes(category)) die("--category must be Data|Encoding|Text|Design|Security|AI");
+if (!/^[A-Z][A-Za-z0-9]*$/.test(icon)) die("--icon must be a lucide-react icon name, e.g. Wrench");
 
 const pascal = id.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
 const camel = pascal[0].toLowerCase() + pascal.slice(1);
@@ -60,23 +51,22 @@ function insertBefore(file, marker, text) {
   write(file, src.slice(0, lineStart) + text + src.slice(lineStart));
 }
 
-if (read("src/lib/tools-registry.ts").includes(`"${id}"`))
-  die(`tool "${id}" already exists`);
+if (read("src/lib/tools-registry.ts").includes(`"${id}"`)) die(`tool "${id}" already exists`);
 
 // ---- files -------------------------------------------------------------------------------------
 write(
   `src/lib/${id}-utils.ts`,
-  `export interface ${pascal}Result {\n  output: string;\n}\n\n/** TODO: replace with the real, pure (UI-free) logic of the tool. */\nexport function run${pascal}(input: string): ${pascal}Result {\n  return { output: input.trim() };\n}\n`,
+  `export interface ${pascal}Result {\n  output: string;\n}\n\n/** TODO: replace with the real, pure (UI-free) logic of the tool. */\nexport function run${pascal}(input: string): ${pascal}Result {\n  return { output: input.trim() };\n}\n`
 );
 
 write(
   `src/lib/__tests__/${id}.test.ts`,
-  `import { describe, expect, it } from "vitest";\nimport { run${pascal} } from "../${id}-utils";\n\ndescribe("${id}-utils", () => {\n  it("trims its input", () => {\n    expect(run${pascal}("  hello ").output).toBe("hello");\n  });\n});\n`,
+  `import { describe, expect, it } from "vitest";\nimport { run${pascal} } from "../${id}-utils";\n\ndescribe("${id}-utils", () => {\n  it("trims its input", () => {\n    expect(run${pascal}("  hello ").output).toBe("hello");\n  });\n});\n`
 );
 
 write(
   `src/components/tools/${id}/${id}.strings.ts`,
-  `import { defineToolStrings } from "@/lib/i18n/tool-strings";\n\nexport const STRINGS = defineToolStrings(\n  {\n    title: ${q(titleVi)},\n    description: ${q(descVi)},\n    input: "Đầu vào",\n    output: "Kết quả",\n  },\n  {\n    title: ${q(titleEn)},\n    description: ${q(descEn)},\n    input: "Input",\n    output: "Output",\n  }\n);\n`,
+  `import { defineToolStrings } from "@/lib/i18n/tool-strings";\n\nexport const STRINGS = defineToolStrings(\n  {\n    title: ${q(titleVi)},\n    description: ${q(descVi)},\n    input: "Đầu vào",\n    output: "Kết quả",\n  },\n  {\n    title: ${q(titleEn)},\n    description: ${q(descEn)},\n    input: "Input",\n    output: "Output",\n  }\n);\n`
 );
 
 write(
@@ -152,7 +142,7 @@ export function ${pascal}({ icon }: ${pascal}Props) {
     </ToolLayout>
   );
 }
-`,
+`
 );
 
 write(
@@ -180,7 +170,7 @@ export default function ${pascal}Page() {
     </div>
   );
 }
-`,
+`
 );
 
 write(
@@ -190,7 +180,7 @@ write(
 export const doc: Omit<ToolDocumentationProps, "toolId"> = {
   toolName: ${q(`${titleVi} (${titleEn})`)},
   category: "TODO: Nhóm ... (${category})",
-  overview: "TODO: tổng quan - công cụ giải quyết vấn đề gì và hoạt động ra sao.",
+  overview: "TODO: tổng quan — công cụ giải quyết vấn đề gì và hoạt động ra sao.",
   features: [
     { title: "TODO: tính năng 1", description: "TODO: mô tả." },
     { title: "TODO: tính năng 2", description: "TODO: mô tả." },
@@ -207,7 +197,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     { question: "TODO: câu hỏi 2?", answer: "TODO: trả lời." },
   ],
 };
-`,
+`
 );
 
 // ---- registrations -----------------------------------------------------------------------------
@@ -215,50 +205,24 @@ insertBefore("src/lib/tools-registry.ts", "// @new-tool-id", `  ${q(id)},\n`);
 insertBefore(
   "src/lib/tools-registry.ts",
   "// @new-tool-entry",
-  `  {\n    id: ${q(id)},\n    href: ${q("/" + id)},\n    icon: ${icon},\n    category: ${q(category)},\n  },\n`,
+  `  {\n    id: ${q(id)},\n    href: ${q("/" + id)},\n    icon: ${icon},\n    category: ${q(category)},\n  },\n`
 );
 let reg = read("src/lib/tools-registry.ts");
 const importMatch = reg.match(/import \{([\s\S]*?)\} from "lucide-react";/);
 if (importMatch && !new RegExp(`\\b${icon}\\b`).test(importMatch[1])) {
-  reg = reg.replace(
-    importMatch[0],
-    importMatch[0].replace(
-      "  type LucideIcon,",
-      `  ${icon},\n  type LucideIcon,`,
-    ),
-  );
+  reg = reg.replace(importMatch[0], importMatch[0].replace("  type LucideIcon,", `  ${icon},\n  type LucideIcon,`));
   write("src/lib/tools-registry.ts", reg);
 }
-insertBefore(
-  "src/lib/i18n/translations.ts",
-  "// @new-tool-vi",
-  `    ${q(id)}: {\n      title: ${q(titleVi)},\n      description:\n        ${q(descVi)},\n    },\n`,
-);
-insertBefore(
-  "src/lib/i18n/translations.ts",
-  "// @new-tool-en",
-  `    ${q(id)}: {\n      title: ${q(titleEn)},\n      description:\n        ${q(descEn)},\n    },\n`,
-);
+insertBefore("src/lib/i18n/translations.ts", "// @new-tool-vi", `    ${q(id)}: {\n      title: ${q(titleVi)},\n      description:\n        ${q(descVi)},\n    },\n`);
+insertBefore("src/lib/i18n/translations.ts", "// @new-tool-en", `    ${q(id)}: {\n      title: ${q(titleEn)},\n      description:\n        ${q(descEn)},\n    },\n`);
 insertBefore(
   "src/lib/tool-relations.ts",
   "// @new-tool-relation",
-  `  ${q(id)}: [${(related.length ? related : ["json-formatter"]).map(q).join(", ")}],\n`,
+  `  ${q(id)}: [${(related.length ? related : ["json-formatter"]).map(q).join(", ")}],\n`
 );
-insertBefore(
-  "src/lib/share-schemas.ts",
-  "// @new-tool-schema",
-  `  ${q(id)}: text,\n`,
-);
-insertBefore(
-  "src/lib/tool-docs/index.ts",
-  "// @new-tool-import",
-  `import { doc as ${camel} } from "./${id}";\n`,
-);
-insertBefore(
-  "src/lib/tool-docs/index.ts",
-  "// @new-tool-doc",
-  `  ${q(id)}: ${camel},\n`,
-);
+insertBefore("src/lib/share-schemas.ts", "// @new-tool-schema", `  ${q(id)}: text,\n`);
+insertBefore("src/lib/tool-docs/index.ts", "// @new-tool-import", `import { doc as ${camel} } from "./${id}";\n`);
+insertBefore("src/lib/tool-docs/index.ts", "// @new-tool-doc", `  ${q(id)}: ${camel},\n`);
 
 console.log(`Created tool "${id}". Next steps:
   1. Implement src/lib/${id}-utils.ts and its test, then the UI in src/components/tools/${id}/${id}.tsx

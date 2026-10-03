@@ -6,9 +6,9 @@ export interface OgMetadata {
 }
 
 export const DEFAULT_OG_METADATA: OgMetadata = {
-  title: "DevForge - Bộ công cụ lập trình 100% Client-Side",
+  title: "DevForge — Bộ công cụ lập trình 100% Client-Side",
   description:
-    "Bộ sưu tập công cụ dành cho lập trình viên: định dạng JSON, chuyển đổi CSS sang Tailwind, mô phỏng Cron, và nhiều hơn nữa - xử lý hoàn toàn trên trình duyệt.",
+    "Bộ sưu tập công cụ dành cho lập trình viên: định dạng JSON, chuyển đổi CSS sang Tailwind, mô phỏng Cron, và nhiều hơn nữa — xử lý hoàn toàn trên trình duyệt.",
   imageUrl: "https://devforge.dev/og-image.png",
   baseUrl: "https://devforge.dev",
 };
@@ -32,9 +32,7 @@ function getDomain(baseUrl: string): string {
     const url = new URL(baseUrl);
     return url.hostname.replace(/^www\./, "");
   } catch {
-    return (
-      baseUrl.replace(/^https?:\/\//, "").replace(/\/.*$/, "") || "example.com"
-    );
+    return baseUrl.replace(/^https?:\/\//, "").replace(/\/.*$/, "") || "example.com";
   }
 }
 
@@ -43,11 +41,7 @@ export function getDisplayDomain(baseUrl: string): string {
 }
 
 function escapeHtmlAttr(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 export function generateMetaTagsHtml(data: OgMetadata): string {

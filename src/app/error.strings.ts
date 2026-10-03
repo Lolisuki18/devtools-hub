@@ -3,7 +3,7 @@ import { defineToolStrings } from "@/lib/i18n/tool-strings";
 export const STRINGS = defineToolStrings(
   {
     heading: "Lỗi không mong muốn",
-    body: "Rất tiếc, đã xảy ra lỗi trong quá trình hiển thị trang này. Hãy thử làm mới hoặc quay về trang chủ. Dữ liệu của bạn vẫn an toàn - mọi xử lý đều diễn ra 100% phía trình duyệt.",
+    body: "Rất tiếc, đã xảy ra lỗi trong quá trình hiển thị trang này. Hãy thử làm mới hoặc quay về trang chủ. Dữ liệu của bạn vẫn an toàn — mọi xử lý đều diễn ra 100% phía trình duyệt.",
     technicalDetails: "Chi tiết kỹ thuật",
     copiedLog: "Đã sao chép nhật ký lỗi",
     copyLog: "Sao chép nhật ký lỗi cục bộ (JSON) để đính kèm báo cáo",
@@ -12,8 +12,7 @@ export const STRINGS = defineToolStrings(
     report: "Báo lỗi",
     consent:
       "Gửi báo cáo lỗi ẩn danh để giúp sửa lỗi nhanh hơn. Chỉ gồm tên lỗi, thông báo, stack trace, đường dẫn trang (không kèm tham số hay dữ liệu bạn đã nhập), phiên bản ứng dụng và ngôn ngữ. Mặc định tắt.",
-    privacyNote:
-      "Thông tin lỗi chỉ hiển thị cục bộ trên trình duyệt của bạn và không được gửi lên bất kỳ máy chủ nào của DevForge.",
+    privacyNote: "Thông tin lỗi chỉ hiển thị cục bộ trên trình duyệt của bạn và không được gửi lên bất kỳ máy chủ nào của DevForge.",
     modalTitle: "Báo cáo lỗi qua Email",
     modalSub: "Gửi phản hồi trực tiếp tới nhà phát triển",
     closeWindow: "Đóng cửa sổ",
@@ -32,7 +31,7 @@ export const STRINGS = defineToolStrings(
   },
   {
     heading: "Unexpected error",
-    body: "Sorry, something went wrong while rendering this page. Try refreshing or go back to the home page. Your data is safe - all processing happens 100% in your browser.",
+    body: "Sorry, something went wrong while rendering this page. Try refreshing or go back to the home page. Your data is safe — all processing happens 100% in your browser.",
     technicalDetails: "Technical details",
     copiedLog: "Error log copied",
     copyLog: "Copy the local error log (JSON) to attach to a report",
@@ -41,8 +40,7 @@ export const STRINGS = defineToolStrings(
     report: "Report",
     consent:
       "Send an anonymous error report to help fix bugs faster. It contains only the error name, message, stack trace, page path (without query parameters or anything you entered), app version and language. Off by default.",
-    privacyNote:
-      "Error details are shown only locally in your browser and are not sent to any DevForge server.",
+    privacyNote: "Error details are shown only locally in your browser and are not sent to any DevForge server.",
     modalTitle: "Report the error by email",
     modalSub: "Send feedback straight to the developer",
     closeWindow: "Close window",
@@ -51,13 +49,12 @@ export const STRINGS = defineToolStrings(
     copyEmail: "Copy email",
     notesLabel: "Briefly describe what you were doing (optional):",
     notesHint: "Helps us fix it faster",
-    notesPlaceholder:
-      "e.g. I clicked the load-sample button and the page went blank...",
+    notesPlaceholder: "e.g. I clicked the load-sample button and the page went blank...",
     templateLabel: "Report text (email template):",
     templateHint: "Generated from the error details",
     close: "Close",
     copiedTemplate: "Template copied!",
     copyTemplate: "Copy template",
     openMail: "Open email app",
-  },
+  }
 );

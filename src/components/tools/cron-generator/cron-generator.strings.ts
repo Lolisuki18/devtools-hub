@@ -3,8 +3,7 @@ import { defineToolStrings } from "@/lib/i18n/tool-strings";
 export const STRINGS = defineToolStrings(
   {
     title: "Tạo biểu thức Cron",
-    description:
-      "Chọn lịch chạy bằng giao diện trực quan - nhận biểu thức Cron, diễn giải và các lần chạy kế tiếp.",
+    description: "Chọn lịch chạy bằng giao diện trực quan — nhận biểu thức Cron, diễn giải và các lần chạy kế tiếp.",
     presets: "Mẫu nhanh",
     result: "Biểu thức Cron",
     fromExpr: "Hoặc dán biểu thức để chỉnh sửa",
@@ -30,8 +29,7 @@ export const STRINGS = defineToolStrings(
   },
   {
     title: "Cron Expression Generator",
-    description:
-      "Pick a schedule visually - get the cron expression, a plain-language summary and the next runs.",
+    description: "Pick a schedule visually — get the cron expression, a plain-language summary and the next runs.",
     presets: "Quick presets",
     result: "Cron expression",
     fromExpr: "Or paste an expression to edit",
@@ -54,5 +52,5 @@ export const STRINGS = defineToolStrings(
     range: "Range",
     valid: "Valid",
     invalid: "Invalid",
-  },
+  }
 );

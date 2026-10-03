@@ -17,14 +17,9 @@ const num = z.number().finite();
 /** Plain JSON data (no functions/class instances) of bounded depth, for option bags whose shape belongs to the tool. */
 function plainJson(maxDepth: number): z.ZodType<Record<string, unknown>> {
   const check = (value: unknown, depth: number): boolean => {
-    if (
-      value === null ||
-      ["string", "number", "boolean"].includes(typeof value)
-    )
-      return true;
+    if (value === null || ["string", "number", "boolean"].includes(typeof value)) return true;
     if (depth >= maxDepth) return false;
-    if (Array.isArray(value))
-      return value.length <= 500 && value.every((v) => check(v, depth + 1));
+    if (Array.isArray(value)) return value.length <= 500 && value.every((v) => check(v, depth + 1));
     if (typeof value === "object") {
       const proto = Object.getPrototypeOf(value);
       if (proto !== Object.prototype && proto !== null) return false;
@@ -32,11 +27,7 @@ function plainJson(maxDepth: number): z.ZodType<Record<string, unknown>> {
     }
     return false;
   };
-  return z.custom<Record<string, unknown>>(
-    (v) =>
-      typeof v === "object" && v !== null && !Array.isArray(v) && check(v, 0),
-    "invalid options",
-  );
+  return z.custom<Record<string, unknown>>((v) => typeof v === "object" && v !== null && !Array.isArray(v) && check(v, 0), "invalid options");
 }
 
 const options = plainJson(3);
@@ -48,33 +39,16 @@ function partial<T extends z.ZodRawShape>(shape: T) {
 
 export const SHARE_SCHEMAS: Record<string, z.ZodType<unknown>> = {
   "ai-tokenizer": partial({ inputText: text, selectedModelId: short }),
-  "base64-url-encoder": partial({
-    mode: z.enum(["base64", "url"]),
-    direction: z.enum(["encode", "decode"]),
-    input: text,
-  }),
-  "chmod-calculator": partial({
-    octal: z.string().regex(/^[0-7]{3,4}$/),
-    path: short,
-    recursive: bool,
-  }),
+  "base64-url-encoder": partial({ mode: z.enum(["base64", "url"]), direction: z.enum(["encode", "decode"]), input: text }),
+  "chmod-calculator": partial({ octal: z.string().regex(/^[0-7]{3,4}$/), path: short, recursive: bool }),
   "contrast-checker": partial({ foreground: short, background: short }),
   "cron-generator": z.string().max(200),
   "cron-visualizer": partial({ expression: z.string().max(200), tz: short }),
   "csp-builder": plainJson(4),
-  "css-to-tailwind": partial({
-    rawCss: text,
-    format: z.enum(["classString", "htmlElement", "jsxElement"]),
-  }),
+  "css-to-tailwind": partial({ rawCss: text, format: z.enum(["classString", "htmlElement", "jsxElement"]) }),
   "curl-to-code": partial({
     rawCurl: text,
-    targetLang: z.enum([
-      "javascript-fetch",
-      "javascript-axios",
-      "csharp-httpclient",
-      "dart-dio",
-      "python-requests",
-    ]),
+    targetLang: z.enum(["javascript-fetch", "javascript-axios", "csharp-httpclient", "dart-dio", "python-requests"]),
   }),
   "data-format-converter": partial({
     from: z.enum(["json", "yaml", "toml"]),
@@ -94,46 +68,16 @@ export const SHARE_SCHEMAS: Record<string, z.ZodType<unknown>> = {
   "docker-to-compose": partial({ rawCommand: text, options }),
   "ef-core-to-sql": partial({ rawCode: text, options }),
   "embeddings-similarity": partial({ textA: text, textB: text }),
-  "framer-spring": partial({
-    stiffness: num,
-    damping: num,
-    mass: num,
-    velocity: num,
-  }),
-  "http-reference": partial({
-    tab: z.enum(["status", "headers"]),
-    query: short,
-  }),
-  "json-diff": partial({
-    left: text,
-    right: text,
-    arrayMode: z.enum(["index", "set"]),
-  }),
+  "framer-spring": partial({ stiffness: num, damping: num, mass: num, velocity: num }),
+  "http-reference": partial({ tab: z.enum(["status", "headers"]), query: short }),
+  "json-diff": partial({ left: text, right: text, arrayMode: z.enum(["index", "set"]) }),
   "json-formatter": text,
   "json-to-code": partial({ rawJson: text, options }),
-  "json-to-zod": partial({
-    rawJson: text,
-    options,
-    activeTab: z.enum(["zod", "yup"]),
-  }),
+  "json-to-zod": partial({ rawJson: text, options, activeTab: z.enum(["zod", "yup"]) }),
   "markdown-editor": text,
-  "open-graph-previewer": partial({
-    title: text,
-    description: text,
-    imageUrl: text,
-    baseUrl: text,
-  }),
-  "regex-tester": partial({
-    pattern: text,
-    flags: z.string().regex(/^[dgimsuvy]*$/),
-    testString: text,
-    replacement: text,
-  }),
-  "shadcn-theme": partial({
-    primaryHex: z.string().regex(/^#[0-9a-fA-F]{6}$/),
-    radius: num.min(0).max(4),
-    variant: z.enum(["default", "zinc"]),
-  }),
+  "open-graph-previewer": partial({ title: text, description: text, imageUrl: text, baseUrl: text }),
+  "regex-tester": partial({ pattern: text, flags: z.string().regex(/^[dgimsuvy]*$/), testString: text, replacement: text }),
+  "shadcn-theme": partial({ primaryHex: z.string().regex(/^#[0-9a-fA-F]{6}$/), radius: num.min(0).max(4), variant: z.enum(["default", "zinc"]) }),
   "sql-explain-visualizer": text,
   "svg-to-tsx": partial({ rawSvg: text, options }),
   "text-diff-checker": partial({
@@ -148,20 +92,12 @@ export const SHARE_SCHEMAS: Record<string, z.ZodType<unknown>> = {
   "unit-converter": partial({
     tab: z.enum(["number", "bytes", "color"]),
     numberInput: short,
-    numberBase: z.union([
-      z.literal(2),
-      z.literal(8),
-      z.literal(10),
-      z.literal(16),
-    ]),
+    numberBase: z.union([z.literal(2), z.literal(8), z.literal(10), z.literal(16)]),
     byteAmount: short,
     byteUnit: short,
     colorInput: short,
   }),
-  "url-parser": partial({
-    url: z.string().max(20_000),
-    codecInput: z.string().max(20_000),
-  }),
+  "url-parser": partial({ url: z.string().max(20_000), codecInput: z.string().max(20_000) }),
   // Only the pasted Base64 (decode direction) is shared; images picked from disk never are.
   "image-base64": partial({ mode: z.enum(["encode", "decode"]), text }),
   "sql-formatter": partial({
@@ -175,7 +111,7 @@ export const SHARE_SCHEMAS: Record<string, z.ZodType<unknown>> = {
       expressionWidth: z.number().int().min(10).max(200),
     }),
   }),
-  // Only settings are shared or remembered - generated secrets are never put in a link or in storage.
+  // Only settings are shared or remembered — generated secrets are never put in a link or in storage.
   "password-generator": partial({
     mode: z.enum(["password", "passphrase"]),
     pw: partial({
@@ -199,10 +135,7 @@ export const SHARE_SCHEMAS: Record<string, z.ZodType<unknown>> = {
 };
 
 /** Returns the validated value, or undefined when it does not match the tool's schema. */
-export function validateShareState<T>(
-  persistKey: string | undefined,
-  value: unknown,
-): T | undefined {
+export function validateShareState<T>(persistKey: string | undefined, value: unknown): T | undefined {
   if (value === undefined) return undefined;
   const schema = persistKey ? SHARE_SCHEMAS[persistKey] : undefined;
   if (!schema) return persistKey ? undefined : (value as T);

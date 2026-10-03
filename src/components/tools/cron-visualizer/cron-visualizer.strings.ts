@@ -3,8 +3,7 @@ import { defineToolStrings } from "@/lib/i18n/tool-strings";
 export const STRINGS = defineToolStrings(
   {
     title: "Trình mô phỏng lịch Cron",
-    description:
-      "Dịch biểu thức Cron sang ngôn ngữ tự nhiên và tính thời điểm chạy kế tiếp - không nhầm lẫn múi giờ.",
+    description: "Dịch biểu thức Cron sang ngôn ngữ tự nhiên và tính thời điểm chạy kế tiếp — không nhầm lẫn múi giờ.",
     inputLabel: "Biểu thức Cron",
     presets: "Mẫu nhanh",
     translationLabel: "Diễn giải",
@@ -19,8 +18,7 @@ export const STRINGS = defineToolStrings(
   },
   {
     title: "Cron Expression Visualizer",
-    description:
-      "Translate cron expressions to plain language and compute upcoming run times - without timezone confusion.",
+    description: "Translate cron expressions to plain language and compute upcoming run times — without timezone confusion.",
     inputLabel: "Cron expression",
     presets: "Quick presets",
     translationLabel: "Translation",
@@ -32,5 +30,5 @@ export const STRINGS = defineToolStrings(
     copy: "Copy",
     valid: "Valid",
     invalid: "Invalid",
-  },
+  }
 );

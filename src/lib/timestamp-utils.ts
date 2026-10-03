@@ -1,8 +1,4 @@
-export type TimestampUnit =
-  | "seconds"
-  | "milliseconds"
-  | "microseconds"
-  | "nanoseconds";
+export type TimestampUnit = "seconds" | "milliseconds" | "microseconds" | "nanoseconds";
 
 export type ParsedInstant =
   | { ok: true; date: Date; unit: TimestampUnit | "text" }
@@ -33,8 +29,7 @@ export function parseInstant(raw: string): ParsedInstant {
     const unit = detectUnit(digits);
     const ms = Number(text) * UNIT_DIVISOR[unit];
     const date = new Date(ms);
-    if (!Number.isFinite(ms) || Number.isNaN(date.getTime()))
-      return { ok: false, error: "outOfRange" };
+    if (!Number.isFinite(ms) || Number.isNaN(date.getTime())) return { ok: false, error: "outOfRange" };
     return { ok: true, date, unit };
   }
 
@@ -63,11 +58,7 @@ function localeOf(locale: "vi" | "en") {
   return locale === "vi" ? "vi-VN" : "en-US";
 }
 
-export function formatInTimezone(
-  date: Date,
-  tz: string,
-  locale: "vi" | "en",
-): string {
+export function formatInTimezone(date: Date, tz: string, locale: "vi" | "en"): string {
   return new Intl.DateTimeFormat(localeOf(locale), {
     timeZone: tz,
     weekday: "long",
@@ -81,12 +72,9 @@ export function formatInTimezone(
   }).format(date);
 }
 
-/** e.g. "GMT+7" - the UTC offset that applies to `date` in `tz`. */
+/** e.g. "GMT+7" — the UTC offset that applies to `date` in `tz`. */
 export function getOffsetLabel(date: Date, tz: string): string {
-  const part = new Intl.DateTimeFormat("en-US", {
-    timeZone: tz,
-    timeZoneName: "shortOffset",
-  })
+  const part = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "shortOffset" })
     .formatToParts(date)
     .find((p) => p.type === "timeZoneName");
   return part?.value ?? "GMT";
@@ -106,9 +94,7 @@ function getOffsetMinutes(date: Date, tz: string): number {
  * to the real instant. Runs the offset lookup twice so DST transitions near the guess still resolve.
  */
 export function wallClockToInstant(value: string, tz: string): Date | null {
-  const m = value.match(
-    /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/,
-  );
+  const m = value.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/);
   if (!m) return null;
   const asUtc = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] ?? 0));
   if (Number.isNaN(asUtc)) return null;
@@ -129,28 +115,19 @@ export function instantToWallClock(date: Date, tz: string): string {
     second: "2-digit",
     hour12: false,
   }).formatToParts(date);
-  const get = (type: string) =>
-    parts.find((p) => p.type === type)?.value ?? "00";
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "00";
   const hour = get("hour") === "24" ? "00" : get("hour");
   return `${get("year")}-${get("month")}-${get("day")}T${hour}:${get("minute")}:${get("second")}`;
 }
 
-export function formatRelative(
-  date: Date,
-  now: Date,
-  locale: "vi" | "en",
-): string {
+export function formatRelative(date: Date, now: Date, locale: "vi" | "en"): string {
   const diffSeconds = Math.round((date.getTime() - now.getTime()) / 1000);
-  const rtf = new Intl.RelativeTimeFormat(localeOf(locale), {
-    numeric: "auto",
-  });
+  const rtf = new Intl.RelativeTimeFormat(localeOf(locale), { numeric: "auto" });
   const abs = Math.abs(diffSeconds);
   if (abs < 60) return rtf.format(diffSeconds, "second");
   if (abs < 3600) return rtf.format(Math.round(diffSeconds / 60), "minute");
   if (abs < 86_400) return rtf.format(Math.round(diffSeconds / 3600), "hour");
-  if (abs < 2_592_000)
-    return rtf.format(Math.round(diffSeconds / 86_400), "day");
-  if (abs < 31_536_000)
-    return rtf.format(Math.round(diffSeconds / 2_592_000), "month");
+  if (abs < 2_592_000) return rtf.format(Math.round(diffSeconds / 86_400), "day");
+  if (abs < 31_536_000) return rtf.format(Math.round(diffSeconds / 2_592_000), "month");
   return rtf.format(Math.round(diffSeconds / 31_536_000), "year");
 }

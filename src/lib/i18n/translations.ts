@@ -240,17 +240,15 @@ const vi: Dictionary = {
   },
   home: {
     subtitle:
-      "Bộ công cụ tập trung dành cho lập trình viên. Chọn một công cụ để bắt đầu - mọi thứ đều chạy ngay trên trình duyệt của bạn.",
+      "Bộ công cụ tập trung dành cho lập trình viên. Chọn một công cụ để bắt đầu — mọi thứ đều chạy ngay trên trình duyệt của bạn.",
     statsTools: "Công cụ",
     statsOffline: "Chạy offline",
     statsTypeSafe: "Strict Mode",
     searchPlaceholder: "Tìm công cụ theo tên hoặc mô tả...",
-    noToolsFound: (query: string) =>
-      `Không tìm thấy công cụ nào khớp với "${query}".`,
+    noToolsFound: (query: string) => `Không tìm thấy công cụ nào khớp với "${query}".`,
     badgeLive: "Sẵn sàng hoạt động",
     allTools: "Tất cả công cụ",
-    showingCount: (count: number, total: number) =>
-      `Hiển thị ${count}/${total} công cụ`,
+    showingCount: (count: number, total: number) => `Hiển thị ${count}/${total} công cụ`,
     clearSearch: "Xóa bộ lọc",
     searchShortcutHint: "Nhấn phím / để tìm kiếm nhanh",
     quickStatsTitle: "Môi trường bảo mật",
@@ -267,8 +265,7 @@ const vi: Dictionary = {
     },
     "base64-url-encoder": {
       title: "Mã hóa Base64",
-      description:
-        "Mã hóa hoặc giải mã văn bản giữa dạng thô, Base64 và URL-encoded.",
+      description: "Mã hóa hoặc giải mã văn bản giữa dạng thô, Base64 và URL-encoded.",
     },
     "markdown-editor": {
       title: "Markdown Editor",
@@ -292,7 +289,8 @@ const vi: Dictionary = {
     },
     "json-to-code": {
       title: "Chuyển JSON sang Code",
-      description: "Sinh kiểu dữ liệu TypeScript, C#, Java, Dart từ JSON.",
+      description:
+        "Sinh kiểu dữ liệu TypeScript, C#, Java, Dart từ JSON.",
     },
     "curl-to-code": {
       title: "Chuyển cURL sang Code",
@@ -301,7 +299,8 @@ const vi: Dictionary = {
     },
     "uuid-hash-generator": {
       title: "UUID / ULID & Hash",
-      description: "Tạo UUID v4/v7, ULID và tính toán mã băm SHA-256, MD5.",
+      description:
+        "Tạo UUID v4/v7, ULID và tính toán mã băm SHA-256, MD5.",
     },
     "json-to-zod": {
       title: "JSON sang Schema Validation",
@@ -321,17 +320,17 @@ const vi: Dictionary = {
     "css-to-tailwind": {
       title: "Chuyển đổi CSS sang Tailwind",
       description:
-        "Dán CSS thuần, nhận ngay class Tailwind CSS tương ứng - xử lý hoàn toàn trên trình duyệt.",
+        "Dán CSS thuần, nhận ngay class Tailwind CSS tương ứng — xử lý hoàn toàn trên trình duyệt.",
     },
     "cron-visualizer": {
       title: "Trình mô phỏng lịch Cron",
       description:
-        "Dịch biểu thức Cron sang ngôn ngữ tự nhiên và tính thời điểm chạy kế tiếp - không nhầm lẫn múi giờ.",
+        "Dịch biểu thức Cron sang ngôn ngữ tự nhiên và tính thời điểm chạy kế tiếp — không nhầm lẫn múi giờ.",
     },
     "svg-to-tsx": {
       title: "Chuyển đổi SVG sang React Component",
       description:
-        "Dán mã SVG, nhận ngay component React/TSX có kiểu dữ liệu đầy đủ - xử lý hoàn toàn trên trình duyệt.",
+        "Dán mã SVG, nhận ngay component React/TSX có kiểu dữ liệu đầy đủ — xử lý hoàn toàn trên trình duyệt.",
     },
     "open-graph-previewer": {
       title: "Trình xem trước Open Graph & SEO",
@@ -391,7 +390,7 @@ const vi: Dictionary = {
     "timestamp-converter": {
       title: "Chuyển đổi Unix Timestamp",
       description:
-        "Đổi timestamp (giây/mili giây/micro giây) sang ngày giờ và ngược lại, theo múi giờ bạn chọn - xử lý hoàn toàn trên trình duyệt.",
+        "Đổi timestamp (giây/mili giây/micro giây) sang ngày giờ và ngược lại, theo múi giờ bạn chọn — xử lý hoàn toàn trên trình duyệt.",
     },
     "contrast-checker": {
       title: "Kiểm tra độ tương phản WCAG",
@@ -401,12 +400,12 @@ const vi: Dictionary = {
     "data-format-converter": {
       title: "Chuyển đổi JSON ↔ YAML ↔ TOML",
       description:
-        "Chuyển đổi qua lại giữa JSON, YAML và TOML ngay trên trình duyệt - dữ liệu không rời khỏi máy bạn.",
+        "Chuyển đổi qua lại giữa JSON, YAML và TOML ngay trên trình duyệt — dữ liệu không rời khỏi máy bạn.",
     },
     "image-compressor": {
       title: "Nén ảnh WebP / AVIF",
       description:
-        "Nén và đổi định dạng ảnh sang WebP, AVIF, JPEG hoặc PNG bằng canvas ngay trên trình duyệt - ảnh không bao giờ được tải lên.",
+        "Nén và đổi định dạng ảnh sang WebP, AVIF, JPEG hoặc PNG bằng canvas ngay trên trình duyệt — ảnh không bao giờ được tải lên.",
     },
     "http-reference": {
       title: "Tra cứu HTTP Status & Header",
@@ -445,7 +444,8 @@ const vi: Dictionary = {
     },
     "sql-formatter": {
       title: "Định dạng SQL",
-      description: "Làm đẹp hoặc nén câu lệnh SQL cho nhiều hệ quản trị CSDL",
+      description:
+        "Làm đẹp hoặc nén câu lệnh SQL cho nhiều hệ quản trị CSDL",
     },
     "password-generator": {
       title: "Tạo mật khẩu & passphrase",
@@ -531,8 +531,7 @@ const vi: Dictionary = {
     captureGroups: "Nhóm bắt (Capture Groups)",
     fullMatch: "Khớp toàn bộ",
     copyGroup: "Sao chép giá trị nhóm",
-    noExplanation:
-      "Nhập một biểu thức chính quy hợp lệ để xem phân tích ý nghĩa từng thành phần.",
+    noExplanation: "Nhập một biểu thức chính quy hợp lệ để xem phân tích ý nghĩa từng thành phần.",
   },
   textDiffChecker: {
     swap: "Hoán đổi vị trí",
@@ -568,8 +567,7 @@ const vi: Dictionary = {
     signatureVerified: "Chữ ký hợp lệ",
     signatureInvalid: "Chữ ký không khớp",
     signatureEmpty: "Nhập secret để kiểm tra",
-    signatureUnsupported:
-      "Chỉ hỗ trợ xác thực trực tiếp thuật toán đối xứng HMAC (HS256/384/512)",
+    signatureUnsupported: "Chỉ hỗ trợ xác thực trực tiếp thuật toán đối xứng HMAC (HS256/384/512)",
     expired: "Đã hết hạn",
     active: "Còn hiệu lực",
     noExp: "Không có exp",
@@ -647,7 +645,7 @@ const en: Dictionary = {
   },
   home: {
     subtitle:
-      "A centralized collection of utilities for developers. Pick a tool to get started-everything runs locally in your browser.",
+      "A centralized collection of utilities for developers. Pick a tool to get started—everything runs locally in your browser.",
     statsTools: "Tools",
     statsOffline: "100% Offline",
     statsTypeSafe: "Strict TS",
@@ -655,8 +653,7 @@ const en: Dictionary = {
     noToolsFound: (query: string) => `No tools match "${query}".`,
     badgeLive: "Client-side workspace",
     allTools: "All Tools",
-    showingCount: (count: number, total: number) =>
-      `Showing ${count} of ${total} tools`,
+    showingCount: (count: number, total: number) => `Showing ${count} of ${total} tools`,
     clearSearch: "Clear filter",
     searchShortcutHint: "Press / to search quickly",
     quickStatsTitle: "Secure Environment",
@@ -698,7 +695,8 @@ const en: Dictionary = {
     },
     "json-to-code": {
       title: "JSON to Code",
-      description: "Generate TypeScript, C#, Java, and Dart models from JSON.",
+      description:
+        "Generate TypeScript, C#, Java, and Dart models from JSON.",
     },
     "curl-to-code": {
       title: "cURL to Code",
@@ -728,17 +726,17 @@ const en: Dictionary = {
     "css-to-tailwind": {
       title: "CSS to Tailwind Converter",
       description:
-        "Paste raw CSS and instantly get the equivalent Tailwind utility classes - fully client-side.",
+        "Paste raw CSS and instantly get the equivalent Tailwind utility classes — fully client-side.",
     },
     "cron-visualizer": {
       title: "Cron Expression Visualizer",
       description:
-        "Translate cron expressions to plain language and compute upcoming run times - without timezone confusion.",
+        "Translate cron expressions to plain language and compute upcoming run times — without timezone confusion.",
     },
     "svg-to-tsx": {
       title: "SVG to React Component",
       description:
-        "Paste SVG markup and get a fully typed React/TSX component - fully processed in your browser.",
+        "Paste SVG markup and get a fully typed React/TSX component — fully processed in your browser.",
     },
     "open-graph-previewer": {
       title: "Open Graph & SEO Previewer",
@@ -798,7 +796,7 @@ const en: Dictionary = {
     "timestamp-converter": {
       title: "Unix Timestamp Converter",
       description:
-        "Convert Unix timestamps (seconds/ms/µs) to dates and back, in the timezone you choose - fully processed in your browser.",
+        "Convert Unix timestamps (seconds/ms/µs) to dates and back, in the timezone you choose — fully processed in your browser.",
     },
     "contrast-checker": {
       title: "WCAG Contrast Checker",
@@ -808,12 +806,12 @@ const en: Dictionary = {
     "data-format-converter": {
       title: "JSON ↔ YAML ↔ TOML Converter",
       description:
-        "Convert between JSON, YAML and TOML right in your browser - your data never leaves your device.",
+        "Convert between JSON, YAML and TOML right in your browser — your data never leaves your device.",
     },
     "image-compressor": {
       title: "WebP / AVIF Image Compressor",
       description:
-        "Compress and convert images to WebP, AVIF, JPEG or PNG with canvas in your browser - images are never uploaded.",
+        "Compress and convert images to WebP, AVIF, JPEG or PNG with canvas in your browser — images are never uploaded.",
     },
     "http-reference": {
       title: "HTTP Status & Header Reference",
@@ -852,7 +850,8 @@ const en: Dictionary = {
     },
     "sql-formatter": {
       title: "SQL Formatter",
-      description: "Beautify or minify SQL for many database dialects",
+      description:
+        "Beautify or minify SQL for many database dialects",
     },
     "password-generator": {
       title: "Password & Passphrase Generator",
@@ -914,8 +913,7 @@ const en: Dictionary = {
   },
   regexTester: {
     patternPlaceholder: "Enter regex pattern (e.g. [a-z0-9]+)...",
-    testStringPlaceholder:
-      "Paste or enter test string to match against here...",
+    testStringPlaceholder: "Paste or enter test string to match against here...",
     replacePlaceholder: "Enter replacement string (supports $1, $2, $&)...",
     flags: "Flags",
     matchesTab: "Matches",
@@ -939,8 +937,7 @@ const en: Dictionary = {
     captureGroups: "Capture Groups",
     fullMatch: "Full Match",
     copyGroup: "Copy group value",
-    noExplanation:
-      "Enter a valid regular expression pattern to see detailed explanation of each token.",
+    noExplanation: "Enter a valid regular expression pattern to see detailed explanation of each token.",
   },
   textDiffChecker: {
     swap: "Swap Sides",
@@ -976,8 +973,7 @@ const en: Dictionary = {
     signatureVerified: "Signature Verified",
     signatureInvalid: "Signature Mismatch",
     signatureEmpty: "Enter secret to verify",
-    signatureUnsupported:
-      "Only HMAC symmetric algorithms (HS256/384/512) are supported for verification",
+    signatureUnsupported: "Only HMAC symmetric algorithms (HS256/384/512) are supported for verification",
     expired: "Expired",
     active: "Active",
     noExp: "No expiration",

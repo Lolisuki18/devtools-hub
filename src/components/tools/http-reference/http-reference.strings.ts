@@ -3,8 +3,7 @@ import { defineToolStrings } from "@/lib/i18n/tool-strings";
 export const STRINGS = defineToolStrings(
   {
     title: "Tra cứu HTTP Status & Header",
-    description:
-      "Tra cứu nhanh ý nghĩa mã trạng thái HTTP và các header thường gặp - hoạt động offline.",
+    description: "Tra cứu nhanh ý nghĩa mã trạng thái HTTP và các header thường gặp — hoạt động offline.",
     statusTab: "Mã trạng thái",
     headersTab: "Header",
     search: "Tìm theo mã, tên hoặc mô tả...",
@@ -16,8 +15,7 @@ export const STRINGS = defineToolStrings(
   },
   {
     title: "HTTP Status & Header Reference",
-    description:
-      "Quickly look up HTTP status codes and common headers - works offline.",
+    description: "Quickly look up HTTP status codes and common headers — works offline.",
     statusTab: "Status codes",
     headersTab: "Headers",
     search: "Search by code, name or description...",
@@ -26,5 +24,5 @@ export const STRINGS = defineToolStrings(
     empty: "No matching results.",
     example: "Example",
     results: "results",
-  },
+  }
 );

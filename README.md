@@ -1,6 +1,6 @@
 # DevForge
 
-A bilingual (Vietnamese-first, English) hub of developer tools that run **100% in the browser** - no backend, no uploads.
+A bilingual (Vietnamese-first, English) hub of developer tools that run **100% in the browser** — no backend, no uploads.
 Built with Next.js (App Router), React 19, Tailwind v4 and shadcn/ui on `@base-ui/react`.
 
 > This repo uses a recent Next.js with breaking changes. Read `node_modules/next/dist/docs/` before changing framework-level code (see `AGENTS.md`).
@@ -12,16 +12,16 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
-| Command                       | What it does                                                                                                           |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `npm run build` / `npm start` | Production build / serve it                                                                                            |
-| `npm run lint`                | ESLint (CI requires zero warnings)                                                                                     |
-| `npx tsc --noEmit`            | Type check                                                                                                             |
-| `npm test`                    | Vitest unit tests (pure logic, registry/docs/translation consistency, share-link schemas)                              |
-| `npm run test:e2e`            | Playwright against the production build: every route, every dropdown, axe accessibility (light + dark), phone viewport |
-| `npm run test:e2e:visual`     | Visual regression (per-platform baselines, see below)                                                                  |
-| `npm run analyze`             | Next.js bundle analyzer                                                                                                |
-| `npm run new-tool -- …`       | Scaffold a complete new tool (see below)                                                                               |
+| Command | What it does |
+| --- | --- |
+| `npm run build` / `npm start` | Production build / serve it |
+| `npm run lint` | ESLint (CI requires zero warnings) |
+| `npx tsc --noEmit` | Type check |
+| `npm test` | Vitest unit tests (pure logic, registry/docs/translation consistency, share-link schemas) |
+| `npm run test:e2e` | Playwright against the production build: every route, every dropdown, axe accessibility (light + dark), phone viewport |
+| `npm run test:e2e:visual` | Visual regression (per-platform baselines, see below) |
+| `npm run analyze` | Next.js bundle analyzer |
+| `npm run new-tool -- …` | Scaffold a complete new tool (see below) |
 
 Playwright needs a browser. Locally you can reuse Edge/Chrome: `PW_CHANNEL=msedge npm run test:e2e` (build first with `npm run build`).
 CI installs Chromium itself.
@@ -46,7 +46,7 @@ Conventions worth knowing:
 - UI text goes in a typed `*.strings.ts` dictionary next to the component (`defineToolStrings` + `useToolStrings`). Put
   `{name}` placeholders in the string and fill them with `fmt(ui.key, { name })`; a unit test checks that vi and en use the
   same placeholders. Long-form pages (about, privacy, terms, shortcuts) use `RichText` for `**bold**`, `` `code` `` and `[links](/path)`.
-- No `eval` / `new Function` anywhere (the CSP forbids it), so libraries that compile code at runtime (e.g. Ajv) cannot be used -
+- No `eval` / `new Function` anywhere (the CSP forbids it), so libraries that compile code at runtime (e.g. Ajv) cannot be used —
   see `json-schema-validator-utils.ts` for an interpreter-style alternative.
 - `ShareButton` puts tool state in the URL hash (deflate-compressed, never uploaded) and remembers it in `localStorage`.
   Incoming state is validated against `SHARE_SCHEMAS[persistKey]` before it reaches the tool.
@@ -65,5 +65,5 @@ against, run the **Update visual baselines** GitHub workflow on your branch; CI 
 - A Content-Security-Policy and other security headers are set in `next.config.ts`. If you enable analytics/ads via
   `NEXT_PUBLIC_GA_MEASUREMENT_ID` / `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID`, their hosts are allowed automatically; nothing else is.
 - Errors are kept in a local log only. Anonymous reporting exists but is **off unless** `NEXT_PUBLIC_ERROR_REPORT_URL` (https) is set
-  _and_ the visitor ticks a consent box; it never includes tool input. See `src/lib/error-report.ts` and `.env.example`.
+  *and* the visitor ticks a consent box; it never includes tool input. See `src/lib/error-report.ts` and `.env.example`.
 - Production dependencies are audited in CI (`npm audit --omit=dev`); Dependabot proposes updates weekly.

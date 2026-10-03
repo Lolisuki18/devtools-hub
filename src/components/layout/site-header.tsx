@@ -15,11 +15,11 @@ import { useCommandPalette } from "@/components/command-palette";
 import { useLanguage } from "@/components/language-provider";
 
 const INFO_PAGES: Record<string, { vi: string; en: string }> = {
-  "/about": { vi: "Giới thiệu", en: "About" },
+  "/about":          { vi: "Giới thiệu",       en: "About" },
   "/privacy-policy": { vi: "Chính sách bảo mật", en: "Privacy Policy" },
-  "/terms": { vi: "Điều khoản dịch vụ", en: "Terms of Service" },
-  "/changelog": { vi: "Lịch sử cập nhật", en: "Changelog" },
-  "/shortcuts": { vi: "Phím tắt", en: "Shortcuts" },
+  "/terms":          { vi: "Điều khoản dịch vụ", en: "Terms of Service" },
+  "/changelog":      { vi: "Lịch sử cập nhật",  en: "Changelog" },
+  "/shortcuts":      { vi: "Phím tắt",           en: "Shortcuts" },
 };
 
 export function SiteHeader() {
@@ -30,18 +30,14 @@ export function SiteHeader() {
   const activeTool = toolsRegistry.find((tool) => tool.href === pathname);
 
   const infoPage = INFO_PAGES[pathname];
-  const infoTitle = infoPage
-    ? language === "vi"
-      ? infoPage.vi
-      : infoPage.en
-    : null;
+  const infoTitle = infoPage ? (language === "vi" ? infoPage.vi : infoPage.en) : null;
 
   return (
     <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b border-border/60 bg-background/80 px-3 backdrop-blur-md supports-[backdrop-filter]:bg-background/60 sm:px-4">
       <SidebarTrigger />
       <Separator orientation="vertical" className="h-5" />
 
-      {/* Breadcrumb - truncates on small screens */}
+      {/* Breadcrumb — truncates on small screens */}
       <nav className="flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden text-sm">
         {infoTitle ? (
           <>
@@ -50,7 +46,9 @@ export function SiteHeader() {
               className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-500/20 dark:text-emerald-300 transition-colors"
             >
               <ArrowLeft className="size-3.5" />
-              <span className="hidden sm:inline">{ui.home}</span>
+              <span className="hidden sm:inline">
+                {ui.home}
+              </span>
             </Link>
             <span className="shrink-0 text-muted-foreground/50">/</span>
             <span className="truncate font-semibold text-foreground text-xs sm:text-sm">
@@ -77,7 +75,7 @@ export function SiteHeader() {
         )}
       </nav>
 
-      {/* Search - full pill on sm+, icon-only on mobile */}
+      {/* Search — full pill on sm+, icon-only on mobile */}
       <button
         onClick={() => setOpen(true)}
         aria-label="Search tools"
