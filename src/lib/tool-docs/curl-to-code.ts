@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     toolName: "Chuyển lệnh cURL sang Code (cURL to Fetch, Axios, HttpClient, Dio, Requests)",
     category: "Nhóm Dữ liệu (Data)",
     overview:
-      "Lệnh cURL (Client URL) là tiêu chuẩn toàn cầu để mô tả các yêu cầu mạng HTTP trong tài liệu API và là định dạng mặc định khi bạn click 'Copy as cURL' từ tab Network của Chrome/Firefox DevTools hoặc Postman. Tiện ích cURL to Code của DevForge chuyển hóa tức thì câu lệnh cURL phức tạp (chứa headers, authorization token, cookies, query parameters, multipart form-data) thành các đoạn mã gọi API chuẩn thành ngữ cho 6 ngôn ngữ & thư viện phổ biến: JavaScript/TypeScript (Fetch API & Axios), C# (.NET HttpClient), Dart/Flutter (Dio & Http), và Python (Requests).",
+      "Lệnh cURL (Client URL) là tiêu chuẩn toàn cầu để mô tả các yêu cầu mạng HTTP trong tài liệu API và là định dạng mặc định khi bạn click 'Copy as cURL' từ tab Network của Chrome/Firefox DevTools hoặc Postman. Tiện ích cURL to Code của Verdbench chuyển hóa tức thì câu lệnh cURL phức tạp (chứa headers, authorization token, cookies, query parameters, multipart form-data) thành các đoạn mã gọi API chuẩn thành ngữ cho 6 ngôn ngữ & thư viện phổ biến: JavaScript/TypeScript (Fetch API & Axios), C# (.NET HttpClient), Dart/Flutter (Dio & Http), và Python (Requests).",
     features: [
       {
         title: "Bóc tách cURL thông minh",
@@ -45,7 +45,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         question: "Làm cách nào để sao chép nhanh lệnh cURL từ trình duyệt Chrome?",
         answer:
-          "Nhấn F12 mở Chrome DevTools -> Chuyển sang tab **Network** -> Thực hiện một hành động trên trang web để kích hoạt API -> Click chuột phải vào request API muốn lấy -> Chọn **Copy** -> Chọn **Copy as cURL (bash)**. Sau đó dán trực tiếp vào DevForge để lấy code.",
+          "Nhấn F12 mở Chrome DevTools -> Chuyển sang tab **Network** -> Thực hiện một hành động trên trang web để kích hoạt API -> Click chuột phải vào request API muốn lấy -> Chọn **Copy** -> Chọn **Copy as cURL (bash)**. Sau đó dán trực tiếp vào Verdbench để lấy code.",
       },
       {
         question: "Sự khác biệt giữa --data, --data-raw và --data-binary trong cURL là gì?",

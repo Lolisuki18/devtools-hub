@@ -43,13 +43,13 @@ export const DEFAULT_CONVERTER_OPTIONS: JsonToCodeOptions = {
   },
   csharp: {
     type: "class",
-    namespace: "DevForge.Models",
+    namespace: "Verdbench.Models",
     pascalCaseProperties: true,
   },
   java: {
     useLombok: true,
     justTypes: true,
-    package: "com.devforge.models",
+    package: "com.verdbench.models",
   },
   dart: {
     justTypes: false,
@@ -301,12 +301,12 @@ export const JSON_CODE_PRESETS: JsonCodePreset[] = [
         username: "anninh_dev",
         profile: {
           display_name: "An Ninh Lê",
-          avatar_url: "https://avatar.devforge.dev/u/7a8b9c.png",
+          avatar_url: "https://avatar.verdbench.ninhhub.id.vn/u/7a8b9c.png",
           bio: "Fullstack Software Engineer building developer tools.",
           social: {
             email: "leninh2004@gmail.com",
             twitter: "@anninhle",
-            website: "https://devforge.dev",
+            website: "https://verdbench.ninhhub.id.vn",
           },
         },
         roles: ["administrator", "maintainer", "creator"],

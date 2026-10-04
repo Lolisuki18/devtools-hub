@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { toolsRegistry } from "@/lib/tools-registry";
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://devforge.dev";
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://verdbench.ninhhub.id.vn";
 
 /** ISO date string for lastModified — set once per build */
 const LAST_MODIFIED = new Date("2026-10-01T00:00:00.000Z");

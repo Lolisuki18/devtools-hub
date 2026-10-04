@@ -206,7 +206,7 @@ export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
                     csharp: { ...options.csharp, namespace: e.target.value },
                   })
                 }
-                placeholder="DevForge.Models"
+                placeholder="Verdbench.Models"
                 className="h-6 w-32 rounded border border-input bg-background/80 px-2 font-mono text-[11px] text-foreground outline-none focus:border-emerald-500/60"
               />
             </div>
@@ -303,7 +303,7 @@ export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
                     java: { ...options.java, package: e.target.value },
                   })
                 }
-                placeholder="com.devforge.models"
+                placeholder="com.verdbench.models"
                 className="h-6 w-32 rounded border border-input bg-background/80 px-2 font-mono text-[11px] text-foreground outline-none focus:border-emerald-500/60"
               />
             </div>

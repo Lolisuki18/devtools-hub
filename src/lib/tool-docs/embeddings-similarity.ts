@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     toolName: "Trích xuất Text Embeddings & Đo tương đồng Cosine Similarity (Client-Side AI)",
     category: "Nhóm Trí tuệ nhân tạo (AI)",
     overview:
-      "Trong kỷ nguyên của Trí tuệ nhân tạo và Mô hình ngôn ngữ lớn (LLM), Vector Embeddings là nền tảng cốt lõi cho mọi hệ thống Semantic Search (Tìm kiếm ngữ nghĩa), RAG (Retrieval-Augmented Generation) và phát hiện nội dung tương đồng. Thay vì so khớp chuỗi ký tự thô ráp (như thuật toán Levenshtein hay Regex), Embeddings ánh xạ câu văn thành một điểm tọa độ trong không gian vector đa chiều (384 chiều với mô hình all-MiniLM-L6-v2), nơi các khái niệm gần nghĩa sẽ nằm sát cạnh nhau. Tiện ích Local Text Embeddings của DevForge sử dụng thư viện Transformers.js và ONNX Runtime Web để chạy mạng nơ-ron Transformer trực tiếp trong trình duyệt thông qua WebAssembly và Web Worker. Người dùng có thể đối sánh hai đoạn văn bản bất kỳ, tính toán góc Cosine Similarity chuẩn xác và xem mảng vector nhị phân mà không cần gọi API OpenAI, không tốn chi phí token và bảo mật dữ liệu riêng tư 100%.",
+      "Trong kỷ nguyên của Trí tuệ nhân tạo và Mô hình ngôn ngữ lớn (LLM), Vector Embeddings là nền tảng cốt lõi cho mọi hệ thống Semantic Search (Tìm kiếm ngữ nghĩa), RAG (Retrieval-Augmented Generation) và phát hiện nội dung tương đồng. Thay vì so khớp chuỗi ký tự thô ráp (như thuật toán Levenshtein hay Regex), Embeddings ánh xạ câu văn thành một điểm tọa độ trong không gian vector đa chiều (384 chiều với mô hình all-MiniLM-L6-v2), nơi các khái niệm gần nghĩa sẽ nằm sát cạnh nhau. Tiện ích Local Text Embeddings của Verdbench sử dụng thư viện Transformers.js và ONNX Runtime Web để chạy mạng nơ-ron Transformer trực tiếp trong trình duyệt thông qua WebAssembly và Web Worker. Người dùng có thể đối sánh hai đoạn văn bản bất kỳ, tính toán góc Cosine Similarity chuẩn xác và xem mảng vector nhị phân mà không cần gọi API OpenAI, không tốn chi phí token và bảo mật dữ liệu riêng tư 100%.",
     features: [
       {
         title: "Mô hình Transformer all-MiniLM-L6-v2 100% Client-Side",
@@ -84,7 +84,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         question: "Dữ liệu văn bản của tôi có bị thu thập hoặc huấn luyện AI không?",
         answer:
-          "Tuyệt đối không. Mô hình AI 'all-MiniLM-L6-v2' đã được huấn luyện sẵn (Pre-trained) và chỉ thực hiện nhiệm vụ suy luận (Inference) thuần túy bên trong môi trường WebAssembly của trình duyệt. Không có dữ liệu nào được gửi về máy chủ DevForge hay bất kỳ bên thứ ba nào như OpenAI hay Google.",
+          "Tuyệt đối không. Mô hình AI 'all-MiniLM-L6-v2' đã được huấn luyện sẵn (Pre-trained) và chỉ thực hiện nhiệm vụ suy luận (Inference) thuần túy bên trong môi trường WebAssembly của trình duyệt. Không có dữ liệu nào được gửi về máy chủ Verdbench hay bất kỳ bên thứ ba nào như OpenAI hay Google.",
       },
     ],
   };

@@ -8,7 +8,7 @@ export const STRINGS = defineToolStrings(
     results: "{count} kết quả",
     noResults: "Không tìm thấy",
     popular: "Công cụ phổ biến",
-    home: "Quay về Trang chủ DevForge",
+    home: "Quay về Trang chủ Verdbench",
     back: "Trang trước",
   },
   {
@@ -18,7 +18,7 @@ export const STRINGS = defineToolStrings(
     results: "{count} results",
     noResults: "No results",
     popular: "Popular tools",
-    home: "Back to the DevForge home page",
+    home: "Back to the Verdbench home page",
     back: "Previous page",
   }
 );

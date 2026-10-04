@@ -23,7 +23,7 @@ import { useLanguage } from "@/components/language-provider";
 import { useCopy } from "@/lib/use-copy";
 
 const SAMPLE_JSON = `{
-  "name": "devforge",
+  "name": "verdbench",
   "version": "0.1.0",
   "active": true,
   "rating": 4.8,

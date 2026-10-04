@@ -18,7 +18,7 @@ export const STRINGS = defineToolStrings(
     rawJsonInput: "Dữ liệu JSON đầu vào",
     typeName: "Tên Model:",
     paste: "Dán",
-    pasteOrTypeJsonHere: 'Dán hoặc gõ chuỗi JSON vào đây (ví dụ: {"id": 1, "name": "DevForge"})...',
+    pasteOrTypeJsonHere: 'Dán hoặc gõ chuỗi JSON vào đây (ví dụ: {"id": 1, "name": "Verdbench"})...',
   },
   {
     formattedJson: "Formatted JSON",
@@ -37,6 +37,6 @@ export const STRINGS = defineToolStrings(
     rawJsonInput: "Raw JSON Input",
     typeName: "Type Name:",
     paste: "Paste",
-    pasteOrTypeJsonHere: 'Paste or type JSON here (e.g. {"id": 1, "name": "DevForge"})...',
+    pasteOrTypeJsonHere: 'Paste or type JSON here (e.g. {"id": 1, "name": "Verdbench"})...',
   }
 );

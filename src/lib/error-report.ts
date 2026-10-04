@@ -1,7 +1,7 @@
 /**
  * Client-side error diagnostics.
  *
- * DevForge has no backend, so nothing is ever sent anywhere by default. Two things exist:
+ * Verdbench has no backend, so nothing is ever sent anywhere by default. Two things exist:
  *  1. A small local log (last few errors, kept in this browser only) users can copy into a bug report.
  *  2. An OPT-IN anonymous report: only available when the deployment sets NEXT_PUBLIC_ERROR_REPORT_URL, only sent
  *     after the visitor ticks the consent box, and limited to the fields built by buildErrorReport() below —
@@ -37,7 +37,7 @@ const truncate = (value: string, max: number) => (value.length > max ? `${value.
 /** "https://host/json-formatter?x=1#s=abc" -> "/json-formatter" */
 export function sanitizeRoute(url: string): string {
   try {
-    return new URL(url, "https://devforge.invalid").pathname;
+    return new URL(url, "https://verdbench.invalid").pathname;
   } catch {
     return "/";
   }

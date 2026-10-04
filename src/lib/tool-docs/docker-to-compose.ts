@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     toolName: "Docker Run sang Docker Compose",
     category: "Nhóm Dữ liệu & DevOps (Data / DevOps)",
     overview:
-      "Quản trị hạ tầng container bằng các dòng lệnh 'docker run' thủ công tiềm ẩn nhiều rủi ro: câu lệnh quá dài, khó nhớ, khó chia sẻ giữa các thành viên trong team và không thể đưa vào hệ thống quản lý phiên bản (Git). Công cụ 'Docker Run to Docker Compose' của DevForge phân tích cú pháp câu lệnh CLI và tự động biên dịch thành file 'docker-compose.yml' hoàn chỉnh với chuẩn thụt lề YAML chính xác. Công cụ xử lý thông minh các cờ cấu hình mạng (networks), ổ đĩa (volumes), biến môi trường (environment), giới hạn tài nguyên (memory, cpus) và hỗ trợ ghép nhiều lệnh docker run thành một file Compose đa dịch vụ.",
+      "Quản trị hạ tầng container bằng các dòng lệnh 'docker run' thủ công tiềm ẩn nhiều rủi ro: câu lệnh quá dài, khó nhớ, khó chia sẻ giữa các thành viên trong team và không thể đưa vào hệ thống quản lý phiên bản (Git). Công cụ 'Docker Run to Docker Compose' của Verdbench phân tích cú pháp câu lệnh CLI và tự động biên dịch thành file 'docker-compose.yml' hoàn chỉnh với chuẩn thụt lề YAML chính xác. Công cụ xử lý thông minh các cờ cấu hình mạng (networks), ổ đĩa (volumes), biến môi trường (environment), giới hạn tài nguyên (memory, cpus) và hỗ trợ ghép nhiều lệnh docker run thành một file Compose đa dịch vụ.",
     features: [
       {
         title: "Xử lý 100% Client-Side",

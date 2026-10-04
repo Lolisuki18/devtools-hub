@@ -19,7 +19,7 @@ interface JsonDiffProps {
 }
 
 const SAMPLE_LEFT = `{
-  "name": "devforge",
+  "name": "verdbench",
   "version": "1.1.0",
   "private": true,
   "scripts": { "dev": "next dev", "build": "next build" },
@@ -27,7 +27,7 @@ const SAMPLE_LEFT = `{
 }`;
 
 const SAMPLE_RIGHT = `{
-  "name": "devforge",
+  "name": "verdbench",
   "version": "1.2.0",
   "scripts": { "dev": "next dev", "build": "next build", "test": "vitest run" },
   "tags": ["nextjs", "tailwind", "playwright"],

@@ -1,7 +1,7 @@
-/* DevForge service worker — makes the app usable offline. Plain JS, no build step. */
+/* Verdbench service worker — makes the app usable offline. Plain JS, no build step. */
 const VERSION = "v1";
-const STATIC_CACHE = `devforge-static-${VERSION}`; // hashed build assets: cache-first
-const PAGE_CACHE = `devforge-pages-${VERSION}`; // HTML pages: network-first, cache fallback
+const STATIC_CACHE = `verdbench-static-${VERSION}`; // hashed build assets: cache-first
+const PAGE_CACHE = `verdbench-pages-${VERSION}`; // HTML pages: network-first, cache fallback
 const ALL_CACHES = [STATIC_CACHE, PAGE_CACHE];
 
 self.addEventListener("install", () => {
@@ -12,7 +12,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
-      await Promise.all(keys.filter((k) => k.startsWith("devforge-") && !ALL_CACHES.includes(k)).map((k) => caches.delete(k)));
+      await Promise.all(keys.filter((k) => (k.startsWith("verdbench-") || k.startsWith("devforge-")) && !ALL_CACHES.includes(k)).map((k) => caches.delete(k)));
       await self.clients.claim();
     })()
   );

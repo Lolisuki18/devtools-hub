@@ -27,7 +27,7 @@ export function HashCalculatorTab() {
   const { copy } = useCopy();
 
   const [inputMode, setInputMode] = useState<"text" | "file">("text");
-  const [rawText, setRawText] = useState("DevForge secure cryptographic workspace");
+  const [rawText, setRawText] = useState("Verdbench secure cryptographic workspace");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
   const [uppercase, setUppercase] = useState(false);

@@ -69,11 +69,11 @@ describe("contrast-utils", () => {
 
 describe("data-format-utils", () => {
   it("converts JSON → YAML → TOML round trip", () => {
-    const json = '{"name":"devforge","port":3000,"tags":["a","b"],"db":{"host":"x"}}';
+    const json = '{"name":"verdbench","port":3000,"tags":["a","b"],"db":{"host":"x"}}';
     const yaml = convertData(json, "json", "yaml");
-    expect(yaml.ok && yaml.output).toContain("name: devforge");
+    expect(yaml.ok && yaml.output).toContain("name: verdbench");
     const toml = convertData(json, "json", "toml");
-    expect(toml.ok && toml.output).toContain('name = "devforge"');
+    expect(toml.ok && toml.output).toContain('name = "verdbench"');
     const back = convertData(toml.ok ? toml.output : "", "toml", "json");
     expect(back.ok && JSON.parse(back.output)).toEqual(JSON.parse(json));
   });

@@ -11,7 +11,7 @@ const CHANGE_EVENT = "devtools-hub-prefs-change";
 const EMPTY: string[] = [];
 
 export interface ExportedSettings {
-  app: "devforge";
+  app: "verdbench";
   version: 1;
   favorites: string[];
   recents: string[];
@@ -88,7 +88,7 @@ export function buildSettingsExport(): ExportedSettings {
     }
   };
   return {
-    app: "devforge",
+    app: "verdbench",
     version: 1,
     favorites: readList(FAVORITES_KEY),
     recents: readList(RECENTS_KEY),
@@ -97,7 +97,7 @@ export function buildSettingsExport(): ExportedSettings {
   };
 }
 
-/** Applies an exported file; returns false if it isn't a valid DevForge settings file. */
+/** Applies an exported file; returns false if it isn't a valid Verdbench settings file. */
 export function applySettingsImport(raw: string, validToolIds: Set<string>): boolean {
   let data: Partial<ExportedSettings>;
   try {
@@ -105,7 +105,9 @@ export function applySettingsImport(raw: string, validToolIds: Set<string>): boo
   } catch {
     return false;
   }
-  if (!data || data.app !== "devforge" || data.version !== 1) return false;
+  // Files exported before the rename carry app: "devforge"; both are accepted.
+  const app: unknown = data?.app;
+  if (!data || (app !== "verdbench" && app !== "devforge") || data.version !== 1) return false;
   const clean = (list: unknown) =>
     Array.isArray(list) ? list.filter((id): id is string => typeof id === "string" && validToolIds.has(id)) : [];
   writeList(FAVORITES_KEY, clean(data.favorites));

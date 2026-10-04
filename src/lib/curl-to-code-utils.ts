@@ -1,5 +1,5 @@
 /**
- * DevForge - cURL to Code Converter Utility
+ * Verdbench - cURL to Code Converter Utility
  * 100% Client-side parser and multi-language generator.
  */
 
@@ -617,7 +617,7 @@ export function generateCSharpCode(parsed: ParsedCurl): string {
   lines.push("using System.Text;");
   lines.push("using System.Threading.Tasks;");
   lines.push("");
-  lines.push("namespace DevForge.ApiClient");
+  lines.push("namespace Verdbench.ApiClient");
   lines.push("{");
   lines.push("    public class Program");
   lines.push("    {");
@@ -894,7 +894,7 @@ export const CURL_PRESETS: CurlCodePreset[] = [
     nameEn: "POST JSON with Bearer Token",
     descriptionVi: "Tạo đơn hàng mới với xác thực JWT và payload JSON",
     descriptionEn: "Create new order with JWT authentication and JSON payload",
-    curl: `curl -X POST "https://api.devforge.dev/v1/orders" \\
+    curl: `curl -X POST "https://api.verdbench.ninhhub.id.vn/v1/orders" \\
   -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.e30.signature" \\
   -H "Content-Type: application/json" \\
   -H "Accept: application/json" \\
@@ -902,7 +902,7 @@ export const CURL_PRESETS: CurlCodePreset[] = [
     "order_id": "ORD-2026-9812",
     "customer": {
       "name": "Alex Mercer",
-      "email": "alex.mercer@devforge.dev"
+      "email": "alex.mercer@verdbench.ninhhub.id.vn"
     },
     "items": [
       { "sku": "TOOL-PRO", "qty": 1, "price": 49.99 },
@@ -919,7 +919,7 @@ export const CURL_PRESETS: CurlCodePreset[] = [
     descriptionEn: "Search users and paginate via GitHub REST API",
     curl: `curl -X GET "https://api.github.com/search/users?q=location:vietnam+followers:%3E100&page=1&per_page=10" \\
   -H "Accept: application/vnd.github.v3+json" \\
-  -H "User-Agent: DevForge-Client/1.0" \\
+  -H "User-Agent: Verdbench-Client/1.0" \\
   -H "X-GitHub-Api-Version: 2022-11-28"`,
   },
   {
@@ -928,7 +928,7 @@ export const CURL_PRESETS: CurlCodePreset[] = [
     nameEn: "Multipart Form (Upload File)",
     descriptionVi: "Upload file đính kèm kèm metadata dạng form-data",
     descriptionEn: "Upload avatar attachment with form metadata",
-    curl: `curl -X POST "https://api.devforge.dev/v1/users/avatar" \\
+    curl: `curl -X POST "https://api.verdbench.ninhhub.id.vn/v1/users/avatar" \\
   -H "Authorization: Bearer secret-user-token" \\
   -F "user_id=usr_8829" \\
   -F "description=Profile photo update" \\
@@ -940,7 +940,7 @@ export const CURL_PRESETS: CurlCodePreset[] = [
     nameEn: "PUT Update with Custom Headers",
     descriptionVi: "Cập nhật tài nguyên với ETag và API Key",
     descriptionEn: "Update resource with ETag and API Key",
-    curl: `curl -X PUT "https://api.devforge.dev/v1/settings/appearance" \\
+    curl: `curl -X PUT "https://api.verdbench.ninhhub.id.vn/v1/settings/appearance" \\
   -H "X-Api-Key: df_live_992102910" \\
   -H "If-Match: \\"w/etag-version-4\\"" \\
   -H "Content-Type: application/json" \\

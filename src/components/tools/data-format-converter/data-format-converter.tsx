@@ -20,7 +20,7 @@ interface DataFormatConverterProps {
 }
 
 const SAMPLE_JSON = `{
-  "name": "devforge",
+  "name": "verdbench",
   "version": "1.2.0",
   "private": true,
   "server": {

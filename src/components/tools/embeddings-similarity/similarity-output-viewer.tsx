@@ -58,7 +58,7 @@ export function SimilarityOutputViewer({
 
   const handleCopyReport = async () => {
     if (!result) return;
-    const report = `DevForge AI - Phân tích Cosine Similarity
+    const report = `Verdbench AI - Phân tích Cosine Similarity
 Mô hình: Xenova/all-MiniLM-L6-v2 (384 chiều)
 Điểm số Cosine: ${result.similarity.toFixed(4)} (${percentage}%)
 Đánh giá: ${language === "vi" ? levelInfo?.descriptionVi : levelInfo?.descriptionEn}

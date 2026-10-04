@@ -72,7 +72,7 @@ export function AppSidebar() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "devforge-settings.json";
+    a.download = "verdbench-settings.json";
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -146,7 +146,7 @@ export function AppSidebar() {
               <BrandLogo size={28} withGlow />
               <div className="flex flex-col leading-tight">
                 <span className="font-bold text-[15px] tracking-tight text-foreground">
-                  Dev<span className="text-gradient-brand">Forge</span>
+                  Verd<span className="text-gradient-brand">bench</span>
                 </span>
                 <span className="text-[10px] font-mono text-muted-foreground">
                   v1.3.0

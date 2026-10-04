@@ -511,7 +511,7 @@ export const JWT_PRESETS: JwtPreset[] = [
     nameEn: "Secure Standard Token (HS256)",
     descVi: "Đầy đủ iss, aud, sub, exp còn hạn, chữ ký hợp lệ.",
     descEn: "Full claims, future expiration, valid HMAC-SHA256 signature.",
-    secretHint: "devforge-super-secret-key-2026",
+    secretHint: "verdbench-super-secret-key-2026",
     token:
       "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9." +
       "eyJzdWIiOiJ1c3JfOTA4MjEiLCJpc3MiOiJodHRwczovL2F1dGguZGV2Zm9yZ2Uudm4iLCJhdWQiOiJkZXZmb3JnZS1hcGkiLCJyb2xlIjoiZW5naW5lZXIiLCJlbWFpbCI6ImRldkBkZXZmb3JnZS52biIsImlhdCI6MTc5MDgwMDAwMCwiZXhwIjoxODkwODgwMDAwfQ." +

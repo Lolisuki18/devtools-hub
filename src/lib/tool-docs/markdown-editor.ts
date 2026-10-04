@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     toolName: "Trình soạn thảo Markdown trực tiếp (GitHub Flavored Markdown)",
     category: "Nhóm Văn bản (Text)",
     overview:
-      "Markdown là ngôn ngữ đánh dấu siêu văn bản siêu nhẹ được tạo ra bởi John Gruber, nhằm giúp lập trình viên viết tài liệu kỹ thuật nhanh chóng bằng văn bản thô dễ đọc nhưng có thể xuất ra mã HTML chuẩn xác. Tiện ích Markdown Editor của DevForge hỗ trợ đầy đủ đặc tả GitHub Flavored Markdown (GFM - RFC 7763), bao gồm bảng dữ liệu (Tables), danh sách tác vụ (Task Lists), khối mã nguồn tô màu cú pháp (Syntax Highlighted Code Fences) và trích dẫn nâng cao. Hệ thống hiển thị hai khung soạn thảo và xem trước trực tiếp (Live Preview) mượt mà với thống kê từ và ký tự theo thời gian thực.",
+      "Markdown là ngôn ngữ đánh dấu siêu văn bản siêu nhẹ được tạo ra bởi John Gruber, nhằm giúp lập trình viên viết tài liệu kỹ thuật nhanh chóng bằng văn bản thô dễ đọc nhưng có thể xuất ra mã HTML chuẩn xác. Tiện ích Markdown Editor của Verdbench hỗ trợ đầy đủ đặc tả GitHub Flavored Markdown (GFM - RFC 7763), bao gồm bảng dữ liệu (Tables), danh sách tác vụ (Task Lists), khối mã nguồn tô màu cú pháp (Syntax Highlighted Code Fences) và trích dẫn nâng cao. Hệ thống hiển thị hai khung soạn thảo và xem trước trực tiếp (Live Preview) mượt mà với thống kê từ và ký tự theo thời gian thực.",
     features: [
       {
         title: "Tương thích 100% chuẩn GitHub (GFM)",
@@ -69,12 +69,12 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         question: "Làm thế nào để xuống dòng trong Markdown mà không tạo đoạn văn mới?",
         answer:
-          "Trong chuẩn Markdown, để ngắt dòng mềm (thẻ <br>) thay vì tạo đoạn văn mới (thẻ <p>), bạn có 2 cách: (1) Thêm 2 dấu cách trắng ở cuối dòng rồi nhấn Enter; hoặc (2) Bật tính năng 'remark-breaks' (được DevForge tích hợp sẵn) cho phép xuống dòng chỉ với một phím Enter đơn giản.",
+          "Trong chuẩn Markdown, để ngắt dòng mềm (thẻ <br>) thay vì tạo đoạn văn mới (thẻ <p>), bạn có 2 cách: (1) Thêm 2 dấu cách trắng ở cuối dòng rồi nhấn Enter; hoặc (2) Bật tính năng 'remark-breaks' (được Verdbench tích hợp sẵn) cho phép xuống dòng chỉ với một phím Enter đơn giản.",
       },
       {
         question: "Tài liệu Markdown tôi đang viết có được lưu tự động nếu vô tình đóng trình duyệt?",
         answer:
-          "Có. DevForge sử dụng cơ chế lưu nháp tức thì vào Local Storage trên trình duyệt của bạn. Khi bạn vô tình tải lại trang hoặc tắt tab, toàn bộ nội dung văn bản bạn đang soạn thảo sẽ được phục hồi nguyên vẹn mà không sợ mất dữ liệu.",
+          "Có. Verdbench sử dụng cơ chế lưu nháp tức thì vào Local Storage trên trình duyệt của bạn. Khi bạn vô tình tải lại trang hoặc tắt tab, toàn bộ nội dung văn bản bạn đang soạn thảo sẽ được phục hồi nguyên vẹn mà không sợ mất dữ liệu.",
       },
       {
         question: "Tôi có thể xuất nội dung từ trình soạn thảo sang file .md hoặc HTML không?",

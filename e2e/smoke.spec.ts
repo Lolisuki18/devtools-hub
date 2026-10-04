@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { toolsRegistry } from "../src/lib/tools-registry";
 
-const ERROR_BOUNDARY_TEXT = "DevForge Error Boundary";
+const ERROR_BOUNDARY_TEXT = "Verdbench Error Boundary";
 
 // Console noise that is not an app bug (e.g. optional model downloads blocked offline).
 const IGNORED_CONSOLE = [/favicon/i, /Failed to load resource/i];
@@ -123,7 +123,7 @@ test("app works offline after the service worker has cached it", async ({ page, 
         page.evaluate(async () => {
           const reg = await navigator.serviceWorker.getRegistration();
           if (!reg?.active) return false;
-          const cache = await caches.open("devforge-pages-v1");
+          const cache = await caches.open("verdbench-pages-v1");
           return Boolean(await cache.match("/json-formatter")) && Boolean(await cache.match("/timestamp-converter"));
         }),
       { timeout: 30_000 }

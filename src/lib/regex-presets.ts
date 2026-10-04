@@ -19,7 +19,7 @@ export const REGEX_PRESETS: RegexPreset[] = [
     descriptionEn: "Match and validate standard email addresses",
     pattern: "([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+)\\.([a-zA-Z]{2,})",
     flags: "gi",
-    sampleText: `Liên hệ với chúng tôi qua leninh2004@gmail.com hoặc contact@example.com và support@devtools-hub.dev.
+    sampleText: `Liên hệ với chúng tôi qua leninh2004@gmail.com hoặc contact@example.com và support@verdbench.ninhhub.id.vn.
 Địa chỉ không hợp lệ: test@, @domain.com, hello@world.`,
     replacePattern: "[$&]",
   },
@@ -31,7 +31,7 @@ export const REGEX_PRESETS: RegexPreset[] = [
     descriptionEn: "Match http/https web URLs",
     pattern: "https?:\\/\\/[^\\s/$.?#].[^\\s]*",
     flags: "gi",
-    sampleText: `Truy cập https://devforge.dev hoặc https://nextjs.org để xem tài liệu.
+    sampleText: `Truy cập https://verdbench.ninhhub.id.vn hoặc https://nextjs.org để xem tài liệu.
 Môi trường dev: http://localhost:3000/regex-tester.`,
     replacePattern: '<a href="$&">Link</a>',
   },

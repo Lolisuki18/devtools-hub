@@ -73,7 +73,7 @@ export const DOCKER_PRESETS: DockerPreset[] = [
     command: `docker run -d \\
   --name postgres-db \\
   -p 5432:5432 \\
-  -e POSTGRES_DB=devforge \\
+  -e POSTGRES_DB=verdbench \\
   -e POSTGRES_USER=postgres \\
   -e POSTGRES_PASSWORD=secretpassword \\
   -v pgdata:/var/lib/postgresql/data \\

@@ -112,7 +112,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
-namespace DevForge.Entities
+namespace Verdbench.Entities
 {
     [Table("users", Schema = "auth")]
     [Index(nameof(Email), IsUnique = true)]
@@ -174,7 +174,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
-namespace DevForge.Entities
+namespace Verdbench.Entities
 {
     [Table("products")]
     [Index(nameof(Sku), IsUnique = true)]
@@ -236,7 +236,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
-namespace DevForge.Entities
+namespace Verdbench.Entities
 {
     [Table("orders")]
     [Index(nameof(OrderNumber), IsUnique = true)]
@@ -304,7 +304,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
-namespace DevForge.Entities
+namespace Verdbench.Entities
 {
     [Table("articles", Schema = "blog")]
     [Index(nameof(Slug), IsUnique = true)]

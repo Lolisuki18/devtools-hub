@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     toolName: "Kiểm toán bảo mật JWT & Xác thực chữ ký số (JWT Security Audit & Signature Simulator)",
     category: "Nhóm Bảo mật (Security)",
     overview:
-      "JSON Web Token (JWT - RFC 7519) là tiêu chuẩn công nghiệp phổ biến nhất hiện nay cho việc xác thực không trạng thái (Stateless Authentication) và phân quyền người dùng trong các kiến trúc Web App, Microservices và API Gateway. Tuy nhiên, rất nhiều ứng dụng trong thực tế mắc phải các sai lầm cấu hình nghiêm trọng như: chấp nhận thuật toán không an toàn `alg: none`, sử dụng Secret Key yếu dễ bị dò quét offline, không thiết lập thời gian hết hạn (`exp`), bỏ qua việc xác thực `iss`/`aud`, hoặc lưu trữ trái phép mật khẩu và số thẻ tín dụng trong Payload dạng plaintext. Công cụ JWT Security Audit & Signature Simulator của DevForge cung cấp giải pháp kiểm toán phòng thủ toàn diện: tự động phân tích ma trận rủi ro, cảnh báo rò rỉ dữ liệu, chấm điểm bảo mật (Security Score 0-100) và cho phép mô phỏng xác thực chữ ký HMAC-SHA256 bằng Web Crypto API gốc chạy 100% trong bộ nhớ trình duyệt của bạn.",
+      "JSON Web Token (JWT - RFC 7519) là tiêu chuẩn công nghiệp phổ biến nhất hiện nay cho việc xác thực không trạng thái (Stateless Authentication) và phân quyền người dùng trong các kiến trúc Web App, Microservices và API Gateway. Tuy nhiên, rất nhiều ứng dụng trong thực tế mắc phải các sai lầm cấu hình nghiêm trọng như: chấp nhận thuật toán không an toàn `alg: none`, sử dụng Secret Key yếu dễ bị dò quét offline, không thiết lập thời gian hết hạn (`exp`), bỏ qua việc xác thực `iss`/`aud`, hoặc lưu trữ trái phép mật khẩu và số thẻ tín dụng trong Payload dạng plaintext. Công cụ JWT Security Audit & Signature Simulator của Verdbench cung cấp giải pháp kiểm toán phòng thủ toàn diện: tự động phân tích ma trận rủi ro, cảnh báo rò rỉ dữ liệu, chấm điểm bảo mật (Security Score 0-100) và cho phép mô phỏng xác thực chữ ký HMAC-SHA256 bằng Web Crypto API gốc chạy 100% trong bộ nhớ trình duyệt của bạn.",
     features: [
       {
         title: "Phân tích 3 khối cấu trúc JWT trực quan (Color-Coded Breakdown)",
@@ -90,9 +90,9 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
           "Trình duyệt sử dụng hàm `window.crypto.subtle.verify(\"HMAC\", key, signature, data)`. Đây là API mật mã cấp hệ điều hành (native hardware-accelerated), chạy 100% trong môi trường sandbox trình duyệt mà không cần cài thêm thư viện phụ thuộc cồng kềnh, đảm bảo an toàn và tốc độ xử lý tính bằng micro-giây.",
       },
       {
-        question: "Dữ liệu Secret Key hoặc Token của tôi có bị gửi lên máy chủ DevForge không?",
+        question: "Dữ liệu Secret Key hoặc Token của tôi có bị gửi lên máy chủ Verdbench không?",
         answer:
-          "Tuyệt đối không. Toàn bộ logic giải mã base64url, đối chiếu claim, và tính toán mật mã Web Crypto API được thực thi hoàn toàn trong RAM của trình duyệt bạn. DevForge không lưu trữ hay truyền tải bất kỳ thông tin nào qua internet.",
+          "Tuyệt đối không. Toàn bộ logic giải mã base64url, đối chiếu claim, và tính toán mật mã Web Crypto API được thực thi hoàn toàn trong RAM của trình duyệt bạn. Verdbench không lưu trữ hay truyền tải bất kỳ thông tin nào qua internet.",
       },
     ],
   };

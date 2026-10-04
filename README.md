@@ -1,4 +1,4 @@
-# DevForge
+# Verdbench
 
 A bilingual (Vietnamese-first, English) hub of developer tools that run **100% in the browser** — no backend, no uploads.
 Built with Next.js (App Router), React 19, Tailwind v4 and shadcn/ui on `@base-ui/react`.

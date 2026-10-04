@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     toolName: "Giải mã & Kiểm tra Token JWT (JSON Web Token Inspector)",
     category: "Nhóm Mã hóa (Encoding)",
     overview:
-      "JSON Web Token (JWT - chuẩn RFC 7519) là định dạng token mở, gọn nhẹ và khép kín (self-contained) được sử dụng rộng rãi để truyền tải thông tin an toàn giữa các bên dưới dạng đối tượng JSON. JWT thường được sử dụng trong xác thực người dùng (Authentication) và ủy quyền phân quyền (Authorization) trong các hệ thống OAuth 2.0 và OpenID Connect (OIDC). Tiện ích JWT Decoder của DevForge cho phép bạn phân tách tức thì 3 phần của token (Header, Payload, Signature), phân tích trạng thái hết hạn (Expiration), giải thích chi tiết các Registered Claims và hỗ trợ xác thực chữ ký (Signature Verification) bằng khóa bí mật HMAC SHA-256 hoàn toàn an toàn ngay trên trình duyệt.",
+      "JSON Web Token (JWT - chuẩn RFC 7519) là định dạng token mở, gọn nhẹ và khép kín (self-contained) được sử dụng rộng rãi để truyền tải thông tin an toàn giữa các bên dưới dạng đối tượng JSON. JWT thường được sử dụng trong xác thực người dùng (Authentication) và ủy quyền phân quyền (Authorization) trong các hệ thống OAuth 2.0 và OpenID Connect (OIDC). Tiện ích JWT Decoder của Verdbench cho phép bạn phân tách tức thì 3 phần của token (Header, Payload, Signature), phân tích trạng thái hết hạn (Expiration), giải thích chi tiết các Registered Claims và hỗ trợ xác thực chữ ký (Signature Verification) bằng khóa bí mật HMAC SHA-256 hoàn toàn an toàn ngay trên trình duyệt.",
     features: [
       {
         title: "Phân tách trực quan 3 thành phần",
@@ -28,9 +28,9 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
         "Chi tiết các thuộc tính chuẩn RFC 7519 thường gặp trong Payload của Token JWT:",
       headers: ["Claim Key", "Tên đầy đủ (RFC 7519)", "Ý nghĩa kỹ thuật", "Ví dụ thực tế"],
       rows: [
-        ["iss", "Issuer", "Đơn vị/Server phát hành token", '"https://auth.devforge.dev"'],
+        ["iss", "Issuer", "Đơn vị/Server phát hành token", '"https://auth.verdbench.ninhhub.id.vn"'],
         ["sub", "Subject", "Mã định danh duy nhất của người dùng (User ID)", '"usr_9a8b7c6d5e"'],
-        ["aud", "Audience", "Đối tượng mà token này hướng tới (API Resource)", '"https://api.devforge.dev/v1"'],
+        ["aud", "Audience", "Đối tượng mà token này hướng tới (API Resource)", '"https://api.verdbench.ninhhub.id.vn/v1"'],
         ["exp", "Expiration Time", "Thời điểm token hết hiệu lực (Unix Timestamp)", "1790850000 (01/10/2026)"],
         ["nbf", "Not Before", "Thời điểm bắt đầu có hiệu lực (Token bị từ chối trước mốc này)", "1790840000"],
         ["iat", "Issued At", "Thời điểm token được sinh ra", "1790840000"],
@@ -39,9 +39,9 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     },
     faqs: [
       {
-        question: "Dán Token JWT vào DevForge có làm lộ dữ liệu mật khẩu hay token không?",
+        question: "Dán Token JWT vào Verdbench có làm lộ dữ liệu mật khẩu hay token không?",
         answer:
-          "Tuyệt đối an toàn. Các công cụ giải mã JWT trực tuyến thông thường (như jwt.io) có thể ghi log token của bạn về máy chủ phân tích của họ. Tại DevForge, việc giải mã chỉ đơn thuần là phân tách chuỗi bằng dấu chấm '.' và giải mã Base64URL trong bộ nhớ RAM trình duyệt. Không có bất kỳ dữ liệu nào rời khỏi thiết bị của bạn.",
+          "Tuyệt đối an toàn. Các công cụ giải mã JWT trực tuyến thông thường (như jwt.io) có thể ghi log token của bạn về máy chủ phân tích của họ. Tại Verdbench, việc giải mã chỉ đơn thuần là phân tách chuỗi bằng dấu chấm '.' và giải mã Base64URL trong bộ nhớ RAM trình duyệt. Không có bất kỳ dữ liệu nào rời khỏi thiết bị của bạn.",
       },
       {
         question: "Tại sao không bao giờ nên lưu trữ mật khẩu hoặc số thẻ tín dụng trong JWT Payload?",

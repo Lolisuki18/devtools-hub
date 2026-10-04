@@ -6,11 +6,11 @@ export interface OgMetadata {
 }
 
 export const DEFAULT_OG_METADATA: OgMetadata = {
-  title: "DevForge — Bộ công cụ lập trình 100% Client-Side",
+  title: "Verdbench — Bộ công cụ lập trình 100% Client-Side",
   description:
     "Bộ sưu tập công cụ dành cho lập trình viên: định dạng JSON, chuyển đổi CSS sang Tailwind, mô phỏng Cron, và nhiều hơn nữa — xử lý hoàn toàn trên trình duyệt.",
-  imageUrl: "https://devforge.dev/og-image.png",
-  baseUrl: "https://devforge.dev",
+  imageUrl: "https://verdbench.ninhhub.id.vn/og-image.png",
+  baseUrl: "https://verdbench.ninhhub.id.vn",
 };
 
 export const CHAR_LIMITS = {

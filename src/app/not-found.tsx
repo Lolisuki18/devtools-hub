@@ -79,14 +79,14 @@ export default function NotFoundPage() {
             <span className="size-3 rounded-full bg-emerald-500/80" />
             <span className="ml-auto flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
               <Terminal className="size-3.5" />
-              devforge ~ bash
+              verdbench ~ bash
             </span>
           </div>
 
           {/* Terminal body */}
           <div className="px-6 py-8 font-mono text-sm">
             <p className="text-muted-foreground">
-              <span className="text-emerald-700 dark:text-emerald-400">devforge</span>
+              <span className="text-emerald-700 dark:text-emerald-400">verdbench</span>
               <span className="text-muted-foreground/50">@browser</span>
               <span className="text-muted-foreground/50">:~$ </span>
               <span className="text-foreground">GET {"{requested_path}"}</span>
@@ -104,7 +104,7 @@ export default function NotFoundPage() {
               </p>
             </div>
             <div className="mt-6 flex items-end gap-1">
-              <span className="text-emerald-700 dark:text-emerald-400">devforge</span>
+              <span className="text-emerald-700 dark:text-emerald-400">verdbench</span>
               <span className="text-muted-foreground/50">@browser</span>
               <span className="text-muted-foreground/50">:~$ </span>
               <span className="animate-pulse text-foreground">▌</span>

@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "DevForge - Bộ công cụ lập trình",
-    short_name: "DevForge",
+    name: "Verdbench - Bộ công cụ lập trình",
+    short_name: "Verdbench",
     description:
       "Xưởng công cụ tiện ích lập trình chạy 100% trên trình duyệt — dùng được cả khi không có mạng.",
     start_url: "/",

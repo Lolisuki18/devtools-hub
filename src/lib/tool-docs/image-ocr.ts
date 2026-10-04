@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     toolName: "Trích xuất chữ từ ảnh (Client-side Image OCR - Image to Text)",
     category: "Nhóm Trí tuệ nhân tạo (AI)",
     overview:
-      "Nhận dạng ký tự quang học (Optical Character Recognition - OCR) là công nghệ cốt lõi giúp chuyển đổi hình ảnh chứa chữ viết, tài liệu quét, ảnh chụp màn hình mã nguồn hoặc biên lai hóa đơn thành văn bản kỹ thuật số có thể tìm kiếm, chỉnh sửa và sao chép. Thay vì gửi ảnh lên các API đám mây có nguy cơ làm rò rỉ dữ liệu cá nhân, DevForge tích hợp Tesseract.js — phiên bản WebAssembly của cỗ máy Tesseract OCR mã nguồn mở trứ danh do HP và Google phát triển. Toàn bộ chu trình từ xử lý nhị phân ảnh, trích xuất đường viền chữ cái đến phân tích ngữ nghĩa ngôn ngữ đều được thực thi 100% ngay trong bộ nhớ RAM trình duyệt của bạn, mang lại sự riêng tư tuyệt đối và tốc độ phản hồi tức thì.",
+      "Nhận dạng ký tự quang học (Optical Character Recognition - OCR) là công nghệ cốt lõi giúp chuyển đổi hình ảnh chứa chữ viết, tài liệu quét, ảnh chụp màn hình mã nguồn hoặc biên lai hóa đơn thành văn bản kỹ thuật số có thể tìm kiếm, chỉnh sửa và sao chép. Thay vì gửi ảnh lên các API đám mây có nguy cơ làm rò rỉ dữ liệu cá nhân, Verdbench tích hợp Tesseract.js — phiên bản WebAssembly của cỗ máy Tesseract OCR mã nguồn mở trứ danh do HP và Google phát triển. Toàn bộ chu trình từ xử lý nhị phân ảnh, trích xuất đường viền chữ cái đến phân tích ngữ nghĩa ngôn ngữ đều được thực thi 100% ngay trong bộ nhớ RAM trình duyệt của bạn, mang lại sự riêng tư tuyệt đối và tốc độ phản hồi tức thì.",
     features: [
       {
         title: "Xử lý 100% Client-Side qua WebAssembly (Tesseract.js)",
@@ -65,9 +65,9 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     },
     faqs: [
       {
-        question: "Hình ảnh hoặc tài liệu tôi tải lên có bị gửi về máy chủ DevForge không?",
+        question: "Hình ảnh hoặc tài liệu tôi tải lên có bị gửi về máy chủ Verdbench không?",
         answer:
-          "Tuyệt đối không. Toàn bộ logic xử lý hình ảnh và cỗ máy Tesseract.js được chạy trực tiếp bằng WebAssembly trong bộ nhớ trình duyệt của bạn. DevForge không có máy chủ lưu trữ hình ảnh hay ghi nhật ký dữ liệu của bạn.",
+          "Tuyệt đối không. Toàn bộ logic xử lý hình ảnh và cỗ máy Tesseract.js được chạy trực tiếp bằng WebAssembly trong bộ nhớ trình duyệt của bạn. Verdbench không có máy chủ lưu trữ hình ảnh hay ghi nhật ký dữ liệu của bạn.",
       },
       {
         question: "Làm sao để nhận dạng văn bản tiếng Việt có dấu đạt độ chính xác cao nhất?",
@@ -87,7 +87,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         question: "Tôi có thể chụp màn hình đoạn code hoặc thông báo lỗi rồi dán vào quét được không?",
         answer:
-          "Hoàn toàn được! Công cụ được thiết kế riêng cho lập trình viên. Bạn chỉ cần nhấn phím chụp màn hình (PrintScreen, Win+Shift+S trên Windows hoặc Cmd+Shift+4 trên macOS) rồi bấm Ctrl+V ngay trên trang DevForge. Hệ thống sẽ tự động nạp ảnh từ clipboard và sẵn sàng trích xuất mã cho bạn.",
+          "Hoàn toàn được! Công cụ được thiết kế riêng cho lập trình viên. Bạn chỉ cần nhấn phím chụp màn hình (PrintScreen, Win+Shift+S trên Windows hoặc Cmd+Shift+4 trên macOS) rồi bấm Ctrl+V ngay trên trang Verdbench. Hệ thống sẽ tự động nạp ảnh từ clipboard và sẵn sàng trích xuất mã cho bạn.",
       },
     ],
   };

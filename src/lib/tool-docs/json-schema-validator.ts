@@ -41,7 +41,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     {
       question: "Vì sao không dùng Ajv?",
       answer:
-        "Ajv biên dịch schema thành hàm bằng `new Function`, điều mà Content-Security-Policy của DevForge (không có `unsafe-eval`) cấm để bảo vệ bạn khỏi mã độc. Bộ kiểm tra tại đây duyệt trực tiếp schema nên an toàn và vẫn đủ cho hầu hết nhu cầu kiểm tra cấu hình, API payload.",
+        "Ajv biên dịch schema thành hàm bằng `new Function`, điều mà Content-Security-Policy của Verdbench (không có `unsafe-eval`) cấm để bảo vệ bạn khỏi mã độc. Bộ kiểm tra tại đây duyệt trực tiếp schema nên an toàn và vẫn đủ cho hầu hết nhu cầu kiểm tra cấu hình, API payload.",
     },
     {
       question: "`format` có bị bắt buộc không?",

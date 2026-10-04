@@ -47,7 +47,7 @@ export const EMBEDDING_PRESETS: EmbeddingPreset[] = [
     descriptionVi: "Một câu hỏi kỹ thuật và câu trả lời tương ứng trong cùng ngữ cảnh",
     descriptionEn: "A technical question paired with its relevant answer context",
     textA: "Làm thế nào để chuyển đổi chuỗi JSON thành TypeScript interface tự động?",
-    textB: "Bạn có thể sử dụng các công cụ như Quicktype hoặc DevForge để sinh code kiểu dữ liệu TypeScript từ JSON.",
+    textB: "Bạn có thể sử dụng các công cụ như Quicktype hoặc Verdbench để sinh code kiểu dữ liệu TypeScript từ JSON.",
   },
   {
     id: "different-topics",

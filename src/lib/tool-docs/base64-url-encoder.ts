@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     toolName: "Mã hóa & Giải mã Base64 / URL (Base64 & URL Encoder/Decoder)",
     category: "Nhóm Mã hóa (Encoding)",
     overview:
-      "Base64 là kỹ thuật chuyển đổi dữ liệu nhị phân (Binary) sang tập hợp 64 ký tự ASCII an toàn cho việc truyền tải qua các giao thức vốn chỉ hỗ trợ văn bản (như email MIME, HTTP Headers, JSON). Trong khi đó, URL Encoding (Percent-encoding theo chuẩn RFC 3986) chuyển đổi các ký tự đặc biệt thành định dạng %XX để tránh xung đột với các thành phần điều khiển của URI. Tiện ích này của DevForge cung cấp giải pháp chuyển đổi hai chiều tức thì giữa Text thô, Base64 tiêu chuẩn, URL-Safe Base64 và URL Percent-Encoding với sự hỗ trợ đầy đủ bảng mã Unicode UTF-8 đa ngôn ngữ.",
+      "Base64 là kỹ thuật chuyển đổi dữ liệu nhị phân (Binary) sang tập hợp 64 ký tự ASCII an toàn cho việc truyền tải qua các giao thức vốn chỉ hỗ trợ văn bản (như email MIME, HTTP Headers, JSON). Trong khi đó, URL Encoding (Percent-encoding theo chuẩn RFC 3986) chuyển đổi các ký tự đặc biệt thành định dạng %XX để tránh xung đột với các thành phần điều khiển của URI. Tiện ích này của Verdbench cung cấp giải pháp chuyển đổi hai chiều tức thì giữa Text thô, Base64 tiêu chuẩn, URL-Safe Base64 và URL Percent-Encoding với sự hỗ trợ đầy đủ bảng mã Unicode UTF-8 đa ngôn ngữ.",
     features: [
       {
         title: "Hỗ trợ URL-Safe Base64 (RFC 4648 §5)",
@@ -73,7 +73,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         question: "Tại sao hàm btoa() có sẵn trong JavaScript thường xuyên bị lỗi với tiếng Việt?",
         answer:
-          "Hàm nguyên bản btoa() của trình duyệt chỉ hỗ trợ dải ký tự Latin1 (mã ASCII từ 0 đến 255). Các ký tự tiếng Việt hoặc Emoji sử dụng 2 đến 4 byte trong UTF-8, vượt quá 255 dẫn đến lỗi 'Character Out of Range'. DevForge khắc phục triệt để bằng cách chuyển chuỗi sang Uint8Array qua TextEncoder trước khi chuyển đổi.",
+          "Hàm nguyên bản btoa() của trình duyệt chỉ hỗ trợ dải ký tự Latin1 (mã ASCII từ 0 đến 255). Các ký tự tiếng Việt hoặc Emoji sử dụng 2 đến 4 byte trong UTF-8, vượt quá 255 dẫn đến lỗi 'Character Out of Range'. Verdbench khắc phục triệt để bằng cách chuyển chuỗi sang Uint8Array qua TextEncoder trước khi chuyển đổi.",
       },
     ],
   };

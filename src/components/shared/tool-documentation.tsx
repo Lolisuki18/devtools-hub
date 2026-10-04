@@ -112,7 +112,7 @@ export function ToolDocumentation({
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": `DevForge - ${toolName}`,
+        "name": `Verdbench - ${toolName}`,
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "All (Web Browser)",
         "offers": {
@@ -121,7 +121,7 @@ export function ToolDocumentation({
           "priceCurrency": "USD",
         },
         "description": typeof overview === "string" ? overview : `${toolName} trực tuyến 100% Client-Side.`,
-        "url": canonicalUrl || `https://devforge.dev/${toolId}`,
+        "url": canonicalUrl || `https://verdbench.ninhhub.id.vn/${toolId}`,
       },
       {
         "@type": "FAQPage",

@@ -1,5 +1,5 @@
 /**
- * DevForge - UUID, ULID & Cryptographic Hash Utilities
+ * Verdbench - UUID, ULID & Cryptographic Hash Utilities
  * 100% Client-side implementation with Web Crypto API and pure JS MD5.
  */
 

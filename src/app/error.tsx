@@ -72,7 +72,7 @@ export default function GlobalError({
   };
 
   useEffect(() => {
-    console.error("[DevForge Error Boundary]", error);
+    console.error("[Verdbench Error Boundary]", error);
   }, [error]);
 
   const currentUrl = typeof window !== "undefined" ? window.location.href : "N/A";
@@ -81,13 +81,13 @@ export default function GlobalError({
     timeZoneName: "short",
   });
 
-  const emailSubject = `[DevForge Bug Report] Lỗi hiển thị: ${error.name || "Runtime Error"}${
+  const emailSubject = `[Verdbench Bug Report] Lỗi hiển thị: ${error.name || "Runtime Error"}${
     error.message ? ` - ${error.message.slice(0, 45)}` : ""
   }`;
 
   // Complete pre-filled email template for the user
   const emailTemplate = useMemo(() => {
-    return `Kính gửi đội ngũ phát triển DevForge,
+    return `Kính gửi đội ngũ phát triển Verdbench,
 
 Tôi gặp phải sự cố khi sử dụng ứng dụng. Dưới đây là thông tin chi tiết:
 
@@ -161,7 +161,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                 {ui.heading}
               </h1>
               <p className="text-xs text-muted-foreground">
-                Runtime Error — DevForge Error Boundary
+                Runtime Error — Verdbench Error Boundary
               </p>
             </div>
             {error.digest && (

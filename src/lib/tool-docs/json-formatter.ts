@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     toolName: "Kiểm tra & Định dạng JSON (JSON Formatter & Validator)",
     category: "Nhóm Dữ liệu (Data)",
     overview:
-      "JSON (JavaScript Object Notation - chuẩn RFC 8259 và ECMA-404) là định dạng trao đổi dữ liệu dạng văn bản nhẹ, phổ biến nhất trong kiến trúc RESTful API, Microservices và cơ sở dữ liệu NoSQL (như MongoDB, PostgreSQL JSONB). Tiện ích JSON Formatter của DevForge cung cấp giải pháp xác thực cú pháp nghiêm ngặt, tự động thụt lề chuẩn hóa 2/4 spaces, nén minify và chuyển đổi trực quan cấu trúc JSON sang cây dữ liệu (Tree View). Điểm đặc biệt là toàn bộ quy trình phân tích cú pháp diễn ra 100% trong bộ nhớ RAM trình duyệt thông qua JavaScript engine nguyên bản, đảm bảo dữ liệu payload nhạy cảm không bao giờ bị truyền tải ra internet.",
+      "JSON (JavaScript Object Notation - chuẩn RFC 8259 và ECMA-404) là định dạng trao đổi dữ liệu dạng văn bản nhẹ, phổ biến nhất trong kiến trúc RESTful API, Microservices và cơ sở dữ liệu NoSQL (như MongoDB, PostgreSQL JSONB). Tiện ích JSON Formatter của Verdbench cung cấp giải pháp xác thực cú pháp nghiêm ngặt, tự động thụt lề chuẩn hóa 2/4 spaces, nén minify và chuyển đổi trực quan cấu trúc JSON sang cây dữ liệu (Tree View). Điểm đặc biệt là toàn bộ quy trình phân tích cú pháp diễn ra 100% trong bộ nhớ RAM trình duyệt thông qua JavaScript engine nguyên bản, đảm bảo dữ liệu payload nhạy cảm không bao giờ bị truyền tải ra internet.",
     features: [
       {
         title: "Xác thực chuẩn RFC 8259",
@@ -77,9 +77,9 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
           "Mặc dù chuẩn JSON không giới hạn kích thước số, nhưng phần lớn JavaScript engines phân tích số JSON thành kiểu IEEE 754 Floating Point (64-bit float). Điều này khiến các số nguyên lớn hơn 2^53 - 1 (như Snowflake ID của Twitter/Discord hay số dư tài khoản ngân hàng) bị mất độ chính xác. Giải pháp an toàn nhất là truyền các số lớn dưới dạng chuỗi (String) trong JSON payload.",
       },
       {
-        question: "Dữ liệu JSON tôi nhập vào DevForge có được gửi lên máy chủ không?",
+        question: "Dữ liệu JSON tôi nhập vào Verdbench có được gửi lên máy chủ không?",
         answer:
-          "Tuyệt đối không. DevForge được xây dựng theo kiến trúc 100% Client-Side. Trình phân tích cú pháp, định dạng, thu gọn và hiển thị cây đều chạy trực tiếp trong engine V8/JavaScriptCore của trình duyệt bạn. Không có bất kỳ dòng log, telemetry hay backend server nào lưu trữ dữ liệu của bạn.",
+          "Tuyệt đối không. Verdbench được xây dựng theo kiến trúc 100% Client-Side. Trình phân tích cú pháp, định dạng, thu gọn và hiển thị cây đều chạy trực tiếp trong engine V8/JavaScriptCore của trình duyệt bạn. Không có bất kỳ dòng log, telemetry hay backend server nào lưu trữ dữ liệu của bạn.",
       },
     ],
   };

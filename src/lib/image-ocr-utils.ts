@@ -137,7 +137,7 @@ export const SAMPLE_PRESETS: SampleImagePreset[] = [
     language: "vie",
     generateDataUrl: () =>
       drawCanvasImage(
-        "CỬA HÀNG CÔNG NGHỆ DEVFORGE VIỆT NAM",
+        "CỬA HÀNG CÔNG NGHỆ VERDBENCH VIỆT NAM",
         [
           "Địa chỉ: Tầng 8, Tòa nhà Innovation, Cầu Giấy, Hà Nội",
           "Số hóa đơn: DF-2026-9842 | Ngày: 01/10/2026",
@@ -193,7 +193,7 @@ export const SAMPLE_PRESETS: SampleImagePreset[] = [
     language: "eng+vie",
     generateDataUrl: () =>
       drawCanvasImage(
-        "KIẾN TRÚC HỆ THỐNG DEVFORGE (ARCHITECTURE SPEC)",
+        "KIẾN TRÚC HỆ THỐNG VERDBENCH (ARCHITECTURE SPEC)",
         [
           "1. Client-Side Processing: Tất cả dữ liệu chạy trong bộ nhớ RAM trình duyệt.",
           "2. WebAssembly Engine: Tích hợp Transformers.js và Tesseract.js WASM.",

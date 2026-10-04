@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     toolName: "Kiểm tra & Gỡ lỗi biểu thức chính quy (Regex Tester & Debugger)",
     category: "Nhóm Văn bản (Text)",
     overview:
-      "Biểu thức chính quy (Regular Expression - Regex) là công cụ cực kỳ mạnh mẽ để tìm kiếm mẫu (pattern matching), trích xuất dữ liệu và xác thực định dạng chuỗi (Validation) trong hầu hết các ngôn ngữ lập trình hiện đại. Tiện ích Regex Tester của DevForge cho phép lập trình viên thử nghiệm các mẫu RegExp theo chuẩn ECMAScript/JavaScript trong thời gian thực, trực quan hóa vị trí match, trích xuất từng nhóm bắt giữ (Capture Groups) và thử nghiệm tính năng thay thế văn bản (Replacement) với các biến tham chiếu ($1, $2) cùng thư viện mẫu thực tế tích hợp sẵn.",
+      "Biểu thức chính quy (Regular Expression - Regex) là công cụ cực kỳ mạnh mẽ để tìm kiếm mẫu (pattern matching), trích xuất dữ liệu và xác thực định dạng chuỗi (Validation) trong hầu hết các ngôn ngữ lập trình hiện đại. Tiện ích Regex Tester của Verdbench cho phép lập trình viên thử nghiệm các mẫu RegExp theo chuẩn ECMAScript/JavaScript trong thời gian thực, trực quan hóa vị trí match, trích xuất từng nhóm bắt giữ (Capture Groups) và thử nghiệm tính năng thay thế văn bản (Replacement) với các biến tham chiếu ($1, $2) cùng thư viện mẫu thực tế tích hợp sẵn.",
     features: [
       {
         title: "Tô màu kết quả khớp theo thời gian thực",
@@ -74,7 +74,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         question: "Lỗ hổng ReDoS (Regular Expression Denial of Service) là gì?",
         answer:
-          "ReDoS xảy ra khi một biểu thức Regex có độ phức tạp hàm mũ (thường do lồng các lượng từ lặp vô hạn như (a+)+), gặp phải một chuỗi đầu vào gần khớp khiến thuật toán quay lui (backtracking) của regex engine phải thử nghiệm hàng triệu nhánh. Điều này làm nghẽn CPU máy chủ. DevForge chạy regex trực tiếp trong Web Worker trên trình duyệt của bạn nên an toàn và không gây treo giao diện chính.",
+          "ReDoS xảy ra khi một biểu thức Regex có độ phức tạp hàm mũ (thường do lồng các lượng từ lặp vô hạn như (a+)+), gặp phải một chuỗi đầu vào gần khớp khiến thuật toán quay lui (backtracking) của regex engine phải thử nghiệm hàng triệu nhánh. Điều này làm nghẽn CPU máy chủ. Verdbench chạy regex trực tiếp trong Web Worker trên trình duyệt của bạn nên an toàn và không gây treo giao diện chính.",
       },
       {
         question: "Ý nghĩa của cờ 'm' (multiline) và 's' (dotAll) là gì?",

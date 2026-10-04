@@ -17,7 +17,7 @@ import { ShareButton } from "@/components/share-button";
 import { useLanguage } from "@/components/language-provider";
 import { useCopy } from "@/lib/use-copy";
 
-const SAMPLE_MARKDOWN = `# DevForge
+const SAMPLE_MARKDOWN = `# Verdbench
 
 A **collection** of _developer_ utilities, with support for ~~backend servers~~ zero backend.
 

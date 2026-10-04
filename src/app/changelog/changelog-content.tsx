@@ -80,6 +80,7 @@ const RELEASES: Release[] = [
       { type: "improvement", text: "Trang Giới thiệu, Chính sách bảo mật, Điều khoản, Phím tắt, 404 và màn hình lỗi giờ có đủ tiếng Việt và tiếng Anh; chuỗi giao diện còn lại của thanh bên, chân trang, sao chép/chia sẻ chuyển sang từ điển có kiểm tra kiểu." },
       { type: "improvement", text: "Gom logic sao chép, tải về và kéo-thả vào các hook dùng chung (useCopy, useDownload, useTextFileDrop)." },
       { type: "fix", text: "Trang Phím tắt chỉ còn liệt kê những phím tắt thật sự hoạt động; bỏ các phím chưa từng được cài đặt." },
+      { type: "improvement", text: "Đổi tên thương hiệu thành Verdbench. Cài đặt đã xuất từ bản cũ vẫn nhập được, dữ liệu đã lưu trên trình duyệt được giữ nguyên." },
       { type: "improvement", text: "Bỏ nhãn \"Mới\" ở thanh bên và thẻ công cụ." },
     ],
   },
@@ -137,7 +138,7 @@ const RELEASES: Release[] = [
     label: "Phát hành chính thức",
     labelVariant: "stable",
     summary:
-      "Phát hành công khai lần đầu của DevForge với 9 công cụ lập trình viên client-side hoàn chỉnh, hỗ trợ song ngữ Việt–Anh và giao diện Emerald hiện đại.",
+      "Phát hành công khai lần đầu của Verdbench với 9 công cụ lập trình viên client-side hoàn chỉnh, hỗ trợ song ngữ Việt–Anh và giao diện Emerald hiện đại.",
     changes: [
       { type: "feature", text: "Kiểm tra & Định dạng JSON với syntax highlighting và cây JSON trực quan." },
       { type: "feature", text: "Chuyển đổi JSON sang TypeScript, C#, Java, Python, Go, Dart (Quicktype Core)." },
@@ -368,7 +369,7 @@ export function ChangelogContent() {
           <span>Quay về trang chủ</span>
         </Link>
         <span className="hidden text-xs text-muted-foreground sm:inline">
-          DevForge • Lịch sử cập nhật
+          Verdbench • Lịch sử cập nhật
         </span>
       </div>
 
@@ -383,7 +384,7 @@ export function ChangelogContent() {
         </h1>
         <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed">
           Theo dõi mọi tính năng mới, cải tiến hiệu năng và bản vá lỗi của
-          DevForge theo từng phiên bản. Mỗi bản cập nhật đều hướng tới mục tiêu
+          Verdbench theo từng phiên bản. Mỗi bản cập nhật đều hướng tới mục tiêu
           mang lại trải nghiệm lập trình viên nhanh hơn, an toàn hơn.
         </p>
       </div>

@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     toolName: "JSON sang Schema Validation (Zod & Yup)",
     category: "Nhóm Dữ liệu (Data)",
     overview:
-      "Viết schema validation bằng tay cho mỗi API response là công việc lặp đi lặp lại, dễ sai và tốn thời gian. Công cụ \"JSON to Validation Schema\" của DevForge tự động phân tích cú pháp JSON, suy luận kiểu dữ liệu chính xác và sinh ra code schema Zod hoặc Yup sẵn sàng sử dụng trong dự án TypeScript của bạn — 100% trong trình duyệt, không upload dữ liệu lên server. Công cụ tích hợp suy luận thông minh (Smart Inference): nếu giá trị chuỗi chứa \"@\" sẽ tự động thêm .email(), URL bắt đầu bằng http/https thêm .url(), chuỗi ISO 8601 thêm .datetime(), và chuỗi UUID v4 thêm .uuid(). Ngoài ra hỗ trợ tùy chọn allOptional để đánh dấu tất cả trường là .optional() và coerce để dùng z.coerce.*.",
+      "Viết schema validation bằng tay cho mỗi API response là công việc lặp đi lặp lại, dễ sai và tốn thời gian. Công cụ \"JSON to Validation Schema\" của Verdbench tự động phân tích cú pháp JSON, suy luận kiểu dữ liệu chính xác và sinh ra code schema Zod hoặc Yup sẵn sàng sử dụng trong dự án TypeScript của bạn — 100% trong trình duyệt, không upload dữ liệu lên server. Công cụ tích hợp suy luận thông minh (Smart Inference): nếu giá trị chuỗi chứa \"@\" sẽ tự động thêm .email(), URL bắt đầu bằng http/https thêm .url(), chuỗi ISO 8601 thêm .datetime(), và chuỗi UUID v4 thêm .uuid(). Ngoài ra hỗ trợ tùy chọn allOptional để đánh dấu tất cả trường là .optional() và coerce để dùng z.coerce.*.",
     features: [
       {
         title: "Sinh schema Zod & Yup tức thì",

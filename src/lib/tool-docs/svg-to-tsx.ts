@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     toolName: "Chuyển đổi SVG sang React Component (SVG to TSX)",
     category: "Nhóm Thiết kế (Design)",
     overview:
-      "Khi dán trực tiếp một file SVG (xuất từ Figma, Illustrator hoặc tải từ thư viện icon) vào JSX, trình biên dịch sẽ báo lỗi ngay vì SVG dùng cú pháp HTML/XML thuần (`class`, `stroke-width`, `fill-rule`...) trong khi JSX bắt buộc camelCase (`className`, `strokeWidth`, `fillRule`). Việc tự tay đổi từng thuộc tính, bọc component, thêm kiểu dữ liệu props và loại bỏ `xmlns` thừa là thao tác lặp đi lặp lại trong mọi dự án React. Công cụ Chuyển đổi SVG sang React Component của DevForge tự động hoá toàn bộ quy trình này bằng một trình phân tích XML nhẹ tự viết (không phụ thuộc DOMParser hay @svgr/core bản đầy đủ của Node.js), đảm bảo chạy mượt 100% trên trình duyệt: dán mã SVG, chọn các tuỳ chọn (TypeScript, React Native, tên component), nhận ngay component `.tsx` sẵn sàng dùng, có thể sao chép hoặc tải về.",
+      "Khi dán trực tiếp một file SVG (xuất từ Figma, Illustrator hoặc tải từ thư viện icon) vào JSX, trình biên dịch sẽ báo lỗi ngay vì SVG dùng cú pháp HTML/XML thuần (`class`, `stroke-width`, `fill-rule`...) trong khi JSX bắt buộc camelCase (`className`, `strokeWidth`, `fillRule`). Việc tự tay đổi từng thuộc tính, bọc component, thêm kiểu dữ liệu props và loại bỏ `xmlns` thừa là thao tác lặp đi lặp lại trong mọi dự án React. Công cụ Chuyển đổi SVG sang React Component của Verdbench tự động hoá toàn bộ quy trình này bằng một trình phân tích XML nhẹ tự viết (không phụ thuộc DOMParser hay @svgr/core bản đầy đủ của Node.js), đảm bảo chạy mượt 100% trên trình duyệt: dán mã SVG, chọn các tuỳ chọn (TypeScript, React Native, tên component), nhận ngay component `.tsx` sẵn sàng dùng, có thể sao chép hoặc tải về.",
     features: [
       {
         title: "Chuyển đổi thuộc tính HTML/XML sang JSX chuẩn",
@@ -39,12 +39,12 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         question: "Vì sao công cụ không dùng DOMParser của trình duyệt để phân tích SVG?",
         answer:
-          "Vì DevForge render trước (pre-render) nhiều trang ở phía server khi build để tối ưu SEO, mà DOMParser chỉ tồn tại trong môi trường trình duyệt — gọi nó lúc build sẽ làm quá trình build thất bại. Công cụ tự viết một trình quét chuỗi (regex-based tokenizer) hoạt động giống nhau ở cả server lẫn trình duyệt, vừa an toàn cho build vừa tránh phải tải thêm thư viện XML parser nặng.",
+          "Vì Verdbench render trước (pre-render) nhiều trang ở phía server khi build để tối ưu SEO, mà DOMParser chỉ tồn tại trong môi trường trình duyệt — gọi nó lúc build sẽ làm quá trình build thất bại. Công cụ tự viết một trình quét chuỗi (regex-based tokenizer) hoạt động giống nhau ở cả server lẫn trình duyệt, vừa an toàn cho build vừa tránh phải tải thêm thư viện XML parser nặng.",
       },
       {
         question: "Vì sao không dùng thẳng @svgr/core — thư viện chuẩn mà nhiều công cụ khác dùng?",
         answer:
-          "@svgr/core được thiết kế để chạy trong Node.js (dùng Babel để sinh AST và code), không phải để đóng gói chạy trong trình duyệt — mang nó vào bundle client sẽ kéo theo rất nhiều phụ thuộc không cần thiết, đi ngược lại nguyên tắc 100% client-side nhẹ của DevForge. Một trình phân tích XML tối giản tự viết đủ để xử lý chính xác các file SVG icon thông thường mà không phải đánh đổi kích thước bundle.",
+          "@svgr/core được thiết kế để chạy trong Node.js (dùng Babel để sinh AST và code), không phải để đóng gói chạy trong trình duyệt — mang nó vào bundle client sẽ kéo theo rất nhiều phụ thuộc không cần thiết, đi ngược lại nguyên tắc 100% client-side nhẹ của Verdbench. Một trình phân tích XML tối giản tự viết đủ để xử lý chính xác các file SVG icon thông thường mà không phải đánh đổi kích thước bundle.",
       },
       {
         question: "Tại sao phần tử gốc luôn có thêm `{...props}` dù tôi không có thuộc tính nào tên là props?",

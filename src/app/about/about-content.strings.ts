@@ -3,9 +3,9 @@ import { defineToolStrings } from "@/lib/i18n/tool-strings";
 export const STRINGS = defineToolStrings(
   {
     backHome: "Quay về trang chủ",
-    topTag: "DevForge • Tiện ích lập trình viên 100% Client-Side",
+    topTag: "Verdbench • Tiện ích lập trình viên 100% Client-Side",
     badge: "Nền tảng tiện ích lập trình viên hiện đại",
-    title: "Về chúng tôi — DevForge",
+    title: "Về chúng tôi — Verdbench",
     lead:
       "Hộp công cụ lập trình viên tất cả trong một (All-in-one DevTools), tối ưu hóa tốc độ làm việc hàng ngày với cam kết bảo mật quyền riêng tư không thỏa hiệp.",
     missionTitle: "Sứ mệnh & Triết lý sản phẩm",
@@ -13,10 +13,10 @@ export const STRINGS = defineToolStrings(
       "Là những kỹ sư phần mềm, chúng tôi thường xuyên cần định dạng một đoạn JSON, giải mã Token JWT để kiểm tra payload, chuyển đổi nhanh lệnh cURL từ DevTools sang mã `fetch`/`axios`, hoặc kiểm tra một biểu thức chính quy (Regex).",
     mission2:
       "Tuy nhiên, phần lớn các công cụ trực tuyến hiện nay đều chứa đầy quảng cáo che khuất màn hình, giao diện lỗi thời, hoặc nguy hiểm hơn là **âm thầm gửi dữ liệu nhạy cảm của bạn lên máy chủ bên thứ ba**. Điều này tạo ra rủi ro rò rỉ thông tin nội bộ nghiêm trọng đối với các dự án doanh nghiệp.",
-    missionBoxTitle: "DevForge ra đời để giải quyết triệt để vấn đề này:",
+    missionBoxTitle: "Verdbench ra đời để giải quyết triệt để vấn đề này:",
     missionBoxBody:
       "Cung cấp một bộ công cụ trực quan, thiết kế chuẩn mực cao cấp theo phong cách Emerald hiện đại, hỗ trợ song ngữ và hoạt động **100% phía máy khách (Client-Side)**. Dữ liệu của bạn thuộc về bạn — nó không bao giờ rời khỏi thiết bị của bạn.",
-    valuesTitle: "3 Giá trị cốt lõi tại DevForge",
+    valuesTitle: "3 Giá trị cốt lõi tại Verdbench",
     value1Title: "Bảo mật 100% Client-Side",
     value1Desc:
       "Mọi chuỗi JSON, JWT secret key, cURL header hay token nhạy cảm đều chỉ tồn tại trong bộ nhớ RAM trình duyệt của bạn. Tuyệt đối không có backend API nào thu thập dữ liệu này.",
@@ -27,7 +27,7 @@ export const STRINGS = defineToolStrings(
     value3Desc:
       "Được thiết kế tối giản, sạch sẽ và tôn trọng quyền riêng tư. Chúng tôi chỉ tích hợp vị trí quảng cáo tiêu chuẩn minh bạch để trang trải chi phí CDN duy trì dự án.",
     techTitle: "Kiến trúc & Công nghệ sử dụng",
-    techIntro: "DevForge được xây dựng dựa trên các chuẩn mực công nghệ web hiện đại nhất hiện nay:",
+    techIntro: "Verdbench được xây dựng dựa trên các chuẩn mực công nghệ web hiện đại nhất hiện nay:",
     tech1: "Khung kiến trúc ứng dụng & SSR hiệu năng cao",
     tech2: "Thuật toán băm SHA/MD5 & mật mã học trực tiếp trên trình duyệt",
     tech3: "Hệ thống thiết kế giao diện linh hoạt với Emerald Dark/Light theme",
@@ -40,18 +40,18 @@ export const STRINGS = defineToolStrings(
     contactTag: "Kết nối & Phản hồi",
     contactTitle: "Bạn có đề xuất tính năng hoặc ý kiến đóng góp?",
     contactBody:
-      "DevForge liên tục được cải tiến dựa trên phản hồi của cộng đồng lập trình viên. Nếu bạn phát hiện lỗi, cần bổ sung ngôn ngữ xuất code mới hoặc muốn đóng góp ý tưởng, đừng ngần ngại liên hệ với chúng tôi!",
+      "Verdbench liên tục được cải tiến dựa trên phản hồi của cộng đồng lập trình viên. Nếu bạn phát hiện lỗi, cần bổ sung ngôn ngữ xuất code mới hoặc muốn đóng góp ý tưởng, đừng ngần ngại liên hệ với chúng tôi!",
     contactButton: "Gửi phản hồi qua Email (leninh2004@gmail.com)",
-    mailSubject: "[DevForge Feedback] Góp ý tính năng",
-    backToDashboard: "← Quay lại Bảng điều khiển DevForge",
+    mailSubject: "[Verdbench Feedback] Góp ý tính năng",
+    backToDashboard: "← Quay lại Bảng điều khiển Verdbench",
     privacy: "Chính sách bảo mật",
     terms: "Điều khoản dịch vụ",
   },
   {
     backHome: "Back to home",
-    topTag: "DevForge • 100% client-side developer utilities",
+    topTag: "Verdbench • 100% client-side developer utilities",
     badge: "A modern developer-utilities platform",
-    title: "About us — DevForge",
+    title: "About us — Verdbench",
     lead:
       "An all-in-one developer toolbox that speeds up your everyday work with an uncompromising commitment to privacy.",
     missionTitle: "Mission & product philosophy",
@@ -59,10 +59,10 @@ export const STRINGS = defineToolStrings(
       "As software engineers we constantly need to format a piece of JSON, decode a JWT to inspect its payload, turn a cURL command from DevTools into `fetch`/`axios` code, or test a regular expression.",
     mission2:
       "Yet most online tools today are full of ads that cover the screen, have dated interfaces or, worse, **quietly send your sensitive data to third-party servers**. That is a serious risk of leaking internal information in company projects.",
-    missionBoxTitle: "DevForge was created to solve this problem for good:",
+    missionBoxTitle: "Verdbench was created to solve this problem for good:",
     missionBoxBody:
       "A set of intuitive, high-quality tools in a modern Emerald style, bilingual and running **100% on the client side**. Your data belongs to you — it never leaves your device.",
-    valuesTitle: "3 core values at DevForge",
+    valuesTitle: "3 core values at Verdbench",
     value1Title: "100% client-side security",
     value1Desc:
       "Every JSON string, JWT secret, cURL header or sensitive token lives only in your browser's memory. No backend API ever collects this data.",
@@ -73,7 +73,7 @@ export const STRINGS = defineToolStrings(
     value3Desc:
       "Minimal, clean and respectful of your privacy. We only include a transparent, standard ad slot to cover the CDN costs of keeping the project alive.",
     techTitle: "Architecture & technology",
-    techIntro: "DevForge is built on today's most modern web-technology standards:",
+    techIntro: "Verdbench is built on today's most modern web-technology standards:",
     tech1: "Application framework and high-performance SSR",
     tech2: "SHA/MD5 hashing and cryptography directly in the browser",
     tech3: "A flexible design system with the Emerald dark/light theme",
@@ -86,10 +86,10 @@ export const STRINGS = defineToolStrings(
     contactTag: "Connect & feedback",
     contactTitle: "Have a feature suggestion or feedback?",
     contactBody:
-      "DevForge keeps improving thanks to feedback from the developer community. If you find a bug, need another code-export language or want to share an idea, don't hesitate to get in touch!",
+      "Verdbench keeps improving thanks to feedback from the developer community. If you find a bug, need another code-export language or want to share an idea, don't hesitate to get in touch!",
     contactButton: "Send feedback by email (leninh2004@gmail.com)",
-    mailSubject: "[DevForge Feedback] Feature suggestion",
-    backToDashboard: "← Back to the DevForge dashboard",
+    mailSubject: "[Verdbench Feedback] Feature suggestion",
+    backToDashboard: "← Back to the Verdbench dashboard",
     privacy: "Privacy Policy",
     terms: "Terms of Service",
   }

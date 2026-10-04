@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     toolName: "So sánh văn bản & Tìm khác biệt (Text Diff Checker)",
     category: "Nhóm Văn bản (Text)",
     overview:
-      "So sánh hai phiên bản văn bản (Text Diff) là nghiệp vụ cốt lõi trong kiểm soát phiên bản (Version Control - Git), đánh giá mã nguồn (Code Review) và đối soát tài liệu pháp lý. Tiện ích Text Diff Checker của DevForge được xây dựng dựa trên thuật toán Eugene Myers Diff (thuật toán nền tảng của lệnh 'git diff'), cho phép bạn so sánh hai đoạn văn bản hoặc mã nguồn với độ chính xác tuyệt đối. Hỗ trợ hiển thị dạng phân chia hai cột (Split View) hoặc dạng hợp nhất (Unified View), cùng 3 mức độ chi tiết (so sánh theo dòng, theo từ hoặc theo từng ký tự).",
+      "So sánh hai phiên bản văn bản (Text Diff) là nghiệp vụ cốt lõi trong kiểm soát phiên bản (Version Control - Git), đánh giá mã nguồn (Code Review) và đối soát tài liệu pháp lý. Tiện ích Text Diff Checker của Verdbench được xây dựng dựa trên thuật toán Eugene Myers Diff (thuật toán nền tảng của lệnh 'git diff'), cho phép bạn so sánh hai đoạn văn bản hoặc mã nguồn với độ chính xác tuyệt đối. Hỗ trợ hiển thị dạng phân chia hai cột (Split View) hoặc dạng hợp nhất (Unified View), cùng 3 mức độ chi tiết (so sánh theo dòng, theo từ hoặc theo từng ký tự).",
     features: [
       {
         title: "Thuật toán Myers Diff chuẩn xác",
@@ -66,7 +66,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
           "Khi một dự án chạy công cụ tự động format code (như Prettier hoặc ESLint), hàng trăm dòng code có thể bị thay đổi khoảng cách thụt lề (indentation 2 spaces vs 4 spaces) mà không thay đổi logic phần mềm. Tính năng 'Bỏ qua khoảng trắng' loại trừ các thay đổi về khoảng trắng/tab, giúp bạn chỉ tập trung vào những thay đổi logic thực sự của code.",
       },
       {
-        question: "Đoạn Unified Diff sao chép từ DevForge có áp dụng được vào Git không?",
+        question: "Đoạn Unified Diff sao chép từ Verdbench có áp dụng được vào Git không?",
         answer:
           "Có. Định dạng Unified Diff sao chép từ công cụ tuân thủ chặt chẽ định dạng patch tiêu chuẩn. Bạn có thể lưu đoạn diff vào một tệp tin `changes.patch` và chạy lệnh `git apply changes.patch` trong terminal để áp dụng trực tiếp các thay đổi vào dự án.",
       },

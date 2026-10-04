@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     toolName: "Trình tạo UUID / ULID & Tính mã băm (UUID/ULID & Hash Generator)",
     category: "Nhóm Dữ liệu (Data)",
     overview:
-      "Khóa chính (Primary Keys), mã định danh duy nhất (Unique Identifiers) và mã băm toàn vẹn (Cryptographic Hashes) là nền tảng cốt lõi trong thiết kế cơ sở dữ liệu, bảo mật mật khẩu và kiểm tra tính toàn vẹn tệp tin. Tiện ích này của DevForge cung cấp bộ công cụ tất cả trong một: sinh hàng loạt UUID v4 (ngẫu nhiên), UUID v7 (sắp xếp theo thời gian tối ưu cho cơ sở dữ liệu B-Tree), ULID (26 ký tự Crockford Base32), cùng bộ tính mã băm tức thì (MD5, SHA-1, SHA-256, SHA-384, SHA-512) cho cả văn bản và tệp tin kéo thả trực tiếp bằng Web Crypto API nguyên bản.",
+      "Khóa chính (Primary Keys), mã định danh duy nhất (Unique Identifiers) và mã băm toàn vẹn (Cryptographic Hashes) là nền tảng cốt lõi trong thiết kế cơ sở dữ liệu, bảo mật mật khẩu và kiểm tra tính toàn vẹn tệp tin. Tiện ích này của Verdbench cung cấp bộ công cụ tất cả trong một: sinh hàng loạt UUID v4 (ngẫu nhiên), UUID v7 (sắp xếp theo thời gian tối ưu cho cơ sở dữ liệu B-Tree), ULID (26 ký tự Crockford Base32), cùng bộ tính mã băm tức thì (MD5, SHA-1, SHA-256, SHA-384, SHA-512) cho cả văn bản và tệp tin kéo thả trực tiếp bằng Web Crypto API nguyên bản.",
     features: [
       {
         title: "Hỗ trợ UUID v7 mới nhất (RFC 9562)",
@@ -79,7 +79,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         question: "Tính mã băm tệp tin (File Checksum) dung lượng lớn trên trình duyệt có an toàn và tốn RAM không?",
         answer:
-          "DevForge sử dụng API HTML5 FileReader đọc dữ liệu tệp tin dưới dạng mảng byte cục bộ (ArrayBuffer) và truyền thẳng vào Web Crypto API của trình duyệt. Tệp tin không bao giờ được upload lên internet. Quá trình xử lý diễn ra tức thì và giải phóng bộ nhớ ngay sau khi băm xong.",
+          "Verdbench sử dụng API HTML5 FileReader đọc dữ liệu tệp tin dưới dạng mảng byte cục bộ (ArrayBuffer) và truyền thẳng vào Web Crypto API của trình duyệt. Tệp tin không bao giờ được upload lên internet. Quá trình xử lý diễn ra tức thì và giải phóng bộ nhớ ngay sau khi băm xong.",
       },
       {
         question: "Hàm băm (Hash Function) khác thuật toán mã hóa (Encryption) như thế nào?",

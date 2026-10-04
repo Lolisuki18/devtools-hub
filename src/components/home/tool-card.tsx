@@ -85,7 +85,7 @@ export function ToolCard({ tool }: ToolCardProps) {
             </span>
           ) : (
             <span className="font-mono text-[10px] text-muted-foreground/50">
-              DevForge
+              Verdbench
             </span>
           )}
         </div>

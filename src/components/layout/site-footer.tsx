@@ -38,7 +38,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
             >
               <BrandLogo size={24} withGlow={false} />
               <span className="font-bold text-base tracking-tight text-foreground">
-                Dev<span className="text-gradient-brand">Forge</span>
+                Verd<span className="text-gradient-brand">bench</span>
               </span>
             </Link>
             <p className="text-xs text-muted-foreground max-w-sm leading-relaxed">
@@ -100,7 +100,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
         {/* Bottom copyright & AdSense disclosure notice */}
         <div className="flex flex-col items-center justify-between gap-3 border-t border-border/40 pt-4 text-xs text-muted-foreground sm:flex-row">
           <p>
-            &copy; {new Date().getFullYear()} DevForge. All rights reserved.
+            &copy; {new Date().getFullYear()} Verdbench. All rights reserved.
           </p>
           <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
             <ShieldCheck className="size-3.5 text-emerald-700 dark:text-emerald-400" />

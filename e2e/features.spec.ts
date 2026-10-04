@@ -182,7 +182,7 @@ test.describe("site pages follow the language setting", () => {
     const expectations: [string, RegExp][] = [
       ["/privacy-policy", /Privacy Policy/],
       ["/terms", /Terms of Service/],
-      ["/about", /About us — DevForge/],
+      ["/about", /About us — Verdbench/],
       ["/shortcuts", /Keyboard shortcuts/],
     ];
     for (const [path, heading] of expectations) {
@@ -198,7 +198,7 @@ test.describe("site pages follow the language setting", () => {
     await page.goto("/privacy-policy");
     await expect(page.locator("h1").first()).toHaveText("Chính sách bảo mật (Privacy Policy)");
     await page.goto("/about");
-    await expect(page.locator("h1").first()).toHaveText("Về chúng tôi — DevForge");
+    await expect(page.locator("h1").first()).toHaveText("Về chúng tôi — Verdbench");
   });
 
   test("the shortcuts page only documents shortcuts that exist", async ({ page }) => {

@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     toolName: "Chuyển JSON sang Code (JSON to TypeScript, C#, Java, Dart Converter)",
     category: "Nhóm Dữ liệu (Data)",
     overview:
-      "Trong quy trình phát triển phần mềm hiện đại, việc viết các lớp mô hình dữ liệu (Data Transfer Objects - DTO, Models, Interfaces) từ các phản hồi API dạng JSON tiêu tốn rất nhiều thời gian và dễ phát sinh lỗi đánh máy sai tên thuộc tính. Tiện ích JSON to Code của DevForge sử dụng bộ máy chuyển đổi kiểu dữ liệu tĩnh mạnh mẽ (quicktype-core engine chạy trực tiếp trên trình duyệt), giúp tự động suy luận kiểu dữ liệu, quan hệ lồng nhau và sinh mã nguồn chuẩn convention cho 4 ngôn ngữ phổ biến nhất: TypeScript, C# (.NET), Java và Dart (Flutter).",
+      "Trong quy trình phát triển phần mềm hiện đại, việc viết các lớp mô hình dữ liệu (Data Transfer Objects - DTO, Models, Interfaces) từ các phản hồi API dạng JSON tiêu tốn rất nhiều thời gian và dễ phát sinh lỗi đánh máy sai tên thuộc tính. Tiện ích JSON to Code của Verdbench sử dụng bộ máy chuyển đổi kiểu dữ liệu tĩnh mạnh mẽ (quicktype-core engine chạy trực tiếp trên trình duyệt), giúp tự động suy luận kiểu dữ liệu, quan hệ lồng nhau và sinh mã nguồn chuẩn convention cho 4 ngôn ngữ phổ biến nhất: TypeScript, C# (.NET), Java và Dart (Flutter).",
     features: [
       {
         title: "Tự động suy luận kiểu thông minh",
@@ -68,12 +68,12 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         question: "Công cụ xử lý thế nào nếu trường JSON lúc là số, lúc là chuỗi (hoặc null)?",
         answer:
-          "Bộ máy phân tích của DevForge sẽ tự động suy luận kiểu hợp nhất (Union Type trong TypeScript như `string | number`, hoặc `object` / `dynamic` trong C# và Dart). Nếu một thuộc tính xuất hiện trong một object nhưng vắng mặt trong object khác, nó sẽ được tự động đánh dấu là tùy chọn (Optional `?`).",
+          "Bộ máy phân tích của Verdbench sẽ tự động suy luận kiểu hợp nhất (Union Type trong TypeScript như `string | number`, hoặc `object` / `dynamic` trong C# và Dart). Nếu một thuộc tính xuất hiện trong một object nhưng vắng mặt trong object khác, nó sẽ được tự động đánh dấu là tùy chọn (Optional `?`).",
       },
       {
         question: "Mã nguồn sinh ra có an toàn để đưa vào dự án Production thương mại không?",
         answer:
-          "Có. Mã nguồn sinh ra là mã TypeScript/C#/Java/Dart hoàn toàn trong sạch, không chứa bất kỳ dependency phụ thuộc nào vào DevForge. Toàn bộ bản quyền của mã nguồn được tạo ra thuộc về bạn 100%.",
+          "Có. Mã nguồn sinh ra là mã TypeScript/C#/Java/Dart hoàn toàn trong sạch, không chứa bất kỳ dependency phụ thuộc nào vào Verdbench. Toàn bộ bản quyền của mã nguồn được tạo ra thuộc về bạn 100%.",
       },
     ],
   };

@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     toolName: "Trực quan hóa PostgreSQL EXPLAIN ANALYZE (Query Plan Visualizer)",
     category: "Nhóm Dữ liệu (Data)",
     overview:
-      "Tối ưu hóa truy vấn cơ sở dữ liệu là kỹ năng sống còn của mọi kỹ sư Backend và Database Administrator (DBA). Lệnh `EXPLAIN (ANALYZE, BUFFERS)` trong PostgreSQL cung cấp toàn bộ bức tranh chi tiết về cách bộ lập lịch (Query Planner / Optimizer) quét bảng, chọn thuật toán Join, sắp xếp và sử dụng bộ nhớ đệm RAM. Tuy nhiên, kết quả thô trả về dưới dạng văn bản thụt đầu dòng phức tạp thường rất khó đọc và dễ bỏ sót các điểm nghẽn hiệu năng quan trọng. Công cụ PostgreSQL EXPLAIN ANALYZE Visualizer của DevForge phân tích cú pháp 100% tại trình duyệt cả 2 định dạng TEXT và JSON, biến dữ liệu thực thi thành sơ đồ cây phân cấp trực quan, tự động làm nổi bật các điểm nghẽn tiêu tốn trên 30% thời gian, phát hiện tình trạng quét toàn bộ bảng (Seq Scan) lãng phí, cảnh báo dữ liệu thống kê lỗi thời (Stale Statistics) và đưa ra các khuyến nghị tối ưu hóa chỉ mục (Index) chuẩn xác nhất.",
+      "Tối ưu hóa truy vấn cơ sở dữ liệu là kỹ năng sống còn của mọi kỹ sư Backend và Database Administrator (DBA). Lệnh `EXPLAIN (ANALYZE, BUFFERS)` trong PostgreSQL cung cấp toàn bộ bức tranh chi tiết về cách bộ lập lịch (Query Planner / Optimizer) quét bảng, chọn thuật toán Join, sắp xếp và sử dụng bộ nhớ đệm RAM. Tuy nhiên, kết quả thô trả về dưới dạng văn bản thụt đầu dòng phức tạp thường rất khó đọc và dễ bỏ sót các điểm nghẽn hiệu năng quan trọng. Công cụ PostgreSQL EXPLAIN ANALYZE Visualizer của Verdbench phân tích cú pháp 100% tại trình duyệt cả 2 định dạng TEXT và JSON, biến dữ liệu thực thi thành sơ đồ cây phân cấp trực quan, tự động làm nổi bật các điểm nghẽn tiêu tốn trên 30% thời gian, phát hiện tình trạng quét toàn bộ bảng (Seq Scan) lãng phí, cảnh báo dữ liệu thống kê lỗi thời (Stale Statistics) và đưa ra các khuyến nghị tối ưu hóa chỉ mục (Index) chuẩn xác nhất.",
     features: [
       {
         title: "Hỗ trợ linh hoạt cả 2 định dạng TEXT và JSON",
@@ -92,12 +92,12 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         question: "Làm thế nào để xuất định dạng JSON từ psql hoặc ứng dụng?",
         answer:
-          "Bạn chỉ cần thêm tùy chọn `FORMAT JSON` vào câu lệnh EXPLAIN: `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) SELECT ...;`. Kết quả trả về sẽ là một chuỗi JSON có cấu trúc đầy đủ, bạn có thể sao chép nguyên văn và dán vào DevForge để trực quan hóa.",
+          "Bạn chỉ cần thêm tùy chọn `FORMAT JSON` vào câu lệnh EXPLAIN: `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) SELECT ...;`. Kết quả trả về sẽ là một chuỗi JSON có cấu trúc đầy đủ, bạn có thể sao chép nguyên văn và dán vào Verdbench để trực quan hóa.",
       },
       {
         question: "Dữ liệu kế hoạch truy vấn của tôi có bị gửi lên máy chủ bên ngoài không?",
         answer:
-          "Tuyệt đối không. Kế hoạch thực thi EXPLAIN có thể chứa tên bảng, tên cột và giá trị hằng số nhạy cảm của doanh nghiệp bạn. Vì vậy, công cụ của DevForge được xây dựng để chạy 100% trong bộ nhớ trình duyệt qua JavaScript. Không có bất kỳ dòng chữ hay dữ liệu nào được truyền tải qua mạng internet.",
+          "Tuyệt đối không. Kế hoạch thực thi EXPLAIN có thể chứa tên bảng, tên cột và giá trị hằng số nhạy cảm của doanh nghiệp bạn. Vì vậy, công cụ của Verdbench được xây dựng để chạy 100% trong bộ nhớ trình duyệt qua JavaScript. Không có bất kỳ dòng chữ hay dữ liệu nào được truyền tải qua mạng internet.",
       },
     ],
   };

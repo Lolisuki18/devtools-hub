@@ -26,8 +26,8 @@ const fontMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "DevForge - Bộ công cụ lập trình",
-    template: "%s | DevForge",
+    default: "Verdbench - Bộ công cụ lập trình",
+    template: "%s | Verdbench",
   },
   description:
     "Xưởng công cụ tiện ích lập trình mạnh mẽ, hiện đại và bảo mật dành cho lập trình viên.",

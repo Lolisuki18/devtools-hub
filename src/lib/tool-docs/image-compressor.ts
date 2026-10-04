@@ -42,7 +42,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         question: "Ảnh có bị tải lên máy chủ không?",
         answer:
-          "Không. Tệp được đọc bằng createImageBitmap, vẽ lên canvas và mã hoá lại hoàn toàn trong bộ nhớ trình duyệt. DevForge không có backend nên không có nơi nào để nhận ảnh của bạn.",
+          "Không. Tệp được đọc bằng createImageBitmap, vẽ lên canvas và mã hoá lại hoàn toàn trong bộ nhớ trình duyệt. Verdbench không có backend nên không có nơi nào để nhận ảnh của bạn.",
       },
       {
         question: "Vì sao ảnh PNG sau nén đôi khi còn lớn hơn ảnh gốc?",

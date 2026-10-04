@@ -10,7 +10,7 @@ export const STRINGS = defineToolStrings(
     signatureSuccessfullyGeneratedAndVerified: "Chữ ký vừa được sinh và xác thực thành công với Secret Key.",
     defensiveSignatureVerificationSandbox: "Môi trường kiểm thử chữ ký số (Web Crypto API)",
     hmacSecretKey: "Khóa bí mật (HMAC Secret Key):",
-    enterSecretKeyEG: "Nhập secret key của bạn (ví dụ: devforge-secret-key-2026)...",
+    enterSecretKeyEG: "Nhập secret key của bạn (ví dụ: verdbench-secret-key-2026)...",
     signatureValidVerified: "Chữ ký hợp lệ (Signature Valid)",
     signatureInvalidKeyMismatch: "Chữ ký không hợp lệ (Signature Invalid / Mismatched)",
     thisTokenUsesAlgNone: "Token này có `alg: none`, không chứa chữ ký mã hóa.",

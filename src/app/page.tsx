@@ -52,7 +52,7 @@ export default function Home() {
             <div className="flex items-center gap-3.5">
               <BrandLogo size={46} withGlow className="shrink-0" />
               <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-                Dev<span className="text-gradient-brand">Forge</span>
+                Verd<span className="text-gradient-brand">bench</span>
               </h1>
             </div>
             <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
