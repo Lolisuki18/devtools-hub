@@ -46,6 +46,10 @@ Conventions worth knowing:
 - UI text goes in a typed `*.strings.ts` dictionary next to the component (`defineToolStrings` + `useToolStrings`). Put
   `{name}` placeholders in the string and fill them with `fmt(ui.key, { name })`; a unit test checks that vi and en use the
   same placeholders. Long-form pages (about, privacy, terms, shortcuts) use `RichText` for `**bold**`, `` `code` `` and `[links](/path)`.
+- SEO: tool pages are client components, so each tool folder has a `layout.tsx` that exports `toolMetadata("<id>")`
+  (title, description, canonical, Open Graph, Twitter; created by `npm run new-tool`, and a unit test fails without it).
+  Static pages use `pageMetadata({ title, description, path })` from `src/lib/seo.ts`. The public origin comes from
+  `NEXT_PUBLIC_SITE_URL` (inlined at build time — set it in the host's environment before building).
 - No `eval` / `new Function` anywhere (the CSP forbids it), so libraries that compile code at runtime (e.g. Ajv) cannot be used —
   see `json-schema-validator-utils.ts` for an interpreter-style alternative.
 - `ShareButton` puts tool state in the URL hash (deflate-compressed, never uploaded) and remembers it in `localStorage`.

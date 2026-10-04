@@ -14,12 +14,23 @@ import { ToolExplorer } from "@/components/home/tool-explorer";
 import { useLanguage } from "@/components/language-provider";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export default function Home() {
   const { dict } = useLanguage();
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_NAME,
+    url: SITE_URL,
+    description: SITE_DESCRIPTION,
+    inLanguage: ["vi", "en"],
+  };
+
   return (
     <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-8 sm:px-6 lg:px-8 md:py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* Ambient background glow */}
       <div
         aria-hidden
@@ -53,6 +64,7 @@ export default function Home() {
               <BrandLogo size={46} withGlow className="shrink-0" />
               <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
                 Verd<span className="text-gradient-brand">bench</span>
+                <span className="sr-only"> — {dict.home.h1Suffix}</span>
               </h1>
             </div>
             <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -142,7 +154,8 @@ export default function Home() {
 
       {/* Main Tool Explorer: Search, Filters & Cards Grid */}
       <main>
-        <ToolExplorer />
+        <h2 className="sr-only">{dict.home.toolsHeading}</h2>
+      <ToolExplorer />
       </main>
 
       {/* Footer */}

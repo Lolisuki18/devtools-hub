@@ -1,5 +1,7 @@
 "use client";
 
+import { SITE_URL } from "@/lib/site";
+import { toolPath } from "@/lib/seo";
 import { useState } from "react";
 import {
 BookOpen,
@@ -115,13 +117,14 @@ export function ToolDocumentation({
         "name": `Verdbench - ${toolName}`,
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "All (Web Browser)",
+        "inLanguage": ["vi", "en"],
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD",
         },
         "description": typeof overview === "string" ? overview : `${toolName} trực tuyến 100% Client-Side.`,
-        "url": canonicalUrl || `https://verdbench.ninhhub.id.vn/${toolId}`,
+        "url": canonicalUrl || `${SITE_URL}${toolPath(toolId)}`,
       },
       {
         "@type": "FAQPage",

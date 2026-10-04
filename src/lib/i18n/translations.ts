@@ -46,6 +46,8 @@ export interface Dictionary {
     searchPlaceholder: string;
     noToolsFound: (query: string) => string;
     badgeLive: string;
+    h1Suffix: string;
+    toolsHeading: string;
     allTools: string;
     showingCount: (count: number, total: number) => string;
     clearSearch: string;
@@ -247,6 +249,8 @@ const vi: Dictionary = {
     searchPlaceholder: "Tìm công cụ theo tên hoặc mô tả...",
     noToolsFound: (query: string) => `Không tìm thấy công cụ nào khớp với "${query}".`,
     badgeLive: "Sẵn sàng hoạt động",
+    h1Suffix: "Bộ công cụ lập trình online miễn phí",
+    toolsHeading: "Tất cả công cụ lập trình",
     allTools: "Tất cả công cụ",
     showingCount: (count: number, total: number) => `Hiển thị ${count}/${total} công cụ`,
     clearSearch: "Xóa bộ lọc",
@@ -652,6 +656,8 @@ const en: Dictionary = {
     searchPlaceholder: "Search tools by name or description...",
     noToolsFound: (query: string) => `No tools match "${query}".`,
     badgeLive: "Client-side workspace",
+    h1Suffix: "Free online developer tools",
+    toolsHeading: "All developer tools",
     allTools: "All Tools",
     showingCount: (count: number, total: number) => `Showing ${count} of ${total} tools`,
     clearSearch: "Clear filter",

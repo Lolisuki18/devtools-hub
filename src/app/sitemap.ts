@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
 import { toolsRegistry } from "@/lib/tools-registry";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://verdbench.ninhhub.id.vn";
+const BASE_URL = SITE_URL;
 
-/** ISO date string for lastModified — set once per build */
-const LAST_MODIFIED = new Date("2026-10-01T00:00:00.000Z");
+/** The site is statically generated, so the build date is when every page was last (re)built. */
+const LAST_MODIFIED = new Date();
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // ── 1. Home ───────────────────────────────────────────────────────────────

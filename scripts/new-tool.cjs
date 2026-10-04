@@ -174,6 +174,19 @@ export default function ${pascal}Page() {
 );
 
 write(
+  `src/app/${id}/layout.tsx`,
+  `import { toolMetadata } from "@/lib/seo";
+
+// Gives this tool its own title, description, canonical URL and social-share tags (its page is a client component, which cannot export metadata).
+export const metadata = toolMetadata(${q(id)});
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return children;
+}
+`
+);
+
+write(
   `src/lib/tool-docs/${id}.ts`,
   `import type { ToolDocumentationProps } from "@/components/shared/tool-documentation";
 

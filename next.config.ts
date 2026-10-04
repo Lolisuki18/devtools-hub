@@ -68,9 +68,11 @@ const nextConfig: NextConfig = {
     ];
   },
   turbopack: {
+    // Browser-only: a few client libraries (tesseract.js, transformers.js) probe for Node's fs/path. The server must
+    // keep the real modules — Next.js itself needs `path` when it renders metadata images (opengraph-image, apple-icon).
     resolveAlias: {
-      fs: "./src/lib/empty-shim.ts",
-      path: "./src/lib/empty-shim.ts",
+      fs: { browser: "./src/lib/empty-shim.ts" },
+      path: { browser: "./src/lib/empty-shim.ts" },
     },
   },
   webpack: (config, { isServer }) => {
