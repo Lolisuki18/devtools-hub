@@ -29,7 +29,7 @@ export default function Home() {
   };
 
   return (
-    <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-8 sm:px-6 lg:px-8 md:py-10">
+    <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-5 sm:gap-10 sm:px-6 lg:px-8 md:py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* Ambient background glow */}
       <div
@@ -46,11 +46,11 @@ export default function Home() {
       </div>
 
       {/* Hero Section: Balanced 2-Column layout on desktop */}
-      <section className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+      <section className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-12">
         {/* Left Column: Title, Subtitle & Glassmorphic Status Bar */}
-        <div className="flex flex-col gap-5 lg:col-span-7">
+        <div className="flex flex-col gap-3 sm:gap-5 lg:col-span-7">
           {/* Eyebrow status pill */}
-          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-3 py-1 text-xs font-medium text-emerald-700 backdrop-blur-sm dark:bg-emerald-500/10 dark:text-emerald-300">
+          <div className="hidden w-fit items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-3 py-1 sm:inline-flex text-xs font-medium text-emerald-700 backdrop-blur-sm dark:bg-emerald-500/10 dark:text-emerald-300">
             <span className="relative flex size-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex size-2 rounded-full bg-emerald-500"></span>
@@ -61,8 +61,8 @@ export default function Home() {
           {/* Main Title & Subtitle */}
           <div className="space-y-3">
             <div className="flex items-center gap-3.5">
-              <BrandLogo size={46} withGlow className="shrink-0" />
-              <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+              <BrandLogo size={40} withGlow className="shrink-0" />
+              <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
                 Verd<span className="text-gradient-brand">bench</span>
                 <span className="sr-only"> — {dict.home.h1Suffix}</span>
               </h1>
@@ -73,7 +73,7 @@ export default function Home() {
           </div>
 
           {/* Inline Glassmorphism Status Bar / Pill Badges */}
-          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+          <div className="hidden flex-wrap items-center gap-2.5 pt-1 sm:flex">
             <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-3.5 py-1.5 text-xs text-muted-foreground shadow-xs backdrop-blur-md transition-colors hover:border-emerald-500/30">
               <Terminal className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               <span className="font-semibold text-foreground">
@@ -96,8 +96,8 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Right Column: High-tech Developer Environment Widget (Fills desktop void) */}
-        <div className="flex flex-col lg:col-span-5">
+        {/* Right Column: privacy facts. Hidden on phones (the footer and /privacy-policy carry the same promise) so the tool search stays above the fold. */}
+        <div className="hidden flex-col lg:col-span-5 lg:flex">
           <div className="relative overflow-hidden rounded-2xl border border-border/70 bg-card/50 p-5 shadow-xs backdrop-blur-md">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-border/50 pb-3">

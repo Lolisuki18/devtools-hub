@@ -18,6 +18,7 @@ import {
   CommandShortcut,
 } from "@/components/ui/command";
 import { toolCategories, toolsRegistry } from "@/lib/tools-registry";
+import { normalizeSearch, toolSearchParts } from "@/lib/tool-search";
 import { useLanguage } from "@/components/language-provider";
 import { useFavorites, useRecents } from "@/lib/tool-preferences";
 
@@ -41,7 +42,7 @@ export default function CommandPaletteDialog({
       <CommandItem
         key={`${prefix}-${tool.id}`}
         value={`${prefix}-${tool.id}`}
-        keywords={[title, tool.id, dict.tools[tool.id].description, dict.categories[tool.category], tool.href.slice(1)]}
+        keywords={[...toolSearchParts(tool.id, title, dict.tools[tool.id].description), normalizeSearch(title), dict.categories[tool.category], tool.href.slice(1)]}
         onSelect={() => navigate(tool.href)}
       >
         <tool.icon />
