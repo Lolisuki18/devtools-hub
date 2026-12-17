@@ -138,7 +138,7 @@ export function ImageCompressor({ icon }: ImageCompressorProps) {
         <>
           <Button size="sm" onClick={handleDownload} disabled={!result || busy} className="gap-1.5">
             <Download className="size-3.5" />
-            <span className="hidden sm:inline">{t.download}</span>
+            <span className="sr-only sm:not-sr-only">{t.download}</span>
           </Button>
           <Button
             variant="ghost"
@@ -148,7 +148,7 @@ export function ImageCompressor({ icon }: ImageCompressorProps) {
             className="gap-1.5 text-muted-foreground hover:text-foreground"
           >
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{t.clear}</span>
+            <span className="sr-only sm:not-sr-only">{t.clear}</span>
           </Button>
         </>
       }

@@ -82,7 +82,7 @@ export function JsonDiff({ icon }: JsonDiffProps) {
             className="gap-1.5"
           >
             <ArrowLeftRight className="size-3.5" />
-            <span className="hidden sm:inline">{t.swap}</span>
+            <span className="sr-only sm:not-sr-only">{t.swap}</span>
           </Button>
           <DownloadButton content={outcome.ok ? JSON.stringify(outcome.result.changes, null, 2) : null} filename="json-diff.json" mime="application/json" />
           <Button
@@ -95,7 +95,7 @@ export function JsonDiff({ icon }: JsonDiffProps) {
             className="gap-1.5 text-muted-foreground hover:text-foreground"
           >
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.clear}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.clear}</span>
           </Button>
         </>
       }
