@@ -52,11 +52,15 @@ export function telPayload(phone: string): string {
   return cleaned ? `tel:${cleaned}` : "";
 }
 
-/** URLs without a scheme (`example.com`) get `https://` so phones open them as links. */
+/**
+ * URLs without a scheme (`example.com`) get `https://` so phones open them as links. A scheme is `name://` or `name:`
+ * followed by something that is not a port, so `localhost:3000` and `example.com:8080/a` are hosts, `mailto:a@b.co` is not.
+ */
 export function normalizeUrl(url: string): string {
   const trimmed = url.trim();
   if (!trimmed) return "";
-  return /^[a-z][a-z0-9+.-]*:/i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  const hasScheme = /^[a-z][a-z0-9+-]*:\/\//i.test(trimmed) || /^[a-z][a-z0-9+-]*:(?!\d+(?:[/?#]|$))/i.test(trimmed);
+  return hasScheme ? trimmed : `https://${trimmed}`;
 }
 
 export function buildPayload(kind: QrKind, f: QrFields): string {
@@ -143,7 +147,7 @@ export function payloadBytes(payload: string): number {
  * Converts a `data:` URL into a Blob without `fetch`: the site's CSP (`connect-src 'self'`) refuses to fetch data: URLs.
  */
 export function dataUrlToBlob(dataUrl: string): Blob {
-  const match = /^data:([^;,]+)?(;base64)?,(.*)$/s.exec(dataUrl);
+  const match = /^data:([^;,]+)?(;base64)?,([\s\S]*)$/.exec(dataUrl);
   if (!match) throw new TypeError("Not a data URL");
   const [, mime = "application/octet-stream", base64, body] = match;
   const binary = base64 ? atob(body) : decodeURIComponent(body);

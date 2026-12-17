@@ -38,6 +38,9 @@ describe("qr-code-generator-utils", () => {
     expect(normalizeUrl("http://x.test")).toBe("http://x.test");
     expect(normalizeUrl("mailto:a@b.co")).toBe("mailto:a@b.co");
     expect(normalizeUrl("  ")).toBe("");
+    expect(normalizeUrl("localhost:3000/x")).toBe("https://localhost:3000/x");
+    expect(normalizeUrl("example.com:8080")).toBe("https://example.com:8080");
+    expect(normalizeUrl("sub.example.com")).toBe("https://sub.example.com");
   });
 
   it("dispatches by kind", () => {

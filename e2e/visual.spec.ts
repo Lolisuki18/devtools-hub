@@ -12,6 +12,11 @@ const PAGES = [
   { name: "unit-converter", path: "/unit-converter" },
   { name: "json-diff", path: "/json-diff" },
   { name: "url-parser", path: "/url-parser" },
+  { name: "case-converter", path: "/case-converter" },
+  { name: "json-path-tester", path: "/json-path-tester" },
+  { name: "pem-decoder", path: "/pem-decoder" },
+  { name: "qr-code-generator", path: "/qr-code-generator" },
+  { name: "qr-code-reader", path: "/qr-code-reader" },
 ];
 
 test.use({ viewport: { width: 1280, height: 800 } });
