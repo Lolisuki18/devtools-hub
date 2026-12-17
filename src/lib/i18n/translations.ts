@@ -548,6 +548,16 @@ const vi: Dictionary = {
       description:
         "Tính dải địa chỉ, mặt nạ, broadcast và số host của IPv4/IPv6 CIDR; kiểm tra IP có nằm trong dải và chia nhỏ subnet.",
     },
+    "json-csv-converter": {
+      title: "JSON ↔ CSV",
+      description:
+        "Đổi qua lại giữa mảng JSON và CSV, hỗ trợ dấu phân cách, ngoặc kép và lồng nhau",
+    },
+    "env-json-converter": {
+      title: ".env ↔ JSON",
+      description:
+        "Đổi tệp .env sang JSON và ngược lại, hiểu ngoặc kép, export, chú thích và nội suy biến",
+    },
     // @new-tool-vi
   },
   pagination: {
@@ -1041,6 +1051,16 @@ const en: Dictionary = {
       title: "CIDR / Subnet Calculator",
       description:
         "Work out the address range, mask, broadcast and host count of an IPv4/IPv6 CIDR, test whether an IP is inside it and split it into subnets.",
+    },
+    "json-csv-converter": {
+      title: "JSON ↔ CSV Converter",
+      description:
+        "Convert between JSON arrays and CSV with delimiters, quoting and nested fields",
+    },
+    "env-json-converter": {
+      title: ".env ↔ JSON Converter",
+      description:
+        "Convert .env files to JSON and back, with quotes, export, comments and variable interpolation",
     },
     // @new-tool-en
   },

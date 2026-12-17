@@ -58,6 +58,8 @@ import { doc as htmlEntityUnicode } from "./html-entity-unicode";
 import { doc as idToolkit } from "./id-toolkit";
 import { doc as colorConverter } from "./color-converter";
 import { doc as cidrCalculator } from "./cidr-calculator";
+import { doc as jsonCsvConverter } from "./json-csv-converter";
+import { doc as envJsonConverter } from "./env-json-converter";
 // @new-tool-import
 
 /**
@@ -123,5 +125,7 @@ export const TOOL_DOCUMENTATION_MAP: Record<ToolId, Omit<ToolDocumentationProps,
   "id-toolkit": idToolkit,
   "color-converter": colorConverter,
   "cidr-calculator": cidrCalculator,
+  "json-csv-converter": jsonCsvConverter,
+  "env-json-converter": envJsonConverter,
   // @new-tool-doc
 };
