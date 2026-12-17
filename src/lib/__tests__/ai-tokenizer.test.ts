@@ -1,5 +1,5 @@
 ﻿import { describe, expect, it } from "vitest";
-import { AI_MODELS, loadEncoder, tokenizeText } from "../ai-tokenizer-utils";
+import { AI_MODELS, estimateUsageCost, loadEncoder, tokenizeText } from "../ai-tokenizer-utils";
 
 describe("ai-tokenizer-utils (lazy vocabularies)", () => {
   it("loads an encoder on demand and reuses it", async () => {
@@ -20,5 +20,34 @@ describe("ai-tokenizer-utils (lazy vocabularies)", () => {
     const model = AI_MODELS[0];
     expect(tokenizeText("hello world", model).tokenCount).toBe(0);
     expect(tokenizeText("", model).tokenCount).toBe(0);
+  });
+});
+
+describe("estimateUsageCost", () => {
+  const model = { id: "m", name: "M", provider: "OpenAI", encoding: "o200k_base", contextWindow: 1000, inputCostPer1M: 2, outputCostPer1M: 10, cachedInputCostPer1M: 0.5, description: "" } as const;
+
+  it("adds input and output cost and scales to a month of 30 days", () => {
+    const e = estimateUsageCost(model, { inputTokens: 1_000_000, outputTokens: 100_000, requestsPerDay: 10, cachedShare: 0 });
+    expect(e.perRequest).toBeCloseTo(2 + 1);
+    expect(e.perDay).toBeCloseTo(30);
+    expect(e.perMonth).toBeCloseTo(900);
+  });
+
+  it("bills the cached share of the input at the cached rate", () => {
+    const e = estimateUsageCost(model, { inputTokens: 1_000_000, outputTokens: 0, requestsPerDay: 1, cachedShare: 0.5 });
+    expect(e.perRequest).toBeCloseTo(0.5 * 2 + 0.5 * 0.5);
+  });
+
+  it("ignores the cache share for a model without a cached price", () => {
+    const noCache = { ...model, cachedInputCostPer1M: undefined };
+    const e = estimateUsageCost(noCache, { inputTokens: 1_000_000, outputTokens: 0, requestsPerDay: 1, cachedShare: 1 });
+    expect(e.perRequest).toBeCloseTo(2);
+  });
+
+  it("treats negative, NaN and out-of-range values as safe numbers", () => {
+    const e = estimateUsageCost(model, { inputTokens: -5, outputTokens: Number.NaN, requestsPerDay: 3, cachedShare: 7 });
+    expect(e).toEqual({ perRequest: 0, perDay: 0, perMonth: 0 });
+    const f = estimateUsageCost(model, { inputTokens: 1_000_000, outputTokens: 0, requestsPerDay: 1, cachedShare: 7 });
+    expect(f.perRequest).toBeCloseTo(0.5); // clamped to 100% cached
   });
 });

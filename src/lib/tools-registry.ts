@@ -41,6 +41,7 @@ import {
   ScanQrCode,
   Link2,
   TextCursorInput,
+  FileX,
   type LucideIcon,
 } from "lucide-react";
 
@@ -97,6 +98,10 @@ export const TOOL_IDS = [
   "base-converter",
   "slug-maker",
   "text-stats",
+  "rsa-ecdsa-key-generator",
+  "gitignore-generator",
+  "fetch-to-curl",
+  "html-entity-unicode",
   // @new-tool-id
 ] as const;
 
@@ -434,6 +439,30 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/text-stats",
     icon: TextCursorInput,
     category: "Text",
+  },
+  {
+    id: "rsa-ecdsa-key-generator",
+    href: "/rsa-ecdsa-key-generator",
+    icon: KeyRound,
+    category: "Security",
+  },
+  {
+    id: "gitignore-generator",
+    href: "/gitignore-generator",
+    icon: FileX,
+    category: "Text",
+  },
+  {
+    id: "fetch-to-curl",
+    href: "/fetch-to-curl",
+    icon: Terminal,
+    category: "Data",
+  },
+  {
+    id: "html-entity-unicode",
+    href: "/html-entity-unicode",
+    icon: Code2,
+    category: "Encoding",
   },
   // @new-tool-entry
 ];
