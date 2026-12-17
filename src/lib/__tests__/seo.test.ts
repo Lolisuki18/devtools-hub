@@ -75,7 +75,7 @@ describe("robots.txt and sitemap.xml", () => {
     const urls = sitemap().map((e) => e.url);
     expect(new Set(urls).size).toBe(urls.length);
     for (const tool of toolsRegistry) expect(urls).toContain(`${SITE_URL}${tool.href}`);
-    for (const path of ["/about", "/privacy-policy", "/terms", "/shortcuts", "/changelog"]) expect(urls).toContain(`${SITE_URL}${path}`);
+    for (const path of ["/about", "/privacy-policy", "/verify-privacy", "/terms", "/shortcuts", "/changelog"]) expect(urls).toContain(`${SITE_URL}${path}`);
     expect(urls.every((u) => u.startsWith(SITE_URL))).toBe(true);
   });
 
