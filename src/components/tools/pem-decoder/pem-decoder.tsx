@@ -12,6 +12,7 @@ import { useLanguage } from "@/components/language-provider";
 import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
 import {
+  analyzeChain,
   certificateStatus,
   daysBetween,
   decodeBlocks,
@@ -218,6 +219,30 @@ function BlockView({ block, index, ui, now }: { block: DecodedBlock; index: numb
   );
 }
 
+function ChainCheck({ certs, now, ui }: { certs: CertificateInfo[]; now: Date; ui: Record<string, string> }) {
+  const report = useMemo(() => analyzeChain(certs, now), [certs, now]);
+  return (
+    <article className="rounded-lg border border-border/80 bg-muted/20 p-3 text-xs" aria-labelledby="pem-chain-title">
+      <h3 id="pem-chain-title" className="text-sm font-semibold text-foreground">{ui.chainTitle}</h3>
+      <p className="mt-1 text-muted-foreground">
+        {ui.chainOrder}: {report.order.map((i) => `#${i + 1}`).join(" → ")}
+      </p>
+      {report.issues.length === 0 ? (
+        <p className="mt-2 text-emerald-700 dark:text-emerald-400">{ui.chainOk}</p>
+      ) : (
+        <ul className="mt-2 flex flex-col gap-1 text-amber-700 dark:text-amber-400">
+          {report.issues.map((issue, i) => (
+            <li key={`${issue.code}-${issue.index}-${i}`}>
+              {fmt(ui[`issue_${issue.code}`], { n: String(issue.index + 1), detail: issue.detail ?? "" })}
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-2 text-[11px] text-muted-foreground">{ui.chainNote}</p>
+    </article>
+  );
+}
+
 export function PemDecoder({ icon }: PemDecoderProps) {
   const { dict } = useLanguage();
   const ui = useToolStrings(STRINGS);
@@ -236,6 +261,7 @@ export function PemDecoder({ icon }: PemDecoderProps) {
   }, [input]);
   // Evaluated at render time on the client only: the input is empty during SSR, so no cards render on the server.
   const now = useMemo(() => new Date(), []);
+  const certChain = outcome.blocks.flatMap((b) => (b.certificate ? [b.certificate] : []));
   let certNumber = 0;
 
   return (
@@ -245,7 +271,7 @@ export function PemDecoder({ icon }: PemDecoderProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton
+          <ShareButton onHandoff={(text) => setInput(text)}
             persistKey="pem-decoder"
             value={hasPrivateKey ? "" : input}
             apply={(s) => {
@@ -279,6 +305,7 @@ export function PemDecoder({ icon }: PemDecoderProps) {
         <section className="flex min-h-[240px] flex-col gap-3" aria-live="polite">
           {!input.trim() && <p className="text-xs text-muted-foreground">{ui.emptyHint}</p>}
           {outcome.error && <p role="alert" className="text-xs text-red-500">{fmt(ui.inputError, { message: outcome.error })}</p>}
+          {certChain.length > 1 && <ChainCheck certs={certChain} now={now} ui={ui as unknown as Record<string, string>} />}
           {outcome.blocks.map((block, i) => {
             if (block.certificate || block.csr || block.publicKey) certNumber++;
             return <BlockView key={`${block.label}-${i}`} block={block} index={certNumber} ui={ui} now={now} />;
