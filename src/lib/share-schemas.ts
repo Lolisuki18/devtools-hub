@@ -184,6 +184,16 @@ export const SHARE_SCHEMAS: Record<string, z.ZodType<unknown>> = {
     format: z.enum(["html-minimal", "html-named", "html-dec", "html-hex", "js", "es6", "python", "percent-u", "css"]),
     onlyNonAscii: bool,
   }),
+  "id-toolkit": partial({
+    mode: z.enum(["inspect", "generate"]),
+    text: text,
+    kind: z.enum(["nanoid", "ksuid"]),
+    size: z.number().int().min(1).max(256),
+    count: z.number().int().min(1).max(100),
+    alphabetKey: z.enum(["default", "hex", "numbers", "safe", "custom"]),
+    perHour: z.number().finite().min(0),
+  }),
+  "color-converter": text,
   // @new-tool-schema
 };
 
