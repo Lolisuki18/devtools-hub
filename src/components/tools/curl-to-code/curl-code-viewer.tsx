@@ -180,7 +180,7 @@ export function CurlCodeViewer({
             title="Download file"
           >
             <Download className="size-3" />
-            <span className="hidden sm:inline">{ui.download}</span>
+            <span className="sr-only sm:not-sr-only">{ui.download}</span>
           </Button>
         </div>
       </div>
