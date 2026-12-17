@@ -1,11 +1,21 @@
 /* Verdbench service worker — makes the app usable offline. Plain JS, no build step. */
-const VERSION = "v1";
+const VERSION = "v2";
+const OFFLINE_URL = "/offline.html"; // shown when a page was never cached and there is no network
 const STATIC_CACHE = `verdbench-static-${VERSION}`; // hashed build assets: cache-first
 const PAGE_CACHE = `verdbench-pages-${VERSION}`; // HTML pages: network-first, cache fallback
 const ALL_CACHES = [STATIC_CACHE, PAGE_CACHE];
 
-self.addEventListener("install", () => {
-  self.skipWaiting();
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    (async () => {
+      try {
+        await (await caches.open(PAGE_CACHE)).add(OFFLINE_URL);
+      } catch {
+        // installing without the offline page is fine; navigation just falls back to the browser error
+      }
+      await self.skipWaiting();
+    })()
+  );
 });
 
 self.addEventListener("activate", (event) => {
@@ -44,7 +54,7 @@ async function networkFirstPage(request) {
     if (response.ok) cache.put(request, response.clone());
     return response;
   } catch (err) {
-    const hit = (await cache.match(request)) || (await cache.match("/"));
+    const hit = (await cache.match(request)) || (await cache.match("/")) || (await cache.match(OFFLINE_URL));
     if (hit) return hit;
     throw err;
   }

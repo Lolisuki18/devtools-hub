@@ -308,3 +308,42 @@ textarea[data-dragging="true"] {
   border-color: var(--color-emerald-500);
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-emerald-500) 30%, transparent);
 }
+
+/* Touch screens: make controls comfortably tappable (about 40px) without changing the dense desktop layout. */
+@media (pointer: coarse) {
+  [data-slot="button"],
+  [role="radio"],
+  [role="tab"],
+  select {
+    min-height: 2.5rem;
+  }
+  [data-slot="button"] {
+    min-width: 2.5rem;
+  }
+  [role="radio"],
+  [role="tab"] {
+    min-width: 2.5rem;
+  }
+  input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  header a,
+  nav a {
+    min-height: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* Respect the "reduce motion" system setting: no looping or sliding animations, no smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
