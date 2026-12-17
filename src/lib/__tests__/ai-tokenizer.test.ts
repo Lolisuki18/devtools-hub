@@ -1,5 +1,5 @@
 ﻿import { describe, expect, it } from "vitest";
-import { AI_MODELS, estimateUsageCost, loadEncoder, tokenizeText } from "../ai-tokenizer-utils";
+import { AI_MODELS, estimateUsageCost, loadEncoder, PRICE_STALE_AFTER_DAYS, priceAgeDays, ratesFor, tokenizeText } from "../ai-tokenizer-utils";
 
 describe("ai-tokenizer-utils (lazy vocabularies)", () => {
   it("loads an encoder on demand and reuses it", async () => {
@@ -62,5 +62,37 @@ describe("AI_MODELS table", () => {
       expect(m.contextWindow, m.id).toBeGreaterThanOrEqual(0);
       if (m.cachedInputCostPer1M !== undefined) expect(m.cachedInputCostPer1M, m.id).toBeLessThanOrEqual(m.inputCostPer1M);
     }
+  });
+});
+
+describe("long-context pricing", () => {
+  const astra = AI_MODELS.find((m) => m.id === "gpt-6-3-astra")!;
+
+  it("uses the short rates up to the threshold and the long rates above it", () => {
+    expect(ratesFor(astra, 272_000).inputCostPer1M).toBe(8);
+    expect(ratesFor(astra, 272_001)).toMatchObject({ inputCostPer1M: 16, outputCostPer1M: 60, isLongContext: true });
+  });
+
+  it("bills a long prompt at the long rates", () => {
+    const e = estimateUsageCost(astra, { inputTokens: 300_000, outputTokens: 1_000_000, requestsPerDay: 1, cachedShare: 0 });
+    expect(e.perRequest).toBeCloseTo(0.3 * 16 + 60);
+  });
+
+  it("leaves models without a long tier unchanged", () => {
+    const mini = AI_MODELS.find((m) => !m.longContext)!;
+    expect(ratesFor(mini, 5_000_000).isLongContext).toBe(false);
+  });
+
+  it("keeps the long rates above the short ones", () => {
+    for (const m of AI_MODELS.filter((x) => x.longContext)) {
+      expect(m.longContext!.inputCostPer1M, m.id).toBeGreaterThan(m.inputCostPer1M);
+      expect(m.longContext!.outputCostPer1M, m.id).toBeGreaterThan(m.outputCostPer1M);
+    }
+  });
+});
+
+describe("price freshness", () => {
+  it(`was checked less than ${PRICE_STALE_AFTER_DAYS} days ago (refresh AI_MODELS and PRICES_CHECKED_AT when this fails)`, () => {
+    expect(priceAgeDays()).toBeLessThan(PRICE_STALE_AFTER_DAYS);
   });
 });
