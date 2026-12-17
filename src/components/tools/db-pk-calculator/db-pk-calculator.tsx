@@ -219,7 +219,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
 
             {/* TAB 2: Detailed Metrics Table */}
             {activeTab === "table" && (
-              <div className="overflow-x-auto rounded-xl border bg-card p-4">
+              <div className="scroll-x-hint rounded-xl border bg-card p-4">
                 <table className="w-full text-left text-xs">
                   <thead>
                     <tr className="border-b text-muted-foreground">

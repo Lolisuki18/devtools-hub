@@ -157,7 +157,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton persistKey="curl-to-code"
+          <ShareButton onHandoff={(text) => setRawCurl(text)} persistKey="curl-to-code"
             value={{ rawCurl, targetLang }}
             apply={(s) => {
               if (typeof s?.rawCurl === "string") setRawCurl(s.rawCurl);
