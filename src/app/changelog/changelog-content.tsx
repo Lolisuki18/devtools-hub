@@ -68,7 +68,7 @@ const RELEASES: Release[] = [
     label: "Bản cập nhật mới nhất",
     labelVariant: "new",
     summary:
-      "Thêm 10 công cụ mới (chuyển kiểu chữ, JSONPath, PEM, QR, HMAC, TOTP, chuyển cơ số, tạo slug, đếm từ và ký tự), giới hạn giải nén liên kết chia sẻ để chống tệp nén bom, và tăng độ tin cậy nhờ kiểm thử, coverage trong CI.",
+      "Thêm 14 công cụ mới (chuyển kiểu chữ, JSONPath, PEM, QR, HMAC, TOTP, chuyển cơ số, tạo slug, đếm từ, tạo khóa RSA/ECDSA, .gitignore, fetch sang cURL, HTML entity/Unicode), mở rộng JSONPath, PEM và AI Tokenizer, trang kiểm chứng quyền riêng tư, giới hạn giải nén liên kết chia sẻ và tăng độ tin cậy nhờ kiểm thử, coverage trong CI.",
     changes: [
       { type: "feature", text: "Chuyển kiểu chữ: 12 kiểu (camelCase, snake_case, kebab-case, CONSTANT_CASE, Title Case…) xử lý đúng từ viết tắt và chữ có dấu." },
       { type: "feature", text: "Thử JSONPath: trình thông dịch tự viết (không dùng eval nên chạy được dưới CSP nghiêm ngặt) hỗ trợ bộ lọc, lát cắt, duyệt đệ quy và so khớp regex." },
@@ -79,6 +79,13 @@ const RELEASES: Release[] = [
       { type: "feature", text: "Chuyển cơ số: đổi giữa hệ 2, 8, 10, 16 và mọi cơ số 2-36 với số nguyên lớn tùy ý, nhận tiền tố 0x/0b/0o, hiện dạng bù hai và đọc mẫu bit có dấu." },
       { type: "feature", text: "Tạo slug URL: bỏ dấu tiếng Việt (kể cả đ) và chữ có dấu châu Âu, chọn dấu nối, độ dài tối đa, từ bỏ qua, mỗi dòng một slug và tự đánh số khi trùng." },
       { type: "feature", text: "Đếm từ và ký tự: đếm ký tự theo cách người nhìn thấy (emoji, chữ có dấu tổ hợp), từ, câu, đoạn, byte UTF-8, thời gian đọc và nói; kèm sắp xếp, loại trùng và bỏ dòng trống." },
+      { type: "feature", text: "Tạo khóa RSA / ECDSA: RSA 2048/3072/4096, ECDSA P-256/384/521 và Ed25519 bằng WebCrypto; xuất PEM, JWK và dòng OpenSSH với vân tay khớp ssh-keygen. Khóa riêng tư mặc định bị che, không lưu và không có liên kết chia sẻ." },
+      { type: "feature", text: "Tạo .gitignore: hơn 30 mẫu cho ngôn ngữ, framework, IDE, hệ điều hành; tự loại dòng trùng, thêm dòng tùy chỉnh và tải về." },
+      { type: "feature", text: "fetch sang cURL: đọc lệnh fetch() (kể cả Copy as fetch của DevTools) mà không chạy mã, xuất cURL được trích dẫn đúng cho shell và liệt kê các tùy chọn không có tương đương." },
+      { type: "feature", text: "HTML entity / Unicode escape: 9 định dạng (HTML tên, thập phân, hex; JS, ES6, Python, %uXXXX, CSS) hai chiều, kèm bảng soi code point, UTF-16 và UTF-8." },
+      { type: "feature", text: "Trang Kiểm chứng quyền riêng tư: hướng dẫn dùng tab Network, đọc CSP thật của trang, thống kê yêu cầu theo nguồn và phép thử gửi dữ liệu ra ngoài bị CSP chặn." },
+      { type: "improvement", text: "JSONPath hỗ trợ hàm RFC 9535 length(), count(), match(), search(), value(); Giải mã PEM đọc CSR và khóa công khai (SPKI, PKCS#1); AI Tokenizer có ước tính chi phí hàng tháng theo mức dùng và phần cache." },
+      { type: "improvement", text: "Phần xem trước Markdown (khoảng 350 KB) chỉ được tải khi cần; tách thêm Text Diff, DB PK Calculator và EF Core to SQL thành các tệp nhỏ." },
       { type: "security", text: "Liên kết chia sẻ giờ giới hạn dung lượng sau khi giải nén (2 MB), chặn tệp nén bom làm treo trình duyệt." },
       { type: "security", text: "Nâng Next.js lên 16.5.3 và zod 4.6.7; kiểm tra npm audit cho phụ thuộc production không còn lỗ hổng." },
       { type: "improvement", text: "Giao diện điện thoại: trang chủ đưa ô tìm công cụ lên màn hình đầu, nút và lựa chọn đủ lớn để chạm (khoảng 40px), kết quả hiện ngay dưới ô nhập thay vì sau các tùy chọn phụ." },
