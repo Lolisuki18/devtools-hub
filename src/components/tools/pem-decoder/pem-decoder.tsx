@@ -18,6 +18,8 @@ import {
   fingerprint,
   PemError,
   type CertificateInfo,
+  type CsrInfo,
+  type PublicKeyInfo,
   type DecodedBlock,
   EXAMPLE_CERT_PEM,
 } from "@/lib/pem-decoder-utils";
@@ -44,13 +46,13 @@ function Field({ label, children, onCopy, copyLabel }: { label: string; children
   );
 }
 
-function Fingerprints({ cert, ui }: { cert: CertificateInfo; ui: Strings }) {
+function Fingerprints({ der, ui }: { der: Uint8Array; ui: Strings }) {
   const { copy } = useCopy();
   const [prints, setPrints] = useState<{ sha256: string; sha1: string } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([fingerprint(cert.der, "SHA-256"), fingerprint(cert.der, "SHA-1")])
+    Promise.all([fingerprint(der, "SHA-256"), fingerprint(der, "SHA-1")])
       .then(([sha256, sha1]) => {
         if (!cancelled) setPrints({ sha256, sha1 });
       })
@@ -60,7 +62,7 @@ function Fingerprints({ cert, ui }: { cert: CertificateInfo; ui: Strings }) {
     return () => {
       cancelled = true;
     };
-  }, [cert]);
+  }, [der]);
 
   if (!prints) return null;
   return (
@@ -138,7 +140,7 @@ function CertificateCard({ cert, index, ui, now }: { cert: CertificateInfo; inde
         {cert.extendedKeyUsage.length > 0 && <Field label={ui.extendedKeyUsage}>{cert.extendedKeyUsage.join(", ")}</Field>}
         {cert.subjectKeyIdentifier && <Field label={ui.ski}>{cert.subjectKeyIdentifier}</Field>}
         {cert.authorityKeyIdentifier && <Field label={ui.aki}>{cert.authorityKeyIdentifier}</Field>}
-        <Fingerprints cert={cert} ui={ui} />
+        <Fingerprints der={cert.der} ui={ui} />
         {cert.extensions.length > 0 && (
           <Field label={ui.extensions}>
             {cert.extensions.map((e) => `${e.name}${e.critical ? ` (${ui.critical})` : ""}`).join(", ")}
@@ -149,8 +151,58 @@ function CertificateCard({ cert, index, ui, now }: { cert: CertificateInfo; inde
   );
 }
 
+function CsrCard({ csr, index, ui }: { csr: CsrInfo; index: number; ui: Strings }) {
+  const { copy } = useCopy();
+  return (
+    <article className="rounded-lg border border-border/80 bg-muted/20 p-3">
+      <header className="mb-3">
+        <h3 className="text-sm font-semibold text-foreground">{fmt(ui.csrTitle, { n: String(index) })}</h3>
+        <p className="mt-0.5 text-[11px] text-muted-foreground">{ui.csrNote}</p>
+      </header>
+      <dl className="flex flex-col gap-2">
+        <Field label={ui.subject} onCopy={() => copy(csr.subject)} copyLabel={`${ui.copy} ${ui.subject}`}>
+          {csr.subject}
+        </Field>
+        <Field label={ui.signature}>{csr.signatureAlgorithm}</Field>
+        <Field label={ui.publicKey}>{[csr.publicKey.algorithm, csr.publicKey.detail].filter(Boolean).join(" · ")}</Field>
+        {csr.subjectAltNames.length > 0 && (
+          <Field label={ui.san}>
+            <ul className="flex flex-col gap-0.5">
+              {csr.subjectAltNames.map((n, i) => (
+                <li key={`${n.type}-${n.value}-${i}`}>
+                  <span className="mr-1.5 text-muted-foreground">{n.type}</span>
+                  {n.value}
+                </li>
+              ))}
+            </ul>
+          </Field>
+        )}
+        {csr.requestedExtensions.length > 0 && <Field label={ui.requestedExtensions}>{csr.requestedExtensions.join(", ")}</Field>}
+        <Fingerprints der={csr.der} ui={ui} />
+      </dl>
+    </article>
+  );
+}
+
+function PublicKeyCard({ info, index, ui }: { info: PublicKeyInfo; index: number; ui: Strings }) {
+  return (
+    <article className="rounded-lg border border-border/80 bg-muted/20 p-3">
+      <header className="mb-3">
+        <h3 className="text-sm font-semibold text-foreground">{fmt(ui.keyTitle, { n: String(index) })}</h3>
+        <p className="mt-0.5 text-[11px] text-muted-foreground">{ui.keyFingerprintNote}</p>
+      </header>
+      <dl className="flex flex-col gap-2">
+        <Field label={ui.publicKey}>{[info.algorithm, info.detail].filter(Boolean).join(" · ")}</Field>
+        <Fingerprints der={info.der} ui={ui} />
+      </dl>
+    </article>
+  );
+}
+
 function BlockView({ block, index, ui, now }: { block: DecodedBlock; index: number; ui: Strings; now: Date }) {
   if (block.certificate) return <CertificateCard cert={block.certificate} index={index} ui={ui} now={now} />;
+  if (block.csr) return <CsrCard csr={block.csr} index={index} ui={ui} />;
+  if (block.publicKey) return <PublicKeyCard info={block.publicKey} index={index} ui={ui} />;
   return (
     <article className="rounded-lg border border-border/80 bg-muted/20 p-3 text-xs">
       <h3 className="text-sm font-semibold text-foreground">{fmt(ui.block, { label: block.label })}</h3>
@@ -228,7 +280,7 @@ export function PemDecoder({ icon }: PemDecoderProps) {
           {!input.trim() && <p className="text-xs text-muted-foreground">{ui.emptyHint}</p>}
           {outcome.error && <p role="alert" className="text-xs text-red-500">{fmt(ui.inputError, { message: outcome.error })}</p>}
           {outcome.blocks.map((block, i) => {
-            if (block.certificate) certNumber++;
+            if (block.certificate || block.csr || block.publicKey) certNumber++;
             return <BlockView key={`${block.label}-${i}`} block={block} index={certNumber} ui={ui} now={now} />;
           })}
         </section>
