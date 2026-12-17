@@ -1,5 +1,6 @@
 "use client";
 
+import { OpenInMenu } from "@/components/shared/open-in-menu";
 import { useMemo, useState } from "react";
 import { Copy, Eraser, Sparkles, type LucideIcon } from "lucide-react";
 
@@ -31,7 +32,8 @@ export function FetchToCurl({ icon }: FetchToCurlProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton
+          <OpenInMenu text={result.output} targets={["curl-to-code"]} />
+          <ShareButton onHandoff={(text) => setInput(text)}
             persistKey="fetch-to-curl"
             value={input}
             apply={(s) => {
