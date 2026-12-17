@@ -107,7 +107,7 @@ Vector B (5 số đầu): ${formatVectorPreview(result.vectorB, 5)}
             ) : (
               <Copy className="size-3.5" />
             )}
-            <span className="hidden sm:inline">
+            <span className="sr-only sm:not-sr-only">
               {copiedReport
                 ? ui.copied
                 : ui.copyReport}

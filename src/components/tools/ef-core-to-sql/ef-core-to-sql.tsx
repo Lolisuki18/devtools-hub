@@ -226,7 +226,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
             }`}
           >
             <Settings2 className="size-3.5" />
-            <span className="hidden sm:inline">
+            <span className="sr-only sm:not-sr-only">
               {ui.sqlOptions}
             </span>
           </Button>
@@ -240,7 +240,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
             className="gap-1.5"
           >
             <Copy className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-            <span className="hidden sm:inline">
+            <span className="sr-only sm:not-sr-only">
               {ui.copySql}
             </span>
           </Button>
@@ -254,7 +254,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
             className="gap-1.5"
           >
             <Download className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-            <span className="hidden sm:inline">
+            <span className="sr-only sm:not-sr-only">
               {ui.downloadSql}
             </span>
           </Button>

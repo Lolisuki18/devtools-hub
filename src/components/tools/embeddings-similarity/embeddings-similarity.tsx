@@ -255,7 +255,7 @@ export function EmbeddingsSimilarity({
             title="Hoán đổi hai đoạn văn bản"
           >
             <ArrowDownUp className="size-3.5" />
-            <span className="hidden sm:inline">
+            <span className="sr-only sm:not-sr-only">
               {ui.swap}
             </span>
           </Button>
@@ -333,7 +333,7 @@ export function EmbeddingsSimilarity({
               {modelStatus === "ready" && (
                 <div className="flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
                   <CheckCircle2 className="size-3" />
-                  <span className="hidden sm:inline">
+                  <span className="sr-only sm:not-sr-only">
                     {ui.modelReady}
                   </span>
                 </div>
@@ -387,7 +387,7 @@ export function EmbeddingsSimilarity({
               </div>
 
               {/* Action Compare CTA Button */}
-              <Button
+              <Button data-primary-action
                 size="default"
                 onClick={handleRunComparison}
                 disabled={!textA.trim() || !textB.trim() || modelStatus === "computing"}

@@ -138,7 +138,7 @@ export function SqlOutputViewer({
             title="Tải về file .sql"
           >
             <Download className="size-3.5" />
-            <span className="hidden sm:inline">
+            <span className="sr-only sm:not-sr-only">
               {ui.downloadSql}
             </span>
           </Button>
