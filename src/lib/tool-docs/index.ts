@@ -41,6 +41,11 @@ import { doc as imageBase64 } from "./image-base64";
 import { doc as sqlFormatter } from "./sql-formatter";
 import { doc as passwordGenerator } from "./password-generator";
 import { doc as jsonSchemaValidator } from "./json-schema-validator";
+import { doc as caseConverter } from "./case-converter";
+import { doc as jsonPathTester } from "./json-path-tester";
+import { doc as pemDecoder } from "./pem-decoder";
+import { doc as qrCodeGenerator } from "./qr-code-generator";
+import { doc as qrCodeReader } from "./qr-code-reader";
 // @new-tool-import
 
 /**
@@ -89,5 +94,10 @@ export const TOOL_DOCUMENTATION_MAP: Record<ToolId, Omit<ToolDocumentationProps,
   "sql-formatter": sqlFormatter,
   "password-generator": passwordGenerator,
   "json-schema-validator": jsonSchemaValidator,
+  "case-converter": caseConverter,
+  "json-path-tester": jsonPathTester,
+  "pem-decoder": pemDecoder,
+  "qr-code-generator": qrCodeGenerator,
+  "qr-code-reader": qrCodeReader,
   // @new-tool-doc
 };

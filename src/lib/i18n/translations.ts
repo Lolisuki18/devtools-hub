@@ -461,6 +461,31 @@ const vi: Dictionary = {
       description:
         "Kiểm tra dữ liệu JSON theo JSON Schema và chỉ ra từng lỗi kèm đường dẫn",
     },
+    "case-converter": {
+      title: "Đổi kiểu chữ",
+      description:
+        "Chuyển văn bản giữa camelCase, snake_case, kebab-case, PascalCase và nhiều kiểu khác",
+    },
+    "json-path-tester": {
+      title: "Thử JSONPath",
+      description:
+        "Truy vấn JSON bằng biểu thức JSONPath và xem ngay kết quả cùng đường dẫn",
+    },
+    "pem-decoder": {
+      title: "Giải mã PEM / chứng chỉ",
+      description:
+        "Đọc chứng chỉ X.509 dạng PEM: chủ thể, hạn dùng, SAN, khóa công khai và vân tay",
+    },
+    "qr-code-generator": {
+      title: "Tạo mã QR",
+      description:
+        "Tạo mã QR cho văn bản, liên kết, Wi-Fi, email hoặc số điện thoại và tải về dạng SVG/PNG",
+    },
+    "qr-code-reader": {
+      title: "Đọc mã QR",
+      description:
+        "Đọc mã QR từ ảnh tải lên hoặc dán, nhận diện liên kết, Wi-Fi, email, điện thoại",
+    },
     // @new-tool-vi
   },
   pagination: {
@@ -868,6 +893,31 @@ const en: Dictionary = {
       title: "JSON Schema Validator",
       description:
         "Validate JSON data against a JSON Schema and list every error with its path",
+    },
+    "case-converter": {
+      title: "Case Converter",
+      description:
+        "Convert text between camelCase, snake_case, kebab-case, PascalCase and more",
+    },
+    "json-path-tester": {
+      title: "JSONPath Tester",
+      description:
+        "Query JSON with JSONPath expressions and see matches with their paths",
+    },
+    "pem-decoder": {
+      title: "PEM & Certificate Decoder",
+      description:
+        "Inspect PEM X.509 certificates: subject, validity, SANs, public key and fingerprints",
+    },
+    "qr-code-generator": {
+      title: "QR Code Generator",
+      description:
+        "Create QR codes for text, links, Wi-Fi, email or phone numbers and download SVG/PNG",
+    },
+    "qr-code-reader": {
+      title: "QR Code Reader",
+      description:
+        "Read QR codes from an uploaded or pasted image and recognise links, Wi-Fi, email and phone",
     },
     // @new-tool-en
   },
