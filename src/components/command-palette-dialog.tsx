@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import { LayoutDashboard } from "lucide-react";
 
 import { STRINGS } from "./command-palette.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
+import { detectPaste } from "@/lib/paste-detect";
+import { queueHandoff } from "@/lib/tool-handoff";
 import {
   Command,
   CommandDialog,
@@ -35,6 +37,11 @@ export default function CommandPaletteDialog({
   const { dict } = useLanguage();
   const favorites = useFavorites();
   const recents = useRecents();
+  const [search, setSearch] = React.useState("");
+  const suggestions = detectPaste(search).flatMap((s) => {
+    const tool = toolsRegistry.find((t) => t.id === s.toolId);
+    return tool ? [{ ...s, tool }] : [];
+  });
 
   function toolItem(prefix: string, tool: (typeof toolsRegistry)[number]) {
     const title = dict.tools[tool.id].title;
@@ -57,6 +64,11 @@ export default function CommandPaletteDialog({
     .filter((id) => !favorites.includes(id))
     .flatMap((id) => toolsRegistry.find((t) => t.id === id) ?? []);
 
+  function openWithText(toolId: string, href: string) {
+    queueHandoff(toolId, search.trim());
+    navigate(href);
+  }
+
   function navigate(href: string) {
     onOpenChange(false);
     router.push(href);
@@ -65,9 +77,19 @@ export default function CommandPaletteDialog({
   return (
       <CommandDialog open={open} onOpenChange={onOpenChange}>
         <Command>
-          <CommandInput placeholder={dict.commandPalette.inputPlaceholder} />
+          <CommandInput placeholder={dict.commandPalette.inputPlaceholder} value={search} onValueChange={setSearch} />
           <CommandList>
-            <CommandEmpty>{dict.commandPalette.empty}</CommandEmpty>
+            {suggestions.length === 0 && <CommandEmpty>{dict.commandPalette.empty}</CommandEmpty>}
+            {suggestions.length > 0 && (
+              <CommandGroup heading={ui.suggestions} forceMount>
+                {suggestions.map(({ tool, kind }) => (
+                  <CommandItem key={`paste-${tool.id}`} value={`paste-${tool.id}`} forceMount onSelect={() => openWithText(tool.id, tool.href)}>
+                    <tool.icon />
+                    <span>{fmt(ui.openWith, { tool: dict.tools[tool.id].title, kind })}</span>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            )}
             <CommandGroup heading={dict.commandPalette.navigate}>
               <CommandItem onSelect={() => navigate("/")}>
                 <LayoutDashboard />

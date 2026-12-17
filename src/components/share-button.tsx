@@ -8,6 +8,7 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { readPersisted, writePersisted } from "@/lib/persist-state";
+import { consumeHandoff } from "@/lib/tool-handoff";
 import { useCopy } from "@/lib/use-copy";
 
 // "z" = deflate-compressed state, "s" = legacy uncompressed state (still decoded for old links).
@@ -99,17 +100,21 @@ interface ShareButtonProps<T> {
    * storage) is validated against SHARE_SCHEMAS[persistKey] before `apply` ever sees it.
    */
   persistKey: string;
+  /** Receives text sent from another tool ("Open in…"). It runs after the remembered state is restored, so it wins. */
+  onHandoff?: (text: string) => void;
 }
 
 /** Copies a link whose #hash carries the (compressed) tool state — client-side only, nothing is uploaded. */
-export function ShareButton<T>({ value, apply, persistKey }: ShareButtonProps<T>) {
+export function ShareButton<T>({ value, apply, persistKey, onHandoff }: ShareButtonProps<T>) {
   const ui = useToolStrings(STRINGS);
   const { copy } = useCopy();
   const applyRef = useRef(apply);
   const restoredRef = useRef(false);
+  const handoffRef = useRef(onHandoff);
 
   useEffect(() => {
     applyRef.current = apply;
+    handoffRef.current = onHandoff;
   });
 
   useEffect(() => {
@@ -121,6 +126,8 @@ export function ShareButton<T>({ value, apply, persistKey }: ShareButtonProps<T>
       if (cancelled) return;
       const restored = validateShareState<T>(persistKey, shared ?? readPersisted<unknown>(persistKey));
       if (restored !== undefined) applyRef.current(restored);
+      const handed = handoffRef.current ? consumeHandoff(persistKey) : null;
+      if (handed !== null) handoffRef.current?.(handed);
       restoredRef.current = true;
     });
     return () => {
