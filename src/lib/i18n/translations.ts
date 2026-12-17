@@ -501,6 +501,16 @@ const vi: Dictionary = {
       description:
         "Chuyển số nguyên giữa hệ 2, 8, 10, 16 và mọi cơ số 2-36, hỗ trợ số rất lớn và bù hai",
     },
+    "slug-maker": {
+      title: "Tạo slug URL",
+      description:
+        "Biến tiêu đề (kể cả tiếng Việt có dấu) thành slug sạch cho URL, tên tệp và id, tùy chọn dấu nối và độ dài",
+    },
+    "text-stats": {
+      title: "Đếm từ & ký tự",
+      description:
+        "Đếm ký tự, từ, câu, dòng, byte UTF-8 và ước tính thời gian đọc cho văn bản; có sắp xếp và loại dòng trùng",
+    },
     // @new-tool-vi
   },
   pagination: {
@@ -948,6 +958,16 @@ const en: Dictionary = {
       title: "Number Base Converter",
       description:
         "Convert integers between bases 2, 8, 10, 16 and any base 2-36, with big numbers and two's complement",
+    },
+    "slug-maker": {
+      title: "Slug Maker",
+      description:
+        "Turn titles (including accented text) into clean slugs for URLs, file names and ids, with separator and length options",
+    },
+    "text-stats": {
+      title: "Text Statistics",
+      description:
+        "Count characters, words, sentences, lines and UTF-8 bytes with reading time; plus sort and de-duplicate lines",
     },
     // @new-tool-en
   },
