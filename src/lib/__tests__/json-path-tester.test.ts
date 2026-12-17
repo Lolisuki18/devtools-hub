@@ -103,3 +103,40 @@ describe("json-path-tester-utils", () => {
     expect(result.truncated).toBe(true);
   });
 });
+
+describe("RFC 9535 filter functions", () => {
+  it("length() of strings (in characters), arrays and objects", () => {
+    expect(values("$.store.book[?length(@.title) > 20].title")).toEqual(["Sayings of the Century", "The Lord of the Rings"]);
+    expect(values("$.store[?length(@) == 4]")).toEqual([store.store.book]);
+    expect(values("$[?length(@.name) == 2]", [{ name: "😀😀" }, { name: "abc" }])).toEqual([{ name: "😀😀" }]);
+    expect(values("$[?length(@.n) == 1]", [{ n: 5 }])).toEqual([]); // numbers have no length
+  });
+
+  it("count() of a node list", () => {
+    expect(values("$.store.book[?count(@.*) == 5].title")).toEqual(["Moby Dick", "The Lord of the Rings"]);
+    expect(values("$[?count(@.items[*]) > 1].id", [{ id: 1, items: [1, 2] }, { id: 2, items: [1] }])).toEqual([1]);
+  });
+
+  it("match() needs the whole string to match, search() only a part", () => {
+    expect(values("$.store.book[?match(@.category, 'fic.*')].author")).toHaveLength(3);
+    expect(values("$.store.book[?match(@.category, 'fic')].author")).toEqual([]);
+    expect(values("$.store.book[?search(@.title, 'Ring')].title")).toEqual(["The Lord of the Rings"]);
+    expect(values("$.store.book[?search(@.author, '^J\\. R')].author")).toEqual(["J. R. R. Tolkien"]);
+  });
+
+  it("value() unwraps a single node and can be compared", () => {
+    expect(values("$[?value(@.a) == 1].id", [{ id: "x", a: 1 }, { id: "y", a: 2 }])).toEqual(["x"]);
+  });
+
+  it("combines with other operators and treats a bad regex as no match", () => {
+    expect(values("$.store.book[?length(@.title) > 10 && @.price < 10].price")).toEqual([8.95]);
+    expect(values("$.store.book[?search(@.title, '(')]")).toEqual([]);
+    expect(values("$[?match(@.a, 'x')]", [{ a: 5 }])).toEqual([]);
+  });
+
+  it("rejects unknown functions and wrong argument counts with a position", () => {
+    expect(() => queryJsonPath(store, "$[?foo(@.a)]")).toThrow(JsonPathError);
+    expect(() => queryJsonPath(store, "$[?length()]")).toThrow(/takes 1 argument/);
+    expect(() => queryJsonPath(store, "$[?match(@.a)]")).toThrow(/takes 2 arguments/);
+  });
+});
