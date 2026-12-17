@@ -7,6 +7,16 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     "Chứng chỉ TLS thường được lưu dưới dạng PEM, một khối base64 nằm giữa `-----BEGIN CERTIFICATE-----` và `-----END CERTIFICATE-----`. Công cụ này đọc cấu trúc ASN.1 DER bên trong và hiển thị những gì lập trình viên hay cần kiểm tra: chủ thể, nhà phát hành, thời hạn, danh sách tên miền (SAN), thuật toán và kích thước khóa, mục đích sử dụng cùng vân tay SHA-256/SHA-1. Mọi thứ xử lý ngay trong trình duyệt bằng Web Crypto, không có gì được gửi đi.",
   features: [
     {
+      title: "Mở tệp PKCS#12 (.p12 / .pfx)",
+      description:
+        "Chọn tệp và nhập mật khẩu, công cụ kiểm tra mã toàn vẹn (MAC) rồi giải mã các chứng chỉ ngay trong trình duyệt, đưa chúng vào ô nhập để xem chi tiết và kiểm tra chuỗi. Khóa riêng tư chỉ được đếm kèm loại khóa, không bao giờ hiển thị, lưu hay đưa vào liên kết chia sẻ; mật khẩu cũng không được lưu. Hỗ trợ mã hóa PBES2 (PBKDF2 + AES) mà OpenSSL 3, Java và Windows hiện đại ghi ra. Tệp cũ dùng 3DES/RC2 không giải mã được trong trình duyệt, công cụ sẽ hướng dẫn lệnh openssl để chuyển đổi.",
+    },
+    {
+      title: "Kiểm tra chuỗi chứng chỉ",
+      description:
+        "Khi có từ hai chứng chỉ trở lên, công cụ sắp xếp từ lá đến gốc và kiểm tra liên kết tên và mã khóa, hạn dùng, cờ CA, keyCertSign và pathLength. Chữ ký không được xác minh và chứng chỉ trung gian còn thiếu không được tải từ mạng.",
+    },
+    {
       title: "Thông tin chứng chỉ X.509 đầy đủ",
       description:
         "Hiển thị Subject, Issuer, số serial, phiên bản, thuật toán ký, khoảng thời gian hiệu lực kèm trạng thái còn hạn hay hết hạn và số ngày còn lại, đồng thời đánh dấu chứng chỉ tự ký.",
