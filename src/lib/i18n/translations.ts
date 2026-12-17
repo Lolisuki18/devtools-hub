@@ -486,6 +486,21 @@ const vi: Dictionary = {
       description:
         "Đọc mã QR từ ảnh tải lên hoặc dán, nhận diện liên kết, Wi-Fi, email, điện thoại",
     },
+    "hmac-generator": {
+      title: "Tạo HMAC",
+      description:
+        "Tính và kiểm tra HMAC (SHA-1/256/384/512) cho webhook, API chữ ký; khóa dạng văn bản, hex hoặc base64",
+    },
+    "totp-generator": {
+      title: "Mã TOTP 2FA",
+      description:
+        "Tạo mã xác thực một lần (RFC 6238) từ secret base32 hoặc liên kết otpauth, để thử luồng 2FA",
+    },
+    "base-converter": {
+      title: "Chuyển cơ số",
+      description:
+        "Chuyển số nguyên giữa hệ 2, 8, 10, 16 và mọi cơ số 2-36, hỗ trợ số rất lớn và bù hai",
+    },
     // @new-tool-vi
   },
   pagination: {
@@ -918,6 +933,21 @@ const en: Dictionary = {
       title: "QR Code Reader",
       description:
         "Read QR codes from an uploaded or pasted image and recognise links, Wi-Fi, email and phone",
+    },
+    "hmac-generator": {
+      title: "HMAC Generator",
+      description:
+        "Compute and verify HMAC (SHA-1/256/384/512) for webhooks and signed APIs; text, hex or base64 keys",
+    },
+    "totp-generator": {
+      title: "TOTP Generator",
+      description:
+        "Generate one-time codes (RFC 6238) from a base32 secret or otpauth link to test 2FA flows",
+    },
+    "base-converter": {
+      title: "Number Base Converter",
+      description:
+        "Convert integers between bases 2, 8, 10, 16 and any base 2-36, with big numbers and two's complement",
     },
     // @new-tool-en
   },

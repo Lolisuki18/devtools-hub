@@ -46,6 +46,9 @@ import { doc as jsonPathTester } from "./json-path-tester";
 import { doc as pemDecoder } from "./pem-decoder";
 import { doc as qrCodeGenerator } from "./qr-code-generator";
 import { doc as qrCodeReader } from "./qr-code-reader";
+import { doc as hmacGenerator } from "./hmac-generator";
+import { doc as totpGenerator } from "./totp-generator";
+import { doc as baseConverter } from "./base-converter";
 // @new-tool-import
 
 /**
@@ -99,5 +102,8 @@ export const TOOL_DOCUMENTATION_MAP: Record<ToolId, Omit<ToolDocumentationProps,
   "pem-decoder": pemDecoder,
   "qr-code-generator": qrCodeGenerator,
   "qr-code-reader": qrCodeReader,
+  "hmac-generator": hmacGenerator,
+  "totp-generator": totpGenerator,
+  "base-converter": baseConverter,
   // @new-tool-doc
 };
