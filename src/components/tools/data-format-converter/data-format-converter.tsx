@@ -98,7 +98,7 @@ export function DataFormatConverter({ icon }: DataFormatConverterProps) {
           />
           <Button variant="outline" size="sm" onClick={handleSwap} className="gap-1.5">
             <ArrowLeftRight className="size-3.5" />
-            <span className="hidden sm:inline">{t.swap}</span>
+            <span className="sr-only sm:not-sr-only">{t.swap}</span>
           </Button>
           <Button
             variant="ghost"
@@ -107,7 +107,7 @@ export function DataFormatConverter({ icon }: DataFormatConverterProps) {
             className="gap-1.5 text-muted-foreground hover:text-foreground"
           >
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.clear}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.clear}</span>
           </Button>
         </>
       }
