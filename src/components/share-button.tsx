@@ -160,7 +160,7 @@ export function ShareButton<T>({ value, apply, persistKey, onHandoff }: ShareBut
       className="gap-1.5 text-muted-foreground hover:text-foreground"
     >
       <Link2 className="size-3.5" />
-      <span className="hidden sm:inline">{ui.share}</span>
+      <span className="sr-only sm:not-sr-only">{ui.share}</span>
     </Button>
   );
 }

@@ -27,7 +27,7 @@ export function DownloadButton({ content, filename, mime, className }: DownloadB
       className={className ?? "gap-1.5"}
     >
       <Download className="size-3.5" />
-      <span className="hidden sm:inline">{dict.common.download}</span>
+      <span className="sr-only sm:not-sr-only">{dict.common.download}</span>
     </Button>
   );
 }

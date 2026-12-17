@@ -52,7 +52,7 @@ export function OpenInMenu({ text, targets }: OpenInMenuProps) {
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="outline" size="sm" className="gap-1.5" disabled={!text.trim()} />}>
         <ArrowUpRight className="size-3.5" />
-        <span className="hidden sm:inline">{ui.label}</span>
+        <span className="sr-only sm:not-sr-only">{ui.label}</span>
         <ChevronDown className="size-3 opacity-60" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">

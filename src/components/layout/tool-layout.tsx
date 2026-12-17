@@ -85,7 +85,7 @@ export function ToolLayout({
             className="ml-auto flex shrink-0 items-center gap-1.5 text-[11px] text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
           >
             <BookOpen className="size-3 text-emerald-700 dark:text-emerald-400 shrink-0" />
-            <span><span className="hidden sm:inline">{dict.common.docsPrefix} </span>FAQ</span>
+            <span><span className="sr-only sm:not-sr-only">{dict.common.docsPrefix} </span>FAQ</span>
           </a>
         </div>
       )}
