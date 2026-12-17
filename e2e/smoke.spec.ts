@@ -146,6 +146,36 @@ test("app works offline after the service worker has cached it", async ({ page, 
   await expect(page.locator("body")).not.toContainText("ERR_INTERNET_DISCONNECTED");
   await context.setOffline(false);
 });
+test("a tool page that was never opened still works offline", async ({ page, context }) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  // The worker caches the page and every script it needs; wait until all of them are stored.
+  await expect
+    .poll(
+      async () =>
+        page.evaluate(async () => {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (!reg?.active) return false;
+          const pages = await caches.open("verdbench-pages-v2");
+          const cached = await pages.match("/text-stats");
+          if (!cached) return false;
+          const html = await cached.text();
+          const assets = await caches.open("verdbench-static-v2");
+          const urls = [...new Set(html.match(/static\/(?:chunks|css|media)\/[A-Za-z0-9_.~%-]+\.(?:js|css|woff2?)/g) ?? [])].map((m) => "/_next/" + m);
+          for (const u of urls) if (!(await assets.match(u))) return false;
+          return urls.length > 0;
+        }),
+      { timeout: 60_000 }
+    )
+    .toBe(true);
+
+  await context.setOffline(true);
+  await page.goto("/text-stats");
+  // Typing only produces a count when the page has hydrated, so this fails if its scripts were not cached.
+  await page.locator("#text-stats-input").fill("one two three");
+  await expect(page.getByTestId("stat-words")).toHaveText("3");
+  await context.setOffline(false);
+});
 test.describe("new tools behave", () => {
   test("chmod: octal and symbolic stay in sync", async ({ page }) => {
     await page.goto("/chmod-calculator");

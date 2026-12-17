@@ -131,6 +131,33 @@ test.describe("v1.4.0 tools", () => {
     await expect(results.first()).toHaveText("duong_nguyen_hue_and_quan_1");
   });
 
+  test("json-csv-converter quotes cells, detects the delimiter and round-trips nested data", async ({ page }) => {
+    await open(page, "/json-csv-converter");
+    const output = page.getByRole("textbox", { name: "Kết quả" });
+    await expect(output).toHaveValue(/^id,name,city,tags\.0,tags\.1,address\.street,address\.zip\n1,An,Hà Nội,admin,dev,1 Lê Lợi,100000\n2,"Bình, Trần"/);
+
+    await page.getByRole("tab", { name: "CSV → JSON" }).click();
+    await page.getByRole("textbox", { name: "Đầu vào" }).fill('a;b.c\n1;"x;y"');
+    await expect(output).toHaveValue(/"a": 1/);
+    await expect(output).toHaveValue(/"c": "x;y"/);
+    await expect(page.getByText("Dấu phân cách: ;")).toBeVisible();
+  });
+
+  test("env-json-converter reads quotes and interpolation and warns about problems", async ({ page }) => {
+    await open(page, "/env-json-converter");
+    const output = page.getByRole("textbox", { name: "Kết quả" });
+    await expect(output).toHaveValue(/"DB_URL": "postgres:\/\/localhost:5432\/app"/);
+    await expect(output).toHaveValue(/"GREETING": "Xin chào, \$USER"/);
+
+    await page.getByRole("textbox", { name: "Đầu vào" }).fill("A=1\nA=2\nnot valid");
+    await expect(page.getByText("Dòng 2: A bị khai báo lại, giá trị sau thắng")).toBeVisible();
+    await expect(page.getByText("Dòng 3: không phải dạng KEY=giá trị, đã bỏ qua")).toBeVisible();
+
+    await page.getByRole("tab", { name: "JSON → .env" }).click();
+    await page.getByRole("textbox", { name: "Đầu vào" }).fill('{"db":{"host":"x y"},"debug":true}');
+    await expect(output).toHaveValue("DB__HOST='x y'\nDEBUG=true");
+  });
+
   test("text-stats counts what a person sees and transforms lines", async ({ page }) => {
     await open(page, "/text-stats");
     await page.locator("#text-stats-input").fill("Xin chào 👍🏽 các bạn.\nZ\nitem10\nitem2\nitem2");
