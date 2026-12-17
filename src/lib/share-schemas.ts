@@ -164,6 +164,15 @@ export const SHARE_SCHEMAS: Record<string, z.ZodType<unknown>> = {
     expected: short,
   }),
   "base-converter": text,
+  "slug-maker": partial({
+    input: text,
+    separator: z.enum(["-", "_", "."]),
+    lowercase: z.boolean(),
+    maxLength: z.number().int().min(0).max(200),
+    stopWords: short,
+    unique: z.boolean(),
+  }),
+  "text-stats": text,
   // @new-tool-schema
 };
 
