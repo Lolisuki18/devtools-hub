@@ -90,6 +90,9 @@ export const TOOL_IDS = [
   "pem-decoder",
   "qr-code-generator",
   "qr-code-reader",
+  "hmac-generator",
+  "totp-generator",
+  "base-converter",
   // @new-tool-id
 ] as const;
 
@@ -396,6 +399,24 @@ export const toolsRegistry: ToolDefinition[] = [
     id: "qr-code-reader",
     href: "/qr-code-reader",
     icon: ScanQrCode,
+    category: "Encoding",
+  },
+  {
+    id: "hmac-generator",
+    href: "/hmac-generator",
+    icon: Fingerprint,
+    category: "Security",
+  },
+  {
+    id: "totp-generator",
+    href: "/totp-generator",
+    icon: Timer,
+    category: "Security",
+  },
+  {
+    id: "base-converter",
+    href: "/base-converter",
+    icon: Binary,
     category: "Encoding",
   },
   // @new-tool-entry
