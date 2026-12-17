@@ -1,5 +1,6 @@
 "use client";
 
+import { useHandoff } from "@/lib/use-handoff";
 import { useMemo, useState } from "react";
 import { Check, ChevronDown, Copy, Eraser, KeyRound, Sparkles, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
@@ -38,6 +39,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
   const defaultPreset = JWT_PRESETS[0];
 
   const [rawToken, setRawToken] = useState(defaultPreset.token);
+  useHandoff("jwt-decoder", (text) => setRawToken(text.trim()));
   const [secret, setSecret] = useState(defaultPreset.secret);
   const [isBase64Secret, setIsBase64Secret] = useState(false);
 
@@ -52,7 +54,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
   // Check if algorithm is RSA (RS256, RS384, RS512) or ECDSA
   const isRsaAlg = useMemo(() => {
     const alg = decodeResult.algorithm.toUpperCase();
-    return alg.startsWith("RS") || alg.startsWith("PS");
+    return alg.startsWith("RS") || alg.startsWith("PS") || alg.startsWith("ES");
   }, [decodeResult.algorithm]);
 
 

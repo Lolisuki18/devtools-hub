@@ -195,7 +195,7 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton persistKey="json-to-code"
+          <ShareButton onHandoff={(text) => setRawJson(text)} persistKey="json-to-code"
             value={{ rawJson, options }}
             apply={(s) => {
               if (typeof s?.rawJson === "string") setRawJson(s.rawJson);

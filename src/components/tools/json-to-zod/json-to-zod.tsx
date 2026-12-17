@@ -202,7 +202,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton persistKey="json-to-zod"
+          <ShareButton onHandoff={(text) => setRawJson(text)} persistKey="json-to-zod"
             value={{ rawJson, options, activeTab }}
             apply={(s) => {
               if (typeof s?.rawJson === "string") setRawJson(s.rawJson);
