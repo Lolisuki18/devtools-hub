@@ -15,6 +15,9 @@ export function ServiceWorkerRegister() {
         const registration = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
         const ready = await navigator.serviceWorker.ready;
         if (cancelled) return;
+        // Warming every page and its scripts downloads a few megabytes: skip it when the user asked to save data.
+        const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+        if (connection?.saveData) return;
         const urls = ["/", ...toolsRegistry.map((t) => t.href), "/about", "/changelog", "/shortcuts"];
         (ready.active ?? registration.active)?.postMessage({ type: "PRECACHE", urls });
       } catch {
