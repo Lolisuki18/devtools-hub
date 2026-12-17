@@ -141,7 +141,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
             title={t.swap}
           >
             <ArrowLeftRight className="size-3.5" />
-            <span className="hidden sm:inline">{t.swap}</span>
+            <span className="sr-only sm:not-sr-only">{t.swap}</span>
           </Button>
 
           {/* Load Sample Presets Dropdown */}
@@ -193,7 +193,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
             className="gap-1.5"
           >
             <Copy className="size-3.5" />
-            <span className="hidden sm:inline">{t.copyResult}</span>
+            <span className="sr-only sm:not-sr-only">{t.copyResult}</span>
           </Button>
 
           {/* Clear Both */}
@@ -204,7 +204,7 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
             className="gap-1.5 text-muted-foreground hover:text-foreground"
           >
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{t.clearBoth}</span>
+            <span className="sr-only sm:not-sr-only">{t.clearBoth}</span>
           </Button>
         </>
       }

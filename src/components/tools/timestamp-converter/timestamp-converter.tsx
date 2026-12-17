@@ -107,7 +107,7 @@ export function TimestampConverter({ icon }: TimestampConverterProps) {
           />
           <Button variant="outline" size="sm" onClick={fillWithNow} className="gap-1.5">
             <Timer className="size-3.5" />
-            <span className="hidden sm:inline">{t.useNow}</span>
+            <span className="sr-only sm:not-sr-only">{t.useNow}</span>
           </Button>
         </>
       }

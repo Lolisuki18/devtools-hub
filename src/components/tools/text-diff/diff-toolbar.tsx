@@ -95,7 +95,7 @@ export function DiffToolbar({
                 )}
               >
                 <Columns2 className="size-3.5" />
-                <span className="hidden sm:inline">{t.viewSplit}</span>
+                <span className="sr-only sm:not-sr-only">{t.viewSplit}</span>
               </button>
 
               <button
@@ -110,7 +110,7 @@ export function DiffToolbar({
                 )}
               >
                 <Rows3 className="size-3.5" />
-                <span className="hidden sm:inline">{t.viewUnified}</span>
+                <span className="sr-only sm:not-sr-only">{t.viewUnified}</span>
               </button>
             </div>
 
