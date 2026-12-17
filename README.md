@@ -21,6 +21,7 @@ npm run dev          # http://localhost:3000
 | `npm run test:e2e` | Playwright against the production build: every route, every dropdown, axe accessibility (light + dark), phone viewport |
 | `npm run test:e2e:visual` | Visual regression (per-platform baselines, see below) |
 | `npm run analyze` | Next.js bundle analyzer |
+| `npm run vendor` | Copies the in-browser AI runtime (Transformers.js + ONNX wasm) from `node_modules` into the git-ignored `public/vendor/` (runs automatically before `dev` and `build`; needs dev dependencies installed) |
 | `npm run new-tool -- …` | Scaffold a complete new tool (see below) |
 
 Playwright needs a browser. Locally you can reuse Edge/Chrome: `PW_CHANNEL=msedge npm run test:e2e` (build first with `npm run build`).

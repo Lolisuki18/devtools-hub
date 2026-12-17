@@ -3,7 +3,9 @@
   "version": "1.2.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/copy-vendor.cjs",
     "dev": "next dev",
+    "prebuild": "node scripts/copy-vendor.cjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -11,6 +13,7 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "new-tool": "node scripts/new-tool.cjs",
+    "vendor": "node scripts/copy-vendor.cjs",
     "analyze": "next experimental-analyze",
     "test:e2e:visual": "playwright test -c playwright.visual.config.ts"
   },

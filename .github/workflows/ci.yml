@@ -50,6 +50,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The build artifact holds only .next; public/vendor (generated, git-ignored) is needed to serve the embeddings tool.
+      - name: Copy vendored AI runtime
+        run: npm run vendor
       - uses: actions/download-artifact@v4
         with:
           name: next-build
