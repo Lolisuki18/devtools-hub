@@ -99,7 +99,7 @@ export function HmacGenerator({ icon }: HmacGeneratorProps) {
           />
           <Button variant="ghost" size="sm" onClick={() => { setMessage('{"event":"ping","id":42}'); setKey("test-secret"); }} className="gap-1.5 text-muted-foreground hover:text-foreground">
             <Sparkles className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.useSample}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.useSample}</span>
           </Button>
           <Button
             variant="ghost"
@@ -112,7 +112,7 @@ export function HmacGenerator({ icon }: HmacGeneratorProps) {
             className="gap-1.5 text-muted-foreground hover:text-foreground"
           >
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.clear}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.clear}</span>
           </Button>
         </>
       }

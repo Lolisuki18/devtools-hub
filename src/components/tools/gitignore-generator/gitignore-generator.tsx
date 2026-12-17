@@ -67,19 +67,19 @@ export function GitignoreGenerator({ icon }: GitignoreGeneratorProps) {
           />
           <Button variant="outline" size="sm" onClick={() => copy(result.text)} disabled={!result.text} className="gap-1.5">
             <Copy className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.copy}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.copy}</span>
           </Button>
           <Button variant="outline" size="sm" onClick={download} disabled={!result.text} className="gap-1.5">
             <Download className="size-3.5" />
-            <span className="hidden sm:inline">{t.download}</span>
+            <span className="sr-only sm:not-sr-only">{t.download}</span>
           </Button>
           <Button variant="ghost" size="sm" onClick={() => setSelected(EXAMPLE_SELECTION)} className="gap-1.5 text-muted-foreground hover:text-foreground">
             <Sparkles className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.useSample}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.useSample}</span>
           </Button>
           <Button variant="ghost" size="sm" onClick={() => { setSelected([]); setCustom(""); }} className="gap-1.5 text-muted-foreground hover:text-foreground">
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.clear}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.clear}</span>
           </Button>
         </>
       }

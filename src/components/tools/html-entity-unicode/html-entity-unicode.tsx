@@ -1,5 +1,6 @@
 "use client";
 
+import { OpenInMenu } from "@/components/shared/open-in-menu";
 import { useMemo, useState } from "react";
 import { Copy, Eraser, Sparkles, type LucideIcon } from "lucide-react";
 
@@ -51,7 +52,9 @@ export function HtmlEntityUnicode({ icon }: HtmlEntityUnicodeProps) {
       icon={icon}
       actions={
         <>
+          <OpenInMenu text={input} targets={["base64-url-encoder", "case-converter"]} />
           <ShareButton
+            onHandoff={(text) => setInput(text)}
             persistKey="html-entity-unicode"
             value={{ input, direction, format, onlyNonAscii }}
             apply={(s) => {
@@ -63,15 +66,15 @@ export function HtmlEntityUnicode({ icon }: HtmlEntityUnicodeProps) {
           />
           <Button variant="outline" size="sm" onClick={() => copy(output)} disabled={!output} className="gap-1.5">
             <Copy className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.copy}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.copy}</span>
           </Button>
           <Button variant="ghost" size="sm" onClick={() => { setInput(EXAMPLE_TEXT); setDirection("encode"); }} className="gap-1.5 text-muted-foreground hover:text-foreground">
             <Sparkles className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.useSample}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.useSample}</span>
           </Button>
           <Button variant="ghost" size="sm" onClick={() => setInput("")} className="gap-1.5 text-muted-foreground hover:text-foreground">
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.clear}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.clear}</span>
           </Button>
         </>
       }
