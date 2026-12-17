@@ -126,3 +126,16 @@ test.describe("pkcs12", () => {
     expect(stored).not.toContain("s3cret");
   });
 });
+
+test.describe("cidr calculator", () => {
+  test("works out a range, checks an IP and splits it", async ({ page }) => {
+    await open(page, "/cidr-calculator");
+    await page.locator("#cidr-input").fill("192.168.1.77/24");
+    await expect(page.getByText("192.168.1.255", { exact: true })).toBeVisible();
+    await expect(page.getByRole("definition").filter({ hasText: "255.255.255.0" })).toBeVisible();
+    await page.getByLabel(/IP có nằm trong dải|Is an IP inside/).fill("192.168.1.200");
+    await expect(page.getByRole("status")).toContainText(/nằm trong|is inside/);
+    await page.getByLabel(/Prefix mới|New prefix/).fill("26");
+    await expect(page.getByText("192.168.1.192/26")).toBeVisible();
+  });
+});

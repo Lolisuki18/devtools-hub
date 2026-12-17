@@ -15,15 +15,24 @@ async function expectNoBlockingViolations(page: Page, include?: string) {
   expect(blocking, summary).toEqual([]);
 }
 
-for (const colorScheme of ["light", "dark"] as const) {
-  test.describe(`a11y after interaction (${colorScheme})`, () => {
-    test.use({ colorScheme });
+const variants = [
+  { name: "light", colorScheme: "light", viewport: undefined },
+  { name: "dark", colorScheme: "dark", viewport: undefined },
+  { name: "dark, phone", colorScheme: "dark", viewport: { width: 375, height: 812 } },
+] as const;
+
+for (const { name, colorScheme, viewport } of variants) {
+  test.describe(`a11y after interaction (${name})`, () => {
+    test.use(viewport ? { colorScheme, viewport } : { colorScheme });
 
     test("command palette with a pasted JWT shows suggestions", async ({ page }) => {
       await page.goto("/");
-      await page.keyboard.press("Control+k");
       const dialog = page.getByRole("dialog");
-      await expect(dialog).toBeVisible();
+      // the shortcut only works once React has hydrated, so retry the key press
+      await expect(async () => {
+        await page.keyboard.press("Control+k");
+        await expect(dialog).toBeVisible({ timeout: 1500 });
+      }).toPass({ timeout: 15_000 });
       await page.getByRole("combobox").fill("eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.abc");
       await expect(dialog.getByRole("option").first()).toContainText(/JWT/);
       await expectNoBlockingViolations(page);
@@ -50,6 +59,21 @@ for (const colorScheme of ["light", "dark"] as const) {
       await page.goto("/ai-tokenizer");
       await page.getByRole("textbox").first().fill("Hello world, this is a token test.");
       await page.getByRole("button", { name: /Cost Comparison|Bảng giá đa mô hình/ }).first().click();
+      await expectNoBlockingViolations(page);
+    });
+
+    test("cidr calculator results and subnet list", async ({ page }) => {
+      await page.goto("/cidr-calculator");
+      await page.locator("#cidr-input").fill("10.20.0.0/16");
+      await expect(page.getByText("10.20.255.255", { exact: true })).toBeVisible();
+      await expectNoBlockingViolations(page);
+    });
+
+    test("pem decoder chain check", async ({ page }) => {
+      await page.goto("/pem-decoder");
+      const { EXAMPLE_CERT_PEM } = await import("../src/lib/pem-decoder-utils");
+      await page.locator("#pem-decoder-input").fill(EXAMPLE_CERT_PEM + "\n" + EXAMPLE_CERT_PEM);
+      await expect(page.getByRole("heading", { name: /chuỗi chứng chỉ|chain check/i })).toBeVisible();
       await expectNoBlockingViolations(page);
     });
 
