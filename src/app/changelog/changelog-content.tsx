@@ -68,7 +68,7 @@ const RELEASES: Release[] = [
     label: "Bản cập nhật mới nhất",
     labelVariant: "new",
     summary:
-      "Thêm 8 công cụ mới (chuyển kiểu chữ, JSONPath, PEM, QR, HMAC, TOTP, chuyển cơ số), giới hạn giải nén liên kết chia sẻ để chống tệp nén bom, và tăng độ tin cậy nhờ kiểm thử, coverage trong CI.",
+      "Thêm 10 công cụ mới (chuyển kiểu chữ, JSONPath, PEM, QR, HMAC, TOTP, chuyển cơ số, tạo slug, đếm từ và ký tự), giới hạn giải nén liên kết chia sẻ để chống tệp nén bom, và tăng độ tin cậy nhờ kiểm thử, coverage trong CI.",
     changes: [
       { type: "feature", text: "Chuyển kiểu chữ: 12 kiểu (camelCase, snake_case, kebab-case, CONSTANT_CASE, Title Case…) xử lý đúng từ viết tắt và chữ có dấu." },
       { type: "feature", text: "Thử JSONPath: trình thông dịch tự viết (không dùng eval nên chạy được dưới CSP nghiêm ngặt) hỗ trợ bộ lọc, lát cắt, duyệt đệ quy và so khớp regex." },
@@ -77,6 +77,8 @@ const RELEASES: Release[] = [
       { type: "feature", text: "Tạo HMAC: SHA-1/256/384/512 với khóa dạng văn bản, hex hoặc base64, có ô kiểm tra chữ ký webhook; kiểm chứng bằng vector RFC 2202 và RFC 4231, khóa không được lưu." },
       { type: "feature", text: "Mã TOTP 2FA: tạo mã RFC 6238 từ secret base32 hoặc liên kết otpauth://, hiện mã trước/sau và đếm ngược; kiểm chứng bằng vector RFC 4226 và RFC 6238, secret không được lưu." },
       { type: "feature", text: "Chuyển cơ số: đổi giữa hệ 2, 8, 10, 16 và mọi cơ số 2-36 với số nguyên lớn tùy ý, nhận tiền tố 0x/0b/0o, hiện dạng bù hai và đọc mẫu bit có dấu." },
+      { type: "feature", text: "Tạo slug URL: bỏ dấu tiếng Việt (kể cả đ) và chữ có dấu châu Âu, chọn dấu nối, độ dài tối đa, từ bỏ qua, mỗi dòng một slug và tự đánh số khi trùng." },
+      { type: "feature", text: "Đếm từ và ký tự: đếm ký tự theo cách người nhìn thấy (emoji, chữ có dấu tổ hợp), từ, câu, đoạn, byte UTF-8, thời gian đọc và nói; kèm sắp xếp, loại trùng và bỏ dòng trống." },
       { type: "security", text: "Liên kết chia sẻ giờ giới hạn dung lượng sau khi giải nén (2 MB), chặn tệp nén bom làm treo trình duyệt." },
       { type: "security", text: "Nâng Next.js lên 16.5.3 và zod 4.6.7; kiểm tra npm audit cho phụ thuộc production không còn lỗ hổng." },
       { type: "improvement", text: "Tách các thành phần lớn (JWT Decoder, Regex Tester) thành nhiều tệp nhỏ, hành vi giữ nguyên." },
