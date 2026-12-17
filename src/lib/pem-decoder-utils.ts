@@ -519,3 +519,102 @@ fVkjK2yTcFg10H0d3baaAiEA4d7vHz+0R9xIRkL2CHB+lZ6RjbpPnpYhROIJsguq
 +iE=
 -----END CERTIFICATE-----
 `;
+
+// ---- chain checks ------------------------------------------------------------------------------------------------
+
+export type ChainIssueCode =
+  | "expired"
+  | "notYetValid"
+  | "expiresSoon"
+  | "issuerMismatch"
+  | "keyIdMismatch"
+  | "notCa"
+  | "pathLength"
+  | "missingKeyCertSign"
+  | "rootNotSelfSigned"
+  | "outOfOrder"
+  | "duplicate";
+
+export interface ChainIssue {
+  code: ChainIssueCode;
+  /** 0-based index of the certificate the issue is about, in the order given. */
+  index: number;
+  /** Extra detail such as days left or the names compared. */
+  detail?: string;
+}
+
+export interface ChainReport {
+  /** Indexes of the certificates in leaf-to-root order after sorting by issuer links. */
+  order: number[];
+  issues: ChainIssue[];
+  /** True when the order given was already leaf first and each certificate issued the one before it. */
+  inOrder: boolean;
+}
+
+const EXPIRY_WARNING_DAYS = 30;
+
+/**
+ * Checks a pasted chain without verifying signatures (name and key-id links, validity, CA flags, path length).
+ * Certificates may come in any order; they are sorted leaf first by following issuer = subject links.
+ */
+export function analyzeChain(certs: CertificateInfo[], now: Date): ChainReport {
+  const issues: ChainIssue[] = [];
+  const seen = new Map<string, number>();
+  certs.forEach((c, i) => {
+    const key = `${c.serialNumber}|${c.issuer}|${c.subject}`;
+    if (seen.has(key)) issues.push({ code: "duplicate", index: i, detail: String(seen.get(key)! + 1) });
+    else seen.set(key, i);
+  });
+
+  // leaf = the certificate that is nobody's issuer
+  const issuerOf = (i: number) => certs.findIndex((c, j) => j !== i && c.subject === certs[i].issuer);
+  const isIssuerOfSomeone = (j: number) => certs.some((c, i) => i !== j && c.issuer === certs[j].subject && !c.selfSigned);
+  const leaves = certs.map((_, i) => i).filter((i) => !isIssuerOfSomeone(i) || certs.length === 1);
+  const order: number[] = [];
+  const visited = new Set<number>();
+  let cur: number | undefined = leaves[0] ?? 0;
+  while (cur !== undefined && !visited.has(cur) && certs[cur]) {
+    order.push(cur);
+    visited.add(cur);
+    if (certs[cur].selfSigned) break;
+    const next = issuerOf(cur);
+    cur = next >= 0 ? next : undefined;
+  }
+  certs.forEach((_, i) => {
+    if (!visited.has(i)) order.push(i);
+  });
+  const inOrder = order.every((v, i) => v === i);
+  if (!inOrder && certs.length > 1) issues.push({ code: "outOfOrder", index: order[0] });
+
+  order.forEach((idx, pos) => {
+    const c = certs[idx];
+    const status = certificateStatus(c, now);
+    if (status === "expired") issues.push({ code: "expired", index: idx, detail: c.notAfter });
+    else if (status === "notYetValid") issues.push({ code: "notYetValid", index: idx, detail: c.notBefore });
+    else {
+      const left = daysBetween(now, new Date(c.notAfter));
+      if (left <= EXPIRY_WARNING_DAYS) issues.push({ code: "expiresSoon", index: idx, detail: String(left) });
+    }
+
+    const parentIdx = order[pos + 1];
+    if (parentIdx !== undefined && !c.selfSigned) {
+      const parent = certs[parentIdx];
+      if (parent.subject !== c.issuer) issues.push({ code: "issuerMismatch", index: idx, detail: `${c.issuer} ≠ ${parent.subject}` });
+      else if (c.authorityKeyIdentifier && parent.subjectKeyIdentifier && c.authorityKeyIdentifier !== parent.subjectKeyIdentifier) {
+        issues.push({ code: "keyIdMismatch", index: idx });
+      }
+      if (!parent.basicConstraints?.ca) issues.push({ code: "notCa", index: parentIdx });
+      else {
+        if (parent.keyUsage.length > 0 && !parent.keyUsage.includes("keyCertSign")) issues.push({ code: "missingKeyCertSign", index: parentIdx });
+        const below = pos; // intermediate CAs under this parent (everything below it except the leaf)
+        const limit = parent.basicConstraints.pathLength;
+        if (limit !== undefined && below > limit) issues.push({ code: "pathLength", index: parentIdx, detail: `${limit}` });
+      }
+    }
+  });
+
+  const last = order[order.length - 1];
+  if (certs.length > 1 && last !== undefined && !certs[last].selfSigned) issues.push({ code: "rootNotSelfSigned", index: last });
+
+  return { order, issues, inOrder };
+}
