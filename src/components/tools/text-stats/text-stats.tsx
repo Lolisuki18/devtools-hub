@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Copy, Eraser, type LucideIcon } from "lucide-react";
+import { Copy, Eraser, Sparkles, type LucideIcon } from "lucide-react";
 
 import { STRINGS } from "./text-stats.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
@@ -55,6 +55,10 @@ export function TextStats({ icon }: TextStatsProps) {
           <Button variant="ghost" size="sm" disabled={!input} onClick={() => copy(input)} className="gap-1.5 text-muted-foreground hover:text-foreground">
             <Copy className="size-3.5" />
             <span className="hidden sm:inline">{ui.copy}</span>
+          </Button>
+          <Button variant="ghost" size="sm" onClick={() => setInput("Verdbench chạy hoàn toàn trong trình duyệt. Dữ liệu của bạn không rời khỏi máy!\nBạn có thể dán văn bản dài để xem thống kê.\n\nĐoạn thứ hai nằm ở đây.")} className="gap-1.5 text-muted-foreground hover:text-foreground">
+            <Sparkles className="size-3.5" />
+            <span className="hidden sm:inline">{dict.common.useSample}</span>
           </Button>
           <Button variant="ghost" size="sm" onClick={() => setInput("")} className="gap-1.5 text-muted-foreground hover:text-foreground">
             <Eraser className="size-3.5" />

@@ -405,3 +405,15 @@ export function decodeBlocks(input: string): DecodedBlock[] {
     return base;
   });
 }
+
+/** A small public test certificate used by the "Use example" button. */
+export const EXAMPLE_CERT_PEM = `-----BEGIN CERTIFICATE-----
+MIIBHjCBxQIUFkQhdjrN2MnUd10O6q9zpjykzCwwCgYIKoZIzj0EAwIwEjEQMA4G
+A1UEAwwHZWMudGVzdDAeFw0yNjEyMTcwNzExMTJaFw0yNzAxMTYwNzExMTJaMBIx
+EDAOBgNVBAMMB2VjLnRlc3QwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQE//EZ
+Cpb1r5DO6vafRjddHxr1t+ni+5WrOx+/TXR6Z6o6koQzwJGxs8rM3HkGLhJWh6oo
+p4hpIDIdCG5v6tXNMAoGCCqGSM49BAMCA0gAMEUCIFJATUmAcL4p3Y4qU5f/DUtr
+fVkjK2yTcFg10H0d3baaAiEA4d7vHz+0R9xIRkL2CHB+lZ6RjbpPnpYhROIJsguq
++iE=
+-----END CERTIFICATE-----
+`;

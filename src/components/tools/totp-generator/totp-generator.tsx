@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Copy, Eraser, Eye, EyeOff, type LucideIcon } from "lucide-react";
+import { Copy, Eraser, Sparkles, Eye, EyeOff, type LucideIcon } from "lucide-react";
 
 import { STRINGS } from "./totp-generator.strings";
 import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
@@ -108,10 +108,16 @@ export function TotpGenerator({ icon }: TotpGeneratorProps) {
       description={ui.description}
       icon={icon}
       actions={
+        <>
+        <Button variant="ghost" size="sm" onClick={() => setInput("GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ")} className="gap-1.5 text-muted-foreground hover:text-foreground">
+          <Sparkles className="size-3.5" />
+          <span className="hidden sm:inline">{dict.common.useSample}</span>
+        </Button>
         <Button variant="ghost" size="sm" onClick={() => { setInput(""); setCodes(null); }} className="gap-1.5 text-muted-foreground hover:text-foreground">
           <Eraser className="size-3.5" />
           <span className="hidden sm:inline">{dict.common.clear}</span>
         </Button>
+        </>
       }
     >
       <div className="grid h-full min-h-0 flex-1 grid-cols-1 gap-4 overflow-y-auto p-4 lg:grid-cols-2">
@@ -136,29 +142,6 @@ export function TotpGenerator({ icon }: TotpGeneratorProps) {
             <p className="text-[11px] text-muted-foreground">{ui.secretNote}</p>
           </div>
 
-          <div className="flex flex-wrap gap-x-6 gap-y-3">
-            <div className="flex flex-col gap-1.5">
-              <span className="text-xs font-medium text-foreground">{ui.digits}</span>
-              <SegmentedControl value={options.digits} onChange={(digits) => setManual((m) => ({ ...m, digits }))} options={digitOptions} label={ui.digits} role="radiogroup" mono />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <span className="text-xs font-medium text-foreground">{ui.period}</span>
-              <SegmentedControl value={options.period} onChange={(period) => setManual((m) => ({ ...m, period }))} options={periodOptions} label={ui.period} role="radiogroup" mono />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <span className="text-xs font-medium text-foreground">{ui.algorithm}</span>
-              <SegmentedControl value={options.algorithm} onChange={(algorithm) => setManual((m) => ({ ...m, algorithm }))} options={algoOptions} label={ui.algorithm} role="radiogroup" mono />
-            </div>
-          </div>
-          {locked && <p role="note" className="text-[11px] text-muted-foreground">{ui.optionsFromLink}</p>}
-          {ok && (ok.account || ok.issuer) && (
-            <dl className="grid grid-cols-[100px_minmax(0,1fr)] gap-x-3 gap-y-1 text-xs">
-              {ok.issuer && (<><dt className="text-muted-foreground">{ui.issuer}</dt><dd className="break-all font-mono">{ok.issuer}</dd></>)}
-              {ok.account && (<><dt className="text-muted-foreground">{ui.account}</dt><dd className="break-all font-mono">{ok.account}</dd></>)}
-            </dl>
-          )}
-          {ok && ok.secret.length < MIN_SECRET_BYTES && <p role="note" className="text-[11px] text-amber-700 dark:text-amber-400">{ui.shortSecret}</p>}
-          <p className="text-[11px] text-muted-foreground">{ui.clockNote}</p>
         </section>
 
         <section className="flex flex-col gap-3" aria-live="off">
@@ -197,6 +180,29 @@ export function TotpGenerator({ icon }: TotpGeneratorProps) {
               {now !== null && <p className="text-[11px] text-muted-foreground">{fmt(ui.timeAt, { time: new Date(now * 1000).toISOString().replace("T", " ").slice(0, 19) })}</p>}
             </div>
           )}
+          <div className="flex flex-wrap gap-x-6 gap-y-3">
+            <div className="flex flex-col gap-1.5">
+              <span className="text-xs font-medium text-foreground">{ui.digits}</span>
+              <SegmentedControl value={options.digits} onChange={(digits) => setManual((m) => ({ ...m, digits }))} options={digitOptions} label={ui.digits} role="radiogroup" mono />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <span className="text-xs font-medium text-foreground">{ui.period}</span>
+              <SegmentedControl value={options.period} onChange={(period) => setManual((m) => ({ ...m, period }))} options={periodOptions} label={ui.period} role="radiogroup" mono />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <span className="text-xs font-medium text-foreground">{ui.algorithm}</span>
+              <SegmentedControl value={options.algorithm} onChange={(algorithm) => setManual((m) => ({ ...m, algorithm }))} options={algoOptions} label={ui.algorithm} role="radiogroup" mono />
+            </div>
+          </div>
+          {locked && <p role="note" className="text-[11px] text-muted-foreground">{ui.optionsFromLink}</p>}
+          {ok && (ok.account || ok.issuer) && (
+            <dl className="grid grid-cols-[100px_minmax(0,1fr)] gap-x-3 gap-y-1 text-xs">
+              {ok.issuer && (<><dt className="text-muted-foreground">{ui.issuer}</dt><dd className="break-all font-mono">{ok.issuer}</dd></>)}
+              {ok.account && (<><dt className="text-muted-foreground">{ui.account}</dt><dd className="break-all font-mono">{ok.account}</dd></>)}
+            </dl>
+          )}
+          {ok && ok.secret.length < MIN_SECRET_BYTES && <p role="note" className="text-[11px] text-amber-700 dark:text-amber-400">{ui.shortSecret}</p>}
+          <p className="text-[11px] text-muted-foreground">{ui.clockNote}</p>
         </section>
       </div>
     </ToolLayout>

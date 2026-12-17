@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Copy, Eraser, type LucideIcon } from "lucide-react";
+import { Copy, Eraser, Sparkles, type LucideIcon } from "lucide-react";
 
 import { STRINGS } from "./slug-maker.strings";
 import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
@@ -62,6 +62,10 @@ export function SlugMaker({ icon }: SlugMakerProps) {
               if (typeof s?.unique === "boolean") setUnique(s.unique);
             }}
           />
+          <Button variant="ghost" size="sm" onClick={() => setInput("Đường Nguyễn Huệ & Quận 1\nCrème brûlée à la façon")} className="gap-1.5 text-muted-foreground hover:text-foreground">
+            <Sparkles className="size-3.5" />
+            <span className="hidden sm:inline">{dict.common.useSample}</span>
+          </Button>
           <Button variant="ghost" size="sm" onClick={() => setInput("")} className="gap-1.5 text-muted-foreground hover:text-foreground">
             <Eraser className="size-3.5" />
             <span className="hidden sm:inline">{dict.common.clear}</span>
@@ -75,30 +79,6 @@ export function SlugMaker({ icon }: SlugMakerProps) {
             <label htmlFor="slug-input" className="text-xs font-semibold text-foreground">{ui.input}</label>
             <textarea id="slug-input" value={input} onChange={(e) => setInput(e.target.value)} placeholder={ui.example} spellCheck={false} className={`${inputClass} min-h-0 flex-1 resize-none`} />
             <p className="text-[11px] text-muted-foreground">{ui.inputHint}</p>
-          </div>
-          <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
-            <div className="flex flex-col gap-1.5">
-              <span className="text-xs font-medium text-foreground">{ui.separator}</span>
-              <SegmentedControl value={separator} onChange={setSeparator} options={separatorOptions} label={ui.separator} role="radiogroup" mono />
-            </div>
-            <label className="flex items-center gap-2 text-xs text-foreground">
-              <input type="checkbox" checked={lowercase} onChange={(e) => setLowercase(e.target.checked)} className="size-3.5 accent-emerald-600" />
-              {ui.lowercase}
-            </label>
-            <label className="flex items-center gap-2 text-xs text-foreground">
-              <input type="checkbox" checked={unique} onChange={(e) => setUnique(e.target.checked)} className="size-3.5 accent-emerald-600" />
-              {ui.unique}
-            </label>
-          </div>
-          <div className="flex flex-wrap gap-4">
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="slug-max" className="text-xs font-medium text-foreground">{ui.maxLength}</label>
-              <input id="slug-max" type="number" min={0} max={200} value={maxLength} onChange={(e) => setMaxLength(Number(e.target.value))} className={`${inputClass} w-28`} />
-            </div>
-            <div className="flex min-w-40 flex-1 flex-col gap-1.5">
-              <label htmlFor="slug-stop" className="text-xs font-medium text-foreground">{ui.stopWords}</label>
-              <input id="slug-stop" value={stopWords} onChange={(e) => setStopWords(e.target.value)} placeholder="the, a, of, và" spellCheck={false} className={inputClass} />
-            </div>
           </div>
         </section>
 
@@ -121,6 +101,32 @@ export function SlugMaker({ icon }: SlugMakerProps) {
               </li>
             ))}
           </ul>
+          <div className="mt-2 flex flex-col gap-3 border-t border-border/60 pt-3">
+            <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
+              <div className="flex flex-col gap-1.5">
+                <span className="text-xs font-medium text-foreground">{ui.separator}</span>
+                <SegmentedControl value={separator} onChange={setSeparator} options={separatorOptions} label={ui.separator} role="radiogroup" mono />
+              </div>
+              <label className="flex items-center gap-2 text-xs text-foreground">
+                <input type="checkbox" checked={lowercase} onChange={(e) => setLowercase(e.target.checked)} className="size-3.5 accent-emerald-600" />
+                {ui.lowercase}
+              </label>
+              <label className="flex items-center gap-2 text-xs text-foreground">
+                <input type="checkbox" checked={unique} onChange={(e) => setUnique(e.target.checked)} className="size-3.5 accent-emerald-600" />
+                {ui.unique}
+              </label>
+            </div>
+            <div className="flex flex-wrap gap-4">
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="slug-max" className="text-xs font-medium text-foreground">{ui.maxLength}</label>
+                <input id="slug-max" type="number" min={0} max={200} value={maxLength} onChange={(e) => setMaxLength(Number(e.target.value))} className={`${inputClass} w-28`} />
+              </div>
+              <div className="flex min-w-40 flex-1 flex-col gap-1.5">
+                <label htmlFor="slug-stop" className="text-xs font-medium text-foreground">{ui.stopWords}</label>
+                <input id="slug-stop" value={stopWords} onChange={(e) => setStopWords(e.target.value)} placeholder="the, a, of, và" spellCheck={false} className={inputClass} />
+              </div>
+            </div>
+          </div>
         </section>
       </div>
     </ToolLayout>
