@@ -173,6 +173,17 @@ export const SHARE_SCHEMAS: Record<string, z.ZodType<unknown>> = {
     unique: z.boolean(),
   }),
   "text-stats": text,
+  "gitignore-generator": partial({
+    selected: z.array(short).max(200),
+    custom: text,
+  }),
+  "fetch-to-curl": text,
+  "html-entity-unicode": partial({
+    input: text,
+    direction: z.enum(["encode", "decode"]),
+    format: z.enum(["html-minimal", "html-named", "html-dec", "html-hex", "js", "es6", "python", "percent-u", "css"]),
+    onlyNonAscii: bool,
+  }),
   // @new-tool-schema
 };
 

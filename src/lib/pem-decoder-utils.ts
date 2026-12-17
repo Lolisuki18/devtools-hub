@@ -164,6 +164,7 @@ const OID_NAMES: Record<string, string> = {
   "2.5.4.11": "OU",
   "2.5.4.97": "organizationIdentifier",
   "1.2.840.113549.1.9.1": "emailAddress",
+  "1.2.840.113549.1.9.14": "extensionRequest",
   "0.9.2342.19200300.100.1.25": "DC",
   "1.3.6.1.5.5.7.3.1": "serverAuth",
   "1.3.6.1.5.5.7.3.2": "clientAuth",
@@ -363,6 +364,99 @@ export function parseCertificate(der: Uint8Array): CertificateInfo {
   return info;
 }
 
+// ---- certificate requests and public keys -----------------------------------------------------------------------
+
+export interface CsrInfo {
+  kind: "csr";
+  subject: string;
+  subjectAttributes: { type: string; value: string }[];
+  signatureAlgorithm: string;
+  publicKey: { algorithm: string; detail: string };
+  subjectAltNames: GeneralName[];
+  /** Extensions the requester asks the CA to add (the CA may ignore them). */
+  requestedExtensions: string[];
+  der: Uint8Array;
+}
+
+/** PKCS#10 CertificationRequest: SEQUENCE { CertificationRequestInfo, signatureAlgorithm, signature }. */
+export function parseCsr(der: Uint8Array): CsrInfo {
+  const csr = readTlv(der, 0);
+  if (!isUniversal(csr, 16)) throw new PemError("Not a certificate request (expected a SEQUENCE)");
+  const [cri, sigAlgSeq] = children(der, csr);
+  if (!cri || !sigAlgSeq || !isUniversal(cri, 16)) throw new PemError("Not a certificate request (missing CertificationRequestInfo)");
+  const [, subjectTlv, spki, attrs] = children(der, cri);
+  if (!subjectTlv || !spki) throw new PemError("Certificate request is missing its subject or public key");
+  const subject = parseName(der, subjectTlv);
+
+  const info: CsrInfo = {
+    kind: "csr",
+    subject: subject.text,
+    subjectAttributes: subject.attributes,
+    signatureAlgorithm: parseAlgorithm(der, sigAlgSeq).name,
+    publicKey: parsePublicKey(der, spki),
+    subjectAltNames: [],
+    requestedExtensions: [],
+    der,
+  };
+
+  // attributes is [0] IMPLICIT SET OF Attribute; the one we care about is extensionRequest.
+  if (attrs && attrs.tagClass === 2 && attrs.tag === 0) {
+    for (const attr of children(der, attrs)) {
+      try {
+        const [oid, values] = children(der, attr);
+        if (decodeOid(slice(der, oid)) !== "1.2.840.113549.1.9.14") continue;
+        const extSeq = children(der, values)[0];
+        for (const ext of children(der, extSeq)) {
+          const parts = children(der, ext);
+          const extOid = decodeOid(slice(der, parts[0]));
+          info.requestedExtensions.push(oidName(extOid));
+          if (extOid === "2.5.29.17") {
+            const value = parts[parts.length - 1];
+            info.subjectAltNames = parseGeneralNames(der, readTlv(der, value.start, value.end));
+          }
+        }
+      } catch {
+        // a malformed attribute must not hide the rest of the request
+      }
+    }
+  }
+  return info;
+}
+
+export interface PublicKeyInfo {
+  kind: "publicKey";
+  algorithm: string;
+  detail: string;
+  /** DER of the SubjectPublicKeyInfo, so the fingerprint matches `openssl pkey -pubin -outform DER`. */
+  der: Uint8Array;
+}
+
+/** "PUBLIC KEY" is an SPKI; "RSA PUBLIC KEY" is the older bare PKCS#1 RSAPublicKey, which is re-wrapped as an SPKI. */
+export function parsePublicKeyBlock(label: string, der: Uint8Array): PublicKeyInfo {
+  if (label === "RSA PUBLIC KEY") {
+    const seq = readTlv(der, 0);
+    const [modulus, exponent] = children(der, seq);
+    if (!isUniversal(seq, 16) || !modulus || !exponent) throw new PemError("Not an RSA public key");
+    const exp = slice(der, exponent).reduce((acc, b) => acc * 256 + b, 0);
+    const bits = bitLength(slice(der, modulus));
+    // AlgorithmIdentifier{rsaEncryption, NULL} followed by the key as a BIT STRING gives the standard SPKI.
+    const algId = Uint8Array.from([0x30, 0x0d, 0x06, 0x09, 0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x01, 0x05, 0x00]);
+    const bitString = derElement(0x03, Uint8Array.from([0, ...der]));
+    const spki = derElement(0x30, Uint8Array.from([...algId, ...bitString]));
+    return { kind: "publicKey", algorithm: "RSA", detail: `${bits} bit, exponent ${exp}`, der: spki };
+  }
+  const spki = readTlv(der, 0);
+  if (!isUniversal(spki, 16)) throw new PemError("Not a public key (expected a SEQUENCE)");
+  const key = parsePublicKey(der, spki);
+  return { kind: "publicKey", ...key, der };
+}
+
+function derElement(tag: number, content: Uint8Array): Uint8Array {
+  const len = content.length;
+  const lenBytes = len < 128 ? [len] : len < 256 ? [0x81, len] : [0x82, len >> 8, len & 0xff];
+  return Uint8Array.from([tag, ...lenBytes, ...content]);
+}
+
 export async function fingerprint(der: Uint8Array, algorithm: "SHA-1" | "SHA-256"): Promise<string> {
   const digest = await crypto.subtle.digest(algorithm, der as BufferSource);
   return toHex(new Uint8Array(digest), ":").toUpperCase();
@@ -388,6 +482,8 @@ export interface DecodedBlock {
   isPrivate: boolean;
   byteLength: number;
   certificate?: CertificateInfo;
+  csr?: CsrInfo;
+  publicKey?: PublicKeyInfo;
   error?: string;
 }
 
@@ -401,6 +497,12 @@ export function decodeBlocks(input: string): DecodedBlock[] {
       } catch (e) {
         return { ...base, error: e instanceof Error ? e.message : String(e) };
       }
+    }
+    try {
+      if (/CERTIFICATE REQUEST$/.test(block.label)) return { ...base, csr: parseCsr(block.der) };
+      if (block.label === "PUBLIC KEY" || block.label === "RSA PUBLIC KEY") return { ...base, publicKey: parsePublicKeyBlock(block.label, block.der) };
+    } catch (e) {
+      return { ...base, error: e instanceof Error ? e.message : String(e) };
     }
     return base;
   });

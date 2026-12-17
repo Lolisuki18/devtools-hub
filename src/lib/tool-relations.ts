@@ -52,6 +52,10 @@ export const TOOL_RELATIONS: Partial<Record<ToolId, ToolId[]>> = {
   "base-converter": ["unit-converter", "base64-url-encoder"],
   "slug-maker": ["case-converter", "url-parser"],
   "text-stats": ["case-converter", "text-diff-checker"],
+  "rsa-ecdsa-key-generator": ["pem-decoder", "jwt-decoder", "hmac-generator"],
+  "gitignore-generator": ["text-diff-checker", "slug-maker"],
+  "fetch-to-curl": ["curl-to-code", "json-formatter"],
+  "html-entity-unicode": ["base64-url-encoder", "url-parser"],
   // @new-tool-relation
 };
 
