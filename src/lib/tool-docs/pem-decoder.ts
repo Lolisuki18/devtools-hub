@@ -32,8 +32,8 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     headers: ["Nhãn", "Nội dung", "Công cụ này"],
     rows: [
       ["CERTIFICATE", "Chứng chỉ X.509", "Giải mã đầy đủ"],
-      ["CERTIFICATE REQUEST", "CSR gửi cho CA", "Chỉ hiện nhãn và kích thước"],
-      ["PUBLIC KEY", "Khóa công khai SPKI", "Chỉ hiện nhãn và kích thước"],
+      ["CERTIFICATE REQUEST", "CSR gửi cho CA", "Chủ thể, khóa, thuật toán ký, SAN yêu cầu, vân tay"],
+      ["PUBLIC KEY / RSA PUBLIC KEY", "Khóa công khai SPKI hoặc PKCS#1", "Thuật toán, kích thước/đường cong, vân tay (khớp openssl)"],
       ["PRIVATE KEY / RSA PRIVATE KEY / EC PRIVATE KEY", "Khóa riêng tư", "Cảnh báo, không giải mã"],
     ],
   },
