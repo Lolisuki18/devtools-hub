@@ -108,3 +108,21 @@ test.describe("verify-privacy page", () => {
     await expect(page.getByText(/Blocked by the CSP|Bị chặn bởi CSP/)).toBeVisible();
   });
 });
+
+test.describe("pkcs12", () => {
+  test("pem-decoder opens a .p12 with its password and never shows the private key", async ({ page }) => {
+    const { P12_MODERN_B64 } = await import("../src/lib/__tests__/pkcs12-fixtures");
+    await open(page, "/pem-decoder");
+    await page.getByLabel(/Choose file|Chọn tệp/).setInputFiles({ name: "site.p12", mimeType: "application/x-pkcs12", buffer: Buffer.from(P12_MODERN_B64, "base64") });
+    await expect(page.getByRole("alert").filter({ hasText: /password|mật khẩu|Wrong/i })).toBeVisible();
+    await page.getByLabel(/File password|Mật khẩu của tệp/).fill("s3cret");
+    await page.getByRole("button", { name: /Open file|Mở tệp/ }).click();
+    await expect(page.getByRole("status").filter({ hasText: /1 (certificate|chứng chỉ)/ })).toBeVisible();
+    await expect(page.getByText("p12.test").first()).toBeVisible();
+    expect(await page.locator("body").innerText()).not.toContain("-----BEGIN PRIVATE KEY");
+    await expect(page.locator("#pem-decoder-input")).not.toHaveValue(/PRIVATE KEY/);
+    // the password and file are not remembered
+    const stored = await page.evaluate(() => JSON.stringify({ ...localStorage }));
+    expect(stored).not.toContain("s3cret");
+  });
+});
