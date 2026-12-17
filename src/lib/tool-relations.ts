@@ -56,6 +56,8 @@ export const TOOL_RELATIONS: Partial<Record<ToolId, ToolId[]>> = {
   "gitignore-generator": ["text-diff-checker", "slug-maker"],
   "fetch-to-curl": ["curl-to-code", "json-formatter"],
   "html-entity-unicode": ["base64-url-encoder", "url-parser"],
+  "id-toolkit": ["uuid-hash-generator", "db-pk-calculator", "timestamp-converter"],
+  "color-converter": ["contrast-checker", "shadcn-theme", "css-to-tailwind"],
   // @new-tool-relation
 };
 

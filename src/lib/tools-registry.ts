@@ -42,6 +42,7 @@ import {
   Link2,
   TextCursorInput,
   FileX,
+  Pipette,
   type LucideIcon,
 } from "lucide-react";
 
@@ -102,6 +103,8 @@ export const TOOL_IDS = [
   "gitignore-generator",
   "fetch-to-curl",
   "html-entity-unicode",
+  "id-toolkit",
+  "color-converter",
   // @new-tool-id
 ] as const;
 
@@ -463,6 +466,18 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/html-entity-unicode",
     icon: Code2,
     category: "Encoding",
+  },
+  {
+    id: "id-toolkit",
+    href: "/id-toolkit",
+    icon: Fingerprint,
+    category: "Data",
+  },
+  {
+    id: "color-converter",
+    href: "/color-converter",
+    icon: Pipette,
+    category: "Design",
   },
   // @new-tool-entry
 ];
