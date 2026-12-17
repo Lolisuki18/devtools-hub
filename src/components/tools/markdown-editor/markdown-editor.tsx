@@ -2,11 +2,8 @@
 
 import { DownloadButton } from "@/components/shared/download-button";
 import { useTextFileDrop } from "@/lib/use-file-drop";
-import { useMemo,useState } from "react";
-import Markdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import remarkBreaks from "remark-breaks";
-import rehypeHighlight from "rehype-highlight";
+import { useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { ClipboardCopy,Eraser,Eye,PenLine,type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -46,6 +43,25 @@ function greet(name: string): string {
 Contact: [leninh2004@gmail.com](mailto:leninh2004@gmail.com).
 `;
 
+// react-markdown, remark-gfm and highlight.js are the heavy part of this page: load them only when a preview shows.
+const MarkdownPreview = dynamic(() => import("./markdown-preview"), {
+  ssr: false,
+  loading: () => <div className="absolute inset-0 animate-pulse rounded-lg border border-input bg-muted/30" aria-hidden="true" />,
+});
+
+/** True from the `lg` breakpoint up, where editor and preview sit side by side. Starts false so SSR and hydration agree. */
+function useIsDesktop(): boolean {
+  const [desktop, setDesktop] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1024px)");
+    const update = () => setDesktop(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return desktop;
+}
+
 interface MarkdownEditorProps {
   icon: LucideIcon;
 }
@@ -73,25 +89,9 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
     await copy(input);
   }
 
-  const previewPanel = (
-    <div className="absolute inset-0 overflow-y-auto overflow-x-hidden rounded-lg border border-input bg-card/40 p-4">
-      <div className="prose prose-sm dark:prose-invert max-w-none break-words">
-        <Markdown
-              components={{
-                // GFM task-list checkboxes are rendered disabled and unlabeled; give them an accessible name.
-                input: ({ node, ...props }) => {
-                  void node;
-                  return <input {...props} aria-label={props.checked ? "Completed task" : "Open task"} />;
-                },
-              }}
-          remarkPlugins={[remarkGfm, remarkBreaks]}
-          rehypePlugins={[rehypeHighlight]}
-        >
-          {input}
-        </Markdown>
-      </div>
-    </div>
-  );
+  // On a phone showing the editor, the preview is not on screen, so its code is not even downloaded.
+  const isDesktop = useIsDesktop();
+  const previewPanel = isDesktop || mobileTab === "preview" ? <MarkdownPreview source={input} /> : null;
 
   const fileDrop = useTextFileDrop((text) => setInput(text));
 
