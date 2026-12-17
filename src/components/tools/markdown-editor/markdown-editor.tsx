@@ -116,7 +116,7 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
             className="gap-1.5"
           >
             <ClipboardCopy className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.copy}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.copy}</span>
           </Button>
           <DownloadButton content={input} filename="document.md" mime="text/markdown" />
           <Button
@@ -126,7 +126,7 @@ export function MarkdownEditor({ icon }: MarkdownEditorProps) {
             className="gap-1.5"
           >
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.clear}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.clear}</span>
           </Button>
         </>
       }

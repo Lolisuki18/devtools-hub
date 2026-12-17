@@ -104,7 +104,7 @@ function CertificateCard({ cert, index, ui, now }: { cert: CertificateInfo; inde
           {statusLabel}
           {days && ` · ${days}`}
         </span>
-        {cert.selfSigned && <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-400">{ui.selfSigned}</span>}
+        {cert.selfSigned && <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:text-amber-300">{ui.selfSigned}</span>}
       </header>
       <dl className="flex flex-col gap-2">
         <Field label={ui.subject} onCopy={() => copy(cert.subject)} copyLabel={`${ui.copy} ${ui.subject}`}>
@@ -313,11 +313,11 @@ export function PemDecoder({ icon }: PemDecoderProps) {
           />
           <Button variant="ghost" size="sm" onClick={() => setInput(EXAMPLE_CERT_PEM)} className="gap-1.5 text-muted-foreground hover:text-foreground">
             <Sparkles className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.useSample}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.useSample}</span>
           </Button>
           <Button variant="ghost" size="sm" onClick={() => setInput("")} className="gap-1.5 text-muted-foreground hover:text-foreground">
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.clear}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.clear}</span>
           </Button>
         </>
       }

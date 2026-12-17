@@ -1,5 +1,7 @@
 "use client";
 
+import { OpenInMenu } from "@/components/shared/open-in-menu";
+import { useHandoff } from "@/lib/use-handoff";
 import { useTextFileDrop } from "@/lib/use-file-drop";
 import { STRINGS } from "./jwt-security-audit.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
@@ -53,6 +55,7 @@ export function JwtSecurityAudit({
   const { language } = useLanguage();
 
   const [rawToken, setRawToken] = useState<string>(JWT_PRESETS[0].token);
+  useHandoff("jwt-security-audit", (text) => setRawToken(text.trim()));
   const [activePreset, setActivePreset] = useState<string>(JWT_PRESETS[0].id);
   const [copiedSection, setCopiedSection] = useState<string | null>(null);
   const [defaultSecret, setDefaultSecret] = useState<string>(
@@ -164,6 +167,7 @@ export function JwtSecurityAudit({
       icon={Icon}
       actions={
         <>
+          <OpenInMenu text={rawToken} targets={["jwt-decoder"]} />
           {/* Presets dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger
