@@ -47,6 +47,11 @@ export function EmbeddingsSimilarity({
   icon: Icon = BrainCircuit,
 }: EmbeddingsSimilarityProps) {
   const ui = useToolStrings(STRINGS);
+  // The worker effect must not restart on a language change, so it reads the latest strings through a ref.
+  const uiRef = useRef(ui);
+  useEffect(() => {
+    uiRef.current = ui;
+  }, [ui]);
   const { language } = useLanguage();
 
   const [textA, setTextA] = useState(EMBEDDING_PRESETS[0].textA);
@@ -118,15 +123,15 @@ export function EmbeddingsSimilarity({
           });
         } else if (status === "error") {
           setModelStatus("error");
-          setErrorMessage(error || "Đã xảy ra lỗi khi trích xuất vector embeddings.");
-          toast.error(error || "Lỗi mô hình AI.");
+          setErrorMessage(error || uiRef.current.extractError);
+          toast.error(error || uiRef.current.modelError);
         }
       };
 
       worker.onerror = (err) => {
         console.error("[Embeddings Worker Error]", err);
         setModelStatus("error");
-        setErrorMessage("Không thể khởi tạo Web Worker cho Transformers.js.");
+        setErrorMessage(uiRef.current.workerInit);
       };
 
       return () => {
@@ -136,7 +141,7 @@ export function EmbeddingsSimilarity({
       console.error("[Web Worker Initialization Failed]", err);
       queueMicrotask(() => {
       setModelStatus("error");
-      setErrorMessage("Trình duyệt không hỗ trợ Web Worker ES Module.");
+      setErrorMessage(uiRef.current.workerUnsupported);
       });
     }
   }, []);
@@ -252,7 +257,7 @@ export function EmbeddingsSimilarity({
             onClick={handleSwap}
             disabled={!textA && !textB}
             className="gap-1.5"
-            title="Hoán đổi hai đoạn văn bản"
+            title={ui.swapTitle}
           >
             <ArrowDownUp className="size-3.5" />
             <span className="sr-only sm:not-sr-only">
@@ -267,7 +272,7 @@ export function EmbeddingsSimilarity({
             onClick={handleClear}
             disabled={!textA && !textB && !result}
             className="h-8 px-2 text-muted-foreground hover:text-foreground"
-            title="Xóa nội dung"
+            title={ui.clearTitle}
           >
             <Eraser className="size-3.5" />
           </Button>
@@ -347,7 +352,7 @@ export function EmbeddingsSimilarity({
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
                     <Badge variant="outline" className="h-4.5 px-1.5 font-mono text-[10px] font-bold border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300">
-                      Văn bản A
+                      {ui.textA}
                     </Badge>
                   </div>
                   <span className="font-mono text-[10px] text-muted-foreground">
@@ -369,7 +374,7 @@ export function EmbeddingsSimilarity({
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
                     <Badge variant="outline" className="h-4.5 px-1.5 font-mono text-[10px] font-bold border-blue-500/40 bg-blue-500/10 text-blue-800 dark:text-blue-300">
-                      Văn bản B
+                      {ui.textB}
                     </Badge>
                   </div>
                   <span className="font-mono text-[10px] text-muted-foreground">
