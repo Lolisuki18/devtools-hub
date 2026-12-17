@@ -98,7 +98,7 @@ export function TimestampConverter({ icon }: TimestampConverterProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton persistKey="timestamp-converter"
+          <ShareButton onHandoff={(text) => setRawInput(text)} persistKey="timestamp-converter"
             value={{ rawInput, tz }}
             apply={(s) => {
               if (typeof s?.rawInput === "string") setRawInput(s.rawInput);

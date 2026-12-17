@@ -1,5 +1,6 @@
 "use client";
 
+import { OpenInMenu } from "@/components/shared/open-in-menu";
 import { useMemo, useState } from "react";
 import { Copy, Eraser, Sparkles, type LucideIcon } from "lucide-react";
 
@@ -45,7 +46,8 @@ export function TextStats({ icon }: TextStatsProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton
+          <OpenInMenu text={input} targets={["case-converter","slug-maker"]} />
+          <ShareButton onHandoff={(text) => setInput(text)}
             persistKey="text-stats"
             value={input}
             apply={(s) => {

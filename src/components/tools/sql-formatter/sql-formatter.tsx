@@ -90,7 +90,7 @@ export function SqlFormatter({ icon }: SqlFormatterProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton
+          <ShareButton onHandoff={(text) => setInput(text)}
             persistKey="sql-formatter"
             value={{ input, mode, options }}
             apply={(s) => {
