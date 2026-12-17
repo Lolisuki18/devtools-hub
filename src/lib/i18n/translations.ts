@@ -513,6 +513,26 @@ const vi: Dictionary = {
       description:
         "Đếm ký tự, từ, câu, dòng, byte UTF-8 và ước tính thời gian đọc cho văn bản; có sắp xếp và loại dòng trùng",
     },
+    "rsa-ecdsa-key-generator": {
+      title: "Tạo khóa RSA / ECDSA",
+      description:
+        "Sinh cặp khóa RSA, ECDSA, Ed25519 ngay trong trình duyệt bằng WebCrypto, xuất PEM hoặc JWK.",
+    },
+    "gitignore-generator": {
+      title: "Tạo .gitignore",
+      description:
+        "Ghép file .gitignore từ các mẫu cho ngôn ngữ, framework, IDE và hệ điều hành.",
+    },
+    "fetch-to-curl": {
+      title: "Chuyển fetch sang cURL",
+      description:
+        "Chuyển lệnh fetch() của JavaScript về lệnh cURL để chạy trong terminal hoặc chia sẻ.",
+    },
+    "html-entity-unicode": {
+      title: "HTML entity / Unicode escape",
+      description:
+        "Mã hóa và giải mã HTML entity, escape Unicode (\\uXXXX, \\u{...}, %uXXXX) và CSS escape.",
+    },
     // @new-tool-vi
   },
   pagination: {
@@ -971,6 +991,26 @@ const en: Dictionary = {
       title: "Text Statistics",
       description:
         "Count characters, words, sentences, lines and UTF-8 bytes with reading time; plus sort and de-duplicate lines",
+    },
+    "rsa-ecdsa-key-generator": {
+      title: "RSA / ECDSA Key Generator",
+      description:
+        "Generate RSA, ECDSA and Ed25519 key pairs in the browser with WebCrypto, export PEM or JWK.",
+    },
+    "gitignore-generator": {
+      title: ".gitignore Generator",
+      description:
+        "Combine a .gitignore from templates for languages, frameworks, IDEs and operating systems.",
+    },
+    "fetch-to-curl": {
+      title: "fetch to cURL",
+      description:
+        "Convert a JavaScript fetch() call back to a cURL command for the terminal or for sharing.",
+    },
+    "html-entity-unicode": {
+      title: "HTML entity / Unicode escape",
+      description:
+        "Encode and decode HTML entities, Unicode escapes (\\uXXXX, \\u{...}, %uXXXX) and CSS escapes.",
     },
     // @new-tool-en
   },
