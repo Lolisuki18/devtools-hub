@@ -1,0 +1,40 @@
+import { defineToolStrings } from "@/lib/i18n/tool-strings";
+
+export const STRINGS = defineToolStrings(
+  {
+    title: "Tạo slug URL",
+    description: "Biến tiêu đề (kể cả tiếng Việt có dấu) thành slug sạch cho URL, tên tệp và id, tùy chọn dấu nối và độ dài",
+    input: "Tiêu đề (mỗi dòng một slug)",
+    inputHint: "Dấu tiếng Việt và chữ có dấu được bỏ; ký hiệu & thành \"and\".",
+    separator: "Dấu nối",
+    lowercase: "Chữ thường",
+    maxLength: "Độ dài tối đa (0 = không giới hạn)",
+    stopWords: "Từ bỏ qua (cách nhau bởi dấu phẩy)",
+    unique: "Làm duy nhất (thêm -2, -3 cho slug trùng)",
+    result: "Slug",
+    copy: "Sao chép",
+    copyAll: "Sao chép tất cả",
+    copyOne: "Sao chép slug {slug}",
+    empty: "Nhập tiêu đề để tạo slug.",
+    emptySlug: "(trống: không còn ký tự hợp lệ)",
+    example: "Ví dụ: Đường Nguyễn Huệ & Quận 1",
+  },
+  {
+    title: "Slug Maker",
+    description: "Turn titles (including accented text) into clean slugs for URLs, file names and ids, with separator and length options",
+    input: "Titles (one slug per line)",
+    inputHint: "Accents are removed (including Vietnamese); & becomes \"and\".",
+    separator: "Separator",
+    lowercase: "Lowercase",
+    maxLength: "Max length (0 = unlimited)",
+    stopWords: "Words to skip (comma separated)",
+    unique: "Make unique (append -2, -3 to duplicates)",
+    result: "Slugs",
+    copy: "Copy",
+    copyAll: "Copy all",
+    copyOne: "Copy slug {slug}",
+    empty: "Enter a title to make a slug.",
+    emptySlug: "(empty: no valid characters left)",
+    example: "Example: Crème brûlée & coffee",
+  }
+);
