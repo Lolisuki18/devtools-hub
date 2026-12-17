@@ -28,6 +28,7 @@ export interface Dictionary {
     about: string;
     privacy: string;
     terms: string;
+    useSample: string;
   };
   categories: {
     All: string;
@@ -230,6 +231,7 @@ const vi: Dictionary = {
     about: "Giới thiệu",
     privacy: "Chính sách bảo mật",
     terms: "Điều khoản dịch vụ",
+    useSample: "Dùng ví dụ",
   },
   categories: {
     All: "Tất cả",
@@ -687,6 +689,7 @@ const en: Dictionary = {
     about: "About",
     privacy: "Privacy Policy",
     terms: "Terms of Service",
+    useSample: "Use example",
   },
   categories: {
     All: "All",
