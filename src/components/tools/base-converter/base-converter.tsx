@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Copy, Eraser, type LucideIcon } from "lucide-react";
+import { Copy, Eraser, Sparkles, type LucideIcon } from "lucide-react";
 
 import { STRINGS } from "./base-converter.strings";
 import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
@@ -91,6 +91,10 @@ export function BaseConverter({ icon }: BaseConverterProps) {
               if (typeof s === "string") setInput(s);
             }}
           />
+          <Button variant="ghost" size="sm" onClick={() => setInput("0xDEADBEEF")} className="gap-1.5 text-muted-foreground hover:text-foreground">
+            <Sparkles className="size-3.5" />
+            <span className="hidden sm:inline">{dict.common.useSample}</span>
+          </Button>
           <Button variant="ghost" size="sm" onClick={() => { setInput(""); setPattern(""); }} className="gap-1.5 text-muted-foreground hover:text-foreground">
             <Eraser className="size-3.5" />
             <span className="hidden sm:inline">{dict.common.clear}</span>
@@ -120,22 +124,6 @@ export function BaseConverter({ icon }: BaseConverterProps) {
           {result && "error" in result && <p role="alert" className="text-xs text-red-500">{ui[result.error]}</p>}
           {!result && <p className="text-xs text-muted-foreground">{ui.empty}</p>}
 
-          <div className="mt-2 flex flex-col gap-1.5 border-t border-border/60 pt-3">
-            <h3 className="text-xs font-semibold text-foreground">{ui.reverseTitle}</h3>
-            <p className="text-[11px] text-muted-foreground">{ui.reverseHint}</p>
-            <div className="flex flex-wrap items-end gap-3">
-              <div className="flex min-w-40 flex-1 flex-col gap-1.5">
-                <label htmlFor="base-pattern" className="text-[11px] text-muted-foreground">{ui.pattern}</label>
-                <input id="base-pattern" value={pattern} onChange={(e) => setPattern(e.target.value)} spellCheck={false} autoComplete="off" placeholder="ff" className={inputClass} />
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <span className="text-[11px] text-muted-foreground">{ui.width}</span>
-                <SegmentedControl value={width} onChange={setWidth} options={widthOptions} label={ui.width} role="radiogroup" mono />
-              </div>
-            </div>
-            {reverse && "value" in reverse && <p role="status" className="font-mono text-xs text-emerald-700 dark:text-emerald-400">{fmt(ui.reverseResult, { value: reverse.value.toString() })}</p>}
-            {reverse && "error" in reverse && <p role="alert" className="text-xs text-red-500">{ui[reverse.error]}</p>}
-          </div>
         </section>
 
         <section className="flex flex-col gap-3" aria-live="polite">
@@ -174,6 +162,22 @@ export function BaseConverter({ icon }: BaseConverterProps) {
               </div>
             </>
           )}
+          <div className="flex flex-col gap-1.5 border-t border-border/60 pt-3">
+            <h3 className="text-xs font-semibold text-foreground">{ui.reverseTitle}</h3>
+            <p className="text-[11px] text-muted-foreground">{ui.reverseHint}</p>
+            <div className="flex flex-wrap items-end gap-3">
+              <div className="flex min-w-40 flex-1 flex-col gap-1.5">
+                <label htmlFor="base-pattern" className="text-[11px] text-muted-foreground">{ui.pattern}</label>
+                <input id="base-pattern" value={pattern} onChange={(e) => setPattern(e.target.value)} spellCheck={false} autoComplete="off" placeholder="ff" className={inputClass} />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-muted-foreground">{ui.width}</span>
+                <SegmentedControl value={width} onChange={setWidth} options={widthOptions} label={ui.width} role="radiogroup" mono />
+              </div>
+            </div>
+            {reverse && "value" in reverse && <p role="status" className="font-mono text-xs text-emerald-700 dark:text-emerald-400">{fmt(ui.reverseResult, { value: reverse.value.toString() })}</p>}
+            {reverse && "error" in reverse && <p role="alert" className="text-xs text-red-500">{ui[reverse.error]}</p>}
+          </div>
         </section>
       </div>
     </ToolLayout>

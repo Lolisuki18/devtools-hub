@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Copy, Eraser, type LucideIcon } from "lucide-react";
+import { Copy, Eraser, Sparkles, type LucideIcon } from "lucide-react";
 
 import { STRINGS } from "./hmac-generator.strings";
 import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
@@ -97,6 +97,10 @@ export function HmacGenerator({ icon }: HmacGeneratorProps) {
               if (typeof s?.expected === "string") setExpected(s.expected);
             }}
           />
+          <Button variant="ghost" size="sm" onClick={() => { setMessage('{"event":"ping","id":42}'); setKey("test-secret"); }} className="gap-1.5 text-muted-foreground hover:text-foreground">
+            <Sparkles className="size-3.5" />
+            <span className="hidden sm:inline">{dict.common.useSample}</span>
+          </Button>
           <Button
             variant="ghost"
             size="sm"
@@ -126,22 +130,6 @@ export function HmacGenerator({ icon }: HmacGeneratorProps) {
             <input id="hmac-key" type="password" value={key} onChange={(e) => setKey(e.target.value)} spellCheck={false} autoComplete="off" className={inputClass} />
             <p className="text-[11px] text-muted-foreground">{ui.keyNote}</p>
           </div>
-          <div className="flex flex-wrap gap-x-6 gap-y-3">
-            <div className="flex flex-col gap-1.5">
-              <span className="text-xs font-medium text-foreground">{ui.keyEncoding}</span>
-              <SegmentedControl value={keyEncoding} onChange={setKeyEncoding} options={keyOptions} label={ui.keyEncoding} role="radiogroup" />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <span className="text-xs font-medium text-foreground">{ui.algorithm}</span>
-              <SegmentedControl value={algorithm} onChange={setAlgorithm} options={HMAC_ALGORITHMS.map((a) => ({ value: a, label: a }))} label={ui.algorithm} role="radiogroup" mono />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <span className="text-xs font-medium text-foreground">{ui.outputEncoding}</span>
-              <SegmentedControl value={output} onChange={setOutput} options={outputOptions} label={ui.outputEncoding} role="radiogroup" mono />
-            </div>
-          </div>
-          {algorithm === "SHA-1" && <p role="note" className="text-[11px] text-amber-700 dark:text-amber-400">{ui.sha1Warning}</p>}
-          {!key && <p role="note" className="text-[11px] text-amber-700 dark:text-amber-400">{ui.emptyKeyWarning}</p>}
         </section>
 
         <section className="flex flex-col gap-3" aria-live="polite">
@@ -158,6 +146,22 @@ export function HmacGenerator({ icon }: HmacGeneratorProps) {
             <pre className="min-h-16 whitespace-pre-wrap break-all rounded-lg border border-border/80 bg-muted/20 p-3 font-mono text-xs">{signature || (current ? "" : ui.computing)}</pre>
           )}
 
+          <div className="flex flex-wrap gap-x-6 gap-y-3">
+            <div className="flex flex-col gap-1.5">
+              <span className="text-xs font-medium text-foreground">{ui.keyEncoding}</span>
+              <SegmentedControl value={keyEncoding} onChange={setKeyEncoding} options={keyOptions} label={ui.keyEncoding} role="radiogroup" />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <span className="text-xs font-medium text-foreground">{ui.algorithm}</span>
+              <SegmentedControl value={algorithm} onChange={setAlgorithm} options={HMAC_ALGORITHMS.map((a) => ({ value: a, label: a }))} label={ui.algorithm} role="radiogroup" mono />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <span className="text-xs font-medium text-foreground">{ui.outputEncoding}</span>
+              <SegmentedControl value={output} onChange={setOutput} options={outputOptions} label={ui.outputEncoding} role="radiogroup" mono />
+            </div>
+          </div>
+          {algorithm === "SHA-1" && <p role="note" className="text-[11px] text-amber-700 dark:text-amber-400">{ui.sha1Warning}</p>}
+          {!key && <p role="note" className="text-[11px] text-amber-700 dark:text-amber-400">{ui.emptyKeyWarning}</p>}
           <div className="flex flex-col gap-1.5 border-t border-border/60 pt-3">
             <label htmlFor="hmac-expected" className="text-xs font-semibold text-foreground">{ui.verify}</label>
             <input id="hmac-expected" value={expected} onChange={(e) => setExpected(e.target.value)} placeholder="sha256=…" spellCheck={false} autoComplete="off" className={inputClass} />

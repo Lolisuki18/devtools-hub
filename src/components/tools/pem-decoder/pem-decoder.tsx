@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Copy, Eraser, ShieldAlert, type LucideIcon } from "lucide-react";
+import { Copy, Eraser, Sparkles, ShieldAlert, type LucideIcon } from "lucide-react";
 
 import { STRINGS } from "./pem-decoder.strings";
 import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
@@ -19,6 +19,7 @@ import {
   PemError,
   type CertificateInfo,
   type DecodedBlock,
+  EXAMPLE_CERT_PEM,
 } from "@/lib/pem-decoder-utils";
 
 interface PemDecoderProps {
@@ -199,6 +200,10 @@ export function PemDecoder({ icon }: PemDecoderProps) {
               if (typeof s === "string") setInput(s);
             }}
           />
+          <Button variant="ghost" size="sm" onClick={() => setInput(EXAMPLE_CERT_PEM)} className="gap-1.5 text-muted-foreground hover:text-foreground">
+            <Sparkles className="size-3.5" />
+            <span className="hidden sm:inline">{dict.common.useSample}</span>
+          </Button>
           <Button variant="ghost" size="sm" onClick={() => setInput("")} className="gap-1.5 text-muted-foreground hover:text-foreground">
             <Eraser className="size-3.5" />
             <span className="hidden sm:inline">{dict.common.clear}</span>

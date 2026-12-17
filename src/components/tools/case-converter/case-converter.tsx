@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Copy, Eraser, type LucideIcon } from "lucide-react";
+import { Copy, Eraser, Sparkles, type LucideIcon } from "lucide-react";
 
 import { STRINGS } from "./case-converter.strings";
 import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
@@ -39,6 +39,10 @@ export function CaseConverter({ icon }: CaseConverterProps) {
               if (typeof s === "string") setInput(s);
             }}
           />
+          <Button variant="ghost" size="sm" onClick={() => setInput("hello world from Verdbench-tools_v2")} className="gap-1.5 text-muted-foreground hover:text-foreground">
+            <Sparkles className="size-3.5" />
+            <span className="hidden sm:inline">{dict.common.useSample}</span>
+          </Button>
           <Button variant="ghost" size="sm" onClick={() => setInput("")} className="gap-1.5 text-muted-foreground hover:text-foreground">
             <Eraser className="size-3.5" />
             <span className="hidden sm:inline">{dict.common.clear}</span>
