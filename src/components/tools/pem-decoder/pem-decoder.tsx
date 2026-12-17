@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { Copy, Eraser, Sparkles, ShieldAlert, type LucideIcon } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Copy, Eraser, FileKey, Sparkles, ShieldAlert, type LucideIcon } from "lucide-react";
 
 import { STRINGS } from "./pem-decoder.strings";
 import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
 import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
+import { certificateToPem, looksLikePkcs12, parsePkcs12, type Pkcs12Result } from "@/lib/pkcs12-utils";
 import {
   analyzeChain,
   certificateStatus,
@@ -251,6 +252,38 @@ export function PemDecoder({ icon }: PemDecoderProps) {
   const [input, setInput] = useState("");
   const hasPrivateKey = /-----BEGIN [A-Z ]*PRIVATE KEY-----/.test(input);
 
+  // PKCS#12: the file bytes and password live only in memory; only the public certificates are put into the input.
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [p12, setP12] = useState<{ name: string; bytes: Uint8Array } | null>(null);
+  const [p12Password, setP12Password] = useState("");
+  const [p12Status, setP12Status] = useState<{ kind: "ok"; result: Pkcs12Result; name: string } | { kind: "error"; message: string } | null>(null);
+
+  async function openP12(file: { name: string; bytes: Uint8Array }, password: string) {
+    try {
+      const result = await parsePkcs12(file.bytes, password);
+      setInput(result.certificates.map((c) => certificateToPem(c.der)).join("\n"));
+      setP12Status({ kind: "ok", result, name: file.name });
+    } catch (e) {
+      setP12Status({ kind: "error", message: e instanceof Error ? e.message : String(e) });
+    }
+  }
+
+  async function onPickFile(file: File | undefined) {
+    if (!file) return;
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    if (!looksLikePkcs12(bytes)) {
+      // Not PKCS#12: treat it as a text file with PEM in it
+      setP12(null);
+      setP12Status(null);
+      setInput(new TextDecoder().decode(bytes));
+      return;
+    }
+    const picked = { name: file.name, bytes };
+    setP12(picked);
+    await openP12(picked, p12Password);
+    if (fileRef.current) fileRef.current.value = "";
+  }
+
   const outcome = useMemo(() => {
     if (!input.trim()) return { blocks: [] as DecodedBlock[], error: "" };
     try {
@@ -293,6 +326,49 @@ export function PemDecoder({ icon }: PemDecoderProps) {
       <div className="grid h-full min-h-0 flex-1 grid-cols-1 gap-4 overflow-y-auto p-4 lg:grid-cols-2">
         <section className="flex min-h-[240px] flex-col gap-2">
           <label htmlFor="pem-decoder-input" className="text-xs font-semibold text-foreground">{ui.input}</label>
+          <div className="flex flex-col gap-2 rounded-lg border border-border/70 p-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-foreground">{ui.p12Title}</span>
+              <Button variant="outline" size="sm" className="h-7 gap-1.5 px-2 text-xs" onClick={() => fileRef.current?.click()}>
+                <FileKey className="size-3.5" />
+                {ui.p12Choose}
+              </Button>
+              <input ref={fileRef} type="file" accept=".p12,.pfx,.pem,.crt,.cer,.txt" className="sr-only" aria-label={ui.p12Choose} tabIndex={-1} onChange={(e) => onPickFile(e.target.files?.[0])} />
+            </div>
+            {p12 && (
+              <div className="flex items-center gap-2">
+                <input
+                  type="password"
+                  autoComplete="off"
+                  aria-label={ui.p12Password}
+                  placeholder={ui.p12Password}
+                  value={p12Password}
+                  onChange={(e) => setP12Password(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && openP12(p12, p12Password)}
+                  className="min-w-0 flex-1 rounded-md border border-input bg-background px-2 py-1 text-xs outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20"
+                />
+                <Button size="sm" className="h-7 px-2 text-xs" onClick={() => openP12(p12, p12Password)}>{ui.p12Open}</Button>
+              </div>
+            )}
+            {p12Status?.kind === "ok" && (
+              <div className="text-[11px] text-emerald-700 dark:text-emerald-400" role="status">
+                <p>
+                  {fmt(p12Status.result.macVerified ? ui.p12Loaded : ui.p12LoadedNoMac, {
+                    file: p12Status.name,
+                    certs: String(p12Status.result.certificates.length),
+                    keys: String(p12Status.result.keys.length),
+                  })}
+                </p>
+                {p12Status.result.keys.map((k, i) => (
+                  <p key={i} className="text-muted-foreground">
+                    {fmt(ui.p12KeyInfo, { algorithm: k.algorithm, name: k.friendlyName ? ` (${k.friendlyName})` : "" })}
+                  </p>
+                ))}
+              </div>
+            )}
+            {p12Status?.kind === "error" && <p role="alert" className="text-[11px] text-red-500">{fmt(ui.p12Error, { message: p12Status.message })}</p>}
+            <p className="text-[11px] text-muted-foreground">{ui.p12Hint}</p>
+          </div>
           <textarea
             id="pem-decoder-input"
             value={input}

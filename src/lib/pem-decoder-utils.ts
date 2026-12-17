@@ -46,7 +46,7 @@ export function parsePem(input: string): PemBlock[] {
 
 // ---- DER ---------------------------------------------------------------------------------------------------------
 
-interface Tlv {
+export interface Tlv {
   tagClass: number; // 0 universal, 1 application, 2 context, 3 private
   constructed: boolean;
   tag: number;
@@ -54,7 +54,7 @@ interface Tlv {
   end: number; // offset after the value
 }
 
-function readTlv(bytes: Uint8Array, offset: number, limit = bytes.length): Tlv {
+export function readTlv(bytes: Uint8Array, offset: number, limit = bytes.length): Tlv {
   if (offset + 2 > limit) throw new PemError("Truncated ASN.1 data");
   const first = bytes[offset];
   let pos = offset + 1;
@@ -81,7 +81,7 @@ function readTlv(bytes: Uint8Array, offset: number, limit = bytes.length): Tlv {
   return { tagClass: first >> 6, constructed: (first & 0x20) !== 0, tag, start: pos, end: pos + length };
 }
 
-function children(bytes: Uint8Array, parent: Tlv): Tlv[] {
+export function children(bytes: Uint8Array, parent: Tlv): Tlv[] {
   const out: Tlv[] = [];
   let pos = parent.start;
   while (pos < parent.end) {
@@ -92,12 +92,12 @@ function children(bytes: Uint8Array, parent: Tlv): Tlv[] {
   return out;
 }
 
-const slice = (bytes: Uint8Array, t: Tlv) => bytes.subarray(t.start, t.end);
-const isUniversal = (t: Tlv, tag: number) => t.tagClass === 0 && t.tag === tag;
+export const slice = (bytes: Uint8Array, t: Tlv) => bytes.subarray(t.start, t.end);
+export const isUniversal = (t: Tlv, tag: number) => t.tagClass === 0 && t.tag === tag;
 
 export const toHex = (bytes: Uint8Array, sep = "") => Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join(sep);
 
-function decodeOid(bytes: Uint8Array): string {
+export function decodeOid(bytes: Uint8Array): string {
   const parts: number[] = [];
   let value = 0;
   for (let i = 0; i < bytes.length; i++) {
@@ -115,7 +115,7 @@ function decodeOid(bytes: Uint8Array): string {
   return parts.join(".");
 }
 
-function decodeString(bytes: Uint8Array, tag: number): string {
+export function decodeString(bytes: Uint8Array, tag: number): string {
   if (tag === 30) {
     // BMPString: UTF-16BE
     let s = "";
