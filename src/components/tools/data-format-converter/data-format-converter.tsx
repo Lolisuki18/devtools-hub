@@ -10,6 +10,7 @@ import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
+import { OpenInMenu } from "@/components/shared/open-in-menu";
 import { SegmentedControl } from "@/components/shared/segmented-control";
 import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
@@ -87,7 +88,8 @@ export function DataFormatConverter({ icon }: DataFormatConverterProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton persistKey="data-format-converter"
+          {to === "json" && <OpenInMenu text={output} targets={["json-formatter", "json-csv-converter", "env-json-converter"]} />}
+          <ShareButton onHandoff={(text) => setInput(text)} persistKey="data-format-converter"
             value={{ from, to, input, indent }}
             apply={(s) => {
               if (s?.from === "json" || s?.from === "yaml" || s?.from === "toml") setFrom(s.from);
