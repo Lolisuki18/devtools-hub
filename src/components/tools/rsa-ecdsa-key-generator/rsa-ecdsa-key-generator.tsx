@@ -95,7 +95,7 @@ export function RsaEcdsaKeyGenerator({ icon }: RsaEcdsaKeyGeneratorProps) {
       description={ui.description}
       icon={icon}
       actions={
-        <Button size="sm" onClick={generate} disabled={busy} className="gap-1.5">
+        <Button data-primary-action size="sm" onClick={generate} disabled={busy} className="gap-1.5">
           <KeyRound className="size-3.5" />
           {busy ? ui.generating : ui.generate}
         </Button>

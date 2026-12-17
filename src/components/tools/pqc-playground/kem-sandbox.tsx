@@ -23,11 +23,10 @@ import {
 generateKemKeypair,
 encapsulateSecret,
 decapsulateSecret,
-bytesToHex,
-truncateMiddle,
 type KemKeyPair,
 type KemEncapsulationResult,
-} from "@/lib/pqc-utils";
+} from "@/lib/pqc-crypto";
+import { bytesToHex, truncateMiddle } from "@/lib/pqc-utils";
 
 export function KemSandbox() {
   const ui = useToolStrings(STRINGS);

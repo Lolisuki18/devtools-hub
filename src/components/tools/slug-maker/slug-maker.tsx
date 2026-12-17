@@ -1,5 +1,6 @@
 "use client";
 
+import { OpenInMenu } from "@/components/shared/open-in-menu";
 import { useMemo, useState } from "react";
 import { Copy, Eraser, Sparkles, type LucideIcon } from "lucide-react";
 
@@ -50,7 +51,8 @@ export function SlugMaker({ icon }: SlugMakerProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton
+          <OpenInMenu text={input} targets={["case-converter","text-stats"]} />
+          <ShareButton onHandoff={(text) => setInput(text)}
             persistKey="slug-maker"
             value={{ input, separator, lowercase, maxLength, stopWords, unique }}
             apply={(s) => {
