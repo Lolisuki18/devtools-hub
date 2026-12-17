@@ -7,6 +7,7 @@ export const STRINGS = defineToolStrings(
     about: "Giới thiệu",
     shortcuts: "Phím tắt",
     privacyPolicy: "Chính sách bảo mật",
+    verifyPrivacy: "Kiểm chứng riêng tư",
     termsOfService: "Điều khoản dịch vụ",
     yourInputDataNeverLeaves: "Dữ liệu nhập vào của bạn không bao giờ rời khỏi thiết bị.",
   },
@@ -16,6 +17,7 @@ export const STRINGS = defineToolStrings(
     about: "About",
     shortcuts: "Shortcuts",
     privacyPolicy: "Privacy Policy",
+    verifyPrivacy: "Verify privacy",
     termsOfService: "Terms of Service",
     yourInputDataNeverLeaves: "Your input data never leaves your local device.",
   }

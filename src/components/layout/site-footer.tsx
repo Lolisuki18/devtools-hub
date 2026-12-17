@@ -80,6 +80,13 @@ export function SiteFooter({ className }: SiteFooterProps) {
               {ui.privacyPolicy}
             </Link>
             <Link
+              href="/verify-privacy"
+              onClick={handleLegalClick}
+              className="hover:text-foreground transition-colors hover:underline underline-offset-4"
+            >
+              {ui.verifyPrivacy}
+            </Link>
+            <Link
               href="/terms"
               onClick={handleLegalClick}
               className="hover:text-foreground transition-colors hover:underline underline-offset-4"
