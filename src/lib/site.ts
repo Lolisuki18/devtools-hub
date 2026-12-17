@@ -7,4 +7,4 @@ export const SITE_NAME = "Verdbench";
 export const SITE_TAGLINE = "Bộ công cụ lập trình online miễn phí, chạy 100% trong trình duyệt";
 
 export const SITE_DESCRIPTION =
-  "Bộ công cụ cho lập trình viên chạy 100% trong trình duyệt: định dạng JSON, giải mã JWT, kiểm tra Regex, chuyển cURL sang code, tạo mật khẩu và hơn 40 tiện ích khác. Miễn phí, không cần đăng ký, dữ liệu không rời khỏi máy bạn.";
+  "Bộ công cụ cho lập trình viên chạy 100% trong trình duyệt: định dạng JSON, giải mã JWT, kiểm tra Regex, chuyển cURL sang code, tạo mật khẩu và hơn 45 tiện ích khác. Miễn phí, không cần đăng ký, dữ liệu không rời khỏi máy bạn.";

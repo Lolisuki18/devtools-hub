@@ -156,6 +156,14 @@ export const SHARE_SCHEMAS: Record<string, z.ZodType<unknown>> = {
       light: z.string().regex(/^#[0-9a-f]{6}$/i),
     }),
   }),
+  "hmac-generator": partial({
+    message: text,
+    keyEncoding: z.enum(["text", "hex", "base64"]),
+    algorithm: z.enum(["SHA-1", "SHA-256", "SHA-384", "SHA-512"]),
+    output: z.enum(["hex", "base64", "base64url"]),
+    expected: short,
+  }),
+  "base-converter": text,
   // @new-tool-schema
 };
 
