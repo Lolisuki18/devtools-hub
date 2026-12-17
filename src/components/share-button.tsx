@@ -27,11 +27,34 @@ function base64UrlToBytes(encoded: string): Uint8Array {
   return Uint8Array.from(binary, (c) => c.charCodeAt(0));
 }
 
-async function transform(bytes: Uint8Array, stream: CompressionStream | DecompressionStream): Promise<Uint8Array> {
+// Decoded state is capped: a few KB of deflate can expand to gigabytes, and a share link is untrusted input.
+const MAX_DECODED_BYTES = 2_000_000;
+
+async function transform(bytes: Uint8Array, stream: CompressionStream | DecompressionStream, maxBytes = Infinity): Promise<Uint8Array> {
   const writer = stream.writable.getWriter();
-  void writer.write(bytes as BufferSource);
-  void writer.close();
-  return new Uint8Array(await new Response(stream.readable).arrayBuffer());
+  // Errors surface on the readable side; swallow the writer's copy so they are not unhandled rejections.
+  writer.write(bytes as BufferSource).catch(() => {});
+  writer.close().catch(() => {});
+  const reader = stream.readable.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      throw new RangeError("Decoded share state is too large");
+    }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(total);
+  let offset = 0;
+  for (const c of chunks) {
+    out.set(c, offset);
+    offset += c.byteLength;
+  }
+  return out;
 }
 
 const supportsCompression = () => typeof CompressionStream !== "undefined" && typeof DecompressionStream !== "undefined";
@@ -54,7 +77,7 @@ export async function decodeShareState<T>(hash: string): Promise<T | undefined> 
     let bytes: Uint8Array;
     if (compressed) {
       if (!supportsCompression()) return undefined;
-      bytes = await transform(base64UrlToBytes(compressed), new DecompressionStream("deflate-raw"));
+      bytes = await transform(base64UrlToBytes(compressed), new DecompressionStream("deflate-raw"), MAX_DECODED_BYTES);
     } else if (plain) {
       bytes = base64UrlToBytes(plain);
     } else {
