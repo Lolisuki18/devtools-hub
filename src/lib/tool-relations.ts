@@ -9,7 +9,7 @@ export const TOOL_RELATIONS: Partial<Record<ToolId, ToolId[]>> = {
   "base64-url-encoder": ["jwt-decoder", "uuid-hash-generator", "timestamp-converter", "image-base64", "base-converter"],
   "markdown-editor": ["text-diff-checker", "regex-tester", "open-graph-previewer"],
   "regex-tester": ["text-diff-checker", "markdown-editor", "curl-to-code"],
-  "text-diff-checker": ["json-diff", "regex-tester", "markdown-editor"],
+  "text-diff-checker": ["json-diff", "regex-tester", "markdown-editor", "text-stats"],
   "jwt-decoder": ["jwt-security-audit", "base64-url-encoder", "timestamp-converter", "hmac-generator"],
   "jwt-security-audit": ["jwt-decoder", "csp-builder", "uuid-hash-generator", "password-generator"],
   "curl-to-code": ["json-to-code", "http-reference", "url-parser"],
@@ -33,7 +33,7 @@ export const TOOL_RELATIONS: Partial<Record<ToolId, ToolId[]>> = {
   "contrast-checker": ["shadcn-theme", "css-to-tailwind", "image-compressor"],
   "image-compressor": ["svg-to-tsx", "open-graph-previewer", "image-ocr", "image-base64"],
   "http-reference": ["curl-to-code", "csp-builder", "url-parser"],
-  "url-parser": ["curl-to-code", "http-reference", "base64-url-encoder", "open-graph-previewer"],
+  "url-parser": ["curl-to-code", "http-reference", "base64-url-encoder", "open-graph-previewer", "slug-maker"],
   "json-diff": ["json-formatter", "text-diff-checker", "data-format-converter", "json-schema-validator"],
   "unit-converter": ["contrast-checker", "db-pk-calculator", "shadcn-theme", "base-converter"],
   "cron-generator": ["cron-visualizer", "timestamp-converter", "docker-to-compose"],
@@ -42,7 +42,7 @@ export const TOOL_RELATIONS: Partial<Record<ToolId, ToolId[]>> = {
   "sql-formatter": ["sql-explain-visualizer", "ef-core-to-sql", "db-pk-calculator"],
   "password-generator": ["uuid-hash-generator", "jwt-security-audit", "totp-generator"],
   "json-schema-validator": ["json-formatter", "json-to-zod", "json-diff"],
-  "case-converter": ["regex-tester", "text-diff-checker"],
+  "case-converter": ["regex-tester", "text-diff-checker", "slug-maker"],
   "json-path-tester": ["json-formatter", "json-diff"],
   "pem-decoder": ["jwt-decoder", "csp-builder"],
   "qr-code-generator": ["qr-code-reader", "base64-url-encoder", "url-parser"],
@@ -50,6 +50,8 @@ export const TOOL_RELATIONS: Partial<Record<ToolId, ToolId[]>> = {
   "hmac-generator": ["uuid-hash-generator", "jwt-decoder"],
   "totp-generator": ["password-generator", "jwt-security-audit"],
   "base-converter": ["unit-converter", "base64-url-encoder"],
+  "slug-maker": ["case-converter", "url-parser"],
+  "text-stats": ["case-converter", "text-diff-checker"],
   // @new-tool-relation
 };
 

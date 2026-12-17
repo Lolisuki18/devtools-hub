@@ -39,6 +39,8 @@ import {
   Search,
   QrCode,
   ScanQrCode,
+  Link2,
+  TextCursorInput,
   type LucideIcon,
 } from "lucide-react";
 
@@ -93,6 +95,8 @@ export const TOOL_IDS = [
   "hmac-generator",
   "totp-generator",
   "base-converter",
+  "slug-maker",
+  "text-stats",
   // @new-tool-id
 ] as const;
 
@@ -418,6 +422,18 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/base-converter",
     icon: Binary,
     category: "Encoding",
+  },
+  {
+    id: "slug-maker",
+    href: "/slug-maker",
+    icon: Link2,
+    category: "Text",
+  },
+  {
+    id: "text-stats",
+    href: "/text-stats",
+    icon: TextCursorInput,
+    category: "Text",
   },
   // @new-tool-entry
 ];
