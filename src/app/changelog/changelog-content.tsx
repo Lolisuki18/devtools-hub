@@ -63,10 +63,31 @@ const CHANGE_META: Record<
 
 const RELEASES: Release[] = [
   {
-    version: "v1.3.0",
-    date: "03 tháng 10, 2026",
+    version: "v1.4.0",
+    date: "17 tháng 12, 2026",
     label: "Bản cập nhật mới nhất",
     labelVariant: "new",
+    summary:
+      "Thêm 8 công cụ mới (chuyển kiểu chữ, JSONPath, PEM, QR, HMAC, TOTP, chuyển cơ số), giới hạn giải nén liên kết chia sẻ để chống tệp nén bom, và tăng độ tin cậy nhờ kiểm thử, coverage trong CI.",
+    changes: [
+      { type: "feature", text: "Chuyển kiểu chữ: 12 kiểu (camelCase, snake_case, kebab-case, CONSTANT_CASE, Title Case…) xử lý đúng từ viết tắt và chữ có dấu." },
+      { type: "feature", text: "Thử JSONPath: trình thông dịch tự viết (không dùng eval nên chạy được dưới CSP nghiêm ngặt) hỗ trợ bộ lọc, lát cắt, duyệt đệ quy và so khớp regex." },
+      { type: "feature", text: "Giải mã PEM: đọc chứng chỉ X.509 (chủ thể, nhà phát hành, hiệu lực, SAN, vân tay SHA-256/SHA-1) ngay trong trình duyệt; khóa riêng tư chỉ bị cảnh báo và không bao giờ được lưu." },
+      { type: "feature", text: "Tạo mã QR và Đọc mã QR: tạo URL, văn bản, Wi-Fi, vCard; đọc ảnh bằng kéo-thả, chọn tệp hoặc dán, liên kết có giao thức lạ bị đánh dấu không an toàn. Mật khẩu Wi-Fi không vào liên kết chia sẻ hay bộ nhớ cục bộ." },
+      { type: "feature", text: "Tạo HMAC: SHA-1/256/384/512 với khóa dạng văn bản, hex hoặc base64, có ô kiểm tra chữ ký webhook; kiểm chứng bằng vector RFC 2202 và RFC 4231, khóa không được lưu." },
+      { type: "feature", text: "Mã TOTP 2FA: tạo mã RFC 6238 từ secret base32 hoặc liên kết otpauth://, hiện mã trước/sau và đếm ngược; kiểm chứng bằng vector RFC 4226 và RFC 6238, secret không được lưu." },
+      { type: "feature", text: "Chuyển cơ số: đổi giữa hệ 2, 8, 10, 16 và mọi cơ số 2-36 với số nguyên lớn tùy ý, nhận tiền tố 0x/0b/0o, hiện dạng bù hai và đọc mẫu bit có dấu." },
+      { type: "security", text: "Liên kết chia sẻ giờ giới hạn dung lượng sau khi giải nén (2 MB), chặn tệp nén bom làm treo trình duyệt." },
+      { type: "security", text: "Nâng Next.js lên 16.5.3 và zod 4.6.7; kiểm tra npm audit cho phụ thuộc production không còn lỗ hổng." },
+      { type: "improvement", text: "Tách các thành phần lớn (JWT Decoder, Regex Tester) thành nhiều tệp nhỏ, hành vi giữ nguyên." },
+      { type: "improvement", text: "Runtime AI (Transformers.js, ONNX) không còn nằm trong kho mã mà được sinh lúc build, giảm khoảng 40 MB." },
+      { type: "improvement", text: "CI chạy coverage với ngưỡng tối thiểu, thêm kiểm thử cho lưu trạng thái và cài đặt, và ảnh chụp giao diện cho các công cụ mới." },
+      { type: "fix", text: "Tạo mã QR: tải PNG không còn bị CSP chặn, và địa chỉ có cổng như localhost:3000 không bị nhầm thành giao thức." },
+    ],
+  },
+  {
+    version: "v1.3.0",
+    date: "03 tháng 10, 2026",
     summary:
       "Thêm 4 công cụ mới, kéo-thả tệp và tải kết quả về, phím tắt / ở mọi trang, giảm mạnh dung lượng tải ban đầu và song ngữ hoá toàn bộ các trang giới thiệu, chính sách.",
     changes: [
