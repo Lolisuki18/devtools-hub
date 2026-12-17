@@ -61,7 +61,7 @@ export function UrlParser({ icon }: UrlParserProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton
+          <ShareButton onHandoff={(text) => setUrl(text)}
             persistKey="url-parser"
             value={{ url, codecInput }}
             apply={(s) => {
