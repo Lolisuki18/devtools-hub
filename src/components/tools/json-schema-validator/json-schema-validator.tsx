@@ -116,7 +116,7 @@ export function JsonSchemaValidator({ icon }: JsonSchemaValidatorProps) {
             <Wand2 className="size-3.5" />
             <span className="hidden sm:inline">{t.inferSchema}</span>
           </Button>
-          <Button variant="outline" size="sm" onClick={handleFormat} className="gap-1.5">
+          <Button data-primary-action variant="outline" size="sm" onClick={handleFormat} className="gap-1.5">
             <Wrench className="size-3.5" />
             <span className="hidden sm:inline">{t.format}</span>
           </Button>

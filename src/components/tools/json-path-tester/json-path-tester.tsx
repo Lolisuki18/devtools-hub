@@ -70,7 +70,7 @@ export function JsonPathTester({ icon }: JsonPathTesterProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton
+          <ShareButton onHandoff={(text) => setJson(text)}
             persistKey="json-path-tester"
             value={{ json, expression }}
             apply={(s) => {
@@ -103,6 +103,7 @@ export function JsonPathTester({ icon }: JsonPathTesterProps) {
           <label htmlFor="json-path-json" className="text-xs font-semibold text-foreground">{ui.json}</label>
           <textarea
             id="json-path-json"
+            placeholder={'{"store":{"book":[{"title":"A","price":8.9}]}}'}
             value={json}
             onChange={(e) => setJson(e.target.value)}
             spellCheck={false}
@@ -147,9 +148,15 @@ export function JsonPathTester({ icon }: JsonPathTesterProps) {
             {outcome.kind === "empty" && <p className="p-1 text-muted-foreground">{ui.emptyJson}</p>}
             {outcome.kind === "jsonError" && <p role="alert" className="p-1 text-red-500">{fmt(ui.invalidJson, { message: outcome.message })}</p>}
             {outcome.kind === "pathError" && (
-              <p role="alert" className="p-1 text-red-500">
-                {fmt(ui.invalidPath, { message: outcome.message, position: String(outcome.position) })}
-              </p>
+              <div role="alert" className="p-1 text-red-500">
+                <p>{fmt(ui.invalidPath, { message: outcome.message, position: String(outcome.position) })}</p>
+                <pre className="mt-1 overflow-x-auto font-mono" aria-hidden>
+                  {expression}
+                  {"\n"}
+                  {" ".repeat(Math.min(outcome.position, expression.length))}^
+                </pre>
+                <p className="mt-1 text-muted-foreground">{ui.pathExamples}</p>
+              </div>
             )}
             {outcome.kind === "ok" && matches.length === 0 && <p className="p-1 text-muted-foreground">{ui.noMatches}</p>}
             {outcome.kind === "ok" && matches.length > 0 && (

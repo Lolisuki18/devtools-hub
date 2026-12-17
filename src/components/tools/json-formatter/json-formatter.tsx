@@ -1,5 +1,6 @@
 "use client";
 
+import { OpenInMenu } from "@/components/shared/open-in-menu";
 import { DownloadButton } from "@/components/shared/download-button";
 import { useTextFileDrop } from "@/lib/use-file-drop";
 import { useEffect,useMemo,useState,type KeyboardEvent } from "react";
@@ -117,13 +118,14 @@ export function JsonFormatter({ icon }: JsonFormatterProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton persistKey="json-formatter"
+          <OpenInMenu text={input} targets={["json-path-tester","json-to-code","json-to-zod"]} />
+          <ShareButton onHandoff={(text) => setInput(text)} persistKey="json-formatter"
             value={input}
             apply={(s) => {
               if (typeof s === "string") setInput(s);
             }}
           />
-          <Button variant="outline" size="sm" onClick={handleFormat} className="gap-1.5">
+          <Button data-primary-action variant="outline" size="sm" onClick={handleFormat} className="gap-1.5">
             <Wand2 className="size-3.5" />
             {t.format}
           </Button>
