@@ -154,7 +154,7 @@ export function UuidGeneratorTab() {
 
           {/* Quick Generate Action */}
           <div className="flex items-center gap-2">
-            <Button
+            <Button data-primary-action
               variant="default"
               size="sm"
               onClick={handleGenerate}
@@ -275,7 +275,7 @@ export function UuidGeneratorTab() {
               className="h-7 gap-1 text-xs text-muted-foreground hover:text-foreground"
             >
               <Download className="size-3" />
-              <span className="hidden sm:inline">{ui.downloadTxt}</span>
+              <span className="sr-only sm:not-sr-only">{ui.downloadTxt}</span>
             </Button>
           </div>
         </div>

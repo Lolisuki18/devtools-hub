@@ -194,6 +194,7 @@ export const SHARE_SCHEMAS: Record<string, z.ZodType<unknown>> = {
     perHour: z.number().finite().min(0),
   }),
   "color-converter": text,
+  "cidr-calculator": text,
   // @new-tool-schema
 };
 
