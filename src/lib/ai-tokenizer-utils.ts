@@ -5,6 +5,50 @@ import { Tiktoken, type TiktokenBPE } from "js-tiktoken/lite";
 
 export type SupportedEncoding = "o200k_base" | "cl100k_base" | "p50k_base" | "r50k_base";
 
+export interface LongContextRates {
+  /** The long rates apply when the prompt has MORE tokens than this. */
+  thresholdTokens: number;
+  inputCostPer1M: number;
+  outputCostPer1M: number;
+  cachedInputCostPer1M?: number;
+}
+
+export interface EffectiveRates {
+  inputCostPer1M: number;
+  outputCostPer1M: number;
+  cachedInputCostPer1M?: number;
+  isLongContext: boolean;
+}
+
+/** The rates that apply to a request whose prompt has `promptTokens` tokens. */
+export function ratesFor(model: AIModelConfig, promptTokens: number): EffectiveRates {
+  const long = model.longContext;
+  if (long && promptTokens > long.thresholdTokens) {
+    return {
+      inputCostPer1M: long.inputCostPer1M,
+      outputCostPer1M: long.outputCostPer1M,
+      cachedInputCostPer1M: long.cachedInputCostPer1M,
+      isLongContext: true,
+    };
+  }
+  return {
+    inputCostPer1M: model.inputCostPer1M,
+    outputCostPer1M: model.outputCostPer1M,
+    cachedInputCostPer1M: model.cachedInputCostPer1M,
+    isLongContext: false,
+  };
+}
+
+/** Day the prices below were last compared with the providers' own pricing pages. */
+export const PRICES_CHECKED_AT = "2026-12-17";
+
+/** Whole days since the prices were checked. A test fails once this passes the limit, as a reminder to refresh them. */
+export function priceAgeDays(now: Date = new Date()): number {
+  return Math.floor((now.getTime() - Date.parse(PRICES_CHECKED_AT)) / 86_400_000);
+}
+
+export const PRICE_STALE_AFTER_DAYS = 90;
+
 export interface AIModelConfig {
   id: string;
   name: string;
@@ -14,6 +58,8 @@ export interface AIModelConfig {
   inputCostPer1M: number;  // In USD ($)
   outputCostPer1M: number; // In USD ($)
   cachedInputCostPer1M?: number;
+  /** Higher rates the provider applies to the whole request once the prompt passes a size threshold. */
+  longContext?: LongContextRates;
   description: string;
   isPopular?: boolean;
 }
@@ -31,6 +77,7 @@ export const AI_MODELS: AIModelConfig[] = [
     inputCostPer1M: 8,
     outputCostPer1M: 40,
     cachedInputCostPer1M: 0.4,
+    longContext: { thresholdTokens: 272000, inputCostPer1M: 16, outputCostPer1M: 60, cachedInputCostPer1M: 0.8 },
     description: "Mô hình hàng đầu của dòng GPT-6; giá cao hơn khi prompt trên 272K token (đếm token bằng bộ mã o200k_base, chỉ là ước lượng)",
     isPopular: true,
   },
@@ -43,6 +90,7 @@ export const AI_MODELS: AIModelConfig[] = [
     inputCostPer1M: 2,
     outputCostPer1M: 10,
     cachedInputCostPer1M: 0.1,
+    longContext: { thresholdTokens: 272000, inputCostPer1M: 4, outputCostPer1M: 15, cachedInputCostPer1M: 0.2 },
     description: "Mô hình cân bằng giá và chất lượng của dòng GPT-6; giá cao hơn khi prompt trên 272K token (đếm token bằng bộ mã o200k_base, chỉ là ước lượng)",
     isPopular: true,
   },
@@ -55,6 +103,7 @@ export const AI_MODELS: AIModelConfig[] = [
     inputCostPer1M: 1,
     outputCostPer1M: 5,
     cachedInputCostPer1M: 0.05,
+    longContext: { thresholdTokens: 272000, inputCostPer1M: 2, outputCostPer1M: 7.5, cachedInputCostPer1M: 0.1 },
     description: "Mô hình tầm trung của dòng GPT-6; giá cao hơn khi prompt trên 272K token (đếm token bằng bộ mã o200k_base, chỉ là ước lượng)",
   },
   {
@@ -66,6 +115,7 @@ export const AI_MODELS: AIModelConfig[] = [
     inputCostPer1M: 0.1,
     outputCostPer1M: 0.5,
     cachedInputCostPer1M: 0.01,
+    longContext: { thresholdTokens: 272000, inputCostPer1M: 0.2, outputCostPer1M: 0.75, cachedInputCostPer1M: 0.02 },
     description: "Mô hình nhỏ, rẻ nhất của dòng GPT-6 (đếm token bằng bộ mã o200k_base, chỉ là ước lượng)",
   },
   {
@@ -77,6 +127,7 @@ export const AI_MODELS: AIModelConfig[] = [
     inputCostPer1M: 5,
     outputCostPer1M: 30,
     cachedInputCostPer1M: 0.5,
+    longContext: { thresholdTokens: 272000, inputCostPer1M: 10, outputCostPer1M: 45, cachedInputCostPer1M: 1 },
     description: "Mô hình GPT-5.5; giá cao hơn khi prompt trên 272K token (đếm token bằng bộ mã o200k_base, chỉ là ước lượng)",
   },
   {
@@ -88,6 +139,7 @@ export const AI_MODELS: AIModelConfig[] = [
     inputCostPer1M: 2.5,
     outputCostPer1M: 15,
     cachedInputCostPer1M: 0.25,
+    longContext: { thresholdTokens: 272000, inputCostPer1M: 5, outputCostPer1M: 22.5, cachedInputCostPer1M: 0.5 },
     description: "Mô hình GPT-5.4; giá cao hơn khi prompt trên 272K token (đếm token bằng bộ mã o200k_base, chỉ là ước lượng)",
   },
   {
@@ -268,6 +320,7 @@ export const AI_MODELS: AIModelConfig[] = [
     inputCostPer1M: 0.1,
     outputCostPer1M: 0.5,
     cachedInputCostPer1M: 0.01,
+    longContext: { thresholdTokens: 100000, inputCostPer1M: 0.5, outputCostPer1M: 2.5, cachedInputCostPer1M: 0.05 },
     description: "Mô hình nhanh, rẻ nhất; giá 0,50 / 2,50 USD khi prompt trên 100K token (xấp xỉ bằng cl100k_base)",
   },
   {
@@ -418,6 +471,63 @@ export const AI_MODELS: AIModelConfig[] = [
     cachedInputCostPer1M: 0.14,
     description: "Mô hình suy luận chuỗi tư duy (Chain-of-Thought) mã nguồn mở",
     isPopular: true,
+  },
+  {
+    id: "gemini-3-8-flash",
+    name: "Gemini 3.8 Flash",
+    provider: "Google",
+    encoding: "cl100k_base",
+    contextWindow: 0,
+    inputCostPer1M: 0.75,
+    outputCostPer1M: 3.75,
+    cachedInputCostPer1M: 0.075,
+    description: "Giá đến hết 31/12/2026; từ 1/1/2027 giá gấp đôi (1,50 / 7,50 USD) (xấp xỉ bằng cl100k_base)",
+  },
+  {
+    id: "gemini-3-1-pro-preview",
+    name: "Gemini 3.1 Pro Preview",
+    provider: "Google",
+    encoding: "cl100k_base",
+    contextWindow: 0,
+    inputCostPer1M: 2,
+    outputCostPer1M: 12,
+    cachedInputCostPer1M: 0.2,
+    longContext: { thresholdTokens: 200000, inputCostPer1M: 4, outputCostPer1M: 18, cachedInputCostPer1M: 0.4 },
+    description: "Giá cao hơn khi prompt trên 200K token (xấp xỉ bằng cl100k_base)",
+  },
+  {
+    id: "gemini-3-5-flash-lite",
+    name: "Gemini 3.5 Flash-Lite",
+    provider: "Google",
+    encoding: "cl100k_base",
+    contextWindow: 0,
+    inputCostPer1M: 0.3,
+    outputCostPer1M: 2.5,
+    cachedInputCostPer1M: 0.03,
+    description: "Bản nhỏ, rẻ của Gemini 3.5 (xấp xỉ bằng cl100k_base)",
+  },
+  {
+    id: "deepseek-v4-pro",
+    name: "DeepSeek V4 Pro",
+    provider: "DeepSeek",
+    encoding: "cl100k_base",
+    contextWindow: 1000000,
+    inputCostPer1M: 1.32,
+    outputCostPer1M: 3.96,
+    cachedInputCostPer1M: 0.044,
+    description: "Giá giờ cao điểm (01-04h và 06-10h UTC, thứ Hai đến thứ Sáu); ngoài giờ đó giảm một nửa (xấp xỉ bằng cl100k_base)",
+    isPopular: true,
+  },
+  {
+    id: "deepseek-flash",
+    name: "DeepSeek V4.1 Flash",
+    provider: "DeepSeek",
+    encoding: "cl100k_base",
+    contextWindow: 1000000,
+    inputCostPer1M: 0.3,
+    outputCostPer1M: 1.2,
+    cachedInputCostPer1M: 0.006,
+    description: "Giá giờ cao điểm (01-04h và 06-10h UTC, thứ Hai đến thứ Sáu); ngoài giờ đó giảm một nửa (xấp xỉ bằng cl100k_base)",
   },
 ];
 
@@ -634,8 +744,9 @@ export function tokenizeText(
   }
 
   // Cost calculations: (tokens / 1,000,000) * pricePer1M
-  const inputCost = (tokenCount / 1_000_000) * model.inputCostPer1M;
-  const outputCost = (tokenCount / 1_000_000) * model.outputCostPer1M;
+  const rates = ratesFor(model, tokenCount);
+  const inputCost = (tokenCount / 1_000_000) * rates.inputCostPer1M;
+  const outputCost = (tokenCount / 1_000_000) * rates.outputCostPer1M;
   const costPer1kRequests = inputCost * 1_000;
 
   return {
@@ -718,11 +829,12 @@ export function estimateUsageCost(model: AIModelConfig, scenario: UsageScenario)
   const input = nonNegative(scenario.inputTokens);
   const output = nonNegative(scenario.outputTokens);
   const requests = nonNegative(scenario.requestsPerDay);
-  const cachedShare = model.cachedInputCostPer1M !== undefined ? Math.min(1, Math.max(0, scenario.cachedShare || 0)) : 0;
+  const rates = ratesFor(model, input);
+  const cachedShare = rates.cachedInputCostPer1M !== undefined ? Math.min(1, Math.max(0, scenario.cachedShare || 0)) : 0;
 
-  const cachedRate = model.cachedInputCostPer1M ?? model.inputCostPer1M;
-  const inputCost = (input * (1 - cachedShare) * model.inputCostPer1M + input * cachedShare * cachedRate) / 1_000_000;
-  const outputCost = (output * model.outputCostPer1M) / 1_000_000;
+  const cachedRate = rates.cachedInputCostPer1M ?? rates.inputCostPer1M;
+  const inputCost = (input * (1 - cachedShare) * rates.inputCostPer1M + input * cachedShare * cachedRate) / 1_000_000;
+  const outputCost = (output * rates.outputCostPer1M) / 1_000_000;
   const perRequest = inputCost + outputCost;
   return { perRequest, perDay: perRequest * requests, perMonth: perRequest * requests * DAYS_PER_MONTH };
 }

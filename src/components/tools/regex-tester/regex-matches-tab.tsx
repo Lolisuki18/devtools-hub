@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AlertCircle, Check, Copy, Layers } from "lucide-react";
 
 import { STRINGS } from "./regex-tester.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
 import { useCopy } from "@/lib/use-copy";
@@ -58,7 +58,7 @@ export function RegexMatchesTab({ matches, flags, onEnableGlobal }: RegexMatches
           <Layers className="size-8 opacity-40 mb-2" />
           <p>{t.noMatches}</p>
           <p className="text-xs text-muted-foreground mt-1">
-            Hãy kiểm tra lại biểu thức hoặc cờ /flags của bạn.
+            {ui.checkRegex}
           </p>
         </div>
       ) : (
@@ -73,10 +73,10 @@ export function RegexMatchesTab({ matches, flags, onEnableGlobal }: RegexMatches
                 <span className="flex size-4 items-center justify-center rounded-full bg-emerald-500/20 text-[10px] font-bold text-emerald-800 dark:text-emerald-300">
                   {idx + 1}
                 </span>
-                <span>Khớp #{idx + 1}</span>
+                <span>{fmt(ui.matchN, { n: idx + 1 })}</span>
               </span>
               <span className="font-mono text-[11px]">
-                Vị trí: [{item.index} – {item.index + item.length}] ({item.length} ký tự)
+                {fmt(ui.position, { from: item.index, to: item.index + item.length, len: item.length })}
               </span>
             </div>
 
@@ -95,7 +95,7 @@ export function RegexMatchesTab({ matches, flags, onEnableGlobal }: RegexMatches
                   ) : (
                     <Copy className="size-3" />
                   )}
-                  <span>{copiedGroupKey === `match-${idx}` ? "Đã chép" : "Chép"}</span>
+                  <span>{copiedGroupKey === `match-${idx}` ? ui.copiedShort : ui.copyShort}</span>
                 </button>
               </div>
               <div className="font-mono text-sm break-all font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/5 dark:bg-emerald-500/10 p-2.5 rounded-md border border-emerald-500/20">
@@ -131,7 +131,7 @@ export function RegexMatchesTab({ matches, flags, onEnableGlobal }: RegexMatches
                             {grp.name ? `$<${grp.name}>` : `$${grp.number}`}
                           </Badge>
                           <span className="truncate font-medium text-foreground">
-                            {grp.value ? grp.value : <em className="text-muted-foreground">rỗng (&quot;&quot;)</em>}
+                            {grp.value ? grp.value : <em className="text-muted-foreground">{ui.emptyValue}</em>}
                           </span>
                         </div>
 

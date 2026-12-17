@@ -7,6 +7,12 @@ export const STRINGS = defineToolStrings(
     turnOnG: "Bật cờ g ngay",
     globalFlagGIsOff2: "Cờ g (Global) chưa bật: Biểu thức chỉ tìm 1 kết quả đầu tiên.",
     enableGFlag: "Bật cờ g để quét toàn bộ",
+    checkRegex: "Hãy kiểm tra lại biểu thức hoặc cờ /flags của bạn.",
+    matchN: "Khớp #{n}",
+    position: "Vị trí: [{from} – {to}] ({len} ký tự)",
+    copiedShort: "Đã chép",
+    copyShort: "Chép",
+    emptyValue: "rỗng (\"\")",
   },
   {
     lines: "lines",
@@ -14,5 +20,11 @@ export const STRINGS = defineToolStrings(
     turnOnG: "Turn on 'g'",
     globalFlagGIsOff2: "Global flag (g) is off: Regex only matched the first occurrence.",
     enableGFlag: "Enable 'g' flag",
+    checkRegex: "Check your expression or /flags again.",
+    matchN: "Match #{n}",
+    position: "Position: [{from} – {to}] ({len} chars)",
+    copiedShort: "Copied",
+    copyShort: "Copy",
+    emptyValue: "empty (\"\")",
   }
 );
