@@ -131,6 +131,31 @@ export const SHARE_SCHEMAS: Record<string, z.ZodType<unknown>> = {
     count: z.union([z.literal(1), z.literal(5), z.literal(10)]),
   }),
   "json-schema-validator": partial({ schema: text, data: text }),
+  "case-converter": text,
+  "json-path-tester": partial({ json: text, expression: text }),
+  "pem-decoder": text,
+  "qr-code-generator": partial({
+    kind: z.enum(["text", "url", "wifi", "email", "phone"]),
+    fields: partial({
+      text: z.string().max(8000),
+      url: z.string().max(4000),
+      wifiSsid: short,
+      wifiPassword: short,
+      wifiSecurity: z.enum(["WPA", "WEP", "nopass"]),
+      wifiHidden: bool,
+      emailTo: short,
+      emailSubject: z.string().max(1000),
+      emailBody: z.string().max(4000),
+      phone: short,
+    }),
+    options: partial({
+      errorLevel: z.enum(["L", "M", "Q", "H"]),
+      margin: z.number().int().min(0).max(10),
+      size: z.number().int().min(128).max(2048),
+      dark: z.string().regex(/^#[0-9a-f]{6}$/i),
+      light: z.string().regex(/^#[0-9a-f]{6}$/i),
+    }),
+  }),
   // @new-tool-schema
 };
 
