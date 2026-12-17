@@ -464,3 +464,37 @@ export const TOKEN_COLOR_PALETTES = [
     name: "Indigo",
   },
 ];
+
+export interface UsageScenario {
+  inputTokens: number;
+  outputTokens: number;
+  requestsPerDay: number;
+  /** Share (0-1) of the input that is served from the provider's prompt cache. */
+  cachedShare: number;
+}
+
+export interface MonthlyEstimate {
+  perRequest: number;
+  perDay: number;
+  perMonth: number;
+}
+
+export const DAYS_PER_MONTH = 30;
+
+/**
+ * Cost of a usage pattern for one model. Cached input is billed at the cached rate when the model has one,
+ * otherwise the cache share is ignored (it would only lower the estimate without a published price).
+ */
+export function estimateUsageCost(model: AIModelConfig, scenario: UsageScenario): MonthlyEstimate {
+  const nonNegative = (n: number) => (Number.isFinite(n) && n > 0 ? n : 0);
+  const input = nonNegative(scenario.inputTokens);
+  const output = nonNegative(scenario.outputTokens);
+  const requests = nonNegative(scenario.requestsPerDay);
+  const cachedShare = model.cachedInputCostPer1M !== undefined ? Math.min(1, Math.max(0, scenario.cachedShare || 0)) : 0;
+
+  const cachedRate = model.cachedInputCostPer1M ?? model.inputCostPer1M;
+  const inputCost = (input * (1 - cachedShare) * model.inputCostPer1M + input * cachedShare * cachedRate) / 1_000_000;
+  const outputCost = (output * model.outputCostPer1M) / 1_000_000;
+  const perRequest = inputCost + outputCost;
+  return { perRequest, perDay: perRequest * requests, perMonth: perRequest * requests * DAYS_PER_MONTH };
+}
