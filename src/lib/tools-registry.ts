@@ -35,6 +35,10 @@ import {
   Timer,
   FileImage,
   AlignLeft,
+  CaseSensitive,
+  Search,
+  QrCode,
+  ScanQrCode,
   type LucideIcon,
 } from "lucide-react";
 
@@ -81,6 +85,11 @@ export const TOOL_IDS = [
   "sql-formatter",
   "password-generator",
   "json-schema-validator",
+  "case-converter",
+  "json-path-tester",
+  "pem-decoder",
+  "qr-code-generator",
+  "qr-code-reader",
   // @new-tool-id
 ] as const;
 
@@ -358,6 +367,36 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/json-schema-validator",
     icon: ShieldCheck,
     category: "Data",
+  },
+  {
+    id: "case-converter",
+    href: "/case-converter",
+    icon: CaseSensitive,
+    category: "Text",
+  },
+  {
+    id: "json-path-tester",
+    href: "/json-path-tester",
+    icon: Search,
+    category: "Data",
+  },
+  {
+    id: "pem-decoder",
+    href: "/pem-decoder",
+    icon: ShieldCheck,
+    category: "Security",
+  },
+  {
+    id: "qr-code-generator",
+    href: "/qr-code-generator",
+    icon: QrCode,
+    category: "Encoding",
+  },
+  {
+    id: "qr-code-reader",
+    href: "/qr-code-reader",
+    icon: ScanQrCode,
+    category: "Encoding",
   },
   // @new-tool-entry
 ];

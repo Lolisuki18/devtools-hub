@@ -42,6 +42,11 @@ export const TOOL_RELATIONS: Partial<Record<ToolId, ToolId[]>> = {
   "sql-formatter": ["sql-explain-visualizer", "ef-core-to-sql", "db-pk-calculator"],
   "password-generator": ["uuid-hash-generator", "jwt-security-audit"],
   "json-schema-validator": ["json-formatter", "json-to-zod", "json-diff"],
+  "case-converter": ["regex-tester", "text-diff-checker"],
+  "json-path-tester": ["json-formatter", "json-diff"],
+  "pem-decoder": ["jwt-decoder", "csp-builder"],
+  "qr-code-generator": ["qr-code-reader", "base64-url-encoder", "url-parser"],
+  "qr-code-reader": ["qr-code-generator", "url-parser"],
   // @new-tool-relation
 };
 
