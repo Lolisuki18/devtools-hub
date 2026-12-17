@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState, useEffect, useRef } from "react";
 import { matchesQuery, toolSearchParts } from "@/lib/tool-search";
 import {
@@ -23,6 +24,9 @@ import { cn } from "@/lib/utils";
 import { toolCategories, toolsRegistry, type ToolCategory } from "@/lib/tools-registry";
 import { useLanguage } from "@/components/language-provider";
 import { ToolCard } from "./tool-card";
+import { STRINGS } from "./tool-explorer.strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { useRecents } from "@/lib/tool-preferences";
 
 const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   All: LayoutGrid,
@@ -40,6 +44,8 @@ export function ToolExplorer() {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState<number | "all">(9);
   const { dict } = useLanguage();
+  const ui = useToolStrings(STRINGS);
+  const recents = useRecents();
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   // Keyboard shortcut listener: Press "/" to focus search input
@@ -114,6 +120,8 @@ export function ToolExplorer() {
     pageSize === "all" ? filteredTools.length : Math.min(validPage * pageSize, filteredTools.length);
 
   const hasActiveFilter = query.trim().length > 0 || category !== "All";
+
+  const recentTools = recents.map((id) => toolsRegistry.find((t) => t.id === id)).filter((t): t is NonNullable<typeof t> => Boolean(t));
 
   const handleResetFilters = () => {
     setQuery("");
@@ -227,6 +235,26 @@ export function ToolExplorer() {
           })}
         </div>
       </div>
+
+      {/* Recently used: one click back to the tools this visitor opened last (kept on this device only). */}
+      {!hasActiveFilter && recentTools.length > 0 && (
+        <nav aria-label={ui.recent} className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-medium text-muted-foreground">{ui.recent}</span>
+          {recentTools.map((tool) => {
+            const RecentIcon = tool.icon;
+            return (
+              <Link
+                key={tool.id}
+                href={tool.href}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-emerald-500/40 hover:bg-emerald-500/10"
+              >
+                <RecentIcon className="size-3.5 text-emerald-700 dark:text-emerald-400" />
+                {dict.tools[tool.id].title}
+              </Link>
+            );
+          })}
+        </nav>
+      )}
 
       {/* Tools Grid / Empty State */}
       {filteredTools.length === 0 ? (
