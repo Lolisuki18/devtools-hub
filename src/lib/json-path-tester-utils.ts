@@ -21,6 +21,11 @@ export class JsonPathError extends Error {
   }
 }
 
+/** RFC 9535 filter functions. */
+type FunctionName = "length" | "count" | "match" | "search" | "value";
+const FUNCTION_ARITY: Record<FunctionName, number> = { length: 1, count: 1, match: 2, search: 2, value: 1 };
+const MAX_REGEX_SOURCE = 200;
+
 type Selector =
   | { type: "name"; name: string }
   | { type: "index"; index: number }
@@ -43,7 +48,8 @@ type Expr =
   | { kind: "not"; operand: Expr }
   | { kind: "cmp"; op: "==" | "!=" | "<" | "<=" | ">" | ">=" | "=~"; left: Expr; right: Expr }
   | { kind: "literal"; value: unknown }
-  | { kind: "path"; path: PathExpr };
+  | { kind: "path"; path: PathExpr }
+  | { kind: "func"; name: FunctionName; args: Expr[] };
 
 export const MAX_RESULTS = 10_000;
 
@@ -236,6 +242,8 @@ class Parser {
       this.expect(")");
       return inner;
     }
+    const fn = /^([a-z][a-z0-9_]*)\(/.exec(this.src.slice(this.pos));
+    if (fn) return this.parseFunction(fn[1]);
     if (c === "@" || c === "$") return { kind: "path", path: this.parsePath() };
     if (c === "'" || c === '"') return { kind: "literal", value: this.parseString() };
     if (c === "/") return { kind: "literal", value: this.parseRegex() };
@@ -251,6 +259,26 @@ class Parser {
       }
     }
     return this.fail("Expected a value, a path starting with @ or $, or (");
+  }
+
+  parseFunction(name: string): Expr {
+    const start = this.pos;
+    if (!(name in FUNCTION_ARITY)) return this.fail(`Unknown function ${name}(); use length, count, match, search or value`, start);
+    this.pos += name.length + 1;
+    const args: Expr[] = [];
+    this.skipWs();
+    if (this.peek() !== ")") {
+      for (;;) {
+        args.push(this.parseOr());
+        this.skipWs();
+        if (!this.eat(",")) break;
+      }
+    }
+    this.skipWs();
+    this.expect(")");
+    const arity = FUNCTION_ARITY[name as FunctionName];
+    if (args.length !== arity) return this.fail(`${name}() takes ${arity} argument${arity === 1 ? "" : "s"}, got ${args.length}`, start);
+    return { kind: "func", name: name as FunctionName, args };
   }
 
   parseRegex(): RegExp {
@@ -387,8 +415,39 @@ function evalExpr(expr: Expr, current: Node, ctx: Context): unknown {
       return truthyOf(evalExpr(expr.left, current, ctx)) && truthyOf(evalExpr(expr.right, current, ctx));
     case "or":
       return truthyOf(evalExpr(expr.left, current, ctx)) || truthyOf(evalExpr(expr.right, current, ctx));
+    case "func":
+      return callFunction(expr.name, expr.args.map((a) => evalExpr(a, current, ctx)));
     case "cmp":
       return compare(expr.op, scalar(evalExpr(expr.left, current, ctx)), scalar(evalExpr(expr.right, current, ctx)));
+  }
+}
+
+function callFunction(name: FunctionName, args: unknown[]): unknown {
+  const [first, second] = args;
+  switch (name) {
+    case "count":
+      return isNodeList(first) ? first.length : MISSING;
+    case "value":
+      return scalar(first);
+    case "length": {
+      const v = scalar(first);
+      if (typeof v === "string") return Array.from(v).length; // Unicode scalar values, not UTF-16 units
+      if (Array.isArray(v)) return v.length;
+      if (v !== null && typeof v === "object") return Object.keys(v).length;
+      return MISSING;
+    }
+    case "match":
+    case "search": {
+      const text = scalar(first);
+      const pattern = scalar(second);
+      if (typeof text !== "string" || typeof pattern !== "string" || pattern.length > MAX_REGEX_SOURCE) return false;
+      try {
+        // match() must cover the whole string; search() finds the pattern anywhere (RFC 9535 sections 2.4.6 and 2.4.7).
+        return new RegExp(name === "match" ? `^(?:${pattern})$` : pattern, "u").test(text);
+      } catch {
+        return false;
+      }
+    }
   }
 }
 
