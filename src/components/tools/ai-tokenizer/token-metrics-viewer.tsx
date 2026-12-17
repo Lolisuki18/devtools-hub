@@ -202,7 +202,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
       )}
 
       {/* Main Tab Content View */}
-      <div className="relative min-h-0 flex-1 overflow-y-auto p-4">
+      <div tabIndex={0} className="relative min-h-0 flex-1 overflow-y-auto p-4">
         {tokenCount === 0 ? (
           <div className="flex h-full min-h-[260px] flex-col items-center justify-center p-6 text-center text-muted-foreground">
             <div className="size-12 rounded-full bg-muted flex items-center justify-center mb-3">
@@ -313,7 +313,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
               </p>
             </div>
 
-            <div className="rounded-xl border border-border/70 scroll-x-hint">
+            <div tabIndex={0} className="rounded-xl border border-border/70 scroll-x-hint">
               <table className="w-full text-left text-xs border-collapse">
                 <thead className="bg-muted/50 border-b border-border/60 text-muted-foreground font-semibold">
                   <tr>
@@ -372,7 +372,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
         ) : (
           /* TAB 4: Tokens Table */
           <div className="space-y-3">
-            <div className="rounded-xl border border-border/70 scroll-x-hint">
+            <div tabIndex={0} className="rounded-xl border border-border/70 scroll-x-hint">
               <table className="w-full text-left text-xs border-collapse">
                 <thead className="bg-muted/50 border-b border-border/60 text-muted-foreground font-semibold">
                   <tr>

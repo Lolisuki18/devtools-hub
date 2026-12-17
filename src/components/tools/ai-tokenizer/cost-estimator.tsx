@@ -55,7 +55,7 @@ export function CostEstimator({ tokenCount, currentModelId }: { tokenCount: numb
           <input type="number" min={0} max={100} value={cachedPercent} onChange={(e) => setCachedPercent(Math.min(100, num(e.target.value)))} className={inputClass} />
         </label>
       </div>
-      <div className="scroll-x-hint rounded-xl border border-border/70">
+      <div tabIndex={0} className="scroll-x-hint rounded-xl border border-border/70">
         <table className="w-full border-collapse text-left text-xs">
           <thead className="border-b border-border/60 bg-muted/50 font-semibold text-muted-foreground">
             <tr>

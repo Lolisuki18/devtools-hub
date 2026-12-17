@@ -240,7 +240,7 @@ export function ToolDocumentation({
 
               {/* Table rendering if provided */}
               {cheatsheet.headers && cheatsheet.rows && (
-                <div className="scroll-x-hint rounded-xl border border-border/70 bg-card/60">
+                <div tabIndex={0} className="scroll-x-hint rounded-xl border border-border/70 bg-card/60">
                   <table className="w-full text-left text-xs sm:text-sm">
                     <thead className="border-b border-border/60 bg-muted/60 text-foreground font-semibold">
                       <tr>

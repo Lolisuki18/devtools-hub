@@ -1,5 +1,6 @@
 "use client";
 
+import { OpenInMenu } from "@/components/shared/open-in-menu";
 import { DownloadButton } from "@/components/shared/download-button";
 import { useTextFileDrop } from "@/lib/use-file-drop";
 import { useMemo,useState } from "react";
@@ -66,7 +67,8 @@ export function Base64UrlEncoder({ icon }: Base64UrlEncoderProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton persistKey="base64-url-encoder"
+          <OpenInMenu text={input} targets={["html-entity-unicode", "jwt-decoder"]} />
+          <ShareButton onHandoff={(text) => setInput(text)} persistKey="base64-url-encoder"
             value={{ mode, direction, input }}
             apply={(s) => {
               if (s?.mode === "base64" || s?.mode === "url") setMode(s.mode);
