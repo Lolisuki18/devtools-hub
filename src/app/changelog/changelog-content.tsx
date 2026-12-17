@@ -68,7 +68,7 @@ const RELEASES: Release[] = [
     label: "Bản cập nhật mới nhất",
     labelVariant: "new",
     summary:
-      "Thêm 14 công cụ mới (chuyển kiểu chữ, JSONPath, PEM, QR, HMAC, TOTP, chuyển cơ số, tạo slug, đếm từ, tạo khóa RSA/ECDSA, .gitignore, fetch sang cURL, HTML entity/Unicode), mở rộng JSONPath, PEM và AI Tokenizer, trang kiểm chứng quyền riêng tư, giới hạn giải nén liên kết chia sẻ và tăng độ tin cậy nhờ kiểm thử, coverage trong CI.",
+      "Thêm 16 công cụ mới (chuyển kiểu chữ, JSONPath, PEM, QR, HMAC, TOTP, chuyển cơ số, tạo slug, đếm từ, tạo khóa RSA/ECDSA, .gitignore, fetch sang cURL, HTML entity/Unicode, công cụ ID, đổi màu sang Tailwind), mở rộng JSONPath, PEM và AI Tokenizer, trang kiểm chứng quyền riêng tư, giới hạn giải nén liên kết chia sẻ và tăng độ tin cậy nhờ kiểm thử, coverage trong CI.",
     changes: [
       { type: "feature", text: "Chuyển kiểu chữ: 12 kiểu (camelCase, snake_case, kebab-case, CONSTANT_CASE, Title Case…) xử lý đúng từ viết tắt và chữ có dấu." },
       { type: "feature", text: "Thử JSONPath: trình thông dịch tự viết (không dùng eval nên chạy được dưới CSP nghiêm ngặt) hỗ trợ bộ lọc, lát cắt, duyệt đệ quy và so khớp regex." },
@@ -83,8 +83,12 @@ const RELEASES: Release[] = [
       { type: "feature", text: "Tạo .gitignore: hơn 30 mẫu cho ngôn ngữ, framework, IDE, hệ điều hành; tự loại dòng trùng, thêm dòng tùy chỉnh và tải về." },
       { type: "feature", text: "fetch sang cURL: đọc lệnh fetch() (kể cả Copy as fetch của DevTools) mà không chạy mã, xuất cURL được trích dẫn đúng cho shell và liệt kê các tùy chọn không có tương đương." },
       { type: "feature", text: "HTML entity / Unicode escape: 9 định dạng (HTML tên, thập phân, hex; JS, ES6, Python, %uXXXX, CSS) hai chiều, kèm bảng soi code point, UTF-16 và UTF-8." },
+      { type: "feature", text: "Công cụ ID: tạo NanoID không thiên lệch (kèm ước tính xác suất trùng) và KSUID; soi UUID v1/v6/v7, ULID, KSUID, ObjectId, Snowflake để biết loại và thời điểm tạo." },
+      { type: "feature", text: "Đổi màu & Tailwind gần nhất: đổi giữa HEX, RGB, HSL, OKLCH (giảm độ bão hòa khi ngoài dải sRGB) và tìm sắc Tailwind v4 gần nhất theo OKLab từ bảng màu thật của gói tailwindcss." },
+      { type: "feature", text: "Mở trong…: chuyển kết quả sang công cụ liên quan (JSON sang JSONPath, JSON sang code, văn bản sang slug…); Command Palette nhận ra JWT, cURL, JSON, PEM, SQL, URL, timestamp vừa dán và mở đúng công cụ với nội dung đã điền; Ctrl+Enter chạy thao tác chính, Ctrl+Shift+Enter sao chép kết quả." },
       { type: "feature", text: "Trang Kiểm chứng quyền riêng tư: hướng dẫn dùng tab Network, đọc CSP thật của trang, thống kê yêu cầu theo nguồn và phép thử gửi dữ liệu ra ngoài bị CSP chặn." },
       { type: "improvement", text: "JSONPath hỗ trợ hàm RFC 9535 length(), count(), match(), search(), value(); Giải mã PEM đọc CSR và khóa công khai (SPKI, PKCS#1); AI Tokenizer có ước tính chi phí hàng tháng theo mức dùng và phần cache." },
+      { type: "improvement", text: "Giải mã JWT kiểm chữ ký bằng JWK hoặc JWKS (chọn khóa theo kid; RS, PS, ES256/384); JSONPath chỉ vị trí lỗi bằng dấu ^ kèm ví dụ hợp lệ; trang chủ có mục Dùng gần đây; bảng rộng cuộn ngang được kèm bóng gợi ý trên điện thoại; xuất/nhập cài đặt gồm cả tùy chọn từng công cụ và trạng thái thanh bên." },
       { type: "improvement", text: "Phần xem trước Markdown (khoảng 350 KB) chỉ được tải khi cần; tách thêm Text Diff, DB PK Calculator và EF Core to SQL thành các tệp nhỏ." },
       { type: "security", text: "Liên kết chia sẻ giờ giới hạn dung lượng sau khi giải nén (2 MB), chặn tệp nén bom làm treo trình duyệt." },
       { type: "security", text: "Nâng Next.js lên 16.5.3 và zod 4.6.7; kiểm tra npm audit cho phụ thuộc production không còn lỗ hổng." },
