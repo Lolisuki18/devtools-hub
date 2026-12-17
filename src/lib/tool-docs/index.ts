@@ -49,6 +49,8 @@ import { doc as qrCodeReader } from "./qr-code-reader";
 import { doc as hmacGenerator } from "./hmac-generator";
 import { doc as totpGenerator } from "./totp-generator";
 import { doc as baseConverter } from "./base-converter";
+import { doc as slugMaker } from "./slug-maker";
+import { doc as textStats } from "./text-stats";
 // @new-tool-import
 
 /**
@@ -105,5 +107,7 @@ export const TOOL_DOCUMENTATION_MAP: Record<ToolId, Omit<ToolDocumentationProps,
   "hmac-generator": hmacGenerator,
   "totp-generator": totpGenerator,
   "base-converter": baseConverter,
+  "slug-maker": slugMaker,
+  "text-stats": textStats,
   // @new-tool-doc
 };
