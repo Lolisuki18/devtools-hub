@@ -51,3 +51,16 @@ describe("estimateUsageCost", () => {
     expect(f.perRequest).toBeCloseTo(0.5); // clamped to 100% cached
   });
 });
+
+describe("AI_MODELS table", () => {
+  it("has unique ids and sane prices", () => {
+    const ids = AI_MODELS.map((m) => m.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const m of AI_MODELS) {
+      expect(m.inputCostPer1M, m.id).toBeGreaterThanOrEqual(0);
+      expect(m.outputCostPer1M, m.id).toBeGreaterThanOrEqual(0);
+      expect(m.contextWindow, m.id).toBeGreaterThanOrEqual(0);
+      if (m.cachedInputCostPer1M !== undefined) expect(m.cachedInputCostPer1M, m.id).toBeLessThanOrEqual(m.inputCostPer1M);
+    }
+  });
+});
