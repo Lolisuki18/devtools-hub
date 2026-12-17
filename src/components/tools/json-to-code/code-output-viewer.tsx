@@ -130,7 +130,7 @@ export function CodeOutputViewer({
             title={`Tải xuống ${typeName}${ext}`}
           >
             <Download className="size-3.5" />
-            <span className="hidden sm:inline">Tải về</span>
+            <span className="sr-only sm:not-sr-only">Tải về</span>
           </Button>
 
           <Button

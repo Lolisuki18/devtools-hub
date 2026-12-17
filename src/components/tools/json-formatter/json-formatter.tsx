@@ -118,7 +118,7 @@ export function JsonFormatter({ icon }: JsonFormatterProps) {
       icon={icon}
       actions={
         <>
-          <OpenInMenu text={input} targets={["json-path-tester","json-to-code","json-to-zod"]} />
+          <OpenInMenu text={input} targets={["json-path-tester","json-to-code","json-to-zod","json-schema-validator"]} />
           <ShareButton onHandoff={(text) => setInput(text)} persistKey="json-formatter"
             value={input}
             apply={(s) => {

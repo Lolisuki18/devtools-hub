@@ -1,5 +1,6 @@
 "use client";
 
+import { OpenInMenu } from "@/components/shared/open-in-menu";
 import { useMemo, useState } from "react";
 import { AlertCircle, Check, Eraser, Wand2, Wrench, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
@@ -104,7 +105,9 @@ export function JsonSchemaValidator({ icon }: JsonSchemaValidatorProps) {
       icon={icon}
       actions={
         <>
+          <OpenInMenu text={data} targets={["json-formatter", "json-path-tester"]} />
           <ShareButton
+            onHandoff={(text) => setData(text)}
             persistKey="json-schema-validator"
             value={{ schema, data }}
             apply={(s) => {
@@ -114,11 +117,11 @@ export function JsonSchemaValidator({ icon }: JsonSchemaValidatorProps) {
           />
           <Button variant="outline" size="sm" onClick={handleInfer} className="gap-1.5">
             <Wand2 className="size-3.5" />
-            <span className="hidden sm:inline">{t.inferSchema}</span>
+            <span className="sr-only sm:not-sr-only">{t.inferSchema}</span>
           </Button>
           <Button data-primary-action variant="outline" size="sm" onClick={handleFormat} className="gap-1.5">
             <Wrench className="size-3.5" />
-            <span className="hidden sm:inline">{t.format}</span>
+            <span className="sr-only sm:not-sr-only">{t.format}</span>
           </Button>
           <DownloadButton content={report} filename="schema-validation.json" mime="application/json" />
           <Button
@@ -131,7 +134,7 @@ export function JsonSchemaValidator({ icon }: JsonSchemaValidatorProps) {
             className="gap-1.5 text-muted-foreground hover:text-foreground"
           >
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.clear}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.clear}</span>
           </Button>
         </>
       }

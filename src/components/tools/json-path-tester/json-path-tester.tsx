@@ -80,7 +80,7 @@ export function JsonPathTester({ icon }: JsonPathTesterProps) {
           />
           <Button variant="outline" size="sm" onClick={() => setJson(SAMPLE_JSON)} className="gap-1.5">
             <FileJson className="size-3.5" />
-            <span className="hidden sm:inline">{ui.sample}</span>
+            <span className="sr-only sm:not-sr-only">{ui.sample}</span>
           </Button>
           <Button
             variant="ghost"
@@ -92,7 +92,7 @@ export function JsonPathTester({ icon }: JsonPathTesterProps) {
             className="gap-1.5 text-muted-foreground hover:text-foreground"
           >
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.clear}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.clear}</span>
           </Button>
         </>
       }
