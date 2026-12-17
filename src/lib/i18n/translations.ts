@@ -533,6 +533,16 @@ const vi: Dictionary = {
       description:
         "Mã hóa và giải mã HTML entity, escape Unicode (\\uXXXX, \\u{...}, %uXXXX) và CSS escape.",
     },
+    "id-toolkit": {
+      title: "Công cụ ID (NanoID, KSUID, ULID)",
+      description:
+        "Tạo NanoID và KSUID, soi một ID bất kỳ (UUID, ULID, KSUID, ObjectId, Snowflake) để biết loại và thời điểm tạo.",
+    },
+    "color-converter": {
+      title: "Đổi màu & Tailwind gần nhất",
+      description:
+        "Đổi màu giữa HEX, RGB, HSL, OKLCH và tìm sắc Tailwind v4 gần nhất.",
+    },
     // @new-tool-vi
   },
   pagination: {
@@ -1011,6 +1021,16 @@ const en: Dictionary = {
       title: "HTML entity / Unicode escape",
       description:
         "Encode and decode HTML entities, Unicode escapes (\\uXXXX, \\u{...}, %uXXXX) and CSS escapes.",
+    },
+    "id-toolkit": {
+      title: "ID Toolkit (NanoID, KSUID, ULID)",
+      description:
+        "Generate NanoID and KSUID, and inspect any ID (UUID, ULID, KSUID, ObjectId, Snowflake) for its type and creation time.",
+    },
+    "color-converter": {
+      title: "Color Converter & Nearest Tailwind",
+      description:
+        "Convert colors between HEX, RGB, HSL and OKLCH and find the nearest Tailwind v4 shade.",
     },
     // @new-tool-en
   },

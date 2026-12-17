@@ -55,6 +55,8 @@ import { doc as rsaEcdsaKeyGenerator } from "./rsa-ecdsa-key-generator";
 import { doc as gitignoreGenerator } from "./gitignore-generator";
 import { doc as fetchToCurl } from "./fetch-to-curl";
 import { doc as htmlEntityUnicode } from "./html-entity-unicode";
+import { doc as idToolkit } from "./id-toolkit";
+import { doc as colorConverter } from "./color-converter";
 // @new-tool-import
 
 /**
@@ -117,5 +119,7 @@ export const TOOL_DOCUMENTATION_MAP: Record<ToolId, Omit<ToolDocumentationProps,
   "gitignore-generator": gitignoreGenerator,
   "fetch-to-curl": fetchToCurl,
   "html-entity-unicode": htmlEntityUnicode,
+  "id-toolkit": idToolkit,
+  "color-converter": colorConverter,
   // @new-tool-doc
 };
