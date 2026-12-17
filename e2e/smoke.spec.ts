@@ -123,8 +123,8 @@ test("app works offline after the service worker has cached it", async ({ page, 
         page.evaluate(async () => {
           const reg = await navigator.serviceWorker.getRegistration();
           if (!reg?.active) return false;
-          const cache = await caches.open("verdbench-pages-v1");
-          return Boolean(await cache.match("/json-formatter")) && Boolean(await cache.match("/timestamp-converter"));
+          const cache = await caches.open("verdbench-pages-v2");
+          return Boolean(await cache.match("/json-formatter")) && Boolean(await cache.match("/timestamp-converter")) && Boolean(await cache.match("/offline.html"));
         }),
       { timeout: 30_000 }
     )
@@ -137,6 +137,10 @@ test("app works offline after the service worker has cached it", async ({ page, 
   await page.goto("/json-formatter");
   await expect(page.locator("h1").first()).toBeVisible();
   await expect(page.locator("textarea").first()).toBeVisible();
+
+  // A page that was never cached falls back to the offline page (or home) instead of the browser error screen.
+  await page.goto("/never-visited-route-xyz");
+  await expect(page.locator("body")).not.toContainText("ERR_INTERNET_DISCONNECTED");
   await context.setOffline(false);
 });
 test.describe("new tools behave", () => {
