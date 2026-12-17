@@ -1,5 +1,6 @@
 "use client";
 
+import { OpenInMenu } from "@/components/shared/open-in-menu";
 import { useMemo, useState } from "react";
 import { Copy, Eraser, Sparkles, type LucideIcon } from "lucide-react";
 
@@ -32,7 +33,8 @@ export function CaseConverter({ icon }: CaseConverterProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton
+          <OpenInMenu text={input} targets={["slug-maker","text-stats"]} />
+          <ShareButton onHandoff={(text) => setInput(text)}
             persistKey="case-converter"
             value={input}
             apply={(s) => {
@@ -56,6 +58,7 @@ export function CaseConverter({ icon }: CaseConverterProps) {
           <label htmlFor="case-converter-input" className="text-xs font-semibold text-foreground">{ui.input}</label>
           <textarea
             id="case-converter-input"
+            placeholder={ui.placeholder}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             spellCheck={false}

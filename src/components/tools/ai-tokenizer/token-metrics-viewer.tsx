@@ -313,7 +313,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
               </p>
             </div>
 
-            <div className="rounded-xl border border-border/70 overflow-hidden">
+            <div className="rounded-xl border border-border/70 scroll-x-hint">
               <table className="w-full text-left text-xs border-collapse">
                 <thead className="bg-muted/50 border-b border-border/60 text-muted-foreground font-semibold">
                   <tr>
@@ -372,7 +372,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
         ) : (
           /* TAB 4: Tokens Table */
           <div className="space-y-3">
-            <div className="rounded-xl border border-border/70 overflow-hidden">
+            <div className="rounded-xl border border-border/70 scroll-x-hint">
               <table className="w-full text-left text-xs border-collapse">
                 <thead className="bg-muted/50 border-b border-border/60 text-muted-foreground font-semibold">
                   <tr>
