@@ -14,6 +14,7 @@ export const STRINGS = defineToolStrings(
     perMonth: "Mỗi tháng (30 ngày)",
     note: "Giá theo bảng của công cụ, có thể đã đổi: hãy đối chiếu với trang giá của nhà cung cấp trước khi quyết định. Mô hình không có giá cache thì bỏ qua phần cache.",
     cheapest: "Rẻ nhất",
+    pricesChecked: "Giá kiểm tra ngày {date}. Prompt dài hơn ngưỡng của nhà cung cấp được tính theo giá cao hơn.",
   },
   {
     title: "Monthly cost estimate",
@@ -28,5 +29,6 @@ export const STRINGS = defineToolStrings(
     perMonth: "Per month (30 days)",
     note: "Prices come from this tool's table and may have changed: check the provider's pricing page before deciding. Models without a cached price ignore the cache share.",
     cheapest: "Cheapest",
+    pricesChecked: "Prices checked on {date}. Prompts longer than the provider's threshold are billed at the higher rate.",
   }
 );

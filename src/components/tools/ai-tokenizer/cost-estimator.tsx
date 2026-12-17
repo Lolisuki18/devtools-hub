@@ -3,9 +3,9 @@
 import { useMemo, useState } from "react";
 
 import { STRINGS } from "./cost-estimator.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { Badge } from "@/components/ui/badge";
-import { AI_MODELS, estimateUsageCost, formatCost } from "@/lib/ai-tokenizer-utils";
+import { AI_MODELS, estimateUsageCost, formatCost, PRICES_CHECKED_AT } from "@/lib/ai-tokenizer-utils";
 
 const inputClass =
   "w-full rounded-lg border border-input bg-background px-2.5 py-1.5 font-mono text-xs outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20";
@@ -85,6 +85,7 @@ export function CostEstimator({ tokenCount, currentModelId }: { tokenCount: numb
         </table>
       </div>
       <p className="text-[11px] text-muted-foreground">{ui.note}</p>
+      <p className="text-[11px] text-muted-foreground">{fmt(ui.pricesChecked, { date: PRICES_CHECKED_AT })}</p>
     </section>
   );
 }
