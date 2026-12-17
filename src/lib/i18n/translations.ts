@@ -543,6 +543,11 @@ const vi: Dictionary = {
       description:
         "Đổi màu giữa HEX, RGB, HSL, OKLCH và tìm sắc Tailwind v4 gần nhất.",
     },
+    "cidr-calculator": {
+      title: "Máy tính CIDR / Subnet",
+      description:
+        "Tính dải địa chỉ, mặt nạ, broadcast và số host của IPv4/IPv6 CIDR; kiểm tra IP có nằm trong dải và chia nhỏ subnet.",
+    },
     // @new-tool-vi
   },
   pagination: {
@@ -1031,6 +1036,11 @@ const en: Dictionary = {
       title: "Color Converter & Nearest Tailwind",
       description:
         "Convert colors between HEX, RGB, HSL and OKLCH and find the nearest Tailwind v4 shade.",
+    },
+    "cidr-calculator": {
+      title: "CIDR / Subnet Calculator",
+      description:
+        "Work out the address range, mask, broadcast and host count of an IPv4/IPv6 CIDR, test whether an IP is inside it and split it into subnets.",
     },
     // @new-tool-en
   },

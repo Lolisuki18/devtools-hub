@@ -57,6 +57,7 @@ import { doc as fetchToCurl } from "./fetch-to-curl";
 import { doc as htmlEntityUnicode } from "./html-entity-unicode";
 import { doc as idToolkit } from "./id-toolkit";
 import { doc as colorConverter } from "./color-converter";
+import { doc as cidrCalculator } from "./cidr-calculator";
 // @new-tool-import
 
 /**
@@ -121,5 +122,6 @@ export const TOOL_DOCUMENTATION_MAP: Record<ToolId, Omit<ToolDocumentationProps,
   "html-entity-unicode": htmlEntityUnicode,
   "id-toolkit": idToolkit,
   "color-converter": colorConverter,
+  "cidr-calculator": cidrCalculator,
   // @new-tool-doc
 };
