@@ -15,7 +15,7 @@ export default defineConfig({
       exclude: ["src/lib/**/__tests__/**", "src/lib/tool-docs/**", "src/lib/i18n/**", "src/lib/**/*.strings.ts", "src/lib/empty-shim.ts"],
       reporter: ["text-summary", "lcov"],
       // A floor just under today's numbers: it stops coverage from sliding, raise it as tests are added.
-      thresholds: { statements: 32, branches: 30, functions: 45, lines: 30 },
+      thresholds: { statements: 36, branches: 33, functions: 52, lines: 34 },
     },
   },
 });
