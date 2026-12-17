@@ -11,6 +11,7 @@ Check,Sparkles,TrendingDown
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useCopy } from "@/lib/use-copy";
+import { CostEstimator } from "./cost-estimator";
 import {
 type TokenizeResult,
 AI_MODELS,
@@ -366,6 +367,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                 </tbody>
               </table>
             </div>
+            <CostEstimator tokenCount={tokenCount} currentModelId={model.id} />
           </div>
         ) : (
           /* TAB 4: Tokens Table */

@@ -1,0 +1,32 @@
+import { defineToolStrings } from "@/lib/i18n/tool-strings";
+
+export const STRINGS = defineToolStrings(
+  {
+    title: "Ước tính chi phí hàng tháng",
+    intro: "Nhập mức dùng dự kiến để so sánh chi phí giữa các mô hình. Đầu vào mặc định lấy từ số token của văn bản ở trên.",
+    inputTokens: "Token đầu vào / lượt",
+    outputTokens: "Token đầu ra / lượt",
+    requestsPerDay: "Số lượt gọi / ngày",
+    cachedShare: "Phần đầu vào được cache (%)",
+    model: "Mô hình",
+    perRequest: "Mỗi lượt",
+    perDay: "Mỗi ngày",
+    perMonth: "Mỗi tháng (30 ngày)",
+    note: "Giá theo bảng của công cụ, có thể đã đổi: hãy đối chiếu với trang giá của nhà cung cấp trước khi quyết định. Mô hình không có giá cache thì bỏ qua phần cache.",
+    cheapest: "Rẻ nhất",
+  },
+  {
+    title: "Monthly cost estimate",
+    intro: "Enter your expected usage to compare cost across models. Input defaults to the token count of the text above.",
+    inputTokens: "Input tokens / request",
+    outputTokens: "Output tokens / request",
+    requestsPerDay: "Requests / day",
+    cachedShare: "Share of input served from cache (%)",
+    model: "Model",
+    perRequest: "Per request",
+    perDay: "Per day",
+    perMonth: "Per month (30 days)",
+    note: "Prices come from this tool's table and may have changed: check the provider's pricing page before deciding. Models without a cached price ignore the cache share.",
+    cheapest: "Cheapest",
+  }
+);

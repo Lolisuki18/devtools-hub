@@ -18,6 +18,7 @@ const INFO_PAGES: Record<string, { vi: string; en: string }> = {
   "/about":          { vi: "Giới thiệu",       en: "About" },
   "/privacy-policy": { vi: "Chính sách bảo mật", en: "Privacy Policy" },
   "/terms":          { vi: "Điều khoản dịch vụ", en: "Terms of Service" },
+  "/verify-privacy": { vi: "Kiểm chứng quyền riêng tư", en: "Verify privacy" },
   "/changelog":      { vi: "Lịch sử cập nhật",  en: "Changelog" },
   "/shortcuts":      { vi: "Phím tắt",           en: "Shortcuts" },
 };
