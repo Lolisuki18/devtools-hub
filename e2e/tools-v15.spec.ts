@@ -69,7 +69,7 @@ test.describe("extended tools", () => {
     await page.locator("#json-path-expression").fill("$.books[?length(@.t) > 10 && match(@.a, 'A.*')].t");
     await expect(page.locator("pre", { hasText: /^"A much longer title"$/ })).toBeVisible();
     await page.locator("#json-path-expression").fill("$.books[?nope(@.t)]");
-    await expect(page.locator("p[role=alert]")).toContainText(/Unknown function|nope/);
+    await expect(page.locator("div[role=alert]:not(#__next-route-announcer__)")).toContainText(/Unknown function|nope/);
   });
 
   test("pem-decoder reads a certificate request", async ({ page }) => {

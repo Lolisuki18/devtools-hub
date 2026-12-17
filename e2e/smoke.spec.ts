@@ -75,8 +75,11 @@ test("favorites persist and appear in the command palette", async ({ page }) => 
   await page.locator('[data-sidebar="menu-action"]').first().click({ force: true });
   await page.reload();
   await expect(page.locator('[data-sidebar="group-label"]').first()).toBeVisible();
-  await page.keyboard.press("Control+k");
-  await expect(page.getByRole("dialog")).toBeVisible();
+  // After a reload the shortcut listener only exists once React has hydrated, so retry the key press until it opens.
+  await expect(async () => {
+    await page.keyboard.press("Control+k");
+    await expect(page.getByRole("dialog")).toBeVisible({ timeout: 1500 });
+  }).toPass({ timeout: 15_000 });
   await expectHealthy(page, errors);
 });
 

@@ -28,7 +28,7 @@ test.describe("v1.4.0 tools", () => {
     await expect(page.locator("pre", { hasText: /^"B"$/ })).toBeVisible();
 
     await page.locator("#json-path-expression").fill("$.store.book[");
-    await expect(page.locator("p[role=alert]")).toBeVisible();
+    await expect(page.locator("div[role=alert]:not(#__next-route-announcer__)")).toBeVisible();
   });
 
   test("pem-decoder shows the certificate fingerprint and never echoes a private key", async ({ page }) => {
