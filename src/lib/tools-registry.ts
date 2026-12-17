@@ -105,6 +105,7 @@ export const TOOL_IDS = [
   "html-entity-unicode",
   "id-toolkit",
   "color-converter",
+  "cidr-calculator",
   // @new-tool-id
 ] as const;
 
@@ -478,6 +479,12 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/color-converter",
     icon: Pipette,
     category: "Design",
+  },
+  {
+    id: "cidr-calculator",
+    href: "/cidr-calculator",
+    icon: Network,
+    category: "Data",
   },
   // @new-tool-entry
 ];

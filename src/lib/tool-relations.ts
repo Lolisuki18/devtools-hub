@@ -58,6 +58,7 @@ export const TOOL_RELATIONS: Partial<Record<ToolId, ToolId[]>> = {
   "html-entity-unicode": ["base64-url-encoder", "url-parser"],
   "id-toolkit": ["uuid-hash-generator", "db-pk-calculator", "timestamp-converter"],
   "color-converter": ["contrast-checker", "shadcn-theme", "css-to-tailwind"],
+  "cidr-calculator": ["url-parser", "base-converter", "chmod-calculator"],
   // @new-tool-relation
 };
 
