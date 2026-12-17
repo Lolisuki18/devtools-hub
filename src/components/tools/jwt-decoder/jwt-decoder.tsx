@@ -1,5 +1,6 @@
 "use client";
 
+import { OpenInMenu } from "@/components/shared/open-in-menu";
 import { useHandoff } from "@/lib/use-handoff";
 import { useMemo, useState } from "react";
 import { Check, ChevronDown, Copy, Eraser, KeyRound, Sparkles, type LucideIcon } from "lucide-react";
@@ -91,6 +92,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
       icon={icon}
       actions={
         <>
+          <OpenInMenu text={rawToken} targets={["jwt-security-audit"]} />
           {/* Sample Presets Dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger
@@ -142,7 +144,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
             ) : (
               <Copy className="size-3.5" />
             )}
-            <span className="hidden sm:inline">{t.copyPayload}</span>
+            <span className="sr-only sm:not-sr-only">{t.copyPayload}</span>
           </Button>
 
           {/* Clear */}
@@ -153,7 +155,7 @@ export function JwtDecoder({ icon }: JwtDecoderProps) {
             className="gap-1.5 text-muted-foreground hover:text-foreground"
           >
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{t.clear}</span>
+            <span className="sr-only sm:not-sr-only">{t.clear}</span>
           </Button>
         </>
       }

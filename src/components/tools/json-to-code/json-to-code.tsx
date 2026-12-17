@@ -244,7 +244,7 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
             className="gap-1.5"
           >
             <Copy className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-            <span className="hidden sm:inline">
+            <span className="sr-only sm:not-sr-only">
               {ui.copyCode}
             </span>
           </Button>
@@ -257,7 +257,7 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
             className="gap-1.5 text-muted-foreground hover:text-foreground"
           >
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.clear}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.clear}</span>
           </Button>
         </>
       }
@@ -341,7 +341,7 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
 
               {/* Quick Actions */}
               <div className="flex items-center gap-1">
-                <Button
+                <Button data-primary-action
                   variant="ghost"
                   size="xs"
                   onClick={handleFormatJson}
@@ -350,7 +350,7 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
                   title="Format JSON (Prettify)"
                 >
                   <Sparkles className="size-3" />
-                  <span className="hidden sm:inline">Format</span>
+                  <span className="sr-only sm:not-sr-only">Format</span>
                 </Button>
                 <Button
                   variant="ghost"
