@@ -2,10 +2,10 @@ import { toolsRegistry, type ToolId } from "@/lib/tools-registry";
 
 /** Hand-picked "you may also need" links; keeps related tools one click away and strengthens internal linking. */
 export const TOOL_RELATIONS: Partial<Record<ToolId, ToolId[]>> = {
-  "json-formatter": ["json-to-zod", "data-format-converter", "json-diff", "json-to-code", "json-schema-validator"],
+  "json-formatter": ["json-to-zod", "data-format-converter", "json-diff", "json-to-code", "json-schema-validator", "json-csv-converter"],
   "json-to-code": ["json-formatter", "json-to-zod", "curl-to-code"],
   "json-to-zod": ["json-formatter", "json-to-code", "data-format-converter", "json-schema-validator"],
-  "data-format-converter": ["json-formatter", "docker-to-compose", "json-to-zod"],
+  "data-format-converter": ["json-formatter", "docker-to-compose", "json-to-zod", "json-csv-converter", "env-json-converter"],
   "base64-url-encoder": ["jwt-decoder", "uuid-hash-generator", "timestamp-converter", "image-base64", "base-converter"],
   "markdown-editor": ["text-diff-checker", "regex-tester", "open-graph-previewer"],
   "regex-tester": ["text-diff-checker", "markdown-editor", "curl-to-code"],
@@ -59,6 +59,8 @@ export const TOOL_RELATIONS: Partial<Record<ToolId, ToolId[]>> = {
   "id-toolkit": ["uuid-hash-generator", "db-pk-calculator", "timestamp-converter"],
   "color-converter": ["contrast-checker", "shadcn-theme", "css-to-tailwind"],
   "cidr-calculator": ["url-parser", "base-converter", "chmod-calculator"],
+  "json-csv-converter": ["data-format-converter", "json-formatter"],
+  "env-json-converter": ["data-format-converter", "json-formatter"],
   // @new-tool-relation
 };
 

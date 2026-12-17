@@ -43,6 +43,8 @@ import {
   TextCursorInput,
   FileX,
   Pipette,
+  FileSpreadsheet,
+  Variable,
   type LucideIcon,
 } from "lucide-react";
 
@@ -106,6 +108,8 @@ export const TOOL_IDS = [
   "id-toolkit",
   "color-converter",
   "cidr-calculator",
+  "json-csv-converter",
+  "env-json-converter",
   // @new-tool-id
 ] as const;
 
@@ -484,6 +488,18 @@ export const toolsRegistry: ToolDefinition[] = [
     id: "cidr-calculator",
     href: "/cidr-calculator",
     icon: Network,
+    category: "Data",
+  },
+  {
+    id: "json-csv-converter",
+    href: "/json-csv-converter",
+    icon: FileSpreadsheet,
+    category: "Data",
+  },
+  {
+    id: "env-json-converter",
+    href: "/env-json-converter",
+    icon: Variable,
     category: "Data",
   },
   // @new-tool-entry

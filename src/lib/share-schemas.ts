@@ -195,6 +195,26 @@ export const SHARE_SCHEMAS: Record<string, z.ZodType<unknown>> = {
   }),
   "color-converter": text,
   "cidr-calculator": text,
+  "json-csv-converter": partial({
+    mode: z.enum(["json-to-csv", "csv-to-json"]),
+    input: text,
+    delimiter: z.enum(["auto", ",", ";", "\t", "|"]),
+    header: bool,
+    flatten: bool,
+    typed: bool,
+    unflatten: bool,
+    indent: z.union([z.literal(2), z.literal(4)]),
+  }),
+  "env-json-converter": partial({
+    mode: z.enum(["env-to-json", "json-to-env"]),
+    input: text,
+    expand: bool,
+    typed: bool,
+    nest: bool,
+    upper: bool,
+    exportPrefix: bool,
+    indent: z.union([z.literal(2), z.literal(4)]),
+  }),
   // @new-tool-schema
 };
 
