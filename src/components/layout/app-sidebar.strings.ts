@@ -15,6 +15,7 @@ export const STRINGS = defineToolStrings(
     about: "Giới thiệu",
     shortcuts: "Phím tắt",
     privacy: "Bảo mật",
+    installApp: "Cài ứng dụng",
   },
   {
     contactTitle: "Contact: leninh2004@gmail.com",
@@ -30,5 +31,6 @@ export const STRINGS = defineToolStrings(
     about: "About",
     shortcuts: "Shortcuts",
     privacy: "Privacy",
+    installApp: "Install app",
   }
 );

@@ -2,10 +2,10 @@
 
 import { STRINGS } from "./app-sidebar.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Download, Eraser, Mail, Search, Star, Upload } from "lucide-react";
+import { ChevronDown, Download, Eraser, Mail, Search, Star, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { clearPersistedToolState } from "@/lib/persist-state";
 
@@ -37,6 +37,35 @@ import {
 import { cn } from "@/lib/utils";
 
 import { BrandLogo } from "@/components/layout/brand-logo";
+import { InstallAppButton } from "@/components/layout/install-app-button";
+
+const COLLAPSED_KEY = "devtools-hub-sidebar-collapsed";
+
+/** Categories the user folded away in the sidebar, remembered between visits. */
+function useCollapsedCategories() {
+  const [collapsed, setCollapsed] = useState<string[]>([]);
+  useEffect(() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem(COLLAPSED_KEY) ?? "[]");
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only readable after hydration
+      if (Array.isArray(raw)) setCollapsed(raw.filter((v): v is string => typeof v === "string"));
+    } catch {
+      // unreadable: start with everything open
+    }
+  }, []);
+  const toggle = useCallback((category: string) => {
+    setCollapsed((current) => {
+      const next = current.includes(category) ? current.filter((c) => c !== category) : [...current, category];
+      try {
+        localStorage.setItem(COLLAPSED_KEY, JSON.stringify(next));
+      } catch {
+        // best effort
+      }
+      return next;
+    });
+  }, []);
+  return { collapsed, toggle };
+}
 
 export function AppSidebar() {
   const ui = useToolStrings(STRINGS);
@@ -47,6 +76,7 @@ export function AppSidebar() {
   const prevPathnameRef = useRef<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const favorites = useFavorites();
+  const { collapsed, toggle: toggleCategory } = useCollapsedCategories();
 
   // Automatically close sidebar once on any non-tool page route transition.
   // This covers legal pages, changelog, shortcuts, 404, error pages, and any future pages.
@@ -179,10 +209,27 @@ export function AppSidebar() {
           const tools = toolsRegistry.filter((t) => t.category === category);
           if (tools.length === 0) return null;
 
+          // The group holding the current tool never folds, so the active page is always visible.
+          const hasActive = tools.some((t) => t.href === pathname);
+          const isCollapsed = collapsed.includes(category) && !hasActive;
+
           return (
             <SidebarGroup key={category}>
-              <SidebarGroupLabel>{dict.categories[category]}</SidebarGroupLabel>
-              <SidebarGroupContent>
+              <SidebarGroupLabel
+                render={
+                  <button
+                    type="button"
+                    aria-expanded={!isCollapsed}
+                    aria-controls={`sidebar-cat-${category}`}
+                    onClick={() => toggleCategory(category)}
+                    className="flex w-full cursor-pointer items-center justify-between hover:text-foreground"
+                  />
+                }
+              >
+                <span>{dict.categories[category]}</span>
+                <ChevronDown className={cn("size-3.5 transition-transform", isCollapsed && "-rotate-90")} aria-hidden />
+              </SidebarGroupLabel>
+              <SidebarGroupContent id={`sidebar-cat-${category}`} hidden={isCollapsed}>
                 <SidebarMenu>
                   {tools.map((tool) => renderTool(tool, "tool"))}
                 </SidebarMenu>
@@ -233,6 +280,7 @@ export function AppSidebar() {
               <Eraser className="size-3" />
               {ui.clearSavedData}
             </button>
+            <InstallAppButton label={ui.installApp} className="flex items-center gap-1 text-emerald-700 transition-colors hover:text-foreground dark:text-emerald-400" />
             <input
               ref={fileInputRef}
               type="file"

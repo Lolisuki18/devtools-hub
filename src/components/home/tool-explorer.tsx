@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useEffect, useRef } from "react";
+import { matchesQuery, toolSearchParts } from "@/lib/tool-search";
 import {
   Search,
   X,
@@ -84,15 +85,10 @@ export function ToolExplorer() {
   }, []);
 
   const filteredTools = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
     return toolsRegistry.filter((tool) => {
       const matchesCategory = category === "All" || tool.category === category;
       const { title, description } = dict.tools[tool.id];
-      const matchesQuery =
-        !normalizedQuery ||
-        title.toLowerCase().includes(normalizedQuery) ||
-        description.toLowerCase().includes(normalizedQuery);
-      return matchesCategory && matchesQuery;
+      return matchesCategory && matchesQuery(query, toolSearchParts(tool.id, title, description));
     });
   }, [query, category, dict]);
 
