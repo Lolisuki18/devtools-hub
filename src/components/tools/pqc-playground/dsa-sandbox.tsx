@@ -133,7 +133,7 @@ export function DsaSandbox() {
             </button>
           </div>
 
-          <Button
+          <Button data-primary-action
             onClick={handleGenerateKeypair}
             size="sm"
             className="gap-1.5 bg-emerald-700 hover:bg-emerald-700 text-white"
