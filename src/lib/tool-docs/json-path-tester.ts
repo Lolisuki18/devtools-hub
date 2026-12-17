@@ -52,7 +52,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     },
     {
       question: "Có hỗ trợ hàm như `length()` hay `match()` không?",
-      answer: "Chưa. Hiện tại bộ lọc hỗ trợ toán tử so sánh, regex `=~` và logic. Nếu cần đếm số phần tử, hãy dùng số lượng kết quả hiển thị ở thanh trạng thái.",
+      answer: "Có, theo RFC 9535: `length(@.x)` (độ dài chuỗi theo ký tự, mảng hoặc đối tượng), `count(@.*)` (đếm nút), `match(@.x, 'mẫu')` (khớp toàn bộ chuỗi), `search(@.x, 'mẫu')` (khớp một phần) và `value(@.x)`. Ví dụ: `$.book[?length(@.title) > 20 && search(@.author, '^J')]`. Mẫu regex dùng cú pháp JavaScript và bị giới hạn 200 ký tự.",
     },
   ],
 };

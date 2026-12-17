@@ -51,6 +51,10 @@ import { doc as totpGenerator } from "./totp-generator";
 import { doc as baseConverter } from "./base-converter";
 import { doc as slugMaker } from "./slug-maker";
 import { doc as textStats } from "./text-stats";
+import { doc as rsaEcdsaKeyGenerator } from "./rsa-ecdsa-key-generator";
+import { doc as gitignoreGenerator } from "./gitignore-generator";
+import { doc as fetchToCurl } from "./fetch-to-curl";
+import { doc as htmlEntityUnicode } from "./html-entity-unicode";
 // @new-tool-import
 
 /**
@@ -109,5 +113,9 @@ export const TOOL_DOCUMENTATION_MAP: Record<ToolId, Omit<ToolDocumentationProps,
   "base-converter": baseConverter,
   "slug-maker": slugMaker,
   "text-stats": textStats,
+  "rsa-ecdsa-key-generator": rsaEcdsaKeyGenerator,
+  "gitignore-generator": gitignoreGenerator,
+  "fetch-to-curl": fetchToCurl,
+  "html-entity-unicode": htmlEntityUnicode,
   // @new-tool-doc
 };
