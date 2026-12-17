@@ -119,7 +119,7 @@ export function ContrastChecker({ icon }: ContrastCheckerProps) {
           />
           <Button variant="outline" size="sm" onClick={swap} className="gap-1.5">
             <ArrowLeftRight className="size-3.5" />
-            <span className="hidden sm:inline">{t.swap}</span>
+            <span className="sr-only sm:not-sr-only">{t.swap}</span>
           </Button>
         </>
       }

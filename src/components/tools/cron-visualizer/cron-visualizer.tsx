@@ -87,7 +87,7 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
           />
           <Button variant="outline" size="sm" onClick={handleCopy} className="gap-1.5">
             <Copy className="size-3.5" />
-            <span className="hidden sm:inline">{t.copy}</span>
+            <span className="sr-only sm:not-sr-only">{t.copy}</span>
           </Button>
         </>
       }
