@@ -45,6 +45,7 @@ export function ColorConverter({ icon }: ColorConverterProps) {
       actions={
         <>
           <ShareButton
+            onHandoff={(t) => setInput(t.trim())}
             persistKey="color-converter"
             value={input}
             apply={(s) => {
@@ -53,11 +54,11 @@ export function ColorConverter({ icon }: ColorConverterProps) {
           />
           <Button variant="outline" size="sm" onClick={() => ok && copy(ok.oklch)} disabled={!ok} className="gap-1.5">
             <Copy className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.copy}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.copy}</span>
           </Button>
           <Button variant="ghost" size="sm" onClick={() => setInput("")} className="gap-1.5 text-muted-foreground hover:text-foreground">
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.clear}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.clear}</span>
           </Button>
         </>
       }

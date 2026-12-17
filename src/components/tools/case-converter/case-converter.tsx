@@ -43,11 +43,11 @@ export function CaseConverter({ icon }: CaseConverterProps) {
           />
           <Button variant="ghost" size="sm" onClick={() => setInput("hello world from Verdbench-tools_v2")} className="gap-1.5 text-muted-foreground hover:text-foreground">
             <Sparkles className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.useSample}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.useSample}</span>
           </Button>
           <Button variant="ghost" size="sm" onClick={() => setInput("")} className="gap-1.5 text-muted-foreground hover:text-foreground">
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.clear}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.clear}</span>
           </Button>
         </>
       }

@@ -111,7 +111,7 @@ export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
           />
           <Button variant="outline" size="sm" onClick={() => copy(command)} className="gap-1.5">
             <Copy className="size-3.5" />
-            <span className="hidden sm:inline">{t.copy}</span>
+            <span className="sr-only sm:not-sr-only">{t.copy}</span>
           </Button>
           <Button
             variant="ghost"
@@ -124,7 +124,7 @@ export function ChmodCalculator({ icon }: ChmodCalculatorProps) {
             className="gap-1.5 text-muted-foreground hover:text-foreground"
           >
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.clear}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.clear}</span>
           </Button>
         </>
       }
