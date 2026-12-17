@@ -189,7 +189,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
               {ui.contextWindowUsage}
             </span>
             <span className="font-mono font-bold text-foreground">
-              {tokenCount.toLocaleString("en-US")} / {model.contextWindow.toLocaleString("en-US")} ({contextPct}%)
+              {model.contextWindow > 0 ? `${tokenCount.toLocaleString("en-US")} / ${model.contextWindow.toLocaleString("en-US")} (${contextPct}%)` : `${tokenCount.toLocaleString("en-US")} / —`}
             </span>
           </div>
           <div className="w-36 h-2 bg-muted rounded-full overflow-hidden">
@@ -359,7 +359,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                           {formatCost(this1kCost)}
                         </td>
                         <td className="py-2 px-3 text-right text-muted-foreground hidden sm:table-cell">
-                          {(m.contextWindow / 1000).toFixed(0)}k
+                          {m.contextWindow > 0 ? `${(m.contextWindow / 1000).toFixed(0)}k` : "—"}
                         </td>
                       </tr>
                     );
