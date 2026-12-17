@@ -49,7 +49,7 @@ test.describe("every tool route", () => {
 });
 
 test.describe("site pages", () => {
-  for (const path of ["/", "/about", "/changelog", "/shortcuts", "/privacy-policy", "/terms"]) {
+  for (const path of ["/", "/about", "/changelog", "/shortcuts", "/privacy-policy", "/verify-privacy", "/terms"]) {
     test(`${path} renders`, async ({ page }) => {
       const errors = trackErrors(page);
       await page.goto(path);

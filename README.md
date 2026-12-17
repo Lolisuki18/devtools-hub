@@ -71,4 +71,7 @@ against, run the **Update visual baselines** GitHub workflow on your branch; CI 
   `NEXT_PUBLIC_GA_MEASUREMENT_ID` / `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID`, their hosts are allowed automatically; nothing else is.
 - Errors are kept in a local log only. Anonymous reporting exists but is **off unless** `NEXT_PUBLIC_ERROR_REPORT_URL` (https) is set
   *and* the visitor ticks a consent box; it never includes tool input. See `src/lib/error-report.ts` and `.env.example`.
+- `/verify-privacy` lets a visitor check the "nothing leaves your browser" claim themselves: it reads this page's real CSP
+  header, groups the requests the page made by origin, and tries a request to a forbidden host (the CSP must block it).
+  Its e2e test (`e2e/tools-v15.spec.ts`) fails if the CSP stops blocking unknown hosts.
 - Production dependencies are audited in CI (`npm audit --omit=dev`); Dependabot proposes updates weekly.

@@ -25,7 +25,7 @@ test.describe("search engine optimisation", () => {
   test("every tool page has its own title, description and canonical URL", async ({ request }) => {
     const sitemap = await (await request.get("/sitemap.xml")).text();
     const paths = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/[a-z0-9-]+)<\/loc>/g)].map((m) => m[1]);
-    const tools = paths.filter((p) => !["/about", "/privacy-policy", "/terms", "/shortcuts", "/changelog"].includes(p));
+    const tools = paths.filter((p) => !["/about", "/privacy-policy", "/verify-privacy", "/terms", "/shortcuts", "/changelog"].includes(p));
     expect(tools.length).toBeGreaterThan(30);
 
     const titles = new Set<string>();
@@ -74,14 +74,14 @@ test.describe("search engine optimisation", () => {
 
   test("info pages have canonical URLs and distinct titles", async ({ page }) => {
     const seen = new Set<string>();
-    for (const path of ["/about", "/privacy-policy", "/terms", "/shortcuts", "/changelog"]) {
+    for (const path of ["/about", "/privacy-policy", "/verify-privacy", "/terms", "/shortcuts", "/changelog"]) {
       await page.goto(path);
       const h = await head(page);
       expect(new URL(h.canonical!).pathname, path).toBe(path);
       expect(h.robots, path).toContain("index");
       seen.add(h.title);
     }
-    expect(seen.size).toBe(5);
+    expect(seen.size).toBe(6);
   });
 
   test("the share image and iOS icon are real PNGs", async ({ request }) => {

@@ -1,0 +1,110 @@
+import { expect, test, type Page } from "@playwright/test";
+
+import { CSR_PEM } from "../src/lib/__tests__/pem-fixtures";
+
+// Real interactions for the tools and features added after v1.4.0's first batch.
+async function open(page: Page, path: string) {
+  await page.goto(path);
+  await page.waitForLoadState("networkidle");
+}
+
+test.describe("new tools", () => {
+  test("fetch-to-curl converts the example and refuses a variable with a message", async ({ page }) => {
+    await open(page, "/fetch-to-curl");
+    await page.getByRole("button", { name: /Use example|Dùng ví dụ/ }).click();
+    const out = page.locator("pre");
+    await expect(out).toContainText("curl 'https://api.example.com/v1/orders?expand=items'");
+    await expect(out).toContainText("-X POST");
+    await expect(out).toContainText("-H 'Authorization: Bearer YOUR_TOKEN'");
+    await expect(out).toContainText(`"note":"it'\\''s a gift"`);
+
+    await page.locator("#fetch-to-curl-input").fill("fetch(url)");
+    await expect(page.locator("p[role=alert]")).toBeVisible();
+  });
+
+  test("html-entity-unicode encodes and decodes both ways", async ({ page }) => {
+    await open(page, "/html-entity-unicode");
+    await page.locator("#entity-input").fill("café <b> 😀");
+    await expect(page.locator("pre").first()).toHaveText("caf&eacute; &lt;b&gt; &#x1F600;");
+
+    await page.getByRole("radio", { name: "JS / JSON (\\u00E9)" }).click();
+    await expect(page.locator("pre").first()).toHaveText("caf\\u00E9 <b> \\uD83D\\uDE00");
+
+    await page.getByRole("radio", { name: /Decode|Giải mã/ }).click();
+    await page.locator("#entity-input").fill("caf\\u00E9 \\u{1F600}");
+    await expect(page.locator("pre").first()).toHaveText("café 😀");
+  });
+
+  test("gitignore-generator builds the file from chosen templates and drops duplicates", async ({ page }) => {
+    await open(page, "/gitignore-generator");
+    await page.getByRole("button", { name: "Node.js", exact: true }).click();
+    await page.getByRole("button", { name: "Logs", exact: true }).click();
+    await page.getByRole("button", { name: "Django", exact: true }).click(); // also lists *.log
+    const out = page.locator("pre");
+    await expect(out).toContainText("# Node.js");
+    await expect(out).toContainText("node_modules/");
+    await expect(out).toContainText("# Logs");
+    await expect(out).toContainText("logs/");
+    expect(((await out.textContent()) ?? "").match(/^\*\.log$/gm) ?? []).toHaveLength(1); // Logs and Django both have it
+    await expect(page.getByRole("button", { name: "Node.js", exact: true })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("rsa-ecdsa-key-generator makes a key pair and hides the private key until asked", async ({ page }) => {
+    await open(page, "/rsa-ecdsa-key-generator");
+    await page.getByRole("button", { name: /Generate key pair|Tạo khóa/ }).click();
+    await expect(page.getByText("-----BEGIN PUBLIC KEY-----")).toBeVisible();
+    await expect(page.getByText("-----BEGIN PRIVATE KEY-----")).toHaveCount(0);
+    await page.getByRole("button", { name: /Show private key|Hiện khóa riêng tư/ }).first().click();
+    await expect(page.getByText("-----BEGIN PRIVATE KEY-----")).toBeVisible();
+    await expect(page.getByText(/^SHA256:/)).toBeVisible();
+    // no share button: a private key must never end up in a link
+    await expect(page.getByRole("button", { name: /Share|Chia sẻ/ })).toHaveCount(0);
+  });
+});
+
+test.describe("extended tools", () => {
+  test("json-path-tester understands RFC 9535 functions", async ({ page }) => {
+    await open(page, "/json-path-tester");
+    await page.locator("#json-path-json").fill('{"books":[{"t":"Short","a":"Jon"},{"t":"A much longer title","a":"Ann"}]}');
+    await page.locator("#json-path-expression").fill("$.books[?length(@.t) > 10 && match(@.a, 'A.*')].t");
+    await expect(page.locator("pre", { hasText: /^"A much longer title"$/ })).toBeVisible();
+    await page.locator("#json-path-expression").fill("$.books[?nope(@.t)]");
+    await expect(page.locator("p[role=alert]")).toContainText(/Unknown function|nope/);
+  });
+
+  test("pem-decoder reads a certificate request", async ({ page }) => {
+    await open(page, "/pem-decoder");
+    await page.locator("#pem-decoder-input").fill(CSR_PEM);
+    await expect(page.getByText("CN=csr.example.test, O=Verdbench Test")).toBeVisible();
+    await expect(page.getByText("www.csr.example.test")).toBeVisible();
+    await expect(page.getByText("ecdsa-with-SHA256")).toBeVisible();
+  });
+
+  test("ai-tokenizer compares monthly cost across models", async ({ page }) => {
+    await open(page, "/ai-tokenizer");
+    await page.getByRole("button", { name: /Cost Comparison|Bảng giá đa mô hình/ }).click();
+    const heading = page.getByRole("heading", { name: /Monthly cost estimate|Ước tính chi phí hàng tháng/ });
+    await expect(heading).toBeVisible();
+    await page.getByLabel(/Requests \/ day|Số lượt gọi/).fill("2000");
+    await expect(page.getByText(/Cheapest|Rẻ nhất/)).toBeVisible();
+  });
+});
+
+test.describe("markdown preview", () => {
+  test("renders after the lazy chunk loads", async ({ page }) => {
+    await open(page, "/markdown-editor");
+    await expect(page.locator(".prose h1", { hasText: "Verdbench" })).toBeVisible();
+    await expect(page.locator(".prose table")).toBeVisible();
+  });
+});
+
+test.describe("verify-privacy page", () => {
+  test("lists origins and shows the CSP block test result", async ({ page }) => {
+    await open(page, "/verify-privacy");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByTestId("origin-list")).toContainText(new URL(page.url()).origin);
+    await page.getByRole("button", { name: /Try it|Thử gửi/ }).click();
+    // the CSP forbids this host, so the browser must stop it itself
+    await expect(page.getByText(/Blocked by the CSP|Bị chặn bởi CSP/)).toBeVisible();
+  });
+});
