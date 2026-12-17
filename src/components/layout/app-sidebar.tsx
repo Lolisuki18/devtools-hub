@@ -149,7 +149,7 @@ export function AppSidebar() {
                   Verd<span className="text-gradient-brand">bench</span>
                 </span>
                 <span className="text-[10px] font-mono text-muted-foreground">
-                  v1.3.0
+                  v1.4.0
                 </span>
               </div>
             </SidebarMenuButton>
@@ -203,7 +203,7 @@ export function AppSidebar() {
               <Mail className="size-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
               <span className="truncate">leninh2004@gmail.com</span>
             </a>
-            <span className="font-mono text-[10px] shrink-0">v1.3.0</span>
+            <span className="font-mono text-[10px] shrink-0">v1.4.0</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 text-[10.5px] text-muted-foreground">
             <button
