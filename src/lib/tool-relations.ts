@@ -10,8 +10,8 @@ export const TOOL_RELATIONS: Partial<Record<ToolId, ToolId[]>> = {
   "markdown-editor": ["text-diff-checker", "regex-tester", "open-graph-previewer"],
   "regex-tester": ["text-diff-checker", "markdown-editor", "curl-to-code"],
   "text-diff-checker": ["json-diff", "regex-tester", "markdown-editor", "text-stats"],
-  "jwt-decoder": ["jwt-security-audit", "base64-url-encoder", "timestamp-converter", "hmac-generator"],
-  "jwt-security-audit": ["jwt-decoder", "csp-builder", "uuid-hash-generator", "password-generator"],
+  "jwt-decoder": ["jwt-security-audit", "jwt-diff", "base64-url-encoder", "timestamp-converter", "hmac-generator"],
+  "jwt-security-audit": ["jwt-decoder", "jwt-diff", "csp-builder", "uuid-hash-generator", "password-generator"],
   "curl-to-code": ["json-to-code", "http-reference", "url-parser"],
   "uuid-hash-generator": ["base64-url-encoder", "jwt-decoder", "db-pk-calculator", "password-generator", "hmac-generator"],
   "shadcn-theme": ["contrast-checker", "css-to-tailwind", "framer-spring"],
@@ -61,6 +61,7 @@ export const TOOL_RELATIONS: Partial<Record<ToolId, ToolId[]>> = {
   "cidr-calculator": ["url-parser", "base-converter", "chmod-calculator"],
   "json-csv-converter": ["data-format-converter", "json-formatter"],
   "env-json-converter": ["data-format-converter", "json-formatter"],
+  "jwt-diff": ["jwt-decoder", "jwt-security-audit", "json-diff"],
   // @new-tool-relation
 };
 

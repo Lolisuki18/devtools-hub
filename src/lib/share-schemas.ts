@@ -43,7 +43,7 @@ export const SHARE_SCHEMAS: Record<string, z.ZodType<unknown>> = {
   "chmod-calculator": partial({ octal: z.string().regex(/^[0-7]{3,4}$/), path: short, recursive: bool }),
   "contrast-checker": partial({ foreground: short, background: short }),
   "cron-generator": z.string().max(200),
-  "cron-visualizer": partial({ expression: z.string().max(200), tz: short }),
+  "cron-visualizer": partial({ expression: z.string().max(200), tz: short, scheduleTz: short, zones: z.array(short).max(12) }),
   "csp-builder": plainJson(4),
   "css-to-tailwind": partial({ rawCss: text, format: z.enum(["classString", "htmlElement", "jsxElement"]) }),
   "curl-to-code": partial({
