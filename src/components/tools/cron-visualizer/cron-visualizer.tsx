@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import {
   AlertCircle,
   CalendarClock,
+  Columns3,
   Check,
   Copy,
   Globe2,
@@ -29,11 +30,16 @@ import { cn } from "@/lib/utils";
 import { useIsClient } from "@/lib/use-is-client";
 import {
   CRON_PRESETS,
+  compareZoneChoices,
+  defaultCompareZones,
   describeCron,
+  formatCompactDate,
   formatExecutionDate,
   getDeviceTimezone,
   getNextExecutions,
   getTimezoneOptions,
+  isValidTimezone,
+  utcOffsetLabel,
 } from "@/lib/cron-utils";
 
 interface CronVisualizerProps {
@@ -54,12 +60,18 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
   const [expression, setExpression] = useState(DEFAULT_EXPRESSION);
   const [tzOverride, setSelectedTz] = useState<string | null>(null);
   const selectedTz = tzOverride ?? deviceTimezone;
+  // The zone the cron fields are written in. UTC keeps the tool's original behaviour.
+  const [scheduleTz, setScheduleTz] = useState("UTC");
+  const [zonesOverride, setZonesOverride] = useState<string[] | null>(null);
+  const compareChoices = useMemo(() => compareZoneChoices(deviceTimezone), [deviceTimezone]);
+  const compareZones = zonesOverride ?? defaultCompareZones(deviceTimezone);
+  const scheduleOptions = useMemo(() => getTimezoneOptions(deviceTimezone), [deviceTimezone]);
 
   const result = useMemo(() => describeCron(expression, language), [expression, language]);
   // Depends on "now": computed only in the browser so prerendered HTML never disagrees with hydration.
   const nextExecutions = useMemo(
-    () => (isClient && result.isValid ? getNextExecutions(expression, EXECUTION_COUNT) : []),
-    [isClient, expression, result.isValid]
+    () => (isClient && result.isValid ? getNextExecutions(expression, EXECUTION_COUNT, scheduleTz) : []),
+    [isClient, expression, result.isValid, scheduleTz]
   );
 
   function handleCopy() {
@@ -79,10 +91,12 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
       actions={
         <>
           <ShareButton persistKey="cron-visualizer"
-            value={{ expression, tz: selectedTz }}
+            value={{ expression, tz: selectedTz, scheduleTz, zones: compareZones }}
             apply={(s) => {
               if (typeof s?.expression === "string") setExpression(s.expression);
               if (typeof s?.tz === "string" && timezoneOptions.some((o) => o.value === s.tz)) setSelectedTz(s.tz);
+              if (typeof s?.scheduleTz === "string" && isValidTimezone(s.scheduleTz)) setScheduleTz(s.scheduleTz);
+              if (Array.isArray(s?.zones)) setZonesOverride(s.zones.filter((z: unknown): z is string => typeof z === "string" && isValidTimezone(z)));
             }}
           />
           <Button variant="outline" size="sm" onClick={handleCopy} className="gap-1.5">
@@ -114,8 +128,9 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
       <div className="flex h-full min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
         {/* 1. Input section */}
         <div className="shrink-0 flex flex-col gap-3">
-          <label className="text-xs font-semibold text-foreground">{t.inputLabel}</label>
+          <label htmlFor="cron-expression" className="text-xs font-semibold text-foreground">{t.inputLabel}</label>
           <input
+            id="cron-expression"
             type="text"
             value={expression}
             onChange={(e) => setExpression(e.target.value)}
@@ -150,6 +165,26 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
               </button>
             ))}
           </div>
+        </div>
+
+        <div className="shrink-0 flex flex-wrap items-center gap-2">
+          <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground">
+            <Globe2 className="size-3.5" />
+            {t.scheduleTzLabel}
+          </span>
+          <Select value={scheduleTz} onValueChange={(value) => value && setScheduleTz(value)}>
+            <SelectTrigger size="sm" aria-label={t.scheduleTzLabel} className="min-w-[220px] font-mono text-xs">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {scheduleOptions.map((tz) => (
+                <SelectItem key={tz.value} value={tz.value}>
+                  {language === "vi" ? tz.labelVi : tz.labelEn}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <p className="basis-full text-[11px] text-muted-foreground">{t.scheduleTzHint}</p>
         </div>
 
         {/* 2. Translation card */}
@@ -243,6 +278,68 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
             )}
           </div>
         </div>
+
+        {/* 4. The same runs in several time zones at once */}
+        <section aria-labelledby="cron-compare-title" className="shrink-0 flex flex-col gap-3 rounded-xl border border-border bg-card/40 p-3">
+          <div className="flex items-center gap-2">
+            <Columns3 className="size-4 text-emerald-700 dark:text-emerald-400" />
+            <h3 id="cron-compare-title" className="text-xs font-semibold text-foreground">{t.compareTitle}</h3>
+          </div>
+          <p className="text-[11px] text-muted-foreground">{t.compareHint}</p>
+          <div role="group" aria-label={t.compareZones} className="flex flex-wrap gap-x-4 gap-y-1.5">
+            {compareChoices.map((zone) => (
+              <label key={zone} className="flex items-center gap-1.5 font-mono text-[11px] text-foreground">
+                <input
+                  type="checkbox"
+                  checked={compareZones.includes(zone)}
+                  onChange={(e) =>
+                    setZonesOverride(
+                      e.target.checked
+                        ? compareChoices.filter((z) => z === zone || compareZones.includes(z))
+                        : compareZones.filter((z) => z !== zone)
+                    )
+                  }
+                  className="size-3.5 accent-emerald-600"
+                />
+                {zone}
+              </label>
+            ))}
+          </div>
+          <div tabIndex={0} className="scroll-x-hint overflow-auto rounded-lg border border-border/60">
+            {!result.isValid || nextExecutions.length === 0 ? (
+              <div className="flex min-h-[80px] items-center justify-center p-6 text-center text-xs text-muted-foreground">{t.waiting}</div>
+            ) : compareZones.length === 0 ? (
+              <div className="flex min-h-[80px] items-center justify-center p-6 text-center text-xs text-muted-foreground">{t.noZones}</div>
+            ) : (
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-border/60 bg-muted/50 font-semibold text-muted-foreground">
+                  <tr>
+                    <th className="px-3 py-2">{t.runNumber}</th>
+                    {compareZones.map((zone) => (
+                      <th key={zone} className="px-3 py-2 font-mono">
+                        {zone}
+                        <span className="ml-1 font-normal opacity-70">{utcOffsetLabel(nextExecutions[0].date, zone)}</span>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="font-mono">
+                  {nextExecutions.map((exec, i) => (
+                    <tr key={exec.isoUtc} className={cn("border-b border-border/40 last:border-0", i === 0 && "bg-emerald-500/5")}>
+                      <td className="px-3 py-2 text-muted-foreground">{i + 1}</td>
+                      {compareZones.map((zone) => (
+                        <td key={zone} className="px-3 py-2 text-foreground whitespace-nowrap">
+                          {formatCompactDate(exec.date, zone, language)}
+                          <span className="ml-1 text-[10px] text-muted-foreground">{utcOffsetLabel(exec.date, zone)}</span>
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </section>
       </div>
     </ToolLayout>
   );

@@ -15,6 +15,13 @@ export const STRINGS = defineToolStrings(
     copy: "Sao chép",
     valid: "Hợp lệ",
     invalid: "Không hợp lệ",
+    scheduleTzLabel: "Biểu thức viết theo múi giờ",
+    scheduleTzHint: "Giờ trong biểu thức được hiểu theo múi giờ này. Múi giờ có giờ mùa hè sẽ lệch so với UTC khi đổi giờ.",
+    compareTitle: "So sánh nhiều múi giờ",
+    compareHint: "Tích các múi giờ muốn xem; mỗi cột là cùng một thời điểm chạy, viết theo giờ địa phương.",
+    compareZones: "Múi giờ cần so sánh",
+    runNumber: "Lần",
+    noZones: "Chọn ít nhất một múi giờ để xem bảng so sánh.",
   },
   {
     title: "Cron Expression Visualizer",
@@ -30,5 +37,12 @@ export const STRINGS = defineToolStrings(
     copy: "Copy",
     valid: "Valid",
     invalid: "Invalid",
+    scheduleTzLabel: "Expression is written in time zone",
+    scheduleTzHint: "The times in the expression are read in this zone. A zone with daylight saving shifts against UTC when the clocks change.",
+    compareTitle: "Compare time zones",
+    compareHint: "Tick the zones you want to see; each column is the same run, written in local time.",
+    compareZones: "Time zones to compare",
+    runNumber: "Run",
+    noZones: "Pick at least one time zone to see the comparison.",
   }
 );
