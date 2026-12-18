@@ -110,6 +110,7 @@ export const TOOL_IDS = [
   "cidr-calculator",
   "json-csv-converter",
   "env-json-converter",
+  "jwt-diff",
   // @new-tool-id
 ] as const;
 
@@ -501,6 +502,12 @@ export const toolsRegistry: ToolDefinition[] = [
     href: "/env-json-converter",
     icon: Variable,
     category: "Data",
+  },
+  {
+    id: "jwt-diff",
+    href: "/jwt-diff",
+    icon: GitCompareArrows,
+    category: "Security",
   },
   // @new-tool-entry
 ];
