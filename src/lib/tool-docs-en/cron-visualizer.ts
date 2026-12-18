@@ -14,7 +14,12 @@ export const doc: ToolDocEnglish = {
     {
       title: "Convert to any time zone for comparison",
       description:
-        "The upcoming runs are computed once in UTC (like a real server). The time-zone dropdown (device time, UTC, America/New_York, Europe/London, Asia/Tokyo...) only changes how the same moments are DISPLAYED through Intl.DateTimeFormat, so you always see one schedule viewed in different zones.",
+        "The upcoming runs are computed once in the zone the expression is written in (UTC by default, like a real server). The time-zone dropdown (device time, UTC, America/New_York, Europe/London, Asia/Tokyo...) only changes how the same moments are DISPLAYED through Intl.DateTimeFormat, so you always see one schedule viewed in different zones.",
+    },
+    {
+      title: "Compare several time zones at once, with daylight saving",
+      description:
+        "Choose the zone the expression is written in (for example a 09:00 schedule in America/New_York), then tick several zones to see every run in one table with its offset from UTC (GMT+7, GMT-4…). For a zone with daylight saving, the table shows the run moving by an hour when the clocks change, which often causes trouble when the schedule lives on one server and the viewer is somewhere else.",
     },
     {
       title: "Instant syntax validation",
