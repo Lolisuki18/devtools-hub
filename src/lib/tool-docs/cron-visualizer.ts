@@ -14,7 +14,12 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         title: "Quy đổi sang bất kỳ múi giờ nào để so sánh",
         description:
-          "Danh sách lần chạy kế tiếp luôn được TÍNH một lần duy nhất theo giờ UTC (đúng chuẩn server), sau đó dropdown múi giờ (giờ thiết bị, UTC, America/New_York, Europe/London, Asia/Tokyo...) chỉ đổi cách HIỂN THỊ cùng tập thời điểm đó qua Intl.DateTimeFormat — nên bạn luôn thấy đúng một lịch chạy, nhìn dưới nhiều múi giờ khác nhau.",
+          "Danh sách lần chạy kế tiếp được TÍNH một lần theo múi giờ mà biểu thức được viết (mặc định UTC, đúng chuẩn server), sau đó dropdown múi giờ (giờ thiết bị, UTC, America/New_York, Europe/London, Asia/Tokyo...) chỉ đổi cách HIỂN THỊ cùng tập thời điểm đó qua Intl.DateTimeFormat — nên bạn luôn thấy đúng một lịch chạy, nhìn dưới nhiều múi giờ khác nhau.",
+      },
+      {
+        title: "So sánh nhiều múi giờ cùng lúc và giờ mùa hè",
+        description:
+          "Chọn múi giờ mà biểu thức được viết (ví dụ lịch 09:00 theo America/New_York), rồi tích nhiều múi giờ để xem mỗi lần chạy thành một bảng, kèm độ lệch so với UTC (GMT+7, GMT-4…). Với múi giờ có giờ mùa hè, bảng cho thấy giờ chạy lệch đi một tiếng khi đồng hồ đổi, điều hay gây lỗi khi lịch ở máy chủ này và người xem ở nơi khác.",
       },
       {
         title: "Xác thực cú pháp tức thì",

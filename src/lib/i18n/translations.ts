@@ -558,6 +558,11 @@ const vi: Dictionary = {
       description:
         "Đổi tệp .env sang JSON và ngược lại, hiểu ngoặc kép, export, chú thích và nội suy biến",
     },
+    "jwt-diff": {
+      title: "So sánh JWT",
+      description:
+        "So sánh Header và Payload của hai JWT: claim thêm, bớt, đổi, chênh lệch thời gian exp/iat/nbf và chữ ký",
+    },
     // @new-tool-vi
   },
   pagination: {
@@ -1061,6 +1066,11 @@ const en: Dictionary = {
       title: ".env ↔ JSON Converter",
       description:
         "Convert .env files to JSON and back, with quotes, export, comments and variable interpolation",
+    },
+    "jwt-diff": {
+      title: "JWT Diff",
+      description:
+        "Compare the header and payload of two JWTs: added, removed and changed claims, exp/iat/nbf time differences and the signature",
     },
     // @new-tool-en
   },

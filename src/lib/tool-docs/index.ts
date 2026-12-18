@@ -60,6 +60,7 @@ import { doc as colorConverter } from "./color-converter";
 import { doc as cidrCalculator } from "./cidr-calculator";
 import { doc as jsonCsvConverter } from "./json-csv-converter";
 import { doc as envJsonConverter } from "./env-json-converter";
+import { doc as jwtDiff } from "./jwt-diff";
 // @new-tool-import
 
 /**
@@ -127,5 +128,6 @@ export const TOOL_DOCUMENTATION_MAP: Record<ToolId, Omit<ToolDocumentationProps,
   "cidr-calculator": cidrCalculator,
   "json-csv-converter": jsonCsvConverter,
   "env-json-converter": envJsonConverter,
+  "jwt-diff": jwtDiff,
   // @new-tool-doc
 };
