@@ -244,7 +244,7 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
             </div>
           </div>
 
-          <div className="min-h-0 flex-1 overflow-auto rounded-lg border border-border/60">
+          <div tabIndex={0} className="min-h-0 flex-1 overflow-auto rounded-lg border border-border/60">
             {!result.isValid || nextExecutions.length === 0 ? (
               <div className="flex h-full min-h-[120px] items-center justify-center p-6 text-center text-xs text-muted-foreground">
                 {t.waiting}
