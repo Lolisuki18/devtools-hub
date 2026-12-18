@@ -21,7 +21,7 @@ export const RELEASES: Release[] = [
     label: "Bản cập nhật mới nhất",
     labelVariant: "new",
     summary:
-      "Thêm 19 công cụ mới (chuyển kiểu chữ, JSONPath, PEM, QR, HMAC, TOTP, chuyển cơ số, tạo slug, đếm từ, tạo khóa RSA/ECDSA, .gitignore, fetch sang cURL, HTML entity/Unicode, công cụ ID, đổi màu sang Tailwind, máy tính CIDR, JSON ↔ CSV, .env ↔ JSON), mở rộng JSONPath, PEM và AI Tokenizer, trang kiểm chứng quyền riêng tư, giới hạn giải nén liên kết chia sẻ và tăng độ tin cậy nhờ kiểm thử, coverage trong CI.",
+      "Thêm 20 công cụ mới (chuyển kiểu chữ, JSONPath, PEM, QR, HMAC, TOTP, chuyển cơ số, tạo slug, đếm từ, tạo khóa RSA/ECDSA, .gitignore, fetch sang cURL, HTML entity/Unicode, công cụ ID, đổi màu sang Tailwind, máy tính CIDR, JSON ↔ CSV, .env ↔ JSON, So sánh JWT), mở rộng Cron Visualizer, JSONPath, PEM và AI Tokenizer, trang kiểm chứng quyền riêng tư, giới hạn giải nén liên kết chia sẻ và tăng độ tin cậy nhờ kiểm thử, coverage trong CI.",
     changes: [
       { type: "feature", text: "Chuyển kiểu chữ: 12 kiểu (camelCase, snake_case, kebab-case, CONSTANT_CASE, Title Case…) xử lý đúng từ viết tắt và chữ có dấu." },
       { type: "feature", text: "Thử JSONPath: trình thông dịch tự viết (không dùng eval nên chạy được dưới CSP nghiêm ngặt) hỗ trợ bộ lọc, lát cắt, duyệt đệ quy và so khớp regex." },
@@ -60,6 +60,8 @@ export const RELEASES: Release[] = [
       { type: "improvement", text: "AI Tokenizer: cập nhật bảng giá từ trang giá chính thức (ngày 17/12/2026), tính mức giá cao hơn cho prompt dài (OpenAI trên 272K token, Gemini 3.1 Pro trên 200K, Claude Haiku 5.5 trên 100K) trong ước tính chi phí, hiện ngày kiểm tra giá và có test nhắc cập nhật sau 90 ngày." },
       { type: "improvement", text: "Ngoại tuyến: service worker tải sẵn cả các tệp JavaScript của từng công cụ nên trang chưa từng mở vẫn dùng được khi mất mạng (bỏ qua khi bật chế độ Tiết kiệm dữ liệu)." },
       { type: "improvement", text: "Mở trong… nối thêm JSON ↔ CSV, .env ↔ JSON và Chuyển đổi JSON ↔ YAML ↔ TOML; bổ sung bản tiếng Anh cho các chuỗi giao diện còn thiếu (JSON sang Code, cURL sang Code, AI Tokenizer, OCR, Regex, Embeddings)." },
+      { type: "feature", text: "So sánh JWT: đặt Header và Payload của hai token cạnh nhau, đánh dấu claim giống, đổi, thêm, bớt, cho biết exp/iat/nbf lệch bao lâu và hai chữ ký có giống nhau không. Chỉ giải mã, không xác minh chữ ký; token không được lưu và không có liên kết chia sẻ." },
+      { type: "improvement", text: "Cron Visualizer: chọn múi giờ mà biểu thức được viết (không còn mặc định chỉ là UTC, có tính giờ mùa hè) và bảng so sánh nhiều múi giờ cùng lúc kèm độ lệch so với UTC; ô nhập biểu thức nay có nhãn gắn đúng cho trình đọc màn hình." },
     ],
   },
   {

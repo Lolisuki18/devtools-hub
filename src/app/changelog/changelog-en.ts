@@ -11,7 +11,7 @@ export const RELEASES_EN: Record<string, ReleaseEnglish> = {
     date: "December 17, 2026",
     label: "Latest release",
     summary:
-      "Adds 19 new tools (case converter, JSONPath, PEM, QR, HMAC, TOTP, base converter, slug maker, word counter, RSA/ECDSA key generator, .gitignore, fetch to cURL, HTML entity/Unicode, ID toolkit, colour to Tailwind, CIDR calculator, JSON ↔ CSV, .env ↔ JSON), extends JSONPath, PEM and the AI Tokenizer, adds a privacy verification page, a size limit on share-link decompression, and more reliability through tests and coverage in CI.",
+      "Adds 20 new tools (case converter, JSONPath, PEM, QR, HMAC, TOTP, base converter, slug maker, word counter, RSA/ECDSA key generator, .gitignore, fetch to cURL, HTML entity/Unicode, ID toolkit, colour to Tailwind, CIDR calculator, JSON ↔ CSV, .env ↔ JSON, JWT Diff), extends the Cron Visualizer, JSONPath, PEM and the AI Tokenizer, adds a privacy verification page, a size limit on share-link decompression, and more reliability through tests and coverage in CI.",
     changes: [
       "Case converter: 12 styles (camelCase, snake_case, kebab-case, CONSTANT_CASE, Title Case…) that handle acronyms and accented letters correctly.",
       "JSONPath tester: a hand-written interpreter (no eval, so it runs under a strict CSP) supporting filters, slices, recursive descent and regex matching.",
@@ -50,6 +50,8 @@ export const RELEASES_EN: Record<string, ReleaseEnglish> = {
       "AI Tokenizer: the price table is updated from the official pricing pages (17 December 2026), the cost estimate applies the higher rate for long prompts (OpenAI above 272K tokens, Gemini 3.1 Pro above 200K, Claude Haiku 5.5 above 100K), the date prices were checked is shown and a test reminds you to refresh them after 90 days.",
       "Offline: the service worker now pre-downloads each tool's JavaScript files, so a page you never opened still works without a connection (skipped when Data Saver is on).",
       "Open in… now connects JSON ↔ CSV, .env ↔ JSON and the JSON ↔ YAML ↔ TOML converter; English text was added for the remaining interface strings (JSON to Code, cURL to Code, AI Tokenizer, OCR, Regex, Embeddings).",
+      "JWT Diff: sets the header and payload of two tokens side by side, marking claims as same, changed, added or removed, shows how far exp/iat/nbf moved and whether the two signatures match. It only decodes and does not verify signatures; tokens are not stored and there is no share link.",
+      "Cron Visualizer: choose the time zone the expression is written in (no longer fixed to UTC, daylight saving included) and compare several time zones at once with their offset from UTC; the expression field now has a label linked for screen readers.",
     ],
   },
   "v1.3.0": {
