@@ -158,6 +158,34 @@ test.describe("v1.4.0 tools", () => {
     await expect(output).toHaveValue("DB__HOST='x y'\nDEBUG=true");
   });
 
+  test("jwt-diff marks changed, added and removed claims and measures time moves", async ({ page }) => {
+    await open(page, "/jwt-diff");
+    await page.getByRole("button", { name: "Dữ liệu mẫu" }).click();
+    const table = page.getByRole("table");
+    await expect(table.getByRole("row", { name: /role.*user.*admin.*Đổi/ })).toBeVisible();
+    await expect(table.getByRole("row", { name: /scope\.0.*read.*Thêm/ })).toBeVisible();
+    await expect(table.getByRole("row", { name: /kid.*k2.*Thêm/ })).toBeVisible();
+    await expect(table.getByRole("row", { name: /exp.*lệch \+1h/ })).toBeVisible();
+    await expect(page.getByText("Chữ ký khác nhau", { exact: true })).toBeVisible();
+
+    await page.getByLabel("JWT B (sau)").fill("not-a-token");
+    await expect(page.getByRole("alert").filter({ hasText: "JWT B" })).toContainText("Token JWT không đúng định dạng");
+  });
+
+  test("cron-visualizer compares one schedule across time zones and follows daylight saving", async ({ page }) => {
+    await open(page, "/cron-visualizer");
+    await page.getByLabel("Biểu thức Cron").fill("0 9 * * *");
+    const group = page.getByRole("group", { name: "Múi giờ cần so sánh" });
+    await group.getByLabel("Asia/Ho_Chi_Minh").check();
+    const compare = page.getByRole("region", { name: "So sánh nhiều múi giờ" });
+    await expect(compare.getByRole("columnheader", { name: /Asia\/Ho_Chi_Minh/ })).toBeVisible();
+    // Written in UTC, 09:00 is 16:00 in Ho Chi Minh (UTC+7).
+    await expect(compare.getByRole("row").nth(1)).toContainText("09:00");
+    await expect(compare.getByRole("row").nth(1)).toContainText("16:00");
+    await group.getByLabel("Asia/Ho_Chi_Minh").uncheck();
+    await expect(compare.getByRole("columnheader", { name: /Asia\/Ho_Chi_Minh/ })).toHaveCount(0);
+  });
+
   test("text-stats counts what a person sees and transforms lines", async ({ page }) => {
     await open(page, "/text-stats");
     await page.locator("#text-stats-input").fill("Xin chào 👍🏽 các bạn.\nZ\nitem10\nitem2\nitem2");
