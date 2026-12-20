@@ -18,8 +18,9 @@ import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
 import { useCopy } from "@/lib/use-copy";
+import { useDiffRun } from "@/lib/use-diff-run";
 import {
-calculateDiff,
+
 DIFF_PRESETS,
 type DiffGranularity,
 type DiffOptions,
@@ -72,9 +73,8 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
     [viewMode, granularity, ignoreWhitespace, caseSensitive]
   );
 
-  const diffResult = useMemo(() => {
-    return calculateDiff(originalText, modifiedText, diffOptions);
-  }, [originalText, modifiedText, diffOptions]);
+  // Small inputs are diffed at once, large ones in a worker (the diff is quadratic in the number of lines).
+  const { result: diffResult, computing } = useDiffRun(originalText, modifiedText, diffOptions);
 
   // Actions
   const handleSwap = () => {
@@ -212,6 +212,11 @@ export function TextDiffChecker({ icon }: TextDiffCheckerProps) {
         <div className="flex w-full flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-3">
             <DiffStatsBadge stats={diffResult.stats} />
+            {computing && (
+              <span role="status" className="animate-pulse text-muted-foreground">
+                {ui.computing}
+              </span>
+            )}
             <span className="text-muted-foreground/50">•</span>
             <span className="text-muted-foreground">
               {originalLineCount} {ui.originalLines} / {modifiedLineCount} {ui.modifiedLines}

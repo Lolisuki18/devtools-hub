@@ -3,6 +3,7 @@ import { defineToolStrings } from "@/lib/i18n/tool-strings";
 export const STRINGS = defineToolStrings(
   {
     swappedOriginalAndModifiedTexts: "Đã hoán đổi vị trí hai văn bản",
+    computing: "Đang so sánh…",
     noDiffToCopy: "Chưa có nội dung khác biệt",
     selectSamplePreset: "Chọn mẫu thử nghiệm",
     originalLines: "dòng gốc",
@@ -17,6 +18,7 @@ export const STRINGS = defineToolStrings(
   },
   {
     swappedOriginalAndModifiedTexts: "Swapped original and modified texts",
+    computing: "Comparing…",
     noDiffToCopy: "No diff to copy",
     selectSamplePreset: "Select Sample Preset",
     originalLines: "original lines",

@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { MAX_STEPS, STEP_IDS } from "./pipeline-steps";
 import { SQL_DIALECTS } from "./sql-formatter-utils";
 
 /**
@@ -215,6 +216,7 @@ export const SHARE_SCHEMAS: Record<string, z.ZodType<unknown>> = {
     exportPrefix: bool,
     indent: z.union([z.literal(2), z.literal(4)]),
   }),
+  "pipeline-builder": z.object({ input: text, steps: z.array(z.enum(STEP_IDS)).max(MAX_STEPS) }),
   // @new-tool-schema
 };
 
