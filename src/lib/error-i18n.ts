@@ -123,6 +123,118 @@ function localizeLocation(message: string): string {
   return position ? ` (vị trí ${position[1]})` : "";
 }
 
+const upperFirst = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+/** Firefox: "JSON.parse: expected property name or '}' at line 2 column 3 of the JSON data". Keys are lower case. */
+const FIREFOX_JSON: Record<string, string> = {
+  "unexpected character": "ký tự không hợp lệ",
+  "unexpected keyword": "từ khóa không hợp lệ",
+  "unexpected end of data": "dữ liệu kết thúc đột ngột",
+  "expected property name or '}'": "cần tên thuộc tính hoặc '}'",
+  "expected double-quoted property name": "tên thuộc tính phải đặt trong dấu nháy kép",
+  "property names must be double-quoted strings": "tên thuộc tính phải đặt trong dấu nháy kép",
+  "expected ':' after property name in object": "cần ':' sau tên thuộc tính",
+  "expected ',' or '}' after property value in object": "cần ',' hoặc '}' sau giá trị thuộc tính",
+  "expected ',' or ']' after array element": "cần ',' hoặc ']' sau phần tử mảng",
+  "end of data when ',' or ']' was expected": "dữ liệu kết thúc khi đang cần ',' hoặc ']'",
+  "end of data when property name was expected": "dữ liệu kết thúc khi đang cần tên thuộc tính",
+  "end of data after property name when ':' was expected": "dữ liệu kết thúc khi đang cần ':' sau tên thuộc tính",
+  "end of data when property value was expected": "dữ liệu kết thúc khi đang cần giá trị thuộc tính",
+  "unterminated string literal": "chuỗi chưa được đóng dấu nháy",
+  "bad escape character": "ký tự thoát sau dấu \\ không hợp lệ",
+  "bad control character in string literal": "chuỗi chứa ký tự điều khiển (ví dụ xuống dòng) chưa được thoát",
+  "unexpected non-whitespace character after JSON data": "còn ký tự thừa phía sau JSON",
+  "no number after minus sign": "thiếu chữ số sau dấu trừ",
+  "missing digits after decimal point": "thiếu chữ số sau dấu chấm thập phân",
+  "unterminated fractional number": "số thập phân thiếu chữ số sau dấu chấm",
+  "exponent part is missing a number": "phần mũ của số thiếu chữ số",
+};
+
+function localizeFirefoxJson(message: string): string | null {
+  const m = message.match(/^JSON\.parse: (.*?)(?: at line (\d+) column (\d+) of the JSON data)?$/s);
+  if (!m) return null;
+  const head = FIREFOX_JSON[m[1]];
+  if (!head) return null;
+  return upperFirst(head) + (m[2] ? ` (dòng ${m[2]}, cột ${m[3]})` : "");
+}
+
+/** Safari: "JSON Parse error: Unrecognized token 'x'". */
+const SAFARI_JSON: Rule[] = [
+  [/^Unexpected EOF$/, () => "Dữ liệu kết thúc đột ngột"],
+  [/^Expected '(.+)'$/, (m) => `Cần '${m[1]}'`],
+  [/^Expected '(.+)' before value in object property definition$/, (m) => `Cần '${m[1]}' trước giá trị của thuộc tính`],
+  [/^Unrecognized token '(.*)'$/s, (m) => `Ký tự không nhận dạng được '${m[1]}'`],
+  [/^Property name must be a string literal$/, () => "Tên thuộc tính phải là chuỗi đặt trong dấu nháy kép"],
+  [/^Unterminated string$/, () => "Chuỗi chưa được đóng dấu nháy"],
+  [/^Unexpected identifier "(.*)"$/s, (m) => `Định danh không hợp lệ "${m[1]}"`],
+  [/^Unable to parse JSON string$/, () => "Không phân tích được chuỗi JSON"],
+  [/^Invalid escape character (.*)$/s, (m) => `Ký tự thoát không hợp lệ ${m[1]}`],
+];
+
+function localizeSafariJson(message: string): string | null {
+  const m = message.match(/^JSON Parse error: (.*)$/s);
+  if (!m) return null;
+  for (const [pattern, build] of SAFARI_JSON) {
+    const hit = m[1].match(pattern);
+    if (hit) return build(hit);
+  }
+  return null;
+}
+
+/** The `yaml` library: "Map keys must be unique at line 2, column 1:" followed by a code frame that is kept. */
+const YAML_HEADS: Rule[] = [
+  [/^Nested mappings are not allowed in compact mappings$/, () => "Không cho phép đối tượng lồng nhau ngay trên cùng một dòng"],
+  [/^Flow sequence in block collection must be sufficiently indented and end with a \]$/, () => "Mảng dạng [ ] trong khối phải thụt lề đủ và kết thúc bằng ]"],
+  [/^Flow map in block collection must be sufficiently indented and end with a \}$/, () => "Đối tượng dạng { } trong khối phải thụt lề đủ và kết thúc bằng }"],
+  [/^Flow sequence must end with a \]$/, () => "Mảng dạng [ ] phải kết thúc bằng ]"],
+  [/^Flow map must end with a \}$/, () => "Đối tượng dạng { } phải kết thúc bằng }"],
+  [/^Missing closing (["'])quote$/, () => "Thiếu dấu nháy đóng"],
+  [/^Unexpected scalar at node end$/, () => "Có giá trị thừa ở cuối phần tử"],
+  [/^Map keys must be unique$/, () => "Khóa trong đối tượng phải là duy nhất"],
+  [/^Tabs are not allowed as indentation$/, () => "Không được dùng phím Tab để thụt lề"],
+  [/^Block scalar header includes extra characters: (.*)$/s, (m) => `Dòng mở khối văn bản (| hoặc >) có ký tự thừa: ${m[1]}`],
+  [/^Plain value cannot start with reserved character (.*)$/s, (m) => `Giá trị không được bắt đầu bằng ký tự dành riêng ${m[1]}`],
+  [/^Implicit map keys need to be followed by map values$/, () => "Khóa cần được theo sau bởi giá trị"],
+  [/^Implicit keys need to be on a single line$/, () => "Khóa phải nằm trên một dòng"],
+  [/^A block sequence may not be used as an implicit map key$/, () => "Danh sách dạng khối không được dùng làm khóa"],
+  [/^Block collections are not allowed within flow collections$/, () => "Không được đặt khối lồng nhau bên trong { } hoặc [ ]"],
+  [/^Document contains trailing content not separated by a \.\.\. or --- line$/, () => "Phần nội dung phía sau chưa được ngăn cách bằng --- hoặc ..."],
+];
+
+function localizeYaml(message: string): string | null {
+  const withLocation = message.match(/^(.*?) at line (\d+), column (\d+):([\s\S]*)$/);
+  const unresolved = message.match(/^Unresolved alias \(the anchor must be set before the alias\): (.*)$/s);
+  if (unresolved) return `Tham chiếu (alias) chưa xác định, cần khai báo anchor trước: ${unresolved[1]}`;
+  if (!withLocation) return null;
+  for (const [pattern, build] of YAML_HEADS) {
+    const hit = withLocation[1].match(pattern);
+    if (hit) return `${build(hit)} tại dòng ${withLocation[2]}, cột ${withLocation[3]}:${withLocation[4]}`;
+  }
+  return null;
+}
+
+/** `smol-toml`: "Invalid TOML document: unfinished array". */
+const TOML_REASONS: Record<string, string> = {
+  "invalid value": "giá trị không hợp lệ",
+  "unfinished array": "mảng chưa được đóng",
+  "unfinished string": "chuỗi chưa được đóng",
+  "unfinished table": "bảng chưa được đóng",
+  "illegal character in key": "ký tự không hợp lệ trong tên khóa",
+  "unexpected end of key": "tên khóa kết thúc đột ngột",
+  "trying to redefine an already defined table or value": "khai báo lại bảng hoặc giá trị đã có",
+  "each key-value declaration must be followed by an end-of-line": "mỗi cặp khóa-giá trị phải kết thúc ở cuối dòng",
+  "unfinished numeric value": "số chưa hoàn chỉnh",
+  "invalid date": "ngày không hợp lệ",
+  "incomplete key-value declaration: no value specified": "cặp khóa-giá trị chưa có giá trị",
+  "invalid escape sequence": "chuỗi thoát không hợp lệ",
+};
+
+function localizeToml(message: string): string | null {
+  const m = message.match(/^Invalid TOML document: ([^\n]*)([\s\S]*)$/);
+  const reason = m && TOML_REASONS[m[1]];
+  return m && reason ? `TOML không hợp lệ: ${reason}${m[2]}` : null;
+}
+
 export function localizeError(message: string, language: string): string {
   if (language !== "vi") return message;
   const trimmed = message.trim();
@@ -130,5 +242,5 @@ export function localizeError(message: string, language: string): string {
     const match = trimmed.match(pattern);
     if (match) return build(match) + (/ in JSON/.test(trimmed) ? localizeLocation(trimmed) : "");
   }
-  return message;
+  return localizeFirefoxJson(trimmed) ?? localizeSafariJson(trimmed) ?? localizeYaml(message) ?? localizeToml(message) ?? message;
 }

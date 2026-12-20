@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCronExports, shortestGapMinutes } from "../cron-export-utils";
+import { buildCronExports, expandWeekdays, shortestGapMinutes } from "../cron-export-utils";
 
 const FROM = new Date("2026-12-20T00:00:00Z");
 
@@ -17,7 +17,10 @@ describe("buildCronExports", () => {
     const r = buildCronExports("30 8 * * *", "Asia/Ho_Chi_Minh", FROM);
     if (!r.ok) throw new Error("expected ok");
     expect(r.value.kubernetes).toContain('timeZone: "Asia/Ho_Chi_Minh"');
-    expect(r.value.warnings).toEqual([{ kind: "github-utc", timezone: "Asia/Ho_Chi_Minh" }]);
+    expect(r.value.warnings).toEqual([
+      { kind: "github-utc", timezone: "Asia/Ho_Chi_Minh" },
+      { kind: "eventbridge-utc", timezone: "Asia/Ho_Chi_Minh" },
+    ]);
   });
 
   it("warns when the schedule runs more often than GitHub allows", () => {
@@ -59,5 +62,58 @@ describe("shortestGapMinutes", () => {
     expect(shortestGapMinutes("*/15 * * * *", "UTC", FROM)).toBe(15);
     expect(shortestGapMinutes("0,1 * * * *", "UTC", FROM)).toBe(1);
     expect(shortestGapMinutes("0 0 * * *", "UTC", FROM)).toBe(1440);
+  });
+});
+
+describe("Quartz and EventBridge", () => {
+  const exportsOf = (expression: string) => {
+    const r = buildCronExports(expression, "UTC", FROM);
+    if (!r.ok) throw new Error("expected ok");
+    return r.value;
+  };
+
+  it("puts seconds first and ? in the unused day field", () => {
+    expect(exportsOf("0 9 * * *").quartz).toBe("0 0 9 * * ?");
+    expect(exportsOf("0 9 * * *").eventBridge).toBe("cron(0 9 * * ? *)");
+    expect(exportsOf("30 8 15 * *").quartz).toBe("0 30 8 15 * ?");
+    expect(exportsOf("30 8 15 * *").eventBridge).toBe("cron(30 8 15 * ? *)");
+  });
+
+  it("writes weekdays as names, because their numbers differ between dialects", () => {
+    // classic cron: 1-5 is Monday to Friday; Quartz and EventBridge count 1 as Sunday.
+    expect(exportsOf("0 9 * * 1-5").quartz).toBe("0 0 9 ? * MON-FRI");
+    expect(exportsOf("0 9 * * 1-5").eventBridge).toBe("cron(0 9 ? * MON-FRI *)");
+    expect(exportsOf("0 9 * * 0").quartz).toBe("0 0 9 ? * SUN");
+    expect(exportsOf("0 9 * * 7").quartz).toBe("0 0 9 ? * SUN");
+    expect(exportsOf("0 9 * * mon,wed,fri").quartz).toBe("0 0 9 ? * MON,WED,FRI");
+    expect(exportsOf("0 9 * * 1,2,3,5").quartz).toBe("0 0 9 ? * MON-WED,FRI");
+    expect(exportsOf("0 9 * * */2").quartz).toBe("0 0 9 ? * SUN,TUE,THU,SAT");
+  });
+
+  it("gives * / n an explicit start, and treats every day of the week as no restriction", () => {
+    expect(exportsOf("*/15 */2 * * *").quartz).toBe("0 0/15 0/2 * * ?");
+    expect(exportsOf("0 0 */2 */3 *").quartz).toBe("0 0 0 1/2 1/3 ?");
+    expect(exportsOf("0 9 * * 0-6").quartz).toBe("0 0 9 * * ?");
+  });
+
+  it("refuses to write both day fields, and syntax that means something else in Quartz", () => {
+    const both = exportsOf("0 9 1 * 1");
+    expect(both.quartz).toBeUndefined();
+    expect(both.eventBridge).toBeUndefined();
+    expect(both.warnings).toContainEqual({ kind: "both-days" });
+    expect(exportsOf("0 9 L * *").warnings).toContainEqual({ kind: "quartz-syntax" });
+    expect(exportsOf("0 9 * * 5#2").quartz).toBeUndefined();
+  });
+});
+
+describe("expandWeekdays", () => {
+  it("reads numbers, names, ranges, steps and 7 as Sunday", () => {
+    expect([...expandWeekdays("1-5")!]).toEqual([1, 2, 3, 4, 5]);
+    expect([...expandWeekdays("SAT,SUN")!].sort()).toEqual([0, 6]);
+    expect([...expandWeekdays("2/2")!]).toEqual([2, 4, 6]);
+    expect([...expandWeekdays("7")!]).toEqual([0]);
+  });
+  it("returns null for what it cannot read", () => {
+    for (const bad of ["8", "5-1", "x", "1-", "*/0", "1#2"]) expect(expandWeekdays(bad), bad).toBeNull();
   });
 });
