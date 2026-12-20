@@ -18,6 +18,8 @@ for (const colorScheme of ["light", "dark"] as const) {
       test(`${route} has no serious or critical WCAG A/AA violations`, async ({ page }) => {
         await page.goto(route);
         await page.waitForLoadState("networkidle");
+        // Colours are read mid-transition otherwise: a fading element gives a false contrast hit.
+        await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => undefined))));
         let axe = new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).disableRules(KNOWN_ISSUES);
         for (const selector of EXCLUDED) axe = axe.exclude(selector);
         const results = await axe.analyze();

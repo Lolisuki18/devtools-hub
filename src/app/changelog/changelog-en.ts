@@ -61,6 +61,12 @@ export const RELEASES_EN: Record<string, ReleaseEnglish> = {
       "JWT Diff: exp, iat and nbf now show their date in UTC and how far they are from now.",
       "AI Tokenizer: the remaining model prices were checked against the official pricing pages; gpt-4o and gpt-4o mini are still listed there, so they are no longer labelled reference price; adds GPT-5.6 Sol/Terra/Luna, Gemini 3.6 Flash, Gemini Helium and Gemini 2.5 Flash-Lite, and a note on Gemini 4 cache-write pricing from 2027-01-12.",
       "Accessibility: code blocks in the documentation can be scrolled with the keyboard on narrow screens; the accessibility checks now also scan the results after interaction in JWT Diff, .env Diff and the Cron Visualizer.",
+      "Cron Visualizer: exports the schedule as a GitHub Actions schedule block and a Kubernetes CronJob, and warns when GitHub would read it as UTC or the schedule runs more often than every 5 minutes.",
+      "The .env tools: an Open in… button between .env ↔ JSON and .env Diff; the Make .env.example mode warns (line numbers and kinds only) when a comment still holds a private key, token, JWT or password.",
+      "JWT Diff: tells whether each token is valid, expired or not yet valid right now.",
+      "AI Tokenizer: the cost estimate has a share of input written to cache (Gemini 4 cache-write fee from 2027-01-12); adds GPT-6 Astra, GPT-6.2 Astra, GPT-6 Sol and GPT-6.1 Sol; prices were checked again on 2026-12-20.",
+      "Parser error messages (JSON, CIDR, PEM/X.509, JSONPath, fetch to cURL, SQL Explain, JWT, IDs, RSA/ECDSA keys, TOML) are now shown in Vietnamese on the Vietnamese page instead of the original English.",
+      "The static accessibility checks now wait for colour transitions to finish before scanning, which avoids false contrast reports.",
     ],
   },
   "v1.3.0": {

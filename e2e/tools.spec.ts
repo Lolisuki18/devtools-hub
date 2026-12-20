@@ -167,6 +167,8 @@ test.describe("v1.4.0 tools", () => {
     await expect(table.getByRole("row", { name: /kid.*k2.*Thêm/ })).toBeVisible();
     await expect(table.getByRole("row", { name: /exp.*lệch \+1h/ })).toBeVisible();
     await expect(page.getByText("Chữ ký khác nhau", { exact: true })).toBeVisible();
+    // The sample tokens expired long ago, and the page says so for each of them.
+    await expect(page.getByRole("list", { name: "Hiệu lực tại thời điểm này" })).toContainText("JWT A: đã hết hạn");
     // The time claims also show their date in UTC (the sample tokens were issued on 2023-11-14).
     await expect(table.getByRole("row", { name: /^Payload\s+exp.*2023-11-14 23:13:20 UTC/ })).toBeVisible();
 
@@ -202,6 +204,19 @@ test.describe("v1.4.0 tools", () => {
     const note = page.getByRole("note");
     await expect(note).toContainText("không tồn tại");
     await expect(note).toContainText("02:00–03:00");
+  });
+
+  test("cron-visualizer exports the schedule for GitHub Actions and Kubernetes", async ({ page }) => {
+    await open(page, "/cron-visualizer");
+    await page.getByLabel("Biểu thức Cron").fill("*/2 * * * *");
+    const section = page.getByRole("region", { name: "Dùng lịch này trong CI và Kubernetes" });
+    await expect(section).toContainText('- cron: "*/2 * * * *"');
+    await expect(section).toContainText("kind: CronJob");
+    await expect(section).toContainText("không chạy lịch dày hơn 5 phút");
+
+    await page.getByLabel("Biểu thức Cron").fill("*/10 * * * * *");
+    await expect(section).toContainText("trường giây");
+    await expect(section).not.toContainText("kind: CronJob");
   });
 
   test("env-diff compares by variable, masks values and warns about a blank secret", async ({ page }) => {
@@ -251,6 +266,37 @@ test.describe("v1.4.0 tools", () => {
     const value = await output.inputValue();
     for (const secret of ["s3cret", "sk_live_example", "example.invalid", "abc", "3000"]) expect(value).not.toContain(secret);
     await expect(page.getByText("5 biến đã được xóa giá trị")).toBeVisible();
+    await expect(page.getByRole("note")).toHaveCount(0);
+
+    // A secret that sits in a comment survives, so the tool names the line and kind but not the secret.
+    await page.locator("#env-example-input").fill("# old: sk_live_abcdefgh12345678\nA=1\n");
+    const note = page.getByRole("note");
+    await expect(note).toContainText("Dòng 1: token hoặc khóa API");
+    await expect(note).not.toContainText("sk_live");
+  });
+
+  test("errors from the parsers are shown in Vietnamese", async ({ page }) => {
+    await open(page, "/json-formatter");
+    await page.locator("textarea").first().fill('{\n  a: 1}');
+    await expect(page.getByText(/Cần tên thuộc tính hoặc dấu '\}'/)).toBeVisible();
+    await page.locator("textarea").first().fill('{"a":["a","b",] }');
+    await expect(page.getByText(/Ký tự không hợp lệ '\]'/)).toBeVisible();
+
+    await open(page, "/cidr-calculator");
+    await page.locator("#cidr-input").fill("10.0.0.0/99");
+    await expect(page.getByRole("alert").filter({ hasText: "Độ dài tiền tố phải từ 0 đến 32" })).toBeVisible();
+  });
+
+  test(".env tools pass text to each other", async ({ page }) => {
+    await open(page, "/env-diff");
+    await page.locator("textarea").first().fill("A=1\nB=2");
+    await page.getByRole("button", { name: /Mở trong/ }).click();
+    await page.getByRole("menuitem").first().click();
+    await expect(page).toHaveURL(/env-json-converter/);
+    await expect(page.locator("textarea").first()).toHaveValue("A=1\nB=2");
+
+    await page.getByRole("button", { name: /Mở trong/ }).click();
+    await expect(page.getByRole("menuitem", { name: ".env Diff" })).toHaveCount(0); // JSON output goes to JSON tools
   });
 
   test("text-stats counts what a person sees and transforms lines", async ({ page }) => {

@@ -71,6 +71,12 @@ export const RELEASES: Release[] = [
       { type: "improvement", text: "So sánh JWT: exp, iat và nbf hiện kèm ngày giờ UTC và khoảng cách tới hiện tại." },
       { type: "improvement", text: "AI Tokenizer: đối chiếu thêm giá các model còn lại với trang giá chính thức; gpt-4o và gpt-4o mini vẫn còn trên trang nên không còn bị gắn nhãn tham khảo; thêm GPT-5.6 Sol/Terra/Luna, Gemini 3.6 Flash, Gemini Helium và Gemini 2.5 Flash-Lite; ghi chú phí ghi cache của Gemini 4 từ 12/1/2027." },
       { type: "fix", text: "Khả năng truy cập: khối mã trong phần tài liệu cuộn được bằng bàn phím trên màn hình hẹp; bộ kiểm tra a11y nay quét cả kết quả sau tương tác của So sánh JWT, So sánh .env và Cron Visualizer." },
+      { type: "improvement", text: "Cron Visualizer: xuất lịch sang khối schedule của GitHub Actions và Kubernetes CronJob, cảnh báo khi GitHub đọc lịch theo UTC hoặc lịch dày hơn 5 phút một lần." },
+      { type: "improvement", text: "Các công cụ .env: có nút Mở trong… giữa .env ↔ JSON và So sánh .env; chế độ Tạo .env.example cảnh báo (chỉ báo số dòng và loại) khi chú thích còn khóa riêng tư, token, JWT hoặc mật khẩu." },
+      { type: "improvement", text: "So sánh JWT: cho biết từng token còn hiệu lực, đã hết hạn hay chưa có hiệu lực tại thời điểm hiện tại." },
+      { type: "improvement", text: "AI Tokenizer: ước lượng chi phí có thêm ô phần đầu vào ghi vào cache (phí ghi cache của Gemini 4 từ 12/1/2027); thêm GPT-6 Astra, GPT-6.2 Astra, GPT-6 Sol, GPT-6.1 Sol; giá đã đối chiếu lại ngày 20/12/2026." },
+      { type: "fix", text: "Thông báo lỗi của trình phân tích (JSON, CIDR, PEM/X.509, JSONPath, fetch sang cURL, SQL Explain, JWT, ID, khóa RSA/ECDSA, TOML) nay hiển thị bằng tiếng Việt thay vì tiếng Anh gốc." },
+      { type: "fix", text: "Bài kiểm tra truy cập tĩnh nay đợi hiệu ứng chuyển màu kết thúc trước khi quét, tránh báo sai độ tương phản." },
     ],
   },
   {
