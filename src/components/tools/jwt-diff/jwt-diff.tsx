@@ -9,7 +9,9 @@ import { ToolLayout } from "@/components/layout/tool-layout";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
-import { diffJwts, formatDelta, type JwtDiffStatus } from "@/lib/jwt-diff-utils";
+import { countRows, describeTimeClaim, diffJwts, formatDelta, formatDuration, type JwtDiffStatus, type JwtSection } from "@/lib/jwt-diff-utils";
+import { OpenInMenu } from "@/components/shared/open-in-menu";
+import { useHandoff } from "@/lib/use-handoff";
 
 interface JwtDiffProps {
   icon: LucideIcon;
@@ -33,6 +35,25 @@ function show(value: unknown, absent: string): string {
   return typeof value === "string" ? value : JSON.stringify(value);
 }
 
+/** The value of a claim; a time claim also shows its date in UTC and how far it is from now. */
+function ClaimValue({ value, isTime, t, absent }: { value: unknown; isTime: boolean; t: { inFuture: string; inPast: string; justNow: string }; absent: string }) {
+  const [now] = useState(() => Date.now());
+  const info = isTime ? describeTimeClaim(value, now) : null;
+  return (
+    <>
+      {show(value, absent)}
+      {info && (
+        <span className="mt-0.5 block font-sans text-[11px] text-muted-foreground">
+          {info.utc} ·{" "}
+          {info.fromNowSeconds === 0
+            ? t.justNow
+            : fmt(info.fromNowSeconds > 0 ? t.inFuture : t.inPast, { duration: formatDuration(info.fromNowSeconds) })}
+        </span>
+      )}
+    </>
+  );
+}
+
 export function JwtDiff({ icon }: JwtDiffProps) {
   const { dict, language } = useLanguage();
   const t = useToolStrings(STRINGS);
@@ -40,12 +61,18 @@ export function JwtDiff({ icon }: JwtDiffProps) {
   const [left, setLeft] = useState("");
   const [right, setRight] = useState("");
   const [onlyDiff, setOnlyDiff] = useState(true);
+  const [scope, setScope] = useState<"all" | JwtSection>("all");
+
+  // A token sent from the JWT Decoder or the audit lands in the first box.
+  useHandoff("jwt-diff", (text) => setLeft(text.trim()));
 
   const result = useMemo(() => (left.trim() && right.trim() ? diffJwts(left, right, language) : null), [left, right, language]);
-  const rows = useMemo(
-    () => (result?.ok ? result.rows.filter((r) => !onlyDiff || r.status !== "same") : []),
-    [result, onlyDiff]
+  const scoped = useMemo(
+    () => (result?.ok ? result.rows.filter((r) => scope === "all" || r.section === scope) : []),
+    [result, scope]
   );
+  const rows = useMemo(() => scoped.filter((r) => !onlyDiff || r.status !== "same"), [scoped, onlyDiff]);
+  const counts = useMemo(() => countRows(scoped), [scoped]);
 
   const statusLabel: Record<JwtDiffStatus, string> = {
     same: t.statusSame,
@@ -89,7 +116,7 @@ export function JwtDiff({ icon }: JwtDiffProps) {
       }
       statusBar={
         result?.ok ? (
-          <span>{fmt(t.summary, { ...result.counts })}</span>
+          <span>{fmt(t.summary, { ...counts })}</span>
         ) : result ? (
           <span className="font-medium text-destructive">{result.side === "left" ? "JWT A" : "JWT B"}</span>
         ) : null
@@ -113,6 +140,8 @@ export function JwtDiff({ icon }: JwtDiffProps) {
                 <label htmlFor={`jwt-diff-${key}`} className="text-xs font-semibold text-foreground">
                   {label}
                 </label>
+                <div className="flex items-center gap-1">
+                  <OpenInMenu text={value.trim()} targets={["jwt-decoder", "jwt-security-audit"]} />
                 {key === "a" && (
                   <Button
                     variant="ghost"
@@ -126,6 +155,7 @@ export function JwtDiff({ icon }: JwtDiffProps) {
                     {t.sample}
                   </Button>
                 )}
+                </div>
               </div>
               <textarea
                 id={`jwt-diff-${key}`}
@@ -151,6 +181,30 @@ export function JwtDiff({ icon }: JwtDiffProps) {
         {result?.ok && (
           <section className="flex min-h-0 flex-col gap-2 rounded-xl border border-border bg-card/40 p-3">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <div role="group" aria-label={t.scopeLabel} className="flex items-center gap-1">
+                {(
+                  [
+                    ["all", t.scopeAll],
+                    ["header", t.scopeHeader],
+                    ["payload", t.scopePayload],
+                  ] as const
+                ).map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={scope === value}
+                    onClick={() => setScope(value)}
+                    className={cn(
+                      "cursor-pointer rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors",
+                      scope === value
+                        ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
+                        : "border-border/80 text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+                    )}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
               <label className="flex items-center gap-1.5 text-xs text-foreground">
                 <input type="checkbox" checked={onlyDiff} onChange={(e) => setOnlyDiff(e.target.checked)} className="size-3.5 accent-emerald-600" />
                 {t.onlyDiff}
@@ -186,8 +240,12 @@ export function JwtDiff({ icon }: JwtDiffProps) {
                       <tr key={`${row.section}:${row.path}`} className="border-b border-border/40 last:border-0 align-top">
                         <td className="px-3 py-2 font-sans text-muted-foreground">{row.section === "header" ? t.header : t.payload}</td>
                         <td className="px-3 py-2 text-foreground">{row.path}</td>
-                        <td className="max-w-[16rem] break-all px-3 py-2 text-foreground">{show(row.left, t.absent)}</td>
-                        <td className="max-w-[16rem] break-all px-3 py-2 text-foreground">{show(row.right, t.absent)}</td>
+                        <td className="max-w-[16rem] break-all px-3 py-2 text-foreground">
+                          <ClaimValue value={row.left} isTime={row.time === true} t={t} absent={t.absent} />
+                        </td>
+                        <td className="max-w-[16rem] break-all px-3 py-2 text-foreground">
+                          <ClaimValue value={row.right} isTime={row.time === true} t={t} absent={t.absent} />
+                        </td>
                         <td className="px-3 py-2 font-sans">
                           <span className={cn("rounded-md px-1.5 py-0.5 text-[11px] font-semibold", STATUS_STYLE[row.status])}>
                             {statusLabel[row.status]}

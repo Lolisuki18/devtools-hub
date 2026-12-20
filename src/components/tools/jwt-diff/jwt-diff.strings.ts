@@ -33,6 +33,13 @@ export const STRINGS = defineToolStrings(
     secretNote: "JWT có thể chứa thông tin nhạy cảm. Công cụ chạy hoàn toàn trong trình duyệt và không lưu hay chia sẻ token.",
     absent: "(không có)",
     movedBy: "lệch {delta}",
+    scopeLabel: "Phạm vi so sánh",
+    scopeAll: "Header và Payload",
+    scopeHeader: "Chỉ Header",
+    scopePayload: "Chỉ Payload",
+    inFuture: "còn {duration}",
+    inPast: "{duration} trước",
+    justNow: "ngay bây giờ",
   },
   {
     title: "JWT Diff",
@@ -66,5 +73,12 @@ export const STRINGS = defineToolStrings(
     secretNote: "A JWT can hold sensitive data. The tool runs entirely in your browser and neither saves nor shares the tokens.",
     absent: "(absent)",
     movedBy: "moved {delta}",
+    scopeLabel: "Compare",
+    scopeAll: "Header and payload",
+    scopeHeader: "Header only",
+    scopePayload: "Payload only",
+    inFuture: "in {duration}",
+    inPast: "{duration} ago",
+    justNow: "right now",
   }
 );
