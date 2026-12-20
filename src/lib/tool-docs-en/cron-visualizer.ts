@@ -22,6 +22,11 @@ export const doc: ToolDocEnglish = {
         "Choose the zone the expression is written in (for example a 09:00 schedule in America/New_York), then tick several zones to see every run in one table with its offset from UTC (GMT+7, GMT-4…). For a zone with daylight saving, the table shows the run moving by an hour when the clocks change, and the tool warns about the days in the coming year where your schedule has a run inside an hour that does not exist (clocks jump forward) or happens twice (clocks go back), which is where schedulers tend to skip or double-run.",
     },
     {
+      title: "Export to GitHub Actions and Kubernetes",
+      description:
+        "From the expression you are looking at, the tool writes a ready `schedule` block for GitHub Actions and a Kubernetes CronJob to copy. Kubernetes (1.27 and later) also takes `timeZone`, so it keeps the zone you chose, while GitHub Actions always reads a schedule as UTC and does not run more often than every 5 minutes; both points are flagged as soon as your schedule runs into them. An expression with a seconds field cannot be exported because both platforms take only 5 fields.",
+    },
+    {
       title: "Instant syntax validation",
       description:
         "An invalid expression (wrong field count, out-of-range values...) is caught at once by cron-parser and shown with a clear error instead of a misleading description.",

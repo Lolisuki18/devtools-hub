@@ -22,6 +22,11 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
           "Chọn múi giờ mà biểu thức được viết (ví dụ lịch 09:00 theo America/New_York), rồi tích nhiều múi giờ để xem mỗi lần chạy thành một bảng, kèm độ lệch so với UTC (GMT+7, GMT-4…). Với múi giờ có giờ mùa hè, bảng cho thấy giờ chạy lệch đi một tiếng khi đồng hồ đổi, và công cụ cảnh báo những ngày đổi giờ trong năm tới mà lịch của bạn có lần chạy rơi vào giờ không tồn tại (đồng hồ nhảy tới) hoặc giờ xảy ra hai lần (đồng hồ lùi lại), nơi các bộ lập lịch hay bỏ lỡ hoặc chạy đôi.",
       },
       {
+        title: "Xuất sang GitHub Actions và Kubernetes",
+        description:
+          "Từ biểu thức đang xem, công cụ viết sẵn khối `schedule` của GitHub Actions và một Kubernetes CronJob để chép đi. Kubernetes (từ 1.27) nhận thêm `timeZone` nên giữ được múi giờ bạn chọn, còn GitHub Actions luôn đọc lịch theo UTC và không chạy dày hơn 5 phút một lần; hai điểm này được cảnh báo ngay khi lịch của bạn vướng. Biểu thức có trường giây không xuất được vì cả hai nền tảng chỉ nhận 5 trường.",
+      },
+      {
         title: "Xác thực cú pháp tức thì",
         description:
           "Biểu thức sai cú pháp (sai số trường, giá trị ngoài phạm vi...) được phát hiện ngay bằng cron-parser và hiển thị thông báo lỗi rõ ràng thay vì một kết quả mô tả sai lệch.",

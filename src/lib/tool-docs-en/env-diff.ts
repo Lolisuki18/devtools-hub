@@ -19,7 +19,7 @@ export const doc: ToolDocEnglish = {
     {
       title: "Make .env.example from .env",
       description:
-        "The Make .env.example mode removes every value but keeps the names, `export`, comments, blank lines and order. A value that spans several lines, such as a private key, is removed whole, and no part of a value reaches the output. You can copy or download it, but read it before you commit because comments you wrote are kept as they are.",
+        "The Make .env.example mode removes every value but keeps the names, `export`, comments, blank lines and order. A value that spans several lines, such as a private key, is removed whole, and no part of a value reaches the output. You can copy or download it. Comments are kept as they are, so the tool scans the result and warns (line numbers and kinds only) about private keys, tokens, JWTs, URLs with a password or commented-out secrets that still have a value; read it before you commit.",
     },
     {
       title: "Values are masked by default",

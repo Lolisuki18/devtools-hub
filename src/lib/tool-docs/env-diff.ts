@@ -19,7 +19,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     {
       title: "Tạo .env.example từ .env",
       description:
-        "Chế độ Tạo .env.example xóa mọi giá trị nhưng giữ tên biến, `export`, chú thích, dòng trống và thứ tự. Giá trị nhiều dòng như khóa riêng tư bị xóa hết, và không phần nào của giá trị lọt vào kết quả. Bạn có thể chép hoặc tải về, nhưng nên đọc lại trước khi commit vì chú thích do bạn viết vẫn được giữ nguyên.",
+        "Chế độ Tạo .env.example xóa mọi giá trị nhưng giữ tên biến, `export`, chú thích, dòng trống và thứ tự. Giá trị nhiều dòng như khóa riêng tư bị xóa hết, và không phần nào của giá trị lọt vào kết quả. Bạn có thể chép hoặc tải về. Chú thích vẫn được giữ nguyên, nên công cụ quét kết quả và cảnh báo (chỉ báo số dòng và loại) khi còn khóa riêng tư, token, JWT, địa chỉ có mật khẩu hoặc biến bí mật bị comment; hãy đọc lại trước khi commit.",
     },
     {
       title: "Che giá trị theo mặc định",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { countRows, describeTimeClaim, diffJwts, formatDelta, formatDuration } from "../jwt-diff-utils";
+import { tokenValidity, countRows, describeTimeClaim, diffJwts, formatDelta, formatDuration } from "../jwt-diff-utils";
 
 const b64 = (value: unknown) => Buffer.from(JSON.stringify(value)).toString("base64url");
 function token(header: object, payload: object, signature = "sig") {
@@ -110,5 +110,24 @@ describe("formatDuration", () => {
     expect(formatDuration(5400)).toBe("1h 30m");
     expect(formatDuration(-90)).toBe("1m 30s");
     expect(formatDuration(0)).toBe("0s");
+  });
+});
+
+describe("tokenValidity", () => {
+  const now = 1_700_000_000_000;
+  it("is expired from the exact second of exp", () => {
+    expect(tokenValidity({ exp: 1_700_000_000 }, now)).toEqual({ state: "expired", secondsAgo: 0 });
+    expect(tokenValidity({ exp: 1_699_990_000 }, now)).toEqual({ state: "expired", secondsAgo: 10_000 });
+  });
+  it("is valid before exp and reports the time left", () => {
+    expect(tokenValidity({ exp: 1_700_003_600 }, now)).toEqual({ state: "valid", secondsLeft: 3600 });
+  });
+  it("is not yet valid before nbf, and expiry wins over nbf", () => {
+    expect(tokenValidity({ nbf: 1_700_000_100, exp: 1_700_009_999 }, now)).toEqual({ state: "not-yet", secondsUntil: 100 });
+    expect(tokenValidity({ nbf: 1_700_000_100, exp: 1_699_999_000 }, now).state).toBe("expired");
+  });
+  it("never expires without exp", () => {
+    expect(tokenValidity({}, now)).toEqual({ state: "no-expiry" });
+    expect(tokenValidity({ nbf: 1_600_000_000 }, now)).toEqual({ state: "no-expiry" });
   });
 });
