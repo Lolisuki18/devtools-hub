@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { FileText, AlertCircle, ShieldCheck, Scale, Code2, Mail, CheckCircle2, ArrowLeft } from "lucide-react";
+import { FileText, AlertCircle, ShieldCheck, Scale, Code2, Send, CheckCircle2, ArrowLeft } from "lucide-react";
+import { TelegramLink, TelegramQrButton } from "@/components/shared/telegram-contact";
 
 import { STRINGS } from "./terms-content.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
@@ -131,18 +132,16 @@ export function TermsContent() {
 
         <section className="space-y-3 rounded-xl border border-border/70 bg-card/60 p-5 mt-4">
           <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
-            <Mail className="size-5 text-emerald-700 dark:text-emerald-400" />
+            <Send className="size-5 text-emerald-700 dark:text-emerald-400" />
             <span>{ui.s9Title}</span>
           </h2>
           <p className="text-muted-foreground text-xs sm:text-sm">{ui.s9Body}</p>
-          <div className="pt-2">
-            <a
-              href="mailto:leninh2004@gmail.com"
-              className="inline-flex items-center gap-2 rounded-lg border border-border/80 bg-background px-4 py-2 text-sm font-semibold text-foreground hover:border-emerald-500 hover:text-emerald-600 transition-colors"
-            >
-              <Mail className="size-4 text-emerald-700 dark:text-emerald-400" />
-              <span>leninh2004@gmail.com</span>
-            </a>
+          <div className="flex flex-wrap items-center gap-2 pt-2">
+            <TelegramLink
+              className="gap-2 rounded-lg border border-border/80 bg-background px-4 py-2 text-sm font-semibold text-foreground hover:border-emerald-500 hover:text-emerald-600 transition-colors"
+              iconClassName="size-4 text-emerald-700 dark:text-emerald-400"
+            />
+            <TelegramQrButton />
           </div>
         </section>
       </div>

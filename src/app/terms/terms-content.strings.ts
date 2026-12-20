@@ -49,7 +49,7 @@ export const STRINGS = defineToolStrings(
       "Chúng tôi có quyền cập nhật hoặc thay đổi các Điều khoản dịch vụ này vào bất kỳ thời điểm nào nhằm phản ánh các cải tiến về tính năng hoặc yêu cầu tuân thủ quy định pháp lý mới. Các thay đổi sẽ có hiệu lực ngay khi được đăng tải trên trang này kèm ngày sửa đổi mới nhất.",
     s9Title: "9. Liên hệ về vấn đề pháp lý",
     s9Body:
-      "Nếu bạn có bất kỳ câu hỏi, thắc mắc hoặc thông báo pháp lý nào liên quan đến các Điều khoản dịch vụ của chúng tôi, xin vui lòng gửi thư cho ban quản trị tại:",
+      "Nếu bạn có bất kỳ câu hỏi, thắc mắc hoặc thông báo pháp lý nào liên quan đến các Điều khoản dịch vụ của chúng tôi, xin vui lòng nhắn cho ban quản trị qua Telegram:",
     backToDashboard: "← Quay lại Trang chủ Verdbench",
     toPrivacy: "Xem Chính sách bảo mật →",
   },
@@ -101,7 +101,7 @@ export const STRINGS = defineToolStrings(
       "We may update or change these Terms of Service at any time to reflect feature improvements or new legal requirements. Changes take effect as soon as they are published on this page with the latest revision date.",
     s9Title: "9. Legal contact",
     s9Body:
-      "If you have any questions or legal notices concerning our Terms of Service, please write to the administrators at:",
+      "If you have any questions or legal notices concerning our Terms of Service, please message the administrators on Telegram:",
     backToDashboard: "← Back to the Verdbench dashboard",
     toPrivacy: "View the Privacy Policy →",
   }

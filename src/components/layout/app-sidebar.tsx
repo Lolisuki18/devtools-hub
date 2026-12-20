@@ -5,7 +5,8 @@ import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Download, Eraser, Mail, Search, Star, Upload } from "lucide-react";
+import { ChevronDown, Download, Eraser, Search, Star, Upload } from "lucide-react";
+import { TelegramLink, TelegramQrButton } from "@/components/shared/telegram-contact";
 import { toast } from "sonner";
 import { clearPersistedToolState } from "@/lib/persist-state";
 
@@ -242,14 +243,10 @@ export function AppSidebar() {
         <SidebarSeparator className="mb-1" />
         <div className="flex flex-col gap-1.5 px-1 py-1 text-[11px] text-muted-foreground group-data-[collapsible=icon]:hidden">
           <div className="flex items-center justify-between">
-            <a
-              href="mailto:leninh2004@gmail.com"
-              className="flex items-center gap-1.5 transition-colors hover:text-foreground truncate"
-              title={ui.contactTitle}
-            >
-              <Mail className="size-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
-              <span className="truncate">leninh2004@gmail.com</span>
-            </a>
+            <div className="flex min-w-0 items-center gap-1">
+              <TelegramLink className="transition-colors hover:text-foreground" iconClassName="text-emerald-700 dark:text-emerald-400" title={ui.contactTitle} />
+              <TelegramQrButton iconOnly className="size-6 shrink-0" />
+            </div>
             <span className="font-mono text-[10px] shrink-0">v1.4.0</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 text-[10.5px] text-muted-foreground">
