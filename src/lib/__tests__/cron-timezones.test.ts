@@ -59,3 +59,40 @@ describe("zone helpers", () => {
     expect(new Set(choices).size).toBe(choices.length);
   });
 });
+
+describe("daylight saving notices", () => {
+  const from = new Date("2027-01-01T00:00:00Z");
+
+  it("flags a run that falls in the hour the clocks skip", async () => {
+    const { findDstNotices } = await import("../cron-utils");
+    const notices = findDstNotices("30 2 * * *", "America/New_York", from, 366);
+    const gap = notices.find((n) => n.kind === "gap");
+    expect(gap).toMatchObject({ date: "2027-03-14", from: "02:00", to: "03:00", runs: 1 });
+    expect(gap?.at.toISOString()).toBe("2027-03-14T07:00:00.000Z");
+  });
+
+  it("flags a run that falls in the hour that happens twice", async () => {
+    const { findDstNotices } = await import("../cron-utils");
+    const overlap = findDstNotices("30 1 * * *", "America/New_York", from, 366).find((n) => n.kind === "overlap");
+    expect(overlap).toMatchObject({ date: "2027-11-07", from: "01:00", to: "02:00", runs: 1 });
+  });
+
+  it("counts every run in the window for a frequent schedule", async () => {
+    const { findDstNotices } = await import("../cron-utils");
+    const gap = findDstNotices("*/15 * * * *", "Europe/London", from, 366).find((n) => n.kind === "gap");
+    expect(gap).toMatchObject({ date: "2027-03-28", from: "01:00", to: "02:00", runs: 4 });
+  });
+
+  it("stays quiet when no run is affected, in UTC, and in zones without daylight saving", async () => {
+    const { findDstNotices } = await import("../cron-utils");
+    expect(findDstNotices("0 9 * * *", "America/New_York", from, 366)).toEqual([]);
+    expect(findDstNotices("30 2 * * *", "UTC", from, 366)).toEqual([]);
+    expect(findDstNotices("30 2 * * *", "Asia/Ho_Chi_Minh", from, 366)).toEqual([]);
+  });
+
+  it("ignores an invalid expression or zone", async () => {
+    const { findDstNotices } = await import("../cron-utils");
+    expect(findDstNotices("nope", "America/New_York", from)).toEqual([]);
+    expect(findDstNotices("30 2 * * *", "Mars/Olympus", from)).toEqual([]);
+  });
+});

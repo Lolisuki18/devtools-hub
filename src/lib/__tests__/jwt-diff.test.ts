@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { diffJwts, formatDelta } from "../jwt-diff-utils";
+import { countRows, describeTimeClaim, diffJwts, formatDelta, formatDuration } from "../jwt-diff-utils";
 
 const b64 = (value: unknown) => Buffer.from(JSON.stringify(value)).toString("base64url");
 function token(header: object, payload: object, signature = "sig") {
@@ -46,6 +46,12 @@ describe("diffJwts", () => {
     expect(delta("nbf")).toBe(-100);
   });
 
+  it("marks the time claims, even when only one token has them", () => {
+    const r = rows(token(HS, { exp: 100, sub: "1" }), token(HS, { sub: "1" }));
+    expect(r.rows.find((x) => x.path === "exp")).toMatchObject({ status: "removed", time: true });
+    expect(r.rows.find((x) => x.path === "sub")?.time).toBeUndefined();
+  });
+
   it("flattens nested claims and arrays", () => {
     const r = rows(token(HS, { aud: ["a", "b"], ctx: { org: "x" } }), token(HS, { aud: ["a", "c"], ctx: { org: "x" } }));
     expect(r.rows.find((x) => x.path === "aud.1")).toMatchObject({ status: "changed", left: "b", right: "c" });
@@ -66,6 +72,15 @@ describe("diffJwts", () => {
   });
 });
 
+describe("countRows", () => {
+  it("counts one part on its own when given only that part's rows", () => {
+    const r = rows(token({ alg: "HS256", typ: "JWT" }, { a: 1, b: 2 }), token({ alg: "RS256", typ: "JWT" }, { a: 1, b: 3, c: 4 }));
+    expect(countRows(r.rows.filter((x) => x.section === "header"))).toEqual({ same: 1, changed: 1, added: 0, removed: 0 });
+    expect(countRows(r.rows.filter((x) => x.section === "payload"))).toEqual({ same: 1, changed: 1, added: 1, removed: 0 });
+    expect(countRows(r.rows)).toEqual(r.counts);
+  });
+});
+
 describe("formatDelta", () => {
   it("writes a short signed duration", () => {
     expect(formatDelta(0)).toBe("0s");
@@ -73,5 +88,27 @@ describe("formatDelta", () => {
     expect(formatDelta(-90)).toBe("-1m 30s");
     expect(formatDelta(90_061)).toBe("+1d 1h");
     expect(formatDelta(45)).toBe("+45s");
+  });
+});
+
+describe("describeTimeClaim", () => {
+  const now = Date.UTC(2023, 10, 14, 22, 13, 20); // 2023-11-14 22:13:20 UTC
+
+  it("writes the date in UTC and how far it is from now", () => {
+    expect(describeTimeClaim(1_700_000_000, now)).toEqual({ utc: "2023-11-14 22:13:20 UTC", fromNowSeconds: 0 });
+    expect(describeTimeClaim(1_700_003_600, now)?.fromNowSeconds).toBe(3600);
+    expect(describeTimeClaim(1_699_999_000, now)?.fromNowSeconds).toBe(-1000);
+  });
+
+  it("rejects anything that is not a usable number", () => {
+    for (const v of ["1700000000", null, undefined, NaN, Infinity, 1e20]) expect(describeTimeClaim(v, now)).toBeNull();
+  });
+});
+
+describe("formatDuration", () => {
+  it("is the unsigned form of formatDelta", () => {
+    expect(formatDuration(5400)).toBe("1h 30m");
+    expect(formatDuration(-90)).toBe("1m 30s");
+    expect(formatDuration(0)).toBe("0s");
   });
 });

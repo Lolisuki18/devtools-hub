@@ -1,5 +1,5 @@
 ﻿import { describe, expect, it } from "vitest";
-import { AI_MODELS, estimateUsageCost, loadEncoder, PRICE_STALE_AFTER_DAYS, priceAgeDays, ratesFor, tokenizeText } from "../ai-tokenizer-utils";
+import { AI_MODELS, DEFAULT_MODEL_ID, PRICES_CHECKED_AT, estimateUsageCost, loadEncoder, PRICE_STALE_AFTER_DAYS, priceAgeDays, ratesFor, tokenizeText } from "../ai-tokenizer-utils";
 
 describe("ai-tokenizer-utils (lazy vocabularies)", () => {
   it("loads an encoder on demand and reuses it", async () => {
@@ -62,6 +62,52 @@ describe("AI_MODELS table", () => {
       expect(m.contextWindow, m.id).toBeGreaterThanOrEqual(0);
       if (m.cachedInputCostPer1M !== undefined) expect(m.cachedInputCostPer1M, m.id).toBeLessThanOrEqual(m.inputCostPer1M);
     }
+  });
+});
+
+describe("announced price changes", () => {
+  const flash = AI_MODELS.find((m) => m.id === "gemini-3-8-flash")!;
+
+  it("uses the current price until the change starts and the new one from that day (UTC)", () => {
+    expect(ratesFor(flash, 0, new Date("2026-12-31T23:59:59Z"))).toMatchObject({ inputCostPer1M: 0.75, outputCostPer1M: 3.75 });
+    expect(ratesFor(flash, 0, new Date("2027-01-01T00:00:00Z"))).toMatchObject({ inputCostPer1M: 1.5, outputCostPer1M: 7.5, cachedInputCostPer1M: 0.15 });
+    expect(ratesFor(flash, 0, new Date("2028-06-01T00:00:00Z")).inputCostPer1M).toBe(1.5);
+  });
+
+  it("applies the latest started change when there are several", () => {
+    const m = { ...flash, priceSchedule: [
+      { from: "2027-07-01", inputCostPer1M: 3, outputCostPer1M: 9 },
+      { from: "2027-01-01", inputCostPer1M: 2, outputCostPer1M: 8 },
+    ] };
+    expect(ratesFor(m, 0, new Date("2027-03-01T00:00:00Z")).inputCostPer1M).toBe(2);
+    expect(ratesFor(m, 0, new Date("2027-08-01T00:00:00Z")).inputCostPer1M).toBe(3);
+  });
+
+  it("keeps every scheduled price sane and in the future relative to the check date", () => {
+    for (const m of AI_MODELS) {
+      for (const c of m.priceSchedule ?? []) {
+        expect(c.from, m.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(c.from > PRICES_CHECKED_AT, m.id).toBe(true);
+        if (c.cachedInputCostPer1M !== undefined) expect(c.cachedInputCostPer1M, m.id).toBeLessThanOrEqual(c.inputCostPer1M);
+      }
+    }
+  });
+});
+
+describe("default model", () => {
+  it("is a current model with an exact tokenizer, not a legacy one", () => {
+    const m = AI_MODELS.find((x) => x.id === DEFAULT_MODEL_ID)!;
+    expect(m).toBeDefined();
+    expect(m.legacy).toBeUndefined();
+    expect(m.provider).toBe("OpenAI");
+  });
+
+  it("marks only models that are older than the current pricing pages as legacy", () => {
+    const legacy = AI_MODELS.filter((m) => m.legacy).map((m) => m.id);
+    expect(legacy).toContain("o1");
+    expect(legacy).not.toContain("gpt-4o"); // still on OpenAI's pricing page
+    expect(legacy).not.toContain("gpt-6-3-astra");
+    expect(legacy).not.toContain(DEFAULT_MODEL_ID);
   });
 });
 
