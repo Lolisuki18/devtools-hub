@@ -246,7 +246,7 @@ export function JsonCsvConverter({ icon }: JsonCsvConverterProps) {
                 readOnly
                 value={output}
                 spellCheck={false}
-                className="min-h-0 flex-1 resize-none rounded-lg border border-border/80 bg-muted/20 p-3 font-mono text-xs leading-relaxed outline-none"
+                className="min-h-0 flex-1 resize-none rounded-lg border border-border/80 bg-muted/20 p-3 font-mono text-xs leading-relaxed outline-none focus-visible:border-emerald-500/60 focus-visible:ring-2 focus-visible:ring-emerald-500/30"
               />
             ) : (
               <div role="alert" className="flex min-h-0 flex-1 items-start gap-2 overflow-auto rounded-lg border border-destructive/30 bg-destructive/5 p-3">

@@ -77,7 +77,7 @@ export function EnvExample({ t, value, onChange }: EnvExampleProps) {
             readOnly
             value={result.output}
             spellCheck={false}
-            className="h-64 resize-none break-all rounded-lg border border-input bg-muted/30 p-3 font-mono text-xs outline-none"
+            className="h-64 resize-none break-all rounded-lg border border-input bg-muted/30 p-3 font-mono text-xs outline-none focus-visible:border-emerald-500/60 focus-visible:ring-2 focus-visible:ring-emerald-500/30"
           />
           {hasOutput && <p className="text-[11px] text-muted-foreground">{fmt(t.exampleCount, { count: result.count })}</p>}
           {secrets.length > 0 && (

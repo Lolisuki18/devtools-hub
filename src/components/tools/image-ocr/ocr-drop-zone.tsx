@@ -66,7 +66,7 @@ export function OcrDropZone({ dropZoneRef, fileInputRef, imageSrc, imageMeta, is
                 {/* eslint-disable-next-line @next/next/no-img-element -- local blob/data URL preview */}
                 <img
                   src={imageSrc}
-                  alt="OCR Preview"
+                  alt={ui.previewAlt}
                   className="max-h-full max-w-full object-contain rounded drop-shadow-md"
                 />
               </div>
