@@ -204,3 +204,39 @@ export function toEnvExample(source: string): EnvExampleResult {
   }
   return { output: out.join("\n"), count };
 }
+
+/* ---------- Secrets left behind in an .env.example ---------- */
+
+export type SecretKind = "private-key" | "aws-key" | "token" | "jwt" | "url-password" | "commented-secret";
+
+export interface SecretFinding {
+  /** 1-based line of the output. Never the secret itself. */
+  line: number;
+  kind: SecretKind;
+}
+
+const SECRET_PATTERNS: [SecretKind, RegExp][] = [
+  ["private-key", /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
+  ["aws-key", /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/],
+  ["token", /\b(?:gh[pousr]_[A-Za-z0-9]{30,}|(?:sk|rk|pk)_(?:live|test)_[A-Za-z0-9]{8,}|sk-[A-Za-z0-9_-]{20,}|xox[abprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{30,})/],
+  ["jwt", /\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]*/],
+  ["url-password", /\b[a-z][a-z0-9+.-]*:\/\/[^\s:/@#]+:[^\s@#]+@/i],
+  ["commented-secret", /^\s*#\s*(?:export\s+)?[A-Za-z0-9_]*(?:SECRET|TOKEN|PASSWORD|PASSWD|API_?KEY|PRIVATE)[A-Za-z0-9_]*\s*=\s*\S+/i],
+];
+
+/**
+ * An .env.example keeps comments as they are, so a secret that lives in a comment (a commented-out
+ * `# STRIPE_KEY=sk_live_…`, a note with a connection string) would be committed. This finds those lines.
+ */
+export function findSecretsInExample(example: string): SecretFinding[] {
+  const found: SecretFinding[] = [];
+  example.split("\n").forEach((text, index) => {
+    for (const [kind, pattern] of SECRET_PATTERNS) {
+      if (pattern.test(text)) {
+        found.push({ line: index + 1, kind });
+        break;
+      }
+    }
+  });
+  return found;
+}

@@ -5,6 +5,8 @@ import { Copy, Download, Eye, EyeOff, KeyRound, ShieldAlert, type LucideIcon } f
 
 import { STRINGS } from "./rsa-ecdsa-key-generator.strings";
 import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
+import { useLanguage } from "@/components/language-provider";
+import { localizeError } from "@/lib/error-i18n";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { SegmentedControl } from "@/components/shared/segmented-control";
 import { Button } from "@/components/ui/button";
@@ -65,6 +67,7 @@ function KeyBlock({ title, value, filename, secret, ui }: { title: string; value
 
 export function RsaEcdsaKeyGenerator({ icon }: RsaEcdsaKeyGeneratorProps) {
   const ui = useToolStrings(STRINGS);
+  const { language } = useLanguage();
 
   // Deliberately no ShareButton and no persistence: a private key must never end up in a link or in storage.
   const [algorithm, setAlgorithm] = useState<KeyAlgorithm>("P-256");
@@ -133,7 +136,7 @@ export function RsaEcdsaKeyGenerator({ icon }: RsaEcdsaKeyGeneratorProps) {
         </div>
 
         <div className="flex min-w-0 flex-col gap-4" aria-live="polite">
-          {error && <p role="alert" className="text-xs text-red-500">{fmt(ui.error, { message: error })}</p>}
+          {error && <p role="alert" className="text-xs text-red-500">{fmt(ui.error, { message: localizeError(error, language) })}</p>}
           {!pair && !error && <p className="text-xs text-muted-foreground">{ui.empty}</p>}
           {pair && (
             <>

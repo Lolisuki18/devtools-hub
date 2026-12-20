@@ -59,7 +59,7 @@ export function ratesFor(model: AIModelConfig, promptTokens: number, now: Date =
 }
 
 /** Day the prices below were last compared with the providers' own pricing pages. */
-export const PRICES_CHECKED_AT = "2026-12-17";
+export const PRICES_CHECKED_AT = "2026-12-20";
 
 /** Whole days since the prices were checked. A test fails once this passes the limit, as a reminder to refresh them. */
 export function priceAgeDays(now: Date = new Date()): number {
@@ -81,6 +81,8 @@ export interface AIModelConfig {
   longContext?: LongContextRates;
   /** Price changes the provider has announced ahead of time; the table switches to them on its own on that day. */
   priceSchedule?: PriceChange[];
+  /** From `from` (UTC, YYYY-MM-DD) the provider bills input written to its prompt cache at `multiplier` times the input rate. */
+  cacheWrite?: { from: string; multiplier: number };
   /** The provider's current pricing page no longer lists this model, so its prices are for reference only. */
   legacy?: boolean;
   description: string;
@@ -90,7 +92,7 @@ export interface AIModelConfig {
 /** The model the tool opens with: one that is current, so its price can be trusted. */
 export const DEFAULT_MODEL_ID = "gpt-6-2-sol";
 
-// Prices checked on 2026-12-17 against the providers' own pricing pages (standard tier, USD per 1M tokens).
+// Prices checked on 2026-12-20 against the providers' own pricing pages (standard tier, USD per 1M tokens).
 // contextWindow 0 means the provider's pricing page does not state one, and the UI shows a dash instead of a guess.
 export const AI_MODELS: AIModelConfig[] = [
   // OpenAI Models
@@ -106,6 +108,54 @@ export const AI_MODELS: AIModelConfig[] = [
     longContext: { thresholdTokens: 272000, inputCostPer1M: 16, outputCostPer1M: 60, cachedInputCostPer1M: 0.8 },
     description: "Mô hình hàng đầu của dòng GPT-6; giá cao hơn khi prompt trên 272K token (đếm token bằng bộ mã o200k_base, chỉ là ước lượng)",
     isPopular: true,
+  },
+  {
+    id: "gpt-6-astra",
+    name: "GPT-6 Astra",
+    provider: "OpenAI",
+    encoding: "o200k_base",
+    contextWindow: 0,
+    inputCostPer1M: 10,
+    outputCostPer1M: 50,
+    cachedInputCostPer1M: 1,
+    longContext: { thresholdTokens: 272000, inputCostPer1M: 20, outputCostPer1M: 75, cachedInputCostPer1M: 2 },
+    description: "Mô hình cao cấp nhất của thế hệ GPT-6 đầu tiên; giá cao hơn khi prompt trên 272K token (đếm token bằng bộ mã o200k_base, chỉ là ước lượng)",
+  },
+  {
+    id: "gpt-6-2-astra",
+    name: "GPT-6.2 Astra",
+    provider: "OpenAI",
+    encoding: "o200k_base",
+    contextWindow: 0,
+    inputCostPer1M: 8,
+    outputCostPer1M: 40,
+    cachedInputCostPer1M: 0.4,
+    longContext: { thresholdTokens: 272000, inputCostPer1M: 16, outputCostPer1M: 60, cachedInputCostPer1M: 0.8 },
+    description: "Bản Astra thế hệ 6.2, cùng giá với GPT-6.3 Astra; giá cao hơn khi prompt trên 272K token (đếm token bằng bộ mã o200k_base, chỉ là ước lượng)",
+  },
+  {
+    id: "gpt-6-sol",
+    name: "GPT-6 Sol",
+    provider: "OpenAI",
+    encoding: "o200k_base",
+    contextWindow: 0,
+    inputCostPer1M: 2,
+    outputCostPer1M: 10,
+    cachedInputCostPer1M: 0.2,
+    longContext: { thresholdTokens: 272000, inputCostPer1M: 4, outputCostPer1M: 15, cachedInputCostPer1M: 0.4 },
+    description: "Bản Sol đầu tiên của dòng GPT-6, giá cache cao hơn bản 6.1 và 6.2; giá cao hơn khi prompt trên 272K token (đếm token bằng bộ mã o200k_base, chỉ là ước lượng)",
+  },
+  {
+    id: "gpt-6-1-sol",
+    name: "GPT-6.1 Sol",
+    provider: "OpenAI",
+    encoding: "o200k_base",
+    contextWindow: 0,
+    inputCostPer1M: 2,
+    outputCostPer1M: 10,
+    cachedInputCostPer1M: 0.1,
+    longContext: { thresholdTokens: 272000, inputCostPer1M: 4, outputCostPer1M: 15, cachedInputCostPer1M: 0.2 },
+    description: "Bản Sol thế hệ 6.1, cùng giá với GPT-6.2 Sol; giá cao hơn khi prompt trên 272K token (đếm token bằng bộ mã o200k_base, chỉ là ước lượng)",
   },
   {
     id: "gpt-6-2-sol",
@@ -468,7 +518,8 @@ export const AI_MODELS: AIModelConfig[] = [
     inputCostPer1M: 4,
     outputCostPer1M: 20,
     cachedInputCostPer1M: 0.2,
-    description: "Mô hình Gemini 4 cao cấp nhất; giá cache chỉ áp dụng cache ngầm; từ 12/1/2027 việc ghi cache tính 1,25 lần giá đầu vào (chưa tính trong ước lượng) (xấp xỉ bằng cl100k_base)",
+    cacheWrite: { from: "2027-01-12", multiplier: 1.25 },
+    description: "Mô hình Gemini 4 cao cấp nhất; giá cache chỉ áp dụng cache ngầm; từ 12/1/2027 việc ghi cache tính 1,25 lần giá đầu vào (xấp xỉ bằng cl100k_base)",
     isPopular: true,
   },
   {
@@ -480,7 +531,8 @@ export const AI_MODELS: AIModelConfig[] = [
     inputCostPer1M: 3,
     outputCostPer1M: 15,
     cachedInputCostPer1M: 0.15,
-    description: "Gemini 4 tầm trung với ngữ cảnh 1M token; từ 12/1/2027 việc ghi cache tính 1,25 lần giá đầu vào (chưa tính trong ước lượng) (xấp xỉ bằng cl100k_base)",
+    cacheWrite: { from: "2027-01-12", multiplier: 1.25 },
+    description: "Gemini 4 tầm trung với ngữ cảnh 1M token; từ 12/1/2027 việc ghi cache tính 1,25 lần giá đầu vào (xấp xỉ bằng cl100k_base)",
   },
   {
     id: "gemini-4-hydrogen",
@@ -491,7 +543,8 @@ export const AI_MODELS: AIModelConfig[] = [
     inputCostPer1M: 1.5,
     outputCostPer1M: 7.5,
     cachedInputCostPer1M: 0.075,
-    description: "Gemini 4 giá thấp với ngữ cảnh 1M token; từ 12/1/2027 việc ghi cache tính 1,25 lần giá đầu vào (chưa tính trong ước lượng) (xấp xỉ bằng cl100k_base)",
+    cacheWrite: { from: "2027-01-12", multiplier: 1.25 },
+    description: "Gemini 4 giá thấp với ngữ cảnh 1M token; từ 12/1/2027 việc ghi cache tính 1,25 lần giá đầu vào (xấp xỉ bằng cl100k_base)",
   },
   {
     id: "gemini-1-5-pro",
@@ -918,6 +971,10 @@ export interface UsageScenario {
   requestsPerDay: number;
   /** Share (0-1) of the input that is served from the provider's prompt cache. */
   cachedShare: number;
+  /** Share (0-1) of the input that is written to the cache. Only models with a published cache-write price use it. */
+  cacheWriteShare?: number;
+  /** The day to price for; defaults to now. */
+  now?: Date;
 }
 
 export interface MonthlyEstimate {
@@ -937,11 +994,16 @@ export function estimateUsageCost(model: AIModelConfig, scenario: UsageScenario)
   const input = nonNegative(scenario.inputTokens);
   const output = nonNegative(scenario.outputTokens);
   const requests = nonNegative(scenario.requestsPerDay);
-  const rates = ratesFor(model, input);
+  const now = scenario.now ?? new Date();
+  const rates = ratesFor(model, input, now);
   const cachedShare = rates.cachedInputCostPer1M !== undefined ? Math.min(1, Math.max(0, scenario.cachedShare || 0)) : 0;
 
   const cachedRate = rates.cachedInputCostPer1M ?? rates.inputCostPer1M;
-  const inputCost = (input * (1 - cachedShare) * rates.inputCostPer1M + input * cachedShare * cachedRate) / 1_000_000;
+  const writing = model.cacheWrite && now.toISOString().slice(0, 10) >= model.cacheWrite.from;
+  const writeShare = writing ? Math.min(1 - cachedShare, Math.max(0, scenario.cacheWriteShare || 0)) : 0;
+  const writeRate = rates.inputCostPer1M * (model.cacheWrite?.multiplier ?? 1);
+  const plainShare = 1 - cachedShare - writeShare;
+  const inputCost = (input * plainShare * rates.inputCostPer1M + input * cachedShare * cachedRate + input * writeShare * writeRate) / 1_000_000;
   const outputCost = (output * rates.outputCostPer1M) / 1_000_000;
   const perRequest = inputCost + outputCost;
   return { perRequest, perDay: perRequest * requests, perMonth: perRequest * requests * DAYS_PER_MONTH };
