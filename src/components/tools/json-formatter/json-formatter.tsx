@@ -21,6 +21,7 @@ import { safeParseJson,type ParseResult } from "@/lib/json-utils";
 import { JsonTree } from "@/components/tools/json-formatter/json-tree";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { useLanguage } from "@/components/language-provider";
+import { localizeError } from "@/lib/error-i18n";
 import { useCopy } from "@/lib/use-copy";
 
 const SAMPLE_JSON = `{
@@ -45,7 +46,7 @@ interface JsonFormatterProps {
 
 export function JsonFormatter({ icon }: JsonFormatterProps) {
   const { copy } = useCopy();
-  const { dict } = useLanguage();
+  const { dict, language } = useLanguage();
   const t = dict.jsonFormatter;
   const [input, setInput] = useState(SAMPLE_JSON);
   const [parseResult, setParseResult] = useState<ParseResult | null>(null);
@@ -220,7 +221,7 @@ export function JsonFormatter({ icon }: JsonFormatterProps) {
                     {parseResult.error.line !== undefined
                       ? `${t.line} ${parseResult.error.line}, ${t.column} ${parseResult.error.column}: `
                       : ""}
-                    {parseResult.error.message}
+                    {localizeError(parseResult.error.message, language)}
                   </p>
                 </div>
               ) : parseResult?.success ? (

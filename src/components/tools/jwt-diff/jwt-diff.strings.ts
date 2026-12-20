@@ -40,6 +40,13 @@ export const STRINGS = defineToolStrings(
     inFuture: "còn {duration}",
     inPast: "{duration} trước",
     justNow: "ngay bây giờ",
+    validityLabel: "Hiệu lực tại thời điểm này",
+    validValid: "{token}: còn hiệu lực, hết hạn sau {duration}",
+    validExpired: "{token}: đã hết hạn {duration} trước",
+    validNotYet: "{token}: chưa có hiệu lực, còn {duration}",
+    validNoExpiry: "{token}: không có exp nên không bao giờ hết hạn",
+    tokenShortA: "JWT A",
+    tokenShortB: "JWT B",
   },
   {
     title: "JWT Diff",
@@ -80,5 +87,12 @@ export const STRINGS = defineToolStrings(
     inFuture: "in {duration}",
     inPast: "{duration} ago",
     justNow: "right now",
+    validityLabel: "Validity right now",
+    validValid: "{token}: valid, expires in {duration}",
+    validExpired: "{token}: expired {duration} ago",
+    validNotYet: "{token}: not valid yet, {duration} to go",
+    validNoExpiry: "{token}: has no exp, so it never expires",
+    tokenShortA: "JWT A",
+    tokenShortB: "JWT B",
   }
 );

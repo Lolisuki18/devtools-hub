@@ -9,6 +9,7 @@ import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
+import { localizeError } from "@/lib/error-i18n";
 import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
 import { certificateToPem, looksLikePkcs12, parsePkcs12, type Pkcs12Result } from "@/lib/pkcs12-utils";
@@ -202,6 +203,7 @@ function PublicKeyCard({ info, index, ui }: { info: PublicKeyInfo; index: number
 }
 
 function BlockView({ block, index, ui, now }: { block: DecodedBlock; index: number; ui: Strings; now: Date }) {
+  const { language } = useLanguage();
   if (block.certificate) return <CertificateCard cert={block.certificate} index={index} ui={ui} now={now} />;
   if (block.csr) return <CsrCard csr={block.csr} index={index} ui={ui} />;
   if (block.publicKey) return <PublicKeyCard info={block.publicKey} index={index} ui={ui} />;
@@ -215,7 +217,7 @@ function BlockView({ block, index, ui, now }: { block: DecodedBlock; index: numb
           {ui.privateKeyWarning}
         </p>
       )}
-      {block.error && <p role="alert" className="mt-2 text-red-500">{fmt(ui.parseError, { message: block.error })}</p>}
+      {block.error && <p role="alert" className="mt-2 text-red-500">{fmt(ui.parseError, { message: localizeError(block.error, language) })}</p>}
     </article>
   );
 }
@@ -245,7 +247,7 @@ function ChainCheck({ certs, now, ui }: { certs: CertificateInfo[]; now: Date; u
 }
 
 export function PemDecoder({ icon }: PemDecoderProps) {
-  const { dict } = useLanguage();
+  const { dict, language } = useLanguage();
   const ui = useToolStrings(STRINGS);
 
   // Private keys must never be remembered or put in a share link, so only the text of non-secret input is persisted.
@@ -366,7 +368,7 @@ export function PemDecoder({ icon }: PemDecoderProps) {
                 ))}
               </div>
             )}
-            {p12Status?.kind === "error" && <p role="alert" className="text-[11px] text-red-500">{fmt(ui.p12Error, { message: p12Status.message })}</p>}
+            {p12Status?.kind === "error" && <p role="alert" className="text-[11px] text-red-500">{fmt(ui.p12Error, { message: localizeError(p12Status.message, language) })}</p>}
             <p className="text-[11px] text-muted-foreground">{ui.p12Hint}</p>
           </div>
           <textarea
@@ -380,7 +382,7 @@ export function PemDecoder({ icon }: PemDecoderProps) {
         </section>
         <section className="flex min-h-[240px] flex-col gap-3" aria-live="polite">
           {!input.trim() && <p className="text-xs text-muted-foreground">{ui.emptyHint}</p>}
-          {outcome.error && <p role="alert" className="text-xs text-red-500">{fmt(ui.inputError, { message: outcome.error })}</p>}
+          {outcome.error && <p role="alert" className="text-xs text-red-500">{fmt(ui.inputError, { message: localizeError(outcome.error, language) })}</p>}
           {certChain.length > 1 && <ChainCheck certs={certChain} now={now} ui={ui as unknown as Record<string, string>} />}
           {outcome.blocks.map((block, i) => {
             if (block.certificate || block.csr || block.publicKey) certNumber++;

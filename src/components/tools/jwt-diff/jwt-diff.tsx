@@ -9,7 +9,7 @@ import { ToolLayout } from "@/components/layout/tool-layout";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
-import { countRows, describeTimeClaim, diffJwts, formatDelta, formatDuration, type JwtDiffStatus, type JwtSection } from "@/lib/jwt-diff-utils";
+import { tokenValidity, countRows, describeTimeClaim, diffJwts, formatDelta, formatDuration, type JwtDiffStatus, type JwtSection } from "@/lib/jwt-diff-utils";
 import { OpenInMenu } from "@/components/shared/open-in-menu";
 import { useHandoff } from "@/lib/use-handoff";
 
@@ -57,6 +57,7 @@ function ClaimValue({ value, isTime, t, absent }: { value: unknown; isTime: bool
 export function JwtDiff({ icon }: JwtDiffProps) {
   const { dict, language } = useLanguage();
   const t = useToolStrings(STRINGS);
+  const [now] = useState(() => Date.now());
 
   const [left, setLeft] = useState("");
   const [right, setRight] = useState("");
@@ -220,6 +221,35 @@ export function JwtDiff({ icon }: JwtDiffProps) {
               {result.sameContent && <span className="text-xs font-medium text-emerald-700 dark:text-emerald-400">{t.identical}</span>}
             </div>
             <p className="text-[11px] text-muted-foreground">{t.sigNote}</p>
+            <ul aria-label={t.validityLabel} className="flex flex-col gap-1 text-xs">
+              {(
+                [
+                  [t.tokenShortA, result.leftTimes],
+                  [t.tokenShortB, result.rightTimes],
+                ] as const
+              ).map(([token, times]) => {
+                const v = tokenValidity(times, now);
+                const tone =
+                  v.state === "expired"
+                    ? "text-rose-700 dark:text-rose-400"
+                    : v.state === "not-yet"
+                      ? "text-amber-700 dark:text-amber-400"
+                      : "text-emerald-700 dark:text-emerald-400";
+                const text =
+                  v.state === "valid"
+                    ? fmt(t.validValid, { token, duration: formatDuration(v.secondsLeft) })
+                    : v.state === "expired"
+                      ? fmt(t.validExpired, { token, duration: formatDuration(v.secondsAgo) })
+                      : v.state === "not-yet"
+                        ? fmt(t.validNotYet, { token, duration: formatDuration(v.secondsUntil) })
+                        : fmt(t.validNoExpiry, { token });
+                return (
+                  <li key={token} className={cn("font-medium", tone)}>
+                    {text}
+                  </li>
+                );
+              })}
+            </ul>
 
             <div tabIndex={0} className="scroll-x-hint overflow-auto rounded-lg border border-border/60">
               {rows.length === 0 ? (

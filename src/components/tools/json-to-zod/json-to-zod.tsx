@@ -20,6 +20,7 @@ import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
+import { localizeError } from "@/lib/error-i18n";
 import { useCopy } from "@/lib/use-copy";
 import {
 generateSchemas,
@@ -468,7 +469,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
               <div className="flex items-center gap-2 rounded-md bg-destructive/10 border border-destructive/20 px-3 py-1.5 text-xs text-destructive shrink-0">
                 <AlertCircle className="size-3.5 shrink-0" />
                 <span className="font-mono text-[11px] leading-snug">
-                  {jsonValidation.error}
+                  {localizeError(jsonValidation.error, language)}
                 </span>
               </div>
             )}

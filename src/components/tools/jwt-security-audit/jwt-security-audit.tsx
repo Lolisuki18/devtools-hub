@@ -22,6 +22,7 @@ import { ToolLayout } from "@/components/layout/tool-layout";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
+import { localizeError } from "@/lib/error-i18n";
 import { useCopy } from "@/lib/use-copy";
 import {
 DropdownMenu,
@@ -304,7 +305,7 @@ export function JwtSecurityAudit({
                 {errorMsg && (
                   <div className="p-2.5 rounded-lg border border-destructive/30 bg-destructive/10 text-destructive text-xs flex items-start gap-2">
                     <AlertCircle className="size-4 shrink-0 mt-0.5" />
-                    <span className="flex-1 leading-relaxed">{errorMsg}</span>
+                    <span className="flex-1 leading-relaxed">{localizeError(errorMsg, language)}</span>
                   </div>
                 )}
               </div>
