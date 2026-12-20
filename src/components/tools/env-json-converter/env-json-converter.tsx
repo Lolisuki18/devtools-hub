@@ -9,6 +9,7 @@ import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
+import { localizeError } from "@/lib/error-i18n";
 import { OpenInMenu } from "@/components/shared/open-in-menu";
 import { SegmentedControl } from "@/components/shared/segmented-control";
 import { useCopy } from "@/lib/use-copy";
@@ -38,7 +39,7 @@ const SAMPLE_JSON = `{
 }`;
 
 export function EnvJsonConverter({ icon }: EnvJsonConverterProps) {
-  const { dict } = useLanguage();
+  const { dict, language } = useLanguage();
   const t = useToolStrings(STRINGS);
   const { copy } = useCopy();
   const download = useDownload();
@@ -97,7 +98,7 @@ export function EnvJsonConverter({ icon }: EnvJsonConverterProps) {
       icon={icon}
       actions={
         <>
-          {toJson && <OpenInMenu text={output} targets={["json-formatter", "data-format-converter"]} />}
+          {toJson ? <OpenInMenu text={output} targets={["json-formatter", "data-format-converter"]} /> : <OpenInMenu text={output} targets={["env-diff"]} />}
           <ShareButton
             onHandoff={(text) => {
               setMode(/^\s*\{/.test(text) ? "json-to-env" : "env-to-json");
@@ -239,7 +240,7 @@ export function EnvJsonConverter({ icon }: EnvJsonConverterProps) {
                 <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-destructive">{t.error}</p>
-                  <pre className="mt-1 whitespace-pre-wrap break-words font-mono text-xs text-destructive">{result.error}</pre>
+                  <pre className="mt-1 whitespace-pre-wrap break-words font-mono text-xs text-destructive">{localizeError(result.error, language)}</pre>
                 </div>
               </div>
             )}

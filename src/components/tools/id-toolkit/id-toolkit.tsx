@@ -10,6 +10,7 @@ import { SegmentedControl } from "@/components/shared/segmented-control";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
+import { localizeError } from "@/lib/error-i18n";
 import { useCopy } from "@/lib/use-copy";
 import {
   EXAMPLE_IDS,
@@ -51,7 +52,7 @@ function formatLarge(n: number): string {
 }
 
 export function IdToolkit({ icon }: IdToolkitProps) {
-  const { dict } = useLanguage();
+  const { dict, language } = useLanguage();
   const ui = useToolStrings(STRINGS);
   const { copy } = useCopy();
 
@@ -245,7 +246,7 @@ export function IdToolkit({ icon }: IdToolkitProps) {
             </div>
 
             <div className="flex min-w-0 flex-col gap-3" aria-live="polite">
-              {error && <p role="alert" className="text-xs text-red-500">{fmt(ui.error, { message: error })}</p>}
+              {error && <p role="alert" className="text-xs text-red-500">{fmt(ui.error, { message: localizeError(error, language) })}</p>}
               {generated.length > 0 && (
                 <section className="flex flex-col gap-2">
                   <div className="flex justify-end">

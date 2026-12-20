@@ -11,7 +11,8 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
 import { useHandoff } from "@/lib/use-handoff";
-import { compareEnvMatrix, diffEnv, displayValue, keysReport, matrixKeysReport, type EnvDiffStatus, type EnvMatrixFile } from "@/lib/env-diff-utils";
+import { OpenInMenu } from "@/components/shared/open-in-menu";
+import { compareEnvMatrix, diffEnv, displayValue, keysReport, matrixKeysReport, toEnvExample, type EnvDiffStatus, type EnvMatrixFile } from "@/lib/env-diff-utils";
 import { DEFAULT_ENVIRONMENTS, EnvMatrix, SAMPLE_ENVIRONMENTS } from "./env-matrix";
 import { EnvExample, SAMPLE_ENV_FOR_EXAMPLE } from "./env-example";
 import type { EnvWarning } from "@/lib/env-json-converter-utils";
@@ -107,6 +108,7 @@ export function EnvDiff({ icon }: EnvDiffProps) {
       icon={icon}
       actions={
         <>
+          {mode !== "multi" && <OpenInMenu text={mode === "example" ? toEnvExample(exampleInput).output : left} targets={["env-json-converter"]} />}
           {mode !== "example" && (
           <Button variant="outline" size="sm" onClick={copyKeys} disabled={!differs} className="gap-1.5">
             <Copy className="size-3.5" />

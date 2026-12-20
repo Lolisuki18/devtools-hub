@@ -10,6 +10,7 @@ import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
+import { localizeError } from "@/lib/error-i18n";
 import { useCopy } from "@/lib/use-copy";
 import { EXAMPLE_FETCH, runFetchToCurl } from "@/lib/fetch-to-curl-utils";
 
@@ -18,7 +19,7 @@ interface FetchToCurlProps {
 }
 
 export function FetchToCurl({ icon }: FetchToCurlProps) {
-  const { dict } = useLanguage();
+  const { dict, language } = useLanguage();
   const t = useToolStrings(STRINGS);
   const { copy } = useCopy();
 
@@ -73,7 +74,7 @@ export function FetchToCurl({ icon }: FetchToCurlProps) {
           <h3 className="text-xs font-semibold text-foreground">{t.output}</h3>
           {!result.ok && (
             <p role="alert" className="text-xs text-red-500">
-              {fmt(t.error, { message: result.error, position: String(result.position) })}
+              {fmt(t.error, { message: localizeError(result.error, language), position: String(result.position) })}
             </p>
           )}
           {result.ok && result.ignored.length > 0 && (

@@ -1,13 +1,13 @@
 "use client";
 
 import { useMemo } from "react";
-import { Copy, Download } from "lucide-react";
+import { AlertTriangle, Copy, Download } from "lucide-react";
 
 import { fmt, type ToolStrings } from "@/lib/i18n/tool-strings";
 import { Button } from "@/components/ui/button";
 import { useCopy } from "@/lib/use-copy";
 import { downloadBlob } from "@/lib/download";
-import { toEnvExample } from "@/lib/env-diff-utils";
+import { findSecretsInExample, toEnvExample, type SecretKind } from "@/lib/env-diff-utils";
 import type { STRINGS } from "./env-diff.strings";
 
 type Strings = Record<keyof (typeof STRINGS extends ToolStrings<infer T> ? T : never), string>;
@@ -25,6 +25,15 @@ export function EnvExample({ t, value, onChange }: EnvExampleProps) {
   const { copy } = useCopy();
   const result = useMemo(() => toEnvExample(value), [value]);
   const hasOutput = value.trim() !== "";
+  const secrets = useMemo(() => findSecretsInExample(result.output), [result.output]);
+  const kindLabel: Record<SecretKind, string> = {
+    "private-key": t.kindPrivateKey,
+    "aws-key": t.kindAwsKey,
+    token: t.kindToken,
+    jwt: t.kindJwt,
+    "url-password": t.kindUrlPassword,
+    "commented-secret": t.kindCommentedSecret,
+  };
 
   return (
     <>
@@ -67,6 +76,20 @@ export function EnvExample({ t, value, onChange }: EnvExampleProps) {
             className="h-64 resize-none break-all rounded-lg border border-input bg-muted/30 p-3 font-mono text-xs outline-none"
           />
           {hasOutput && <p className="text-[11px] text-muted-foreground">{fmt(t.exampleCount, { count: result.count })}</p>}
+          {secrets.length > 0 && (
+            <div role="note" className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-2.5 text-xs text-amber-900 dark:text-amber-200">
+              <p className="flex items-center gap-1.5 font-semibold">
+                <AlertTriangle className="size-3.5 shrink-0" />
+                {t.secretsTitle}
+              </p>
+              <p className="mt-1 text-[11px]">{t.secretsHint}</p>
+              <ul className="mt-1 list-disc space-y-0.5 pl-5 text-[11px]">
+                {secrets.map((f, i) => (
+                  <li key={i}>{fmt(t.secretLine, { line: f.line, kind: kindLabel[f.kind] })}</li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
       </div>
     </>
