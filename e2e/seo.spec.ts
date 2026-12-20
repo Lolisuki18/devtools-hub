@@ -25,7 +25,7 @@ test.describe("search engine optimisation", () => {
   test("every tool page has its own title, description and canonical URL", async ({ request }) => {
     const sitemap = await (await request.get("/sitemap.xml")).text();
     const paths = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/[a-z0-9-]+)<\/loc>/g)].map((m) => m[1]);
-    const tools = paths.filter((p) => !["/about", "/privacy-policy", "/terms", "/shortcuts", "/changelog"].includes(p));
+    const tools = paths.filter((p) => !["/about", "/privacy-policy", "/verify-privacy", "/terms", "/shortcuts", "/changelog"].includes(p));
     expect(tools.length).toBeGreaterThan(30);
 
     const titles = new Set<string>();
@@ -54,7 +54,7 @@ test.describe("search engine optimisation", () => {
     expect(new URL(h.ogUrl!).pathname).toBe("/json-formatter");
     expect(h.ogType).toBe("website");
     expect(h.twitterCard).toBe("summary_large_image");
-    expect(h.ogImage).toMatch(/opengraph-image/);
+    expect(h.ogImage).toMatch(/\/og\/json-formatter/);
     expect(h.twitterImage ?? h.ogImage).toBeTruthy();
     expect(h.h1).toHaveLength(1);
     const types = h.jsonLd.flatMap((j) => (j["@graph"] ?? [j]).map((n: { "@type": string }) => n["@type"]));
@@ -74,14 +74,25 @@ test.describe("search engine optimisation", () => {
 
   test("info pages have canonical URLs and distinct titles", async ({ page }) => {
     const seen = new Set<string>();
-    for (const path of ["/about", "/privacy-policy", "/terms", "/shortcuts", "/changelog"]) {
+    for (const path of ["/about", "/privacy-policy", "/verify-privacy", "/terms", "/shortcuts", "/changelog"]) {
       await page.goto(path);
       const h = await head(page);
       expect(new URL(h.canonical!).pathname, path).toBe(path);
       expect(h.robots, path).toContain("index");
       seen.add(h.title);
     }
-    expect(seen.size).toBe(5);
+    expect(seen.size).toBe(6);
+  });
+
+  test("every tool has its own share image", async ({ request }) => {
+    const a = await request.get("/og/json-formatter");
+    const b = await request.get("/og/regex-tester");
+    for (const r of [a, b]) {
+      expect(r.status()).toBe(200);
+      expect(r.headers()["content-type"]).toContain("image/png");
+    }
+    expect((await a.body()).equals(await b.body())).toBe(false);
+    expect((await request.get("/og/not-a-tool")).status()).toBe(404);
   });
 
   test("the share image and iOS icon are real PNGs", async ({ request }) => {

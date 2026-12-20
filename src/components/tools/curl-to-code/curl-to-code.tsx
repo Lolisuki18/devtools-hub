@@ -157,7 +157,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton persistKey="curl-to-code"
+          <ShareButton onHandoff={(text) => setRawCurl(text)} persistKey="curl-to-code"
             value={{ rawCurl, targetLang }}
             apply={(s) => {
               if (typeof s?.rawCurl === "string") setRawCurl(s.rawCurl);
@@ -206,7 +206,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
             className="gap-1.5"
           >
             <Copy className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-            <span className="hidden sm:inline">
+            <span className="sr-only sm:not-sr-only">
               {ui.copyCode}
             </span>
           </Button>
@@ -219,7 +219,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
             className="gap-1.5 text-muted-foreground hover:text-foreground"
           >
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.clear}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.clear}</span>
           </Button>
         </>
       }
@@ -287,7 +287,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
 
               {/* Quick Actions */}
               <div className="flex items-center gap-1">
-                <Button
+                <Button data-primary-action
                   variant="ghost"
                   size="xs"
                   onClick={handleFormatCurl}
@@ -296,7 +296,7 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
                   title="Format cURL with line continuations"
                 >
                   <Sparkles className="size-3" />
-                  <span className="hidden sm:inline">Format cURL</span>
+                  <span className="sr-only sm:not-sr-only">Format cURL</span>
                 </Button>
                 <Button
                   variant="ghost"

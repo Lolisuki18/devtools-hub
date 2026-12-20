@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ShieldCheck, Lock, Cookie, ExternalLink, Mail, ServerOff, ArrowLeft } from "lucide-react";
+import { ShieldCheck, Lock, Cookie, Send, ServerOff, ArrowLeft } from "lucide-react";
+import { TelegramLink, TelegramQrButton } from "@/components/shared/telegram-contact";
 
 import { STRINGS } from "./privacy-content.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
@@ -9,12 +10,6 @@ import { RichText } from "@/components/shared/rich-text";
 import { SiteFooter } from "@/components/layout/site-footer";
 
 const STRONG = "text-foreground";
-
-const AD_LINKS = [
-  { href: "https://www.google.com/settings/ads", key: "s3Link1" },
-  { href: "http://www.aboutads.info/choices/", key: "s3Link2" },
-  { href: "http://www.networkadvertising.org/choices/", key: "s3Link3" },
-] as const;
 
 export function PrivacyContent() {
   const ui = useToolStrings(STRINGS);
@@ -113,20 +108,6 @@ export function PrivacyContent() {
                 <RichText text={item} strongClassName={STRONG} />
               </p>
             ))}
-            <div className="flex flex-wrap gap-2 pt-1">
-              {AD_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:border-emerald-500/50 hover:text-emerald-600 transition-colors"
-                >
-                  <span>{ui[link.key]}</span>
-                  <ExternalLink className="size-3" />
-                </a>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -147,17 +128,13 @@ export function PrivacyContent() {
 
         <section className="space-y-3 rounded-xl border border-border/80 bg-card/60 p-5">
           <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
-            <Mail className="size-4 text-emerald-700 dark:text-emerald-400" />
+            <Send className="size-4 text-emerald-700 dark:text-emerald-400" />
             <span>{ui.s7Title}</span>
           </h2>
           <p className="text-muted-foreground text-xs sm:text-sm">{ui.s7Body}</p>
-          <div className="pt-1">
-            <a
-              href="mailto:leninh2004@gmail.com"
-              className="font-mono text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
-            >
-              leninh2004@gmail.com
-            </a>
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <TelegramLink className="font-mono text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-400" iconClassName="size-4" />
+            <TelegramQrButton />
           </div>
         </section>
       </div>

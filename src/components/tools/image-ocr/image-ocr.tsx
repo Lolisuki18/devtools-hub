@@ -5,16 +5,12 @@ import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import React,{ useState,useRef,useEffect,useCallback } from "react";
 import {
 ScanText,
-UploadCloud,
-FileImage,
-ClipboardPaste,
 Sparkles,
 Play,
 Languages,
 ChevronDown,
 Eraser,
 type LucideIcon,
-Trash2,
 Loader2,
 AlertCircle,
 } from "lucide-react";
@@ -39,6 +35,8 @@ type OCRProgress,
 type OCRResult,
 } from "@/lib/image-ocr-utils";
 import { OCROutputViewer } from "./ocr-output-viewer";
+import { OcrDropZone, type OcrImageMeta } from "./ocr-drop-zone";
+import { OcrInfoHeader } from "./ocr-info-header";
 
 interface ImageOcrProps {
   icon?: LucideIcon;
@@ -50,12 +48,7 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
 
   const [selectedLang, setSelectedLang] = useState<string>("eng+vie");
   const [imageSrc, setImageSrc] = useState<string | null>(null);
-  const [imageMeta, setImageMeta] = useState<{
-    name: string;
-    size: string;
-    width: number;
-    height: number;
-  } | null>(null);
+  const [imageMeta, setImageMeta] = useState<OcrImageMeta | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [progress, setProgress] = useState<OCRProgress | null>(null);
@@ -363,33 +356,7 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
     >
       <div className="flex h-full min-h-0 flex-col gap-3">
         {/* Info & Shortcut Header */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/70 bg-card/60 px-3.5 py-2.5 shadow-xs">
-          <div className="flex items-center gap-2">
-            <Badge
-              variant="outline"
-              className="border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 font-mono text-[10px] font-bold"
-            >
-              100% Client-Side WASM
-            </Badge>
-            <span className="text-xs text-muted-foreground">
-              {ui.imageDataNeverLeavesYour}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono bg-muted/50 border border-border/60 px-2.5 py-1 rounded-md">
-            <ClipboardPaste className="w-3.5 h-3.5 text-primary" />
-            <span>
-              {ui.captureScreenshotPress}
-              <kbd className="px-1 py-0.5 text-[10px] rounded bg-background border shadow-xs font-sans">
-                Ctrl
-              </kbd>{" "}
-              +{" "}
-              <kbd className="px-1 py-0.5 text-[10px] rounded bg-background border shadow-xs font-sans">
-                V
-              </kbd>
-            </span>
-          </div>
-        </div>
+        <OcrInfoHeader ui={ui} />
 
         {/* Split View Container */}
         <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-2">
@@ -447,113 +414,20 @@ export function ImageOcr({ icon: Icon = ScanText }: ImageOcrProps) {
 
             {/* Drag & Drop / Preview Box */}
             <div className="flex min-h-0 flex-1 flex-col p-3 overflow-y-auto">
-              <div
-                ref={dropZoneRef}
+              <OcrDropZone
+                dropZoneRef={dropZoneRef}
+                fileInputRef={fileInputRef}
+                imageSrc={imageSrc}
+                imageMeta={imageMeta}
+                isDragging={isDragging}
+                isLoading={isLoading}
                 onDragOver={handleDragOver}
                 onDragLeave={handleDragLeave}
                 onDrop={handleDrop}
-                onClick={() => {
-                  if (!imageSrc) fileInputRef.current?.click();
-                }}
-                className={`relative flex min-h-[220px] flex-1 flex-col items-center justify-center rounded-xl border-2 border-dashed p-4 text-center transition-all ${
-                  isDragging
-                    ? "border-primary bg-primary/10 scale-[0.99]"
-                    : imageSrc
-                    ? "border-border/80 bg-background/40"
-                    : "border-border/80 hover:border-primary/60 hover:bg-muted/30 cursor-pointer"
-                }`}
-              >
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/png,image/jpeg,image/webp,image/bmp,image/gif"
-                  className="hidden"
-                  onChange={(e) => {
-                    if (e.target.files && e.target.files[0]) {
-                      handleFileProcess(e.target.files[0]);
-                    }
-                  }}
-                />
-
-                {imageSrc ? (
-                  /* Uploaded Image Preview */
-                  <div className="flex h-full w-full flex-col items-center justify-between gap-3">
-                    <div className="relative flex max-h-[300px] w-full flex-1 items-center justify-center overflow-hidden rounded-lg bg-black/25 p-1 border border-border/40">
-                      {/* eslint-disable-next-line @next/next/no-img-element -- local blob/data URL preview */}
-                      <img
-                        src={imageSrc}
-                        alt="OCR Preview"
-                        className="max-h-full max-w-full object-contain rounded drop-shadow-md"
-                      />
-                    </div>
-
-                    {/* Metadata & Actions */}
-                    <div className="w-full flex items-center justify-between text-[11px] font-mono text-muted-foreground bg-muted/40 border border-border/50 px-3 py-1.5 rounded-lg">
-                      <div className="truncate max-w-[200px] flex items-center gap-1.5 text-foreground font-medium">
-                        <FileImage className="w-3.5 h-3.5 text-primary shrink-0" />
-                        <span className="truncate">{imageMeta?.name || "image.png"}</span>
-                      </div>
-                      <div className="flex items-center gap-2 shrink-0">
-                        {imageMeta && <span>{imageMeta.width}x{imageMeta.height} px</span>}
-                        <span className="text-border">|</span>
-                        <span>{imageMeta?.size}</span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          fileInputRef.current?.click();
-                        }}
-                        disabled={isLoading}
-                        className="gap-1.5 text-xs h-7.5"
-                      >
-                        <UploadCloud className="size-3.5" />
-                        <span>{ui.changeImage}</span>
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleClear();
-                        }}
-                        disabled={isLoading}
-                        className="gap-1.5 text-xs h-7.5 text-destructive hover:bg-destructive/10 border-destructive/30"
-                      >
-                        <Trash2 className="size-3.5" />
-                        <span>{ui.clear}</span>
-                      </Button>
-                    </div>
-                  </div>
-                ) : (
-                  /* Empty state prompt */
-                  <div className="space-y-3 py-6">
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary transition-transform group-hover:scale-105">
-                      <UploadCloud className="h-7 w-7" />
-                    </div>
-                    <div className="space-y-1">
-                      <p className="text-sm font-semibold text-foreground">
-                        {ui.dragDropImageHereOr}
-                      </p>
-                      <p className="text-xs text-muted-foreground max-w-sm mx-auto">
-                        {ui.supportsPngJpgWebpBmp}
-                      </p>
-                    </div>
-                    <div className="pt-2">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-primary text-primary-foreground shadow-xs">
-                        <FileImage className="w-3.5 h-3.5" />
-                        {ui.browseFromDevice}
-                      </span>
-                    </div>
-                  </div>
-                )}
-              </div>
+                onFile={handleFileProcess}
+                onClear={handleClear}
+                ui={ui}
+              />
 
               {/* Error message banner */}
               {errorMsg && (

@@ -6,6 +6,8 @@ import {
   type TargetLanguageId,
 } from "@/lib/json-to-code-utils";
 import { cn } from "@/lib/utils";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { STRINGS } from "./converter-options.strings";
 
 interface ConverterOptionsProps {
   options: JsonToCodeOptions;
@@ -24,6 +26,7 @@ const LANGUAGES: {
 ];
 
 export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
+  const ui = useToolStrings(STRINGS);
   const currentLang = options.targetLanguage;
 
   const handleSelectLang = (id: TargetLanguageId) => {
@@ -75,7 +78,7 @@ export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
         {currentLang === "typescript" && (
           <>
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-medium text-foreground">Khai báo:</span>
+              <span className="text-[11px] font-medium text-foreground">{ui.declaration}</span>
               <div className="inline-flex rounded-md border border-border/70 bg-background/80 p-0.5 shadow-2xs">
                 <button
                   type="button"
@@ -128,7 +131,7 @@ export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
                 }
                 className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
               />
-              <span className="text-[11px]">Bật Optional (? all fields)</span>
+              <span className="text-[11px]">{ui.optionalAll}</span>
             </label>
 
             <span className="text-border">•</span>
@@ -145,7 +148,7 @@ export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
                 }
                 className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
               />
-              <span className="text-[11px]">Quy ước camelCase (orderId)</span>
+              <span className="text-[11px]">{ui.camelCase}</span>
             </label>
           </>
         )}
@@ -154,7 +157,7 @@ export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
         {currentLang === "csharp" && (
           <>
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-medium text-foreground">Kiểu cấu trúc:</span>
+              <span className="text-[11px] font-medium text-foreground">{ui.structure}</span>
               <div className="inline-flex rounded-md border border-border/70 bg-background/80 p-0.5 shadow-2xs">
                 <button
                   type="button"
@@ -225,7 +228,7 @@ export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
                 }
                 className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
               />
-              <span className="text-[11px]">Quy ước PascalCase (OrderId)</span>
+              <span className="text-[11px]">{ui.pascalCase}</span>
             </label>
           </>
         )}
@@ -234,7 +237,7 @@ export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
         {currentLang === "java" && (
           <>
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-medium text-foreground">Khai báo:</span>
+              <span className="text-[11px] font-medium text-foreground">{ui.declaration}</span>
               <div className="inline-flex rounded-md border border-border/70 bg-background/80 p-0.5 shadow-2xs">
                 <button
                   type="button"
@@ -287,7 +290,7 @@ export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
                 }
                 className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
               />
-              <span className="text-[11px]">Kèm Jackson Converter</span>
+              <span className="text-[11px]">{ui.jackson}</span>
             </label>
 
             <span className="text-border">•</span>
@@ -348,7 +351,7 @@ export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
-                  Chỉ Class thuần
+                  {ui.plainClass}
                 </button>
               </div>
             </div>
@@ -357,7 +360,7 @@ export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
 
             <span className="flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
               <Check className="size-3" />
-              <span>Null-safety mặc định</span>
+              <span>{ui.nullSafety}</span>
             </span>
           </>
         )}

@@ -22,6 +22,8 @@ import { useLanguage } from "@/components/language-provider";
 import { useCopy } from "@/lib/use-copy";
 import {
 AI_MODELS,
+DEFAULT_MODEL_ID,
+ratesFor,
 TOKENIZER_PRESETS,
 type TokenizerPreset,
 type SupportedEncoding,
@@ -48,7 +50,7 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
   const { language } = useLanguage();
 
   const [inputText, setInputText] = useState(TOKENIZER_PRESETS[0].text);
-  const [selectedModelId, setSelectedModelId] = useState<string>("gpt-4o");
+  const [selectedModelId, setSelectedModelId] = useState<string>(DEFAULT_MODEL_ID);
 
   const selectedModel = useMemo(() => {
     return AI_MODELS.find((m) => m.id === selectedModelId) || AI_MODELS[0];
@@ -183,7 +185,7 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
                           <div className="flex flex-col">
                             <span className="text-xs text-foreground">{m.name}</span>
                             <span className="text-[10px] text-muted-foreground font-mono">
-                              ${m.inputCostPer1M.toFixed(2)}/1M in • {m.encoding}
+                              ${ratesFor(m, 0).inputCostPer1M.toFixed(2)}/1M in • {m.encoding}{m.legacy ? ` • ${ui.legacyShort}` : ""}
                             </span>
                           </div>
                           {isSelected && (

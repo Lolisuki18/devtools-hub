@@ -1,5 +1,6 @@
 "use client";
 
+import { OpenInMenu } from "@/components/shared/open-in-menu";
 import { useMemo, useState } from "react";
 import { AlertCircle, Check, Eraser, Wand2, Wrench, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
@@ -11,6 +12,7 @@ import { ShareButton } from "@/components/share-button";
 import { DownloadButton } from "@/components/shared/download-button";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
+import { localizeError } from "@/lib/error-i18n";
 import { useTextFileDrop } from "@/lib/use-file-drop";
 import { cn } from "@/lib/utils";
 import { inferSchema, validateJsonText, type SchemaIssue } from "@/lib/json-schema-validator-utils";
@@ -54,7 +56,7 @@ function prettify(text: string): string | null {
 }
 
 export function JsonSchemaValidator({ icon }: JsonSchemaValidatorProps) {
-  const { dict } = useLanguage();
+  const { dict, language } = useLanguage();
   const t = useToolStrings(STRINGS);
   const [schema, setSchema] = useState(SAMPLE_SCHEMA);
   const [data, setData] = useState(SAMPLE_DATA);
@@ -104,7 +106,9 @@ export function JsonSchemaValidator({ icon }: JsonSchemaValidatorProps) {
       icon={icon}
       actions={
         <>
+          <OpenInMenu text={data} targets={["json-formatter", "json-path-tester"]} />
           <ShareButton
+            onHandoff={(text) => setData(text)}
             persistKey="json-schema-validator"
             value={{ schema, data }}
             apply={(s) => {
@@ -114,11 +118,11 @@ export function JsonSchemaValidator({ icon }: JsonSchemaValidatorProps) {
           />
           <Button variant="outline" size="sm" onClick={handleInfer} className="gap-1.5">
             <Wand2 className="size-3.5" />
-            <span className="hidden sm:inline">{t.inferSchema}</span>
+            <span className="sr-only sm:not-sr-only">{t.inferSchema}</span>
           </Button>
-          <Button variant="outline" size="sm" onClick={handleFormat} className="gap-1.5">
+          <Button data-primary-action variant="outline" size="sm" onClick={handleFormat} className="gap-1.5">
             <Wrench className="size-3.5" />
-            <span className="hidden sm:inline">{t.format}</span>
+            <span className="sr-only sm:not-sr-only">{t.format}</span>
           </Button>
           <DownloadButton content={report} filename="schema-validation.json" mime="application/json" />
           <Button
@@ -131,7 +135,7 @@ export function JsonSchemaValidator({ icon }: JsonSchemaValidatorProps) {
             className="gap-1.5 text-muted-foreground hover:text-foreground"
           >
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.clear}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.clear}</span>
           </Button>
         </>
       }
@@ -177,7 +181,7 @@ export function JsonSchemaValidator({ icon }: JsonSchemaValidatorProps) {
               <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
               <div className="min-w-0">
                 <p className="text-xs font-semibold text-destructive">{check.side === "schema" ? t.schemaError : t.dataError}</p>
-                <p className="break-words font-mono text-xs text-destructive">{check.message}</p>
+                <p className="break-words font-mono text-xs text-destructive">{localizeError(check.message, language)}</p>
               </div>
             </div>
           ) : check.outcome.valid ? (

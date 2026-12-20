@@ -90,7 +90,7 @@ export function SqlFormatter({ icon }: SqlFormatterProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton
+          <ShareButton onHandoff={(text) => setInput(text)}
             persistKey="sql-formatter"
             value={{ input, mode, options }}
             apply={(s) => {
@@ -101,16 +101,16 @@ export function SqlFormatter({ icon }: SqlFormatterProps) {
           />
           <Button variant="outline" size="sm" onClick={() => setInput(SAMPLE_SQL)} className="gap-1.5">
             <FlaskConical className="size-3.5" />
-            <span className="hidden sm:inline">{t.sample}</span>
+            <span className="sr-only sm:not-sr-only">{t.sample}</span>
           </Button>
           <Button variant="outline" size="sm" onClick={() => copy(output)} disabled={!output} className="gap-1.5">
             <Copy className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.copy}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.copy}</span>
           </Button>
           <DownloadButton content={output} filename="query.sql" mime="application/sql" />
           <Button variant="ghost" size="sm" onClick={() => setInput("")} className="gap-1.5 text-muted-foreground hover:text-foreground">
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.clear}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.clear}</span>
           </Button>
         </>
       }

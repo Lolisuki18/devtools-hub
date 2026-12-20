@@ -28,6 +28,7 @@ export interface Dictionary {
     about: string;
     privacy: string;
     terms: string;
+    useSample: string;
   };
   categories: {
     All: string;
@@ -230,6 +231,7 @@ const vi: Dictionary = {
     about: "Giới thiệu",
     privacy: "Chính sách bảo mật",
     terms: "Điều khoản dịch vụ",
+    useSample: "Dùng ví dụ",
   },
   categories: {
     All: "Tất cả",
@@ -461,6 +463,116 @@ const vi: Dictionary = {
       description:
         "Kiểm tra dữ liệu JSON theo JSON Schema và chỉ ra từng lỗi kèm đường dẫn",
     },
+    "case-converter": {
+      title: "Đổi kiểu chữ",
+      description:
+        "Chuyển văn bản giữa camelCase, snake_case, kebab-case, PascalCase và nhiều kiểu khác",
+    },
+    "json-path-tester": {
+      title: "Thử JSONPath",
+      description:
+        "Truy vấn JSON bằng biểu thức JSONPath và xem ngay kết quả cùng đường dẫn",
+    },
+    "pem-decoder": {
+      title: "Giải mã PEM / chứng chỉ",
+      description:
+        "Đọc chứng chỉ X.509 dạng PEM: chủ thể, hạn dùng, SAN, khóa công khai và vân tay",
+    },
+    "qr-code-generator": {
+      title: "Tạo mã QR",
+      description:
+        "Tạo mã QR cho văn bản, liên kết, Wi-Fi, email hoặc số điện thoại và tải về dạng SVG/PNG",
+    },
+    "qr-code-reader": {
+      title: "Đọc mã QR",
+      description:
+        "Đọc mã QR từ ảnh tải lên hoặc dán, nhận diện liên kết, Wi-Fi, email, điện thoại",
+    },
+    "hmac-generator": {
+      title: "Tạo HMAC",
+      description:
+        "Tính và kiểm tra HMAC (SHA-1/256/384/512) cho webhook, API chữ ký; khóa dạng văn bản, hex hoặc base64",
+    },
+    "totp-generator": {
+      title: "Mã TOTP 2FA",
+      description:
+        "Tạo mã xác thực một lần (RFC 6238) từ secret base32 hoặc liên kết otpauth, để thử luồng 2FA",
+    },
+    "base-converter": {
+      title: "Chuyển cơ số",
+      description:
+        "Chuyển số nguyên giữa hệ 2, 8, 10, 16 và mọi cơ số 2-36, hỗ trợ số rất lớn và bù hai",
+    },
+    "slug-maker": {
+      title: "Tạo slug URL",
+      description:
+        "Biến tiêu đề (kể cả tiếng Việt có dấu) thành slug sạch cho URL, tên tệp và id, tùy chọn dấu nối và độ dài",
+    },
+    "text-stats": {
+      title: "Đếm từ & ký tự",
+      description:
+        "Đếm ký tự, từ, câu, dòng, byte UTF-8 và ước tính thời gian đọc cho văn bản; có sắp xếp và loại dòng trùng",
+    },
+    "rsa-ecdsa-key-generator": {
+      title: "Tạo khóa RSA / ECDSA",
+      description:
+        "Sinh cặp khóa RSA, ECDSA, Ed25519 ngay trong trình duyệt bằng WebCrypto, xuất PEM hoặc JWK.",
+    },
+    "gitignore-generator": {
+      title: "Tạo .gitignore",
+      description:
+        "Ghép file .gitignore từ các mẫu cho ngôn ngữ, framework, IDE và hệ điều hành.",
+    },
+    "fetch-to-curl": {
+      title: "Chuyển fetch sang cURL",
+      description:
+        "Chuyển lệnh fetch() của JavaScript về lệnh cURL để chạy trong terminal hoặc chia sẻ.",
+    },
+    "html-entity-unicode": {
+      title: "HTML entity / Unicode escape",
+      description:
+        "Mã hóa và giải mã HTML entity, escape Unicode (\\uXXXX, \\u{...}, %uXXXX) và CSS escape.",
+    },
+    "id-toolkit": {
+      title: "Công cụ ID (NanoID, KSUID, ULID)",
+      description:
+        "Tạo NanoID và KSUID, soi một ID bất kỳ (UUID, ULID, KSUID, ObjectId, Snowflake) để biết loại và thời điểm tạo.",
+    },
+    "color-converter": {
+      title: "Đổi màu & Tailwind gần nhất",
+      description:
+        "Đổi màu giữa HEX, RGB, HSL, OKLCH và tìm sắc Tailwind v4 gần nhất.",
+    },
+    "cidr-calculator": {
+      title: "Máy tính CIDR / Subnet",
+      description:
+        "Tính dải địa chỉ, mặt nạ, broadcast và số host của IPv4/IPv6 CIDR; kiểm tra IP có nằm trong dải và chia nhỏ subnet.",
+    },
+    "json-csv-converter": {
+      title: "JSON ↔ CSV",
+      description:
+        "Đổi qua lại giữa mảng JSON và CSV, hỗ trợ dấu phân cách, ngoặc kép và lồng nhau",
+    },
+    "env-json-converter": {
+      title: ".env ↔ JSON",
+      description:
+        "Đổi tệp .env sang JSON và ngược lại, hiểu ngoặc kép, export, chú thích và nội suy biến",
+    },
+    "jwt-diff": {
+      title: "So sánh JWT",
+      description:
+        "So sánh Header và Payload của hai JWT: claim thêm, bớt, đổi, chênh lệch thời gian exp/iat/nbf và chữ ký",
+    },
+    "env-diff": {
+      title: "So sánh .env",
+      description:
+        "So sánh hai tệp .env: biến thêm, bớt, đổi giá trị, giá trị rỗng; che giá trị mặc định để không lộ bí mật",
+    },
+    "pipeline-builder": {
+      title: "Chuỗi xử lý văn bản",
+      description:
+        "Nối nhiều bước (Base64, URL, JSON, YAML, JWT, sắp xếp dòng...) thành một chuỗi, xem kết quả từng bước và lưu lại để dùng lại",
+    },
     // @new-tool-vi
   },
   pagination: {
@@ -637,6 +749,7 @@ const en: Dictionary = {
     about: "About",
     privacy: "Privacy Policy",
     terms: "Terms of Service",
+    useSample: "Use example",
   },
   categories: {
     All: "All",
@@ -868,6 +981,116 @@ const en: Dictionary = {
       title: "JSON Schema Validator",
       description:
         "Validate JSON data against a JSON Schema and list every error with its path",
+    },
+    "case-converter": {
+      title: "Case Converter",
+      description:
+        "Convert text between camelCase, snake_case, kebab-case, PascalCase and more",
+    },
+    "json-path-tester": {
+      title: "JSONPath Tester",
+      description:
+        "Query JSON with JSONPath expressions and see matches with their paths",
+    },
+    "pem-decoder": {
+      title: "PEM & Certificate Decoder",
+      description:
+        "Inspect PEM X.509 certificates: subject, validity, SANs, public key and fingerprints",
+    },
+    "qr-code-generator": {
+      title: "QR Code Generator",
+      description:
+        "Create QR codes for text, links, Wi-Fi, email or phone numbers and download SVG/PNG",
+    },
+    "qr-code-reader": {
+      title: "QR Code Reader",
+      description:
+        "Read QR codes from an uploaded or pasted image and recognise links, Wi-Fi, email and phone",
+    },
+    "hmac-generator": {
+      title: "HMAC Generator",
+      description:
+        "Compute and verify HMAC (SHA-1/256/384/512) for webhooks and signed APIs; text, hex or base64 keys",
+    },
+    "totp-generator": {
+      title: "TOTP Generator",
+      description:
+        "Generate one-time codes (RFC 6238) from a base32 secret or otpauth link to test 2FA flows",
+    },
+    "base-converter": {
+      title: "Number Base Converter",
+      description:
+        "Convert integers between bases 2, 8, 10, 16 and any base 2-36, with big numbers and two's complement",
+    },
+    "slug-maker": {
+      title: "Slug Maker",
+      description:
+        "Turn titles (including accented text) into clean slugs for URLs, file names and ids, with separator and length options",
+    },
+    "text-stats": {
+      title: "Text Statistics",
+      description:
+        "Count characters, words, sentences, lines and UTF-8 bytes with reading time; plus sort and de-duplicate lines",
+    },
+    "rsa-ecdsa-key-generator": {
+      title: "RSA / ECDSA Key Generator",
+      description:
+        "Generate RSA, ECDSA and Ed25519 key pairs in the browser with WebCrypto, export PEM or JWK.",
+    },
+    "gitignore-generator": {
+      title: ".gitignore Generator",
+      description:
+        "Combine a .gitignore from templates for languages, frameworks, IDEs and operating systems.",
+    },
+    "fetch-to-curl": {
+      title: "fetch to cURL",
+      description:
+        "Convert a JavaScript fetch() call back to a cURL command for the terminal or for sharing.",
+    },
+    "html-entity-unicode": {
+      title: "HTML entity / Unicode escape",
+      description:
+        "Encode and decode HTML entities, Unicode escapes (\\uXXXX, \\u{...}, %uXXXX) and CSS escapes.",
+    },
+    "id-toolkit": {
+      title: "ID Toolkit (NanoID, KSUID, ULID)",
+      description:
+        "Generate NanoID and KSUID, and inspect any ID (UUID, ULID, KSUID, ObjectId, Snowflake) for its type and creation time.",
+    },
+    "color-converter": {
+      title: "Color Converter & Nearest Tailwind",
+      description:
+        "Convert colors between HEX, RGB, HSL and OKLCH and find the nearest Tailwind v4 shade.",
+    },
+    "cidr-calculator": {
+      title: "CIDR / Subnet Calculator",
+      description:
+        "Work out the address range, mask, broadcast and host count of an IPv4/IPv6 CIDR, test whether an IP is inside it and split it into subnets.",
+    },
+    "json-csv-converter": {
+      title: "JSON ↔ CSV Converter",
+      description:
+        "Convert between JSON arrays and CSV with delimiters, quoting and nested fields",
+    },
+    "env-json-converter": {
+      title: ".env ↔ JSON Converter",
+      description:
+        "Convert .env files to JSON and back, with quotes, export, comments and variable interpolation",
+    },
+    "jwt-diff": {
+      title: "JWT Diff",
+      description:
+        "Compare the header and payload of two JWTs: added, removed and changed claims, exp/iat/nbf time differences and the signature",
+    },
+    "env-diff": {
+      title: ".env Diff",
+      description:
+        "Compare two .env files: added, removed and changed variables and empty values, with values masked by default so secrets stay hidden",
+    },
+    "pipeline-builder": {
+      title: "Text Pipeline",
+      description:
+        "Chain several steps (Base64, URL, JSON, YAML, JWT, sort lines...) into one pipeline, see every intermediate result and save it for reuse",
     },
     // @new-tool-en
   },

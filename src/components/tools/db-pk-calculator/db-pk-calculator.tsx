@@ -1,24 +1,21 @@
 "use client";
 
 import { STRINGS } from "./db-pk-calculator.strings";
-import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
+import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { useState,useMemo } from "react";
 import {
 Database,
-Layers,Cpu,
+Layers,
 BarChart3,
 Table as TableIcon,
 Lightbulb,
-RotateCcw,
-Sparkles,ShieldAlert,Sliders,
-type LucideIcon
+RotateCcw,type LucideIcon
 } from "lucide-react";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card,CardContent } from "@/components/ui/card";
-import { Slider } from "@/components/ui/slider";
+import { Card } from "@/components/ui/card";
 import { useLanguage } from "@/components/language-provider";
 import {
 calculateStorage,
@@ -27,17 +24,12 @@ type CalculationInput,
 } from "@/lib/db-pk-calculator-utils";
 import { PkComparisonChart } from "./pk-comparison-chart";
 import { PkRecommendationCard } from "./pk-recommendation-card";
+import { PkKpiCards } from "./pk-kpi-cards";
+import { PkControlsPanel } from "./pk-controls-panel";
 
 interface DbPkCalculatorProps {
   icon?: LucideIcon;
 }
-
-const PRESET_ROW_COUNTS = [
-  { labelVi: "100K Dòng (Khởi nghiệp)", labelEn: "100K Rows (Startup)", value: 100000 },
-  { labelVi: "1 Triệu (Production)", labelEn: "1M Rows (Production)", value: 1000000 },
-  { labelVi: "10 Triệu (Scale-up)", labelEn: "10M Rows (Scale-up)", value: 10000000 },
-  { labelVi: "50 Triệu (Enterprise)", labelEn: "50M Rows (Enterprise)", value: 50000000 },
-];
 
 export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
   const ui = useToolStrings(STRINGS);
@@ -149,258 +141,25 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
       <div className="flex h-full min-h-0 flex-1 flex-col overflow-y-auto">
         <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 p-4 sm:p-6">
           {/* Quick Metric KPI Cards */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <Card className="border bg-card/60 shadow-sm">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between text-xs text-muted-foreground">
-                  <span>{ui.bigintBaseline}</span>
-                  <Badge variant="outline" className="text-[10px]">8 bytes</Badge>
-                </div>
-                <div className="mt-2 text-2xl font-bold font-mono text-foreground">
-                  {bigintResult.totalStorageGb >= 1
-                    ? `${bigintResult.totalStorageGb} GB`
-                    : `${bigintResult.totalStorageMb} MB`}
-                </div>
-                <p className="mt-1 text-[11px] text-muted-foreground">
-                  {ui.text100Sequential0PageSplit}
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border border-emerald-500/30 bg-emerald-500/5 shadow-sm">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between text-xs text-emerald-700 dark:text-emerald-400 font-medium">
-                  <span className="flex items-center gap-1">
-                    <Sparkles className="size-3" />
-                    <span>{ui.uuidV7Recommended}</span>
-                  </span>
-                  <Badge className="bg-emerald-700 text-white dark:bg-emerald-700 text-[10px]">16 bytes</Badge>
-                </div>
-                <div className="mt-2 text-2xl font-bold font-mono text-foreground">
-                  {uuidv7Result.totalStorageGb >= 1
-                    ? `${uuidv7Result.totalStorageGb} GB`
-                    : `${uuidv7Result.totalStorageMb} MB`}
-                </div>
-                <p className="mt-1 text-[11px] text-emerald-700 dark:text-emerald-400">
-                  {fmt(ui.onlyStorageSecure, { sizeRatioVsBigint: Math.round((uuidv7Result.sizeRatioVsBigint - 1) * 100) })}
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border border-rose-500/30 bg-rose-500/5 shadow-sm">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between text-xs text-rose-700 dark:text-rose-400 font-medium">
-                  <span className="flex items-center gap-1">
-                    <ShieldAlert className="size-3" />
-                    <span>{ui.uuidV4TextWorstCase}</span>
-                  </span>
-                  <Badge variant="destructive" className="text-[10px]">36 bytes</Badge>
-                </div>
-                <div className="mt-2 text-2xl font-bold font-mono text-rose-700 dark:text-rose-400">
-                  {worstCaseResult.totalStorageGb >= 1
-                    ? `${worstCaseResult.totalStorageGb} GB`
-                    : `${worstCaseResult.totalStorageMb} MB`}
-                </div>
-                <p className="mt-1 text-[11px] text-rose-700 dark:text-rose-400 font-medium">
-                  {fmt(ui.bloatedXVsBigintBaseline, { sizeRatioVsBigint: worstCaseResult.sizeRatioVsBigint })}
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border bg-card/60 shadow-sm">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between text-xs text-muted-foreground">
-                  <span>{ui.ramBufferPoolSet}</span>
-                  <Cpu className="size-3.5 text-primary" />
-                </div>
-                <div className="mt-2 text-2xl font-bold font-mono text-foreground">
-                  ~{uuidv7Result.bufferPoolRamNeededMb} MB
-                </div>
-                <p className="mt-1 text-[11px] text-muted-foreground">
-                  {ui.neededInRamFor0}
-                </p>
-              </CardContent>
-            </Card>
-          </div>
+          <PkKpiCards bigintResult={bigintResult} uuidv7Result={uuidv7Result} worstCaseResult={worstCaseResult} ui={ui} />
 
           {/* Controls Panel */}
-          <div className="rounded-xl border bg-card p-4 sm:p-5 shadow-sm">
-            <div className="flex items-center justify-between border-b pb-3 mb-4">
-              <div className="flex items-center gap-2">
-                <Sliders className="size-4 text-primary" />
-                <h2 className="text-sm font-semibold text-foreground">
-                  {ui.databaseSimulationParameters}
-                </h2>
-              </div>
-
-              {/* Presets */}
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-xs text-muted-foreground hidden md:inline">
-                  {ui.presets}
-                </span>
-                {PRESET_ROW_COUNTS.map((p) => (
-                  <Button
-                    key={p.value}
-                    variant={rowCount === p.value ? "secondary" : "ghost"}
-                    size="sm"
-                    onClick={() => setRowCount(p.value)}
-                    className="h-7 px-2 text-xs font-mono"
-                  >
-                    {isVi ? p.labelVi.split(" ")[0] : p.labelEn.split(" ")[0]}
-                  </Button>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {/* Row count */}
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between text-xs font-medium">
-                  <label className="text-foreground">
-                    {ui.totalRowCount}
-                  </label>
-                  <span className="font-mono text-primary font-bold">
-                    {rowCount.toLocaleString("en-US")}
-                  </span>
-                </div>
-                <Slider label="Row count"
-                  value={rowCount}
-                  onValueChange={(val) => setRowCount(val as number)}
-                  min={10000}
-                  max={50000000}
-                  step={50000}
-                />
-                <div className="flex justify-between text-[10px] text-muted-foreground font-mono">
-                  <span>10K</span>
-                  <span>10M</span>
-                  <span>50M</span>
-                </div>
-              </div>
-
-              {/* Engine Selector */}
-              <div className="flex flex-col gap-2">
-                <label className="text-xs font-medium text-foreground">
-                  {ui.databaseEngine}
-                </label>
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setEngine("postgres")}
-                    className={`flex items-center justify-center gap-1.5 rounded-lg border p-2 text-xs font-medium transition-all ${
-                      engine === "postgres"
-                        ? "border-sky-500 bg-sky-500/10 text-sky-800 dark:text-sky-400 font-semibold"
-                        : "border-input bg-background text-muted-foreground hover:bg-muted"
-                    }`}
-                  >
-                    <Database className="size-3.5" />
-                    <span>PostgreSQL (8KB)</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setEngine("mysql_innodb")}
-                    className={`flex items-center justify-center gap-1.5 rounded-lg border p-2 text-xs font-medium transition-all ${
-                      engine === "mysql_innodb"
-                        ? "border-amber-500 bg-amber-500/10 text-amber-800 dark:text-amber-400 font-semibold"
-                        : "border-input bg-background text-muted-foreground hover:bg-muted"
-                    }`}
-                  >
-                    <Database className="size-3.5" />
-                    <span>MySQL InnoDB (16KB)</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Storage Mode */}
-              <div className="flex flex-col gap-2">
-                <label className="text-xs font-medium text-foreground">
-                  {ui.uuidUlidStorageType}
-                </label>
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setStorageMode("native_binary")}
-                    className={`flex items-center justify-center rounded-lg border p-2 text-xs font-medium transition-all ${
-                      storageMode === "native_binary"
-                        ? "border-primary bg-primary/10 text-primary font-semibold"
-                        : "border-input bg-background text-muted-foreground hover:bg-muted"
-                    }`}
-                  >
-                    <span>{ui.binary16bNative}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setStorageMode("text_string")}
-                    className={`flex items-center justify-center rounded-lg border p-2 text-xs font-medium transition-all ${
-                      storageMode === "text_string"
-                        ? "border-amber-500 bg-amber-500/10 text-amber-800 dark:text-amber-400 font-semibold"
-                        : "border-input bg-background text-muted-foreground hover:bg-muted"
-                    }`}
-                  >
-                    <span>{ui.text36bString}</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Secondary Indexes Count */}
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between text-xs font-medium">
-                  <label className="text-foreground">
-                    {ui.secondaryIndexesCount}
-                  </label>
-                  <span className="font-mono text-primary font-bold">
-                    {secondaryIndexCount} {ui.indexes}
-                  </span>
-                </div>
-                <Slider label="Secondary index count"
-                  value={secondaryIndexCount}
-                  onValueChange={(val) => setSecondaryIndexCount(val as number)}
-                  min={0}
-                  max={10}
-                  step={1}
-                />
-              </div>
-
-              {/* Average Row Payload */}
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between text-xs font-medium">
-                  <label className="text-foreground">
-                    {ui.avgNonPkPayloadBytes}
-                  </label>
-                  <span className="font-mono text-primary font-bold">
-                    {avgRowPayloadBytes} bytes
-                  </span>
-                </div>
-                <Slider label="Average row payload (bytes)"
-                  value={avgRowPayloadBytes}
-                  onValueChange={(val) => setAvgRowPayloadBytes(val as number)}
-                  min={50}
-                  max={1000}
-                  step={25}
-                />
-              </div>
-
-              {/* Fill Factor */}
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between text-xs font-medium">
-                  <label className="text-foreground">
-                    {ui.bTreeFillFactor}
-                  </label>
-                  <span className="font-mono text-primary font-bold">
-                    {userFillFactor}%
-                  </span>
-                </div>
-                <Slider label="Fill factor (%)"
-                  value={userFillFactor}
-                  onValueChange={(val) => setUserFillFactor(val as number)}
-                  min={50}
-                  max={100}
-                  step={5}
-                />
-              </div>
-            </div>
-          </div>
+          <PkControlsPanel
+            rowCount={rowCount}
+            setRowCount={setRowCount}
+            engine={engine}
+            setEngine={setEngine}
+            avgRowPayloadBytes={avgRowPayloadBytes}
+            setAvgRowPayloadBytes={setAvgRowPayloadBytes}
+            secondaryIndexCount={secondaryIndexCount}
+            setSecondaryIndexCount={setSecondaryIndexCount}
+            storageMode={storageMode}
+            setStorageMode={setStorageMode}
+            userFillFactor={userFillFactor}
+            setUserFillFactor={setUserFillFactor}
+            isVi={isVi}
+            ui={ui}
+          />
 
           {/* Main Visual Tabs */}
           <div className="flex flex-col gap-4">
@@ -460,7 +219,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
 
             {/* TAB 2: Detailed Metrics Table */}
             {activeTab === "table" && (
-              <div className="overflow-x-auto rounded-xl border bg-card p-4">
+              <div tabIndex={0} className="scroll-x-hint rounded-xl border bg-card p-4">
                 <table className="w-full text-left text-xs">
                   <thead>
                     <tr className="border-b text-muted-foreground">

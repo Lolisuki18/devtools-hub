@@ -65,18 +65,18 @@ export function OCROutputViewer({
   const getConfidenceBadge = (confidence: number) => {
     if (confidence >= 85) {
       return {
-        label: `Độ tin cậy: ${confidence.toFixed(1)}% (Cao)`,
+        label: fmt(ui.confidence, { pct: confidence.toFixed(1), level: ui.levelHigh }),
         class: "border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300",
       };
     }
     if (confidence >= 65) {
       return {
-        label: `Độ tin cậy: ${confidence.toFixed(1)}% (Khá)`,
+        label: fmt(ui.confidence, { pct: confidence.toFixed(1), level: ui.levelFair }),
         class: "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300",
       };
     }
     return {
-      label: `Độ tin cậy: ${confidence.toFixed(1)}% (Cần kiểm tra)`,
+      label: fmt(ui.confidence, { pct: confidence.toFixed(1), level: ui.levelCheck }),
       class: "border-red-500/40 bg-red-500/10 text-red-800 dark:text-red-300",
     };
   };
@@ -120,10 +120,10 @@ export function OCROutputViewer({
             onClick={handleDownload}
             disabled={!result?.text || isProcessing}
             className="h-7 text-xs gap-1.5 text-muted-foreground hover:text-foreground"
-            title="Tải về file .txt"
+            title={ui.downloadTxt}
           >
             <Download className="size-3.5" />
-            <span className="hidden sm:inline">
+            <span className="sr-only sm:not-sr-only">
               {ui.download}
             </span>
           </Button>
@@ -157,13 +157,13 @@ export function OCROutputViewer({
               <Activity className="size-3.5 animate-spin text-emerald-700 dark:text-emerald-400" />
               <span>
                 {progress.status === "loading tesseract core"
-                  ? "Đang tải nhân Tesseract WebAssembly..."
+                  ? ui.stLoadingCore
                   : progress.status === "initializing tesseract"
-                  ? "Khởi tạo môi trường Tesseract OCR..."
+                  ? ui.stInit
                   : progress.status === "loading language traineddata"
-                  ? "Đang tải dữ liệu mô hình ngôn ngữ (traineddata)..."
+                  ? ui.stLoadingData
                   : progress.status === "recognizing text"
-                  ? "Đang quét và nhận diện văn bản (OCR)..."
+                  ? ui.stRecognizing
                   : progress.status}
               </span>
             </span>
@@ -205,6 +205,7 @@ export function OCROutputViewer({
             <p className="mt-1 max-w-sm text-xs text-muted-foreground leading-relaxed">
               {ui.dragDropAnImageUpload}
             </p>
+            <p className="mt-2 max-w-sm text-[11px] leading-relaxed text-muted-foreground">{ui.firstUseNote}</p>
           </div>
         ) : (
           <textarea

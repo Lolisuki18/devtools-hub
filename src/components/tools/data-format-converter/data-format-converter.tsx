@@ -10,6 +10,8 @@ import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
+import { localizeError } from "@/lib/error-i18n";
+import { OpenInMenu } from "@/components/shared/open-in-menu";
 import { SegmentedControl } from "@/components/shared/segmented-control";
 import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
@@ -45,7 +47,7 @@ function sampleFor(format: DataFormat): string {
 }
 
 export function DataFormatConverter({ icon }: DataFormatConverterProps) {
-  const { dict } = useLanguage();
+  const { dict, language } = useLanguage();
 
   const [from, setFrom] = useState<DataFormat>("json");
   const [to, setTo] = useState<DataFormat>("yaml");
@@ -87,7 +89,8 @@ export function DataFormatConverter({ icon }: DataFormatConverterProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton persistKey="data-format-converter"
+          {to === "json" && <OpenInMenu text={output} targets={["json-formatter", "json-csv-converter", "env-json-converter"]} />}
+          <ShareButton onHandoff={(text) => setInput(text)} persistKey="data-format-converter"
             value={{ from, to, input, indent }}
             apply={(s) => {
               if (s?.from === "json" || s?.from === "yaml" || s?.from === "toml") setFrom(s.from);
@@ -98,7 +101,7 @@ export function DataFormatConverter({ icon }: DataFormatConverterProps) {
           />
           <Button variant="outline" size="sm" onClick={handleSwap} className="gap-1.5">
             <ArrowLeftRight className="size-3.5" />
-            <span className="hidden sm:inline">{t.swap}</span>
+            <span className="sr-only sm:not-sr-only">{t.swap}</span>
           </Button>
           <Button
             variant="ghost"
@@ -107,7 +110,7 @@ export function DataFormatConverter({ icon }: DataFormatConverterProps) {
             className="gap-1.5 text-muted-foreground hover:text-foreground"
           >
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.clear}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.clear}</span>
           </Button>
         </>
       }
@@ -203,14 +206,14 @@ export function DataFormatConverter({ icon }: DataFormatConverterProps) {
               <textarea aria-label={t.output} readOnly
                 value={output}
                 spellCheck={false}
-                className="min-h-0 flex-1 resize-none rounded-lg border border-border/80 bg-muted/20 p-3 font-mono text-xs leading-relaxed outline-none"
+                className="min-h-0 flex-1 resize-none rounded-lg border border-border/80 bg-muted/20 p-3 font-mono text-xs leading-relaxed outline-none focus-visible:border-emerald-500/60 focus-visible:ring-2 focus-visible:ring-emerald-500/30"
               />
             ) : (
               <div className="flex min-h-0 flex-1 items-start gap-2 overflow-auto rounded-lg border border-destructive/30 bg-destructive/5 p-3">
                 <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-destructive">{t.parseError}</p>
-                  <pre className="mt-1 whitespace-pre-wrap break-words font-mono text-xs text-destructive">{result.error}</pre>
+                  <pre className="mt-1 whitespace-pre-wrap break-words font-mono text-xs text-destructive">{localizeError(result.error, language)}</pre>
                 </div>
               </div>
             )}

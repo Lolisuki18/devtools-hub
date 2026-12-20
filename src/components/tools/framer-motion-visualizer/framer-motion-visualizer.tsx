@@ -1,7 +1,10 @@
 "use client";
 
 import { useMemo,useState } from "react";
-import { motion,useAnimationControls } from "framer-motion";
+import { LazyMotion, m, useAnimationControls } from "framer-motion";
+
+// Only the DOM animation features are loaded, and after the first paint, instead of the full motion bundle.
+const loadFeatures = () => import("framer-motion").then((mod) => mod.domAnimation);
 import { Check,Copy,Play,Sparkles,type LucideIcon } from "lucide-react";
 import hljs from "@/lib/highlight";
 
@@ -155,7 +158,8 @@ export function FramerMotionVisualizer({ icon }: FramerMotionVisualizerProps) {
           <div className="flex min-h-[180px] flex-1 flex-col items-center justify-center gap-3 bg-muted/30 p-4">
             <span className="text-xs font-medium text-muted-foreground">{t.instruction}</span>
             <div className="relative h-20 w-full max-w-sm rounded-xl border border-dashed border-border/70">
-              <motion.div
+              <LazyMotion features={loadFeatures} strict>
+              <m.div
                 animate={controls}
                 initial={{ x: 0 }}
                 onClick={play}
@@ -163,7 +167,8 @@ export function FramerMotionVisualizer({ icon }: FramerMotionVisualizerProps) {
                 className="absolute top-1/2 left-2 flex size-16 -translate-y-1/2 cursor-pointer items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-lg"
               >
                 <Play className="size-6 fill-current" />
-              </motion.div>
+              </m.div>
+              </LazyMotion>
             </div>
           </div>
 

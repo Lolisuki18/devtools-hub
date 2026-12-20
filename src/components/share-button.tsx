@@ -2,12 +2,14 @@
 
 import { STRINGS } from "./share-button.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
-import { useEffect,useRef } from "react";
+import { useEffect,useRef,useState } from "react";
 import { Link2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { InputHistoryMenu } from "@/components/shared/input-history-menu";
 import { readPersisted, writePersisted } from "@/lib/persist-state";
+import { consumeHandoff } from "@/lib/tool-handoff";
 import { useCopy } from "@/lib/use-copy";
 
 // "z" = deflate-compressed state, "s" = legacy uncompressed state (still decoded for old links).
@@ -27,11 +29,34 @@ function base64UrlToBytes(encoded: string): Uint8Array {
   return Uint8Array.from(binary, (c) => c.charCodeAt(0));
 }
 
-async function transform(bytes: Uint8Array, stream: CompressionStream | DecompressionStream): Promise<Uint8Array> {
+// Decoded state is capped: a few KB of deflate can expand to gigabytes, and a share link is untrusted input.
+const MAX_DECODED_BYTES = 2_000_000;
+
+async function transform(bytes: Uint8Array, stream: CompressionStream | DecompressionStream, maxBytes = Infinity): Promise<Uint8Array> {
   const writer = stream.writable.getWriter();
-  void writer.write(bytes as BufferSource);
-  void writer.close();
-  return new Uint8Array(await new Response(stream.readable).arrayBuffer());
+  // Errors surface on the readable side; swallow the writer's copy so they are not unhandled rejections.
+  writer.write(bytes as BufferSource).catch(() => {});
+  writer.close().catch(() => {});
+  const reader = stream.readable.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      throw new RangeError("Decoded share state is too large");
+    }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(total);
+  let offset = 0;
+  for (const c of chunks) {
+    out.set(c, offset);
+    offset += c.byteLength;
+  }
+  return out;
 }
 
 const supportsCompression = () => typeof CompressionStream !== "undefined" && typeof DecompressionStream !== "undefined";
@@ -54,7 +79,7 @@ export async function decodeShareState<T>(hash: string): Promise<T | undefined> 
     let bytes: Uint8Array;
     if (compressed) {
       if (!supportsCompression()) return undefined;
-      bytes = await transform(base64UrlToBytes(compressed), new DecompressionStream("deflate-raw"));
+      bytes = await transform(base64UrlToBytes(compressed), new DecompressionStream("deflate-raw"), MAX_DECODED_BYTES);
     } else if (plain) {
       bytes = base64UrlToBytes(plain);
     } else {
@@ -76,17 +101,22 @@ interface ShareButtonProps<T> {
    * storage) is validated against SHARE_SCHEMAS[persistKey] before `apply` ever sees it.
    */
   persistKey: string;
+  /** Receives text sent from another tool ("Open in…"). It runs after the remembered state is restored, so it wins. */
+  onHandoff?: (text: string) => void;
 }
 
 /** Copies a link whose #hash carries the (compressed) tool state — client-side only, nothing is uploaded. */
-export function ShareButton<T>({ value, apply, persistKey }: ShareButtonProps<T>) {
+export function ShareButton<T>({ value, apply, persistKey, onHandoff }: ShareButtonProps<T>) {
   const ui = useToolStrings(STRINGS);
   const { copy } = useCopy();
   const applyRef = useRef(apply);
   const restoredRef = useRef(false);
+  const handoffRef = useRef(onHandoff);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     applyRef.current = apply;
+    handoffRef.current = onHandoff;
   });
 
   useEffect(() => {
@@ -98,7 +128,10 @@ export function ShareButton<T>({ value, apply, persistKey }: ShareButtonProps<T>
       if (cancelled) return;
       const restored = validateShareState<T>(persistKey, shared ?? readPersisted<unknown>(persistKey));
       if (restored !== undefined) applyRef.current(restored);
+      const handed = handoffRef.current ? consumeHandoff(persistKey) : null;
+      if (handed !== null) handoffRef.current?.(handed);
       restoredRef.current = true;
+      setReady(true);
     });
     return () => {
       cancelled = true;
@@ -112,6 +145,26 @@ export function ShareButton<T>({ value, apply, persistKey }: ShareButtonProps<T>
     return () => clearTimeout(id);
   }, [persistKey, value]);
 
+  // A big drop in what the tool holds (Clear, or select-all + delete) offers an Undo for a few seconds; typing again dismisses it.
+  const previousRef = useRef<{ value: T; size: number } | null>(null);
+  const undoToastRef = useRef<string | number | null>(null);
+  useEffect(() => {
+    if (!ready) return;
+    const size = JSON.stringify(value)?.length ?? 0;
+    const previous = previousRef.current;
+    previousRef.current = { value, size };
+    if (undoToastRef.current !== null) {
+      toast.dismiss(undoToastRef.current);
+      undoToastRef.current = null;
+    }
+    if (!previous || previous.size < 40 || size > previous.size * 0.25) return;
+    const before = previous.value;
+    undoToastRef.current = toast(ui.cleared, {
+      duration: 8000,
+      action: { label: ui.undo, onClick: () => applyRef.current(before) },
+    });
+  }, [value, ready, ui.cleared, ui.undo]);
+
   async function handleShare() {
     const hash = await encodeShareState(value);
     if (hash.length > MAX_ENCODED_LENGTH) {
@@ -122,15 +175,25 @@ export function ShareButton<T>({ value, apply, persistKey }: ShareButtonProps<T>
     await copy(url, undefined, ui.shareLinkCopied);
   }
 
+  // An entry from the history is checked against the tool's schema like any other incoming state.
+  async function restoreFromHistory(entry: unknown) {
+    const { validateShareState } = await import("@/lib/share-schemas");
+    const valid = validateShareState<T>(persistKey, entry);
+    if (valid !== undefined) applyRef.current(valid);
+  }
+
   return (
-    <Button
-      variant="ghost"
-      size="sm"
-      onClick={handleShare}
-      className="gap-1.5 text-muted-foreground hover:text-foreground"
-    >
-      <Link2 className="size-3.5" />
-      <span className="hidden sm:inline">{ui.share}</span>
-    </Button>
+    <>
+      <InputHistoryMenu persistKey={persistKey} value={value} ready={ready} restore={restoreFromHistory} />
+      <Button
+        variant="ghost"
+        size="sm"
+        onClick={handleShare}
+        className="gap-1.5 text-muted-foreground hover:text-foreground"
+      >
+        <Link2 className="size-3.5" />
+        <span className="sr-only sm:not-sr-only">{ui.share}</span>
+      </Button>
+    </>
   );
 }

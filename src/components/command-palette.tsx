@@ -55,6 +55,14 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
         }
         return;
       }
+      // "?" opens the shortcuts reference. It is a plain key, so it never fires while typing or with a dialog open.
+      if (event.key === "?" && !event.metaKey && !event.ctrlKey && !event.altKey && pathname !== "/shortcuts") {
+        if (!isTyping(event.target as HTMLElement | null) && !document.querySelector("[role=dialog]")) {
+          event.preventDefault();
+          router.push("/shortcuts");
+        }
+        return;
+      }
       if (!(event.metaKey || event.ctrlKey)) return;
 
       if (event.key.toLowerCase() === "k") {

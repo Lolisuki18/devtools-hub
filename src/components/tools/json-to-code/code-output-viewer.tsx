@@ -20,6 +20,8 @@ getLanguageDisplayName,
 getLanguageFileExtension,
 } from "@/lib/json-to-code-utils";
 import { useCopy } from "@/lib/use-copy";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
+import { STRINGS } from "./code-output-viewer.strings";
 
 interface CodeOutputViewerProps {
   code: string;
@@ -37,6 +39,7 @@ export function CodeOutputViewer({
   error,
 }: CodeOutputViewerProps) {
   
+  const ui = useToolStrings(STRINGS);
   const { copy, copiedKey } = useCopy(2000);
   const copied = copiedKey === "main";
 
@@ -80,9 +83,9 @@ export function CodeOutputViewer({
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
-      toast.success(`Đã tải xuống ${filename}`);
+      toast.success(fmt(ui.downloaded, { filename }));
     } catch {
-      toast.error("Không thể tải xuống tệp mã nguồn.");
+      toast.error(ui.downloadFailed);
     }
   };
 
@@ -108,7 +111,7 @@ export function CodeOutputViewer({
           {isGenerating && (
             <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
               <Loader2 className="size-3 animate-spin text-emerald-700 dark:text-emerald-400" />
-              <span>Đang sinh mã...</span>
+              <span>{ui.generating}</span>
             </div>
           )}
         </div>
@@ -117,7 +120,7 @@ export function CodeOutputViewer({
         <div className="flex items-center gap-1.5">
           {code && (
             <span className="hidden sm:inline font-mono text-[11px] text-muted-foreground mr-1" suppressHydrationWarning>
-              {lines.length} dòng • {code.length.toLocaleString("en-US")} ký tự
+              {fmt(ui.stats, { lines: lines.length, chars: code.length.toLocaleString("en-US") })}
             </span>
           )}
 
@@ -127,10 +130,10 @@ export function CodeOutputViewer({
             onClick={handleDownload}
             disabled={!code || !!error || isGenerating}
             className="h-7 text-xs gap-1.5 text-muted-foreground hover:text-foreground"
-            title={`Tải xuống ${typeName}${ext}`}
+            title={fmt(ui.downloadTitle, { name: `${typeName}${ext}` })}
           >
             <Download className="size-3.5" />
-            <span className="hidden sm:inline">Tải về</span>
+            <span className="sr-only sm:not-sr-only">{ui.download}</span>
           </Button>
 
           <Button
@@ -145,7 +148,7 @@ export function CodeOutputViewer({
             ) : (
               <Copy className="size-3.5" />
             )}
-            <span>{copied ? "Đã sao chép" : "Sao chép"}</span>
+            <span>{copied ? ui.copied : ui.copy}</span>
           </Button>
         </div>
       </div>
@@ -158,7 +161,7 @@ export function CodeOutputViewer({
               <Terminal className="size-5" />
             </div>
             <h4 className="text-sm font-semibold text-foreground">
-              Không thể sinh mã nguồn
+              {ui.errorTitle}
             </h4>
             <p className="mt-1 max-w-md text-xs text-muted-foreground font-mono leading-relaxed">
               {error}
@@ -168,7 +171,7 @@ export function CodeOutputViewer({
           <div className="flex h-full flex-col items-center justify-center p-6 text-center text-muted-foreground">
             <FileCode2 className="size-8 opacity-40 mb-2" />
             <p className="text-xs">
-              Nhập hoặc dán chuỗi JSON ở khung bên trái để tự động tạo mã nguồn.
+              {ui.empty}
             </p>
           </div>
         ) : (

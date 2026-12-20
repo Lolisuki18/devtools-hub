@@ -308,3 +308,52 @@ textarea[data-dragging="true"] {
   border-color: var(--color-emerald-500);
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-emerald-500) 30%, transparent);
 }
+
+/* Touch screens: make controls comfortably tappable (about 40px) without changing the dense desktop layout. */
+@media (pointer: coarse) {
+  [data-slot="button"],
+  [role="radio"],
+  [role="tab"],
+  select {
+    min-height: 2.5rem;
+  }
+  [data-slot="button"] {
+    min-width: 2.5rem;
+  }
+  [role="radio"],
+  [role="tab"] {
+    min-width: 2.5rem;
+  }
+  input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  header a,
+  nav a {
+    min-height: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* Respect the "reduce motion" system setting: no looping or sliding animations, no smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* A horizontally scrollable box that shows a soft shadow on the side that still has content (pure CSS, no JS). */
+.scroll-x-hint {
+  overflow-x: auto;
+  background:
+    linear-gradient(to right, var(--card) 30%, transparent) left center / 28px 100% no-repeat local,
+    linear-gradient(to left, var(--card) 30%, transparent) right center / 28px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 0.18), transparent) left center / 10px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 0.18), transparent) right center / 10px 100% no-repeat scroll;
+}

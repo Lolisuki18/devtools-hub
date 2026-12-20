@@ -132,7 +132,7 @@ export function SchemaOutputViewer({
             title={`Download ${schemaName}.${schemaLib}.ts`}
           >
             <Download className="size-3.5" />
-            <span className="hidden sm:inline">
+            <span className="sr-only sm:not-sr-only">
               {ui.download}
             </span>
           </Button>

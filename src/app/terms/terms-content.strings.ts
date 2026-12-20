@@ -19,7 +19,7 @@ export const STRINGS = defineToolStrings(
       "Chúng tôi cấp cho bạn quyền cá nhân, có thể hủy ngang, không độc quyền và không thể chuyển nhượng để sử dụng các tiện ích trên Verdbench phục vụ cho mục đích cá nhân, học tập hoặc công việc kỹ thuật chuyên nghiệp.",
     s2BoxTitle: "Quyền sở hữu dữ liệu của bạn:",
     s2BoxBody:
-      "Mọi dữ liệu bạn nhập vào (mã JSON, cấu trúc cURL, Token JWT, văn bản hoặc khóa mật khẩu) và toàn bộ mã nguồn được sinh ra (TypeScript, C#, Java, Dart, mã băm...) thuộc quyền sở hữu trí tuệ tuyệt đối của bạn. Verdbench không tuyên bố quyền sở hữu hay bản quyền đối với bất kỳ mã nào do bạn tạo ra thông qua nền tảng.",
+      "Mọi dữ liệu bạn nhập vào (mã JSON, cấu trúc cURL, Token JWT, văn bản hoặc khóa mật khẩu) và toàn bộ mã nguồn được sinh ra (TypeScript, C#, Java, Dart, mã băm...) thuộc về bạn. Verdbench không tuyên bố quyền sở hữu hay bản quyền đối với bất kỳ mã nào do bạn tạo ra thông qua nền tảng.",
     s3Title: "3. Tuyên bố miễn trừ bảo đảm (\"Nguyên trạng\" - AS IS)",
     s3Warn: "Quan trọng: Miễn trừ toàn diện",
     s3Body:
@@ -49,7 +49,7 @@ export const STRINGS = defineToolStrings(
       "Chúng tôi có quyền cập nhật hoặc thay đổi các Điều khoản dịch vụ này vào bất kỳ thời điểm nào nhằm phản ánh các cải tiến về tính năng hoặc yêu cầu tuân thủ quy định pháp lý mới. Các thay đổi sẽ có hiệu lực ngay khi được đăng tải trên trang này kèm ngày sửa đổi mới nhất.",
     s9Title: "9. Liên hệ về vấn đề pháp lý",
     s9Body:
-      "Nếu bạn có bất kỳ câu hỏi, thắc mắc hoặc thông báo pháp lý nào liên quan đến các Điều khoản dịch vụ của chúng tôi, xin vui lòng gửi thư cho ban quản trị tại:",
+      "Verdbench do Lê Nguyễn An Ninh phát triển và vận hành. Nếu bạn có bất kỳ câu hỏi, thắc mắc hoặc thông báo pháp lý nào liên quan đến các Điều khoản dịch vụ, xin vui lòng nhắn qua Telegram:",
     backToDashboard: "← Quay lại Trang chủ Verdbench",
     toPrivacy: "Xem Chính sách bảo mật →",
   },
@@ -71,7 +71,7 @@ export const STRINGS = defineToolStrings(
       "We grant you a personal, revocable, non-exclusive and non-transferable right to use the utilities on Verdbench for personal, educational or professional technical work.",
     s2BoxTitle: "You own your data:",
     s2BoxBody:
-      "All data you enter (JSON code, cURL structures, JWTs, text or secret keys) and all generated code (TypeScript, C#, Java, Dart, hashes…) is entirely your own intellectual property. Verdbench claims no ownership or copyright over any code you produce through the platform.",
+      "All data you enter (JSON code, cURL structures, JWTs, text or secret keys) and all generated code (TypeScript, C#, Java, Dart, hashes…) belongs to you. Verdbench claims no ownership or copyright over any code you produce through the platform.",
     s3Title: "3. Disclaimer of warranties (\"AS IS\")",
     s3Warn: "Important: full disclaimer",
     s3Body:
@@ -101,7 +101,7 @@ export const STRINGS = defineToolStrings(
       "We may update or change these Terms of Service at any time to reflect feature improvements or new legal requirements. Changes take effect as soon as they are published on this page with the latest revision date.",
     s9Title: "9. Legal contact",
     s9Body:
-      "If you have any questions or legal notices concerning our Terms of Service, please write to the administrators at:",
+      "Verdbench is built and run by Lê Nguyễn An Ninh. If you have any questions or legal notices concerning these Terms of Service, please message them on Telegram:",
     backToDashboard: "← Back to the Verdbench dashboard",
     toPrivacy: "View the Privacy Policy →",
   }

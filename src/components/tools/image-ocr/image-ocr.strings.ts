@@ -2,6 +2,7 @@ import { defineToolStrings } from "@/lib/i18n/tool-strings";
 
 export const STRINGS = defineToolStrings(
   {
+    previewAlt: "Ảnh xem trước để trích xuất chữ",
     pleaseSelectOrPasteA: "Vui lòng chọn hoặc dán một tệp hình ảnh hợp lệ (PNG, JPG, WebP, BMP...)",
     imageLoadedSuccessfully: "Đã nạp hình ảnh thành công!",
     pleaseSelectOrPasteAn: "Vui lòng chọn hoặc dán hình ảnh trước khi quét!",
@@ -27,6 +28,7 @@ export const STRINGS = defineToolStrings(
     recognizedSuccessfullyInS: "Nhận dạng thành công trong {executionTimeMs}s!",
   },
   {
+    previewAlt: "Image preview for text extraction",
     pleaseSelectOrPasteA: "Please select or paste a valid image file (PNG, JPG, WebP, BMP...)",
     imageLoadedSuccessfully: "Image loaded successfully!",
     pleaseSelectOrPasteAn: "Please select or paste an image first!",

@@ -98,7 +98,7 @@ export function TimestampConverter({ icon }: TimestampConverterProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton persistKey="timestamp-converter"
+          <ShareButton onHandoff={(text) => setRawInput(text)} persistKey="timestamp-converter"
             value={{ rawInput, tz }}
             apply={(s) => {
               if (typeof s?.rawInput === "string") setRawInput(s.rawInput);
@@ -107,7 +107,7 @@ export function TimestampConverter({ icon }: TimestampConverterProps) {
           />
           <Button variant="outline" size="sm" onClick={fillWithNow} className="gap-1.5">
             <Timer className="size-3.5" />
-            <span className="hidden sm:inline">{t.useNow}</span>
+            <span className="sr-only sm:not-sr-only">{t.useNow}</span>
           </Button>
         </>
       }

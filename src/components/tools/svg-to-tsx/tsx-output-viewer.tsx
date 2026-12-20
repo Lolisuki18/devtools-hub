@@ -74,7 +74,7 @@ export function TsxOutputViewer({ code, error, componentName }: TsxOutputViewerP
             className="h-7 gap-1 text-xs text-muted-foreground hover:text-foreground"
           >
             <Download className="size-3" />
-            <span className="hidden sm:inline">{ui.download}</span>
+            <span className="sr-only sm:not-sr-only">{ui.download}</span>
           </Button>
           <Button
             variant="outline"

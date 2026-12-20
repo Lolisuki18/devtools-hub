@@ -497,9 +497,11 @@ export async function verifyJwtSignature(
   }
 
   let alg = "HS256";
+  let kid: string | undefined;
   try {
     const headerObj = JSON.parse(base64UrlDecode(parts[0]));
     alg = headerObj.alg || "HS256";
+    kid = typeof headerObj.kid === "string" ? headerObj.kid : undefined;
   } catch {
     return {
       status: "invalid",
@@ -507,6 +509,9 @@ export async function verifyJwtSignature(
       messageEn: "Invalid token header.",
     };
   }
+
+  // A JWK or a JWKS (JSON) instead of a PEM: pick the key by kid and verify with WebCrypto.
+  if (trimmedKey.startsWith("{")) return verifyWithJwk(parts, alg, kid, trimmedKey);
 
   // Case 1: HMAC Algorithms (HS256, HS384, HS512)
   if (alg === "HS256" || alg === "HS384" || alg === "HS512") {
@@ -611,6 +616,75 @@ export async function verifyJwtSignature(
     messageVi: `Thuật toán "${alg}" hiện chưa được hỗ trợ xác thực trực tiếp trên trình duyệt (chỉ hỗ trợ HMAC và RSA).`,
     messageEn: `Algorithm "${alg}" is not supported for verification in browser (supports HMAC & RSA).`,
   };
+}
+
+type VerifyOutcome = Awaited<ReturnType<typeof verifyJwtSignature>>;
+
+const fail = (messageVi: string, messageEn: string): VerifyOutcome => ({ status: "invalid", messageVi, messageEn });
+
+/** Picks the key of a JWKS that matches the token (kid first; a lone key is used when the token has no kid). */
+export function selectJwk(jwksText: string, kid: string | undefined): { jwk: JsonWebKey & { kid?: string }; keyCount: number } | null {
+  let data: unknown;
+  try {
+    data = JSON.parse(jwksText);
+  } catch {
+    return null;
+  }
+  const record = data as { keys?: unknown } | null;
+  const keys: (JsonWebKey & { kid?: string })[] = Array.isArray(record?.keys) ? (record.keys as (JsonWebKey & { kid?: string })[]) : record && typeof record === "object" ? [record as JsonWebKey] : [];
+  const usable = keys.filter((k) => k && typeof k === "object" && typeof k.kty === "string");
+  if (usable.length === 0) return null;
+  const byKid = kid ? usable.find((k) => k.kid === kid) : undefined;
+  if (byKid) return { jwk: byKid, keyCount: usable.length };
+  if (!kid && usable.length === 1) return { jwk: usable[0], keyCount: 1 };
+  return null;
+}
+
+const JWK_ALGS: Record<string, { import: RsaHashedImportParams | EcKeyImportParams; verify: AlgorithmIdentifier | EcdsaParams; kty: string }> = {
+  RS256: { import: { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, verify: { name: "RSASSA-PKCS1-v1_5" }, kty: "RSA" },
+  RS384: { import: { name: "RSASSA-PKCS1-v1_5", hash: "SHA-384" }, verify: { name: "RSASSA-PKCS1-v1_5" }, kty: "RSA" },
+  RS512: { import: { name: "RSASSA-PKCS1-v1_5", hash: "SHA-512" }, verify: { name: "RSASSA-PKCS1-v1_5" }, kty: "RSA" },
+  PS256: { import: { name: "RSA-PSS", hash: "SHA-256" }, verify: { name: "RSA-PSS", saltLength: 32 } as AlgorithmIdentifier, kty: "RSA" },
+  PS384: { import: { name: "RSA-PSS", hash: "SHA-384" }, verify: { name: "RSA-PSS", saltLength: 48 } as AlgorithmIdentifier, kty: "RSA" },
+  PS512: { import: { name: "RSA-PSS", hash: "SHA-512" }, verify: { name: "RSA-PSS", saltLength: 64 } as AlgorithmIdentifier, kty: "RSA" },
+  ES256: { import: { name: "ECDSA", namedCurve: "P-256" }, verify: { name: "ECDSA", hash: "SHA-256" }, kty: "EC" },
+  ES384: { import: { name: "ECDSA", namedCurve: "P-384" }, verify: { name: "ECDSA", hash: "SHA-384" }, kty: "EC" },
+};
+
+async function verifyWithJwk(parts: string[], alg: string, kid: string | undefined, jwksText: string): Promise<VerifyOutcome> {
+  const picked = selectJwk(jwksText, kid);
+  if (!picked) {
+    return fail(
+      kid ? `Không có khóa nào trong JWKS có kid "${kid}" (token yêu cầu kid này).` : "Token không có kid nên cần đúng một khóa; JWKS này có nhiều khóa hoặc không đọc được.",
+      kid ? `No key in the JWKS has kid "${kid}" (the token asks for it).` : "The token has no kid, so exactly one key is needed; this JWKS has several keys or could not be read."
+    );
+  }
+  const spec = JWK_ALGS[alg];
+  if (!spec) {
+    return { status: "unsupported", messageVi: `Thuật toán "${alg}" chưa được hỗ trợ khi dùng JWK (hỗ trợ RS, PS và ES256/ES384).`, messageEn: `Algorithm "${alg}" is not supported with a JWK (RS, PS and ES256/ES384 are).` };
+  }
+  if (picked.jwk.kty !== spec.kty) {
+    return fail(`Khóa JWK loại ${picked.jwk.kty} không dùng được cho ${alg}.`, `A ${picked.jwk.kty} JWK cannot verify ${alg}.`);
+  }
+  try {
+    // Only the public part is needed; drop private members and key_ops/use so import does not reject the usage.
+    const { kty, n, e, crv, x, y } = picked.jwk;
+    const publicJwk: JsonWebKey = kty === "RSA" ? { kty, n, e } : { kty, crv, x, y };
+    const cryptoKey = await window.crypto.subtle.importKey("jwk", publicJwk, spec.import, false, ["verify"]);
+    const ok = await window.crypto.subtle.verify(
+      spec.verify,
+      cryptoKey,
+      base64UrlToUint8Array(parts[2]) as BufferSource,
+      new TextEncoder().encode(`${parts[0]}.${parts[1]}`) as BufferSource
+    );
+    const keyNote = picked.jwk.kid ? ` (kid ${picked.jwk.kid})` : "";
+    return ok
+      ? { status: "verified", messageVi: `Chữ ký ${alg} hợp lệ với khóa JWKS${keyNote}.`, messageEn: `${alg} signature verified with the JWKS key${keyNote}.` }
+      : fail(`Chữ ký ${alg} không khớp với khóa JWKS${keyNote}, hoặc token đã bị sửa.`, `The ${alg} signature does not match the JWKS key${keyNote}, or the token was modified.`);
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : String(err);
+    return fail("JWK không hợp lệ: " + detail, "Invalid JWK: " + detail);
+  }
 }
 
 export const verifyJwtHmac = verifyJwtSignature;

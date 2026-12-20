@@ -28,10 +28,14 @@ jobs:
         run: npm run lint -- --max-warnings 0
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
-      - name: Unit tests
-        run: npm test
+      # Also checks that every tool's English documentation and every changelog entry has its translation.
+      - name: Unit tests (with coverage floor)
+        run: npm run test:coverage
       - name: Build
         run: npm run build
+      # Fails when a page's first-load JavaScript grows more than 10% over bundle-budget.json.
+      - name: JavaScript size budget
+        run: npm run budget
       - name: Cache production build for E2E
         uses: actions/upload-artifact@v4
         with:
@@ -41,8 +45,14 @@ jobs:
           retention-days: 1
 
   e2e:
+    name: e2e (shard ${{ matrix.shard }}/3)
     needs: check
     runs-on: ubuntu-latest
+    strategy:
+      # Let every shard finish so one failure does not hide the others.
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -50,6 +60,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The build artifact holds only .next; public/vendor (generated, git-ignored) is needed to serve the embeddings tool.
+      - name: Copy vendored AI runtime
+        run: npm run vendor
       - uses: actions/download-artifact@v4
         with:
           name: next-build
@@ -57,19 +70,19 @@ jobs:
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: E2E, accessibility and mobile suites
-        run: npm run test:e2e
+        run: npm run test:e2e -- --shard=${{ matrix.shard }}/3
         env:
           CI: true
       # Baselines are per-platform; this step starts gating once the "Update visual baselines" workflow
       # has committed the Linux screenshots.
       - name: Visual regression
-        if: ${{ hashFiles('e2e/visual.spec.ts-snapshots/*-linux.png') != '' }}
+        if: ${{ matrix.shard == 1 && hashFiles('e2e/visual.spec.ts-snapshots/*-linux.png') != '' }}
         run: npm run test:e2e:visual
         env:
           CI: true
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: playwright-report
+          name: playwright-report-shard-${{ matrix.shard }}
           path: test-results
           retention-days: 7

@@ -104,7 +104,7 @@ export function PasswordGenerator({ icon }: PasswordGeneratorProps) {
           />
           <Button variant="outline" size="sm" onClick={() => setNonce((n) => n + 1)} className="gap-1.5">
             <RefreshCw className="size-3.5" />
-            <span className="hidden sm:inline">{t.generate}</span>
+            <span className="sr-only sm:not-sr-only">{t.generate}</span>
           </Button>
           <Button
             variant="outline"
@@ -114,7 +114,7 @@ export function PasswordGenerator({ icon }: PasswordGeneratorProps) {
             className="gap-1.5"
           >
             <Copy className="size-3.5" />
-            <span className="hidden sm:inline">{t.copyAll}</span>
+            <span className="sr-only sm:not-sr-only">{t.copyAll}</span>
           </Button>
         </>
       }
@@ -122,7 +122,7 @@ export function PasswordGenerator({ icon }: PasswordGeneratorProps) {
         <>
           <span suppressHydrationWarning>{fmt(t.entropy, { bits: Math.round(bits) })}</span>
           <span className={style.text}>{t[strength]}</span>
-          <span className="hidden sm:inline">
+          <span className="sr-only sm:not-sr-only">
             <ShieldCheck className="mr-1 inline size-3" />
             {t.localNote}
           </span>

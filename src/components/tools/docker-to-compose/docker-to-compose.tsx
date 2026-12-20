@@ -229,7 +229,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
             className="gap-1.5"
           >
             <Copy className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-            <span className="hidden sm:inline">
+            <span className="sr-only sm:not-sr-only">
               {ui.copyYaml}
             </span>
           </Button>
@@ -243,7 +243,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
             className="gap-1.5"
           >
             <Download className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-            <span className="hidden sm:inline">
+            <span className="sr-only sm:not-sr-only">
               {ui.download}
             </span>
           </Button>
@@ -256,7 +256,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
             className="gap-1.5 text-muted-foreground hover:text-foreground"
           >
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.clear}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.clear}</span>
           </Button>
         </>
       }
@@ -410,7 +410,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
                 </h3>
               </div>
               <div className="flex items-center gap-1">
-                <Button
+                <Button data-primary-action
                   variant="ghost"
                   size="xs"
                   onClick={handleFormatCommand}
@@ -419,7 +419,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
                   title="Format with backslashes"
                 >
                   <Sparkles className="size-3" />
-                  <span className="hidden sm:inline">
+                  <span className="sr-only sm:not-sr-only">
                     {ui.format}
                   </span>
                 </Button>

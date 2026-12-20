@@ -2,10 +2,13 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { LayoutDashboard } from "lucide-react";
+import { Globe, Info, Keyboard, LayoutDashboard, Moon, Monitor, Newspaper, Play, Sun } from "lucide-react";
+import { useTheme } from "next-themes";
 
 import { STRINGS } from "./command-palette.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
+import { detectPaste } from "@/lib/paste-detect";
+import { queueHandoff } from "@/lib/tool-handoff";
 import {
   Command,
   CommandDialog,
@@ -18,6 +21,7 @@ import {
   CommandShortcut,
 } from "@/components/ui/command";
 import { toolCategories, toolsRegistry } from "@/lib/tools-registry";
+import { normalizeSearch, toolSearchParts } from "@/lib/tool-search";
 import { useLanguage } from "@/components/language-provider";
 import { useFavorites, useRecents } from "@/lib/tool-preferences";
 
@@ -31,9 +35,15 @@ export default function CommandPaletteDialog({
 }) {
   const ui = useToolStrings(STRINGS);
   const router = useRouter();
-  const { dict } = useLanguage();
+  const { dict, language, setLanguage } = useLanguage();
+  const { setTheme } = useTheme();
   const favorites = useFavorites();
   const recents = useRecents();
+  const [search, setSearch] = React.useState("");
+  const suggestions = detectPaste(search).flatMap((s) => {
+    const tool = toolsRegistry.find((t) => t.id === s.toolId);
+    return tool ? [{ ...s, tool }] : [];
+  });
 
   function toolItem(prefix: string, tool: (typeof toolsRegistry)[number]) {
     const title = dict.tools[tool.id].title;
@@ -41,7 +51,7 @@ export default function CommandPaletteDialog({
       <CommandItem
         key={`${prefix}-${tool.id}`}
         value={`${prefix}-${tool.id}`}
-        keywords={[title, tool.id, dict.tools[tool.id].description, dict.categories[tool.category], tool.href.slice(1)]}
+        keywords={[...toolSearchParts(tool.id, title, dict.tools[tool.id].description), normalizeSearch(title), dict.categories[tool.category], tool.href.slice(1)]}
         onSelect={() => navigate(tool.href)}
       >
         <tool.icon />
@@ -56,6 +66,24 @@ export default function CommandPaletteDialog({
     .filter((id) => !favorites.includes(id))
     .flatMap((id) => toolsRegistry.find((t) => t.id === id) ?? []);
 
+  function openWithText(toolId: string, href: string) {
+    queueHandoff(toolId, search.trim());
+    navigate(href);
+  }
+
+  // Words that make an action findable in either language, so "dark" and "toi" both find the dark theme.
+  function actionItem(id: string, label: string, keywords: string[], Icon: typeof Sun, run: () => void) {
+    return (
+      <CommandItem key={id} value={`action-${id}`} keywords={keywords.map(normalizeSearch)} onSelect={() => { onOpenChange(false); run(); }}>
+        <Icon />
+        <span>{label}</span>
+      </CommandItem>
+    );
+  }
+
+  // Read when the palette renders (it mounts fresh each time it opens), so it reflects the page behind it.
+  const mainAction = typeof document === "undefined" ? null : document.querySelector<HTMLButtonElement>("button[data-primary-action]:not([disabled])");
+
   function navigate(href: string) {
     onOpenChange(false);
     router.push(href);
@@ -64,14 +92,39 @@ export default function CommandPaletteDialog({
   return (
       <CommandDialog open={open} onOpenChange={onOpenChange}>
         <Command>
-          <CommandInput placeholder={dict.commandPalette.inputPlaceholder} />
+          <CommandInput placeholder={dict.commandPalette.inputPlaceholder} value={search} onValueChange={setSearch} />
           <CommandList>
-            <CommandEmpty>{dict.commandPalette.empty}</CommandEmpty>
+            {suggestions.length === 0 && <CommandEmpty>{dict.commandPalette.empty}</CommandEmpty>}
+            {suggestions.length > 0 && (
+              <CommandGroup heading={ui.suggestions} forceMount>
+                {suggestions.map(({ tool, kind }) => (
+                  <CommandItem key={`paste-${tool.id}`} value={`paste-${tool.id}`} forceMount onSelect={() => openWithText(tool.id, tool.href)}>
+                    <tool.icon />
+                    <span>{fmt(ui.openWith, { tool: dict.tools[tool.id].title, kind })}</span>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            )}
             <CommandGroup heading={dict.commandPalette.navigate}>
               <CommandItem onSelect={() => navigate("/")}>
                 <LayoutDashboard />
                 <span>{dict.common.dashboard}</span>
               </CommandItem>
+            </CommandGroup>
+            <CommandSeparator />
+            <CommandGroup heading={ui.actions}>
+              {mainAction && actionItem("run", ui.runMain, ["run", "chay", "format", "generate"], Play, () => setTimeout(() => mainAction.click(), 50))}
+              {actionItem("theme-light", ui.themeLight, ["theme", "sang", "light", "giao dien"], Sun, () => setTheme("light"))}
+              {actionItem("theme-dark", ui.themeDark, ["theme", "toi", "dark", "giao dien"], Moon, () => setTheme("dark"))}
+              {actionItem("theme-system", ui.themeSystem, ["theme", "he thong", "system", "auto", "giao dien"], Monitor, () => setTheme("system"))}
+              {language !== "vi" && actionItem("lang-vi", ui.langVi, ["language", "ngon ngu", "vietnamese", "tieng viet", "vi"], Globe, () => setLanguage("vi"))}
+              {language !== "en" && actionItem("lang-en", ui.langEn, ["language", "ngon ngu", "english", "tieng anh", "en"], Globe, () => setLanguage("en"))}
+            </CommandGroup>
+            <CommandSeparator />
+            <CommandGroup heading={ui.pages}>
+              {actionItem("shortcuts", ui.shortcuts, ["keyboard", "phim tat", "hotkey", "shortcut"], Keyboard, () => router.push("/shortcuts"))}
+              {actionItem("changelog", ui.changelog, ["changelog", "nhat ky", "release", "version", "phien ban"], Newspaper, () => router.push("/changelog"))}
+              {actionItem("about", ui.about, ["about", "gioi thieu", "contact", "lien he"], Info, () => router.push("/about"))}
             </CommandGroup>
             {favoriteTools.length > 0 && (
               <>

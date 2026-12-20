@@ -16,8 +16,11 @@ type LucideIcon,
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
-import { KemSandbox } from "./kem-sandbox";
-import { DsaSandbox } from "./dsa-sandbox";
+import dynamic from "next/dynamic";
+
+// The ML-KEM / ML-DSA library is only downloaded when its tab is opened.
+const KemSandbox = dynamic(() => import("./kem-sandbox").then((m) => m.KemSandbox), { ssr: false });
+const DsaSandbox = dynamic(() => import("./dsa-sandbox").then((m) => m.DsaSandbox), { ssr: false });
 import { CryptoSizeMatrix } from "./crypto-size-matrix";
 import { QuantumThreatCard } from "./quantum-threat-card";
 

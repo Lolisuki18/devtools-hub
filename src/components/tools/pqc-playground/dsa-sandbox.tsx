@@ -26,10 +26,10 @@ import {
 generateDsaKeypair,
 signDsaMessage,
 verifyDsaSignature,
-truncateMiddle,
 type DsaKeyPair,
 type DsaSignatureResult,
-} from "@/lib/pqc-utils";
+} from "@/lib/pqc-crypto";
+import { truncateMiddle } from "@/lib/pqc-utils";
 
 const PRESET_MESSAGES = [
   "Ủy nhiệm chi chuyển khoản $500,000 tới tài khoản Post-Quantum #VN-9821",
@@ -133,7 +133,7 @@ export function DsaSandbox() {
             </button>
           </div>
 
-          <Button
+          <Button data-primary-action
             onClick={handleGenerateKeypair}
             size="sm"
             className="gap-1.5 bg-emerald-700 hover:bg-emerald-700 text-white"

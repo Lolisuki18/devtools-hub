@@ -19,6 +19,14 @@ export const STRINGS = defineToolStrings(
     enterSecondTextToCompare: "Nhập đoạn văn bản thứ hai để so sánh độ tương đồng...",
     inferencing: "Đang suy luận AI...",
     generateCompare: "Tạo Embeddings & So sánh",
+    extractError: "Đã xảy ra lỗi khi trích xuất vector embeddings.",
+    modelError: "Lỗi mô hình AI.",
+    workerInit: "Không thể khởi tạo Web Worker cho Transformers.js.",
+    workerUnsupported: "Trình duyệt không hỗ trợ Web Worker ES Module.",
+    swapTitle: "Hoán đổi hai đoạn văn bản",
+    clearTitle: "Xóa nội dung",
+    textA: "Văn bản A",
+    textB: "Văn bản B",
   },
   {
     pleaseProvideBothTextA: "Please provide both Text A and Text B.",
@@ -38,5 +46,13 @@ export const STRINGS = defineToolStrings(
     enterSecondTextToCompare: "Enter second text to compare semantic similarity...",
     inferencing: "Inferencing...",
     generateCompare: "Generate & Compare",
+    extractError: "An error occurred while extracting the embedding vectors.",
+    modelError: "AI model error.",
+    workerInit: "Could not start the Web Worker for Transformers.js.",
+    workerUnsupported: "This browser does not support ES-module Web Workers.",
+    swapTitle: "Swap the two texts",
+    clearTitle: "Clear the text",
+    textA: "Text A",
+    textB: "Text B",
   }
 );

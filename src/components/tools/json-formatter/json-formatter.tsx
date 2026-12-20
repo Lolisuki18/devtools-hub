@@ -1,5 +1,6 @@
 "use client";
 
+import { OpenInMenu } from "@/components/shared/open-in-menu";
 import { DownloadButton } from "@/components/shared/download-button";
 import { useTextFileDrop } from "@/lib/use-file-drop";
 import { useEffect,useMemo,useState,type KeyboardEvent } from "react";
@@ -20,7 +21,10 @@ import { safeParseJson,type ParseResult } from "@/lib/json-utils";
 import { JsonTree } from "@/components/tools/json-formatter/json-tree";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { useLanguage } from "@/components/language-provider";
+import { localizeError } from "@/lib/error-i18n";
 import { useCopy } from "@/lib/use-copy";
+import { cn } from "@/lib/utils";
+import { SegmentedControl } from "@/components/shared/segmented-control";
 
 const SAMPLE_JSON = `{
   "name": "verdbench",
@@ -44,9 +48,10 @@ interface JsonFormatterProps {
 
 export function JsonFormatter({ icon }: JsonFormatterProps) {
   const { copy } = useCopy();
-  const { dict } = useLanguage();
+  const { dict, language } = useLanguage();
   const t = dict.jsonFormatter;
   const [input, setInput] = useState(SAMPLE_JSON);
+  const [pane, setPane] = useState<"input" | "output">("input");
   const [parseResult, setParseResult] = useState<ParseResult | null>(null);
   const [parsedInput, setParsedInput] = useState<string | null>(null);
 
@@ -117,13 +122,14 @@ export function JsonFormatter({ icon }: JsonFormatterProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton persistKey="json-formatter"
+          <OpenInMenu text={input} targets={["json-path-tester","json-to-code","json-to-zod","json-schema-validator","json-csv-converter","env-json-converter"]} />
+          <ShareButton onHandoff={(text) => setInput(text)} persistKey="json-formatter"
             value={input}
             apply={(s) => {
               if (typeof s === "string") setInput(s);
             }}
           />
-          <Button variant="outline" size="sm" onClick={handleFormat} className="gap-1.5">
+          <Button data-primary-action variant="outline" size="sm" onClick={handleFormat} className="gap-1.5">
             <Wand2 className="size-3.5" />
             {t.format}
           </Button>
@@ -172,12 +178,23 @@ export function JsonFormatter({ icon }: JsonFormatterProps) {
         </>
       }
     >
-      <div className="grid h-full min-h-0 flex-1 grid-cols-1 gap-4 p-4 lg:grid-cols-2">
-        <div className="flex h-full min-h-0 flex-1 flex-col gap-2">
-          <div className="flex shrink-0 items-center justify-between">
+      {/* On a phone the two panes are tabs (one at a time, each full height); from lg up they sit side by side. */}
+      <div className="grid h-full min-h-0 flex-1 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] gap-3 p-4 lg:grid-cols-2 lg:grid-rows-1 lg:gap-4">
+        <SegmentedControl
+          label={`${dict.common.input} / ${dict.common.output}`}
+          value={pane}
+          onChange={setPane}
+          className="w-full lg:hidden [&>button]:flex-1"
+          options={[
+            { value: "input", label: dict.common.input },
+            { value: "output", label: dict.common.output },
+          ]}
+        />
+        <div className={cn("h-full min-h-0 flex-1 flex-col gap-2", pane === "input" ? "flex" : "hidden lg:flex")}>
+          <div className="hidden shrink-0 items-center justify-between lg:flex">
             <h2 className="text-sm font-medium text-muted-foreground">{dict.common.input}</h2>
           </div>
-          <div className="relative min-h-[350px] lg:min-h-0 flex-1">
+          <div className="relative min-h-[240px] lg:min-h-0 flex-1">
             <Textarea {...fileDrop}
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -189,12 +206,12 @@ export function JsonFormatter({ icon }: JsonFormatterProps) {
           </div>
         </div>
 
-        <div className="flex h-full min-h-0 flex-1 flex-col gap-2">
-          <div className="flex shrink-0 items-center justify-between">
+        <div className={cn("h-full min-h-0 flex-1 flex-col gap-2", pane === "output" ? "flex" : "hidden lg:flex")}>
+          <div className="hidden shrink-0 items-center justify-between lg:flex">
             <h2 className="text-sm font-medium text-muted-foreground">{dict.common.output}</h2>
           </div>
 
-          <div className="relative min-h-[350px] lg:min-h-0 flex-1">
+          <div className="relative min-h-[240px] lg:min-h-0 flex-1">
             <div className="absolute inset-0 overflow-hidden rounded-md border border-input bg-muted/20">
               {isLargeInput && isStale ? (
                 <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-muted-foreground">
@@ -218,7 +235,7 @@ export function JsonFormatter({ icon }: JsonFormatterProps) {
                     {parseResult.error.line !== undefined
                       ? `${t.line} ${parseResult.error.line}, ${t.column} ${parseResult.error.column}: `
                       : ""}
-                    {parseResult.error.message}
+                    {localizeError(parseResult.error.message, language)}
                   </p>
                 </div>
               ) : parseResult?.success ? (

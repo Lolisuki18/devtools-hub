@@ -1,0 +1,41 @@
+name: Price table reminder
+
+# The AI Tokenizer's prices are typed in by hand from the providers' pricing pages. A unit test turns red after 90 days,
+# but only when someone runs it; this opens an issue once the table is 60 days old so the refresh is not forgotten.
+on:
+  schedule:
+    - cron: "0 3 * * 1" # Mondays 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Measure the age of the price table
+        id: age
+        run: node scripts/price-staleness.cjs --max 60
+
+      - name: Open an issue, or comment on the open one
+        if: steps.age.outputs.stale == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AGE: ${{ steps.age.outputs.age }}
+          CHECKED: ${{ steps.age.outputs.date }}
+        run: |
+          gh label create price-table --description "AI model price table needs a refresh" --color FBCA04 || true
+          body="The prices in src/lib/ai-tokenizer-utils.ts were last checked on ${CHECKED} (${AGE} days ago). Compare them with the providers' pricing pages, update the table and PRICES_CHECKED_AT, and close this issue. The unit test fails once the table is 90 days old."
+          existing=$(gh issue list --label price-table --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "Still stale: ${AGE} days since the last check (${CHECKED})."
+          else
+            gh issue create --title "Refresh the AI model price table" --label price-table --body "$body"
+          fi

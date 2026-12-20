@@ -2,7 +2,7 @@ import { defineToolStrings } from "@/lib/i18n/tool-strings";
 
 export const STRINGS = defineToolStrings(
   {
-    contactTitle: "Liên hệ: leninh2004@gmail.com",
+    contactTitle: "Liên hệ qua Telegram: @LOLISUKI18",
     settingsImported: "Đã nhập cài đặt",
     invalidSettingsFile: "Tệp cài đặt không hợp lệ",
     removeFromFavorites: "Bỏ yêu thích",
@@ -15,9 +15,10 @@ export const STRINGS = defineToolStrings(
     about: "Giới thiệu",
     shortcuts: "Phím tắt",
     privacy: "Bảo mật",
+    installApp: "Cài ứng dụng",
   },
   {
-    contactTitle: "Contact: leninh2004@gmail.com",
+    contactTitle: "Contact on Telegram: @LOLISUKI18",
     settingsImported: "Settings imported",
     invalidSettingsFile: "Invalid settings file",
     removeFromFavorites: "Remove from favorites",
@@ -30,5 +31,6 @@ export const STRINGS = defineToolStrings(
     about: "About",
     shortcuts: "Shortcuts",
     privacy: "Privacy",
+    installApp: "Install app",
   }
 );

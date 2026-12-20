@@ -14,29 +14,11 @@ export function looksBinary(bytes: Uint8Array): boolean {
   return false;
 }
 
-/**
- * Lets a text field accept a dropped text file: `<Textarea {...fileDrop} />`.
- * Reads the file locally (never uploaded), refuses binary / >5 MB files and highlights the field while dragging
- * (the shared Textarea styles `data-dragging`).
- */
-export function useTextFileDrop(onText: (text: string, file: File) => void) {
+/** Reads a chosen or dropped text file locally and hands its text on; refuses binary and >5 MB files with a toast. */
+export function useTextFileLoader(onText: (text: string, file: File) => void) {
   const { dict } = useLanguage();
-  const [dragging, setDragging] = useState(false);
-
-  const onDragOver = useCallback((e: DragEvent) => {
-    if (!Array.from(e.dataTransfer.types).includes("Files")) return;
-    e.preventDefault();
-    setDragging(true);
-  }, []);
-
-  const onDragLeave = useCallback(() => setDragging(false), []);
-
-  const onDrop = useCallback(
-    async (e: DragEvent) => {
-      setDragging(false);
-      const file = e.dataTransfer.files?.[0];
-      if (!file) return;
-      e.preventDefault();
+  return useCallback(
+    async (file: File) => {
       if (file.size > MAX_BYTES) {
         toast.error(dict.common.fileTooLarge);
         return;
@@ -54,6 +36,35 @@ export function useTextFileDrop(onText: (text: string, file: File) => void) {
       }
     },
     [dict, onText]
+  );
+}
+
+/**
+ * Lets a text field accept a dropped text file: `<Textarea {...fileDrop} />`.
+ * Reads the file locally (never uploaded), refuses binary / >5 MB files and highlights the field while dragging
+ * (the shared Textarea styles `data-dragging`).
+ */
+export function useTextFileDrop(onText: (text: string, file: File) => void) {
+  const [dragging, setDragging] = useState(false);
+  const load = useTextFileLoader(onText);
+
+  const onDragOver = useCallback((e: DragEvent) => {
+    if (!Array.from(e.dataTransfer.types).includes("Files")) return;
+    e.preventDefault();
+    setDragging(true);
+  }, []);
+
+  const onDragLeave = useCallback(() => setDragging(false), []);
+
+  const onDrop = useCallback(
+    async (e: DragEvent) => {
+      setDragging(false);
+      const file = e.dataTransfer.files?.[0];
+      if (!file) return;
+      e.preventDefault();
+      await load(file);
+    },
+    [load]
   );
 
   return { onDragOver, onDragLeave, onDrop, "data-dragging": dragging ? "true" : undefined } as const;

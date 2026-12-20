@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { MAX_STEPS, STEP_IDS } from "./pipeline-steps";
 import { SQL_DIALECTS } from "./sql-formatter-utils";
 
 /**
@@ -43,7 +44,7 @@ export const SHARE_SCHEMAS: Record<string, z.ZodType<unknown>> = {
   "chmod-calculator": partial({ octal: z.string().regex(/^[0-7]{3,4}$/), path: short, recursive: bool }),
   "contrast-checker": partial({ foreground: short, background: short }),
   "cron-generator": z.string().max(200),
-  "cron-visualizer": partial({ expression: z.string().max(200), tz: short }),
+  "cron-visualizer": partial({ expression: z.string().max(200), tz: short, scheduleTz: short, zones: z.array(short).max(12) }),
   "csp-builder": plainJson(4),
   "css-to-tailwind": partial({ rawCss: text, format: z.enum(["classString", "htmlElement", "jsxElement"]) }),
   "curl-to-code": partial({
@@ -131,6 +132,91 @@ export const SHARE_SCHEMAS: Record<string, z.ZodType<unknown>> = {
     count: z.union([z.literal(1), z.literal(5), z.literal(10)]),
   }),
   "json-schema-validator": partial({ schema: text, data: text }),
+  "case-converter": text,
+  "json-path-tester": partial({ json: text, expression: text }),
+  "pem-decoder": text,
+  "qr-code-generator": partial({
+    kind: z.enum(["text", "url", "wifi", "email", "phone"]),
+    fields: partial({
+      text: z.string().max(8000),
+      url: z.string().max(4000),
+      wifiSsid: short,
+      wifiPassword: short,
+      wifiSecurity: z.enum(["WPA", "WEP", "nopass"]),
+      wifiHidden: bool,
+      emailTo: short,
+      emailSubject: z.string().max(1000),
+      emailBody: z.string().max(4000),
+      phone: short,
+    }),
+    options: partial({
+      errorLevel: z.enum(["L", "M", "Q", "H"]),
+      margin: z.number().int().min(0).max(10),
+      size: z.number().int().min(128).max(2048),
+      dark: z.string().regex(/^#[0-9a-f]{6}$/i),
+      light: z.string().regex(/^#[0-9a-f]{6}$/i),
+    }),
+  }),
+  "hmac-generator": partial({
+    message: text,
+    keyEncoding: z.enum(["text", "hex", "base64"]),
+    algorithm: z.enum(["SHA-1", "SHA-256", "SHA-384", "SHA-512"]),
+    output: z.enum(["hex", "base64", "base64url"]),
+    expected: short,
+  }),
+  "base-converter": text,
+  "slug-maker": partial({
+    input: text,
+    separator: z.enum(["-", "_", "."]),
+    lowercase: z.boolean(),
+    maxLength: z.number().int().min(0).max(200),
+    stopWords: short,
+    unique: z.boolean(),
+  }),
+  "text-stats": text,
+  "gitignore-generator": partial({
+    selected: z.array(short).max(200),
+    custom: text,
+  }),
+  "fetch-to-curl": text,
+  "html-entity-unicode": partial({
+    input: text,
+    direction: z.enum(["encode", "decode"]),
+    format: z.enum(["html-minimal", "html-named", "html-dec", "html-hex", "js", "es6", "python", "percent-u", "css"]),
+    onlyNonAscii: bool,
+  }),
+  "id-toolkit": partial({
+    mode: z.enum(["inspect", "generate"]),
+    text: text,
+    kind: z.enum(["nanoid", "ksuid"]),
+    size: z.number().int().min(1).max(256),
+    count: z.number().int().min(1).max(100),
+    alphabetKey: z.enum(["default", "hex", "numbers", "safe", "custom"]),
+    perHour: z.number().finite().min(0),
+  }),
+  "color-converter": text,
+  "cidr-calculator": text,
+  "json-csv-converter": partial({
+    mode: z.enum(["json-to-csv", "csv-to-json"]),
+    input: text,
+    delimiter: z.enum(["auto", ",", ";", "\t", "|"]),
+    header: bool,
+    flatten: bool,
+    typed: bool,
+    unflatten: bool,
+    indent: z.union([z.literal(2), z.literal(4)]),
+  }),
+  "env-json-converter": partial({
+    mode: z.enum(["env-to-json", "json-to-env"]),
+    input: text,
+    expand: bool,
+    typed: bool,
+    nest: bool,
+    upper: bool,
+    exportPrefix: bool,
+    indent: z.union([z.literal(2), z.literal(4)]),
+  }),
+  "pipeline-builder": z.object({ input: text, steps: z.array(z.enum(STEP_IDS)).max(MAX_STEPS) }),
   // @new-tool-schema
 };
 

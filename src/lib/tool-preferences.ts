@@ -7,6 +7,9 @@ const RECENTS_KEY = "devtools-hub-recents";
 const LANGUAGE_KEY = "devtools-hub-language";
 const THEME_KEY = "theme";
 const MAX_RECENTS = 5;
+const SIDEBAR_KEY = "devtools-hub-sidebar-collapsed";
+const TOOL_STATE_PREFIX = "devtools-hub-state:";
+const MAX_TOOL_STATE_CHARS = 200_000;
 const CHANGE_EVENT = "devtools-hub-prefs-change";
 const EMPTY: string[] = [];
 
@@ -17,6 +20,10 @@ export interface ExportedSettings {
   recents: string[];
   language?: string;
   theme?: string;
+  /** Sidebar categories folded away. Added after v1 shipped; older files simply lack it. */
+  collapsedCategories?: string[];
+  /** Remembered options and input of each tool, keyed by tool id. Same format the tools store in localStorage. */
+  toolState?: Record<string, unknown>;
 }
 
 function readList(key: string): string[] {
@@ -79,6 +86,20 @@ export function toggleFavorite(toolId: string) {
   writeList(FAVORITES_KEY, current.includes(toolId) ? current.filter((id) => id !== toolId) : [...current, toolId]);
 }
 
+function readToolState(): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (!key.startsWith(TOOL_STATE_PREFIX)) continue;
+      const raw = localStorage.getItem(key);
+      if (raw) out[key.slice(TOOL_STATE_PREFIX.length)] = JSON.parse(raw);
+    }
+  } catch {
+    // unreadable entries are skipped
+  }
+  return out;
+}
+
 export function buildSettingsExport(): ExportedSettings {
   const read = (key: string) => {
     try {
@@ -94,6 +115,8 @@ export function buildSettingsExport(): ExportedSettings {
     recents: readList(RECENTS_KEY),
     language: read(LANGUAGE_KEY),
     theme: read(THEME_KEY),
+    collapsedCategories: readList(SIDEBAR_KEY),
+    toolState: readToolState(),
   };
 }
 
@@ -114,6 +137,18 @@ export function applySettingsImport(raw: string, validToolIds: Set<string>): boo
   writeList(RECENTS_KEY, clean(data.recents).slice(0, MAX_RECENTS));
   if (data.language === "vi" || data.language === "en") writeRaw(LANGUAGE_KEY, data.language);
   if (data.theme === "light" || data.theme === "dark" || data.theme === "system") writeRaw(THEME_KEY, data.theme);
+  if (Array.isArray(data.collapsedCategories)) writeList(SIDEBAR_KEY, data.collapsedCategories.filter((c): c is string => typeof c === "string").slice(0, 20));
+  if (data.toolState && typeof data.toolState === "object" && !Array.isArray(data.toolState)) {
+    for (const [id, value] of Object.entries(data.toolState)) {
+      if (!validToolIds.has(id)) continue;
+      try {
+        const json = JSON.stringify(value);
+        if (json && json.length <= MAX_TOOL_STATE_CHARS) localStorage.setItem(TOOL_STATE_PREFIX + id, json);
+      } catch {
+        // skip entries that cannot be stored
+      }
+    }
+  }
   return true;
 }
 

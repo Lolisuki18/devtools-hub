@@ -17,6 +17,8 @@ Trash2,
 FileText,
 } from "lucide-react";
 import { useCopy } from "@/lib/use-copy";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
+import { STRINGS } from "./curl-parsed-summary.strings";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { type ParsedCurl } from "@/lib/curl-to-code-utils";
@@ -35,6 +37,7 @@ interface CurlParsedSummaryProps {
 }
 
 export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProps) {
+  const ui = useToolStrings(STRINGS);
   const { copy } = useCopy();
   const [isOpen, setIsOpen] = useState(true);
   const [showBody, setShowBody] = useState(false);
@@ -229,7 +232,7 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
                   size="xs"
                   onClick={() => setShowAuthToken(!showAuthToken)}
                   className="h-6 w-6 p-0 text-amber-800 dark:text-amber-300 hover:bg-amber-500/20 cursor-pointer"
-                  title={showAuthToken ? "Ẩn token để bảo mật khi livestream" : "Hiện toàn bộ token"}
+                  title={showAuthToken ? ui.hideToken : ui.showToken}
                 >
                   {showAuthToken ? (
                     <EyeOff className="size-3.5" />
@@ -244,11 +247,11 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
                   onClick={() => {
                     const textToCopy = parsed.auth?.token || parsed.auth?.raw || "";
                     if (textToCopy) {
-                      void copy(textToCopy, undefined, "Đã sao chép token vào clipboard");
+                      void copy(textToCopy, undefined, ui.tokenCopied);
                     }
                   }}
                   className="h-6 w-6 p-0 text-amber-800 dark:text-amber-300 hover:bg-amber-500/20 cursor-pointer"
-                  title="Sao chép token"
+                  title={ui.copyToken}
                 >
                   <Copy className="size-3" />
                 </Button>
@@ -260,7 +263,7 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
           {parsed.insecure && (
             <div className="flex items-center gap-2 rounded bg-rose-500/10 border border-rose-500/20 px-2 py-1 text-[11px] text-rose-800 dark:text-rose-300">
               <ShieldAlert className="size-3.5 shrink-0" />
-              <span>Bỏ qua kiểm tra chứng chỉ SSL (-k / --insecure)</span>
+              <span>{ui.insecure}</span>
             </div>
           )}
 
@@ -271,7 +274,7 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
                 <ListFilter className="size-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>Query Parameters:</span>
                 <span className="font-mono text-[10px] text-muted-foreground bg-muted px-1.5 py-0.2 rounded font-normal">
-                  {activeParamsCount} đang bật
+                  {fmt(ui.activeParams, { count: activeParamsCount })}
                 </span>
               </div>
 
@@ -282,13 +285,13 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
                 className="h-5 px-1.5 text-[10px] text-emerald-700 dark:text-emerald-400 hover:text-emerald-600 hover:bg-emerald-500/10 gap-1 font-medium"
               >
                 <Plus className="size-3" />
-                <span>Thêm param</span>
+                <span>{ui.addParam}</span>
               </Button>
             </div>
 
             {queryParamsList.length === 0 ? (
               <p className="text-[11px] text-muted-foreground italic pl-1">
-                Không có query parameters. Nhấn &quot;Thêm param&quot; để bổ sung tham số URL.
+                {ui.noParams}
               </p>
             ) : (
               <div className="flex flex-col gap-1">
@@ -308,7 +311,7 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
                       checked={param.enabled}
                       onChange={() => handleToggleParam(idx)}
                       className="size-3.5 rounded border-input text-emerald-700 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer accent-emerald-600 shrink-0"
-                      title={param.enabled ? "Tắt param này" : "Bật param này"}
+                      title={param.enabled ? ui.disableParam : ui.enableParam}
                     />
 
                     {/* Param Key Input */}
@@ -337,7 +340,7 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
                       size="xs"
                       onClick={() => handleDeleteParam(idx)}
                       className="h-6 w-6 p-0 text-muted-foreground hover:text-destructive hover:bg-destructive/10 shrink-0 cursor-pointer"
-                      title="Xóa tham số này"
+                      title={ui.deleteParam}
                     >
                       <Trash2 className="size-3" />
                     </Button>
@@ -384,7 +387,7 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
                   onClick={() => setShowBody(!showBody)}
                   className="h-5 px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
                 >
-                  {showBody ? "Thu gọn" : "Xem nội dung"}
+                  {showBody ? ui.collapse : ui.viewBody}
                 </Button>
               </div>
 

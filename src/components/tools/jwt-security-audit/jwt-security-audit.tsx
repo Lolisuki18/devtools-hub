@@ -1,5 +1,7 @@
 "use client";
 
+import { OpenInMenu } from "@/components/shared/open-in-menu";
+import { useHandoff } from "@/lib/use-handoff";
 import { useTextFileDrop } from "@/lib/use-file-drop";
 import { STRINGS } from "./jwt-security-audit.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
@@ -20,6 +22,7 @@ import { ToolLayout } from "@/components/layout/tool-layout";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
+import { localizeError } from "@/lib/error-i18n";
 import { useCopy } from "@/lib/use-copy";
 import {
 DropdownMenu,
@@ -53,6 +56,7 @@ export function JwtSecurityAudit({
   const { language } = useLanguage();
 
   const [rawToken, setRawToken] = useState<string>(JWT_PRESETS[0].token);
+  useHandoff("jwt-security-audit", (text) => setRawToken(text.trim()));
   const [activePreset, setActivePreset] = useState<string>(JWT_PRESETS[0].id);
   const [copiedSection, setCopiedSection] = useState<string | null>(null);
   const [defaultSecret, setDefaultSecret] = useState<string>(
@@ -164,6 +168,7 @@ export function JwtSecurityAudit({
       icon={Icon}
       actions={
         <>
+          <OpenInMenu text={rawToken} targets={["jwt-decoder"]} />
           {/* Presets dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger
@@ -300,7 +305,7 @@ export function JwtSecurityAudit({
                 {errorMsg && (
                   <div className="p-2.5 rounded-lg border border-destructive/30 bg-destructive/10 text-destructive text-xs flex items-start gap-2">
                     <AlertCircle className="size-4 shrink-0 mt-0.5" />
-                    <span className="flex-1 leading-relaxed">{errorMsg}</span>
+                    <span className="flex-1 leading-relaxed">{localizeError(errorMsg, language)}</span>
                   </div>
                 )}
               </div>

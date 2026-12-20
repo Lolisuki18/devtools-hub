@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     toolName: "Trình tạo Content Security Policy (CSP Builder)",
     category: "Nhóm Bảo mật (Security)",
     overview:
-      "Content Security Policy (CSP) là lớp phòng thủ bảo mật HTTP tiêu chuẩn hàng đầu, cho phép chủ website quy định chính xác những tài nguyên nào (JavaScript, CSS, hình ảnh, iframe, kết nối API) được phép tải và thực thi trên trình duyệt của người dùng. Thiếu vắng CSP hoặc cấu hình sai cú pháp khiến website dễ bị tấn công Cross-Site Scripting (XSS), chèn mã độc lén lút, và Clickjacking. Đặc biệt với các website đăng ký hoặc đang phân phối Google AdSense, việc áp dụng CSP chuẩn xác giúp bảo vệ trang web khỏi các tiện ích mở rộng chèn quảng cáo lậu (ad injection), ngăn chặn click fraud và đáp ứng tiêu chuẩn an toàn kỹ thuật của Google. Công cụ 'CSP Builder' của Verdbench cung cấp giao diện trực quan, kiểm tra cú pháp và sinh code sẵn sàng cho Next.js (headers/middleware), Nginx và thẻ HTML <meta>.",
+      "Content Security Policy (CSP) là lớp phòng thủ bảo mật HTTP tiêu chuẩn hàng đầu, cho phép chủ website quy định chính xác những tài nguyên nào (JavaScript, CSS, hình ảnh, iframe, kết nối API) được phép tải và thực thi trên trình duyệt của người dùng. Thiếu vắng CSP hoặc cấu hình sai cú pháp khiến website dễ bị tấn công Cross-Site Scripting (XSS), chèn mã độc lén lút, và Clickjacking. Đặc biệt với các website đăng ký hoặc đang phân phối Google AdSense, việc áp dụng CSP chuẩn xác giúp giảm nguy cơ mã độc XSS và việc nhúng lén trang của bạn, những thứ có thể làm sai lệch quảng cáo hiển thị. Công cụ 'CSP Builder' của Verdbench cung cấp giao diện trực quan, kiểm tra cú pháp và sinh code sẵn sàng cho Next.js (headers/middleware), Nginx và thẻ HTML <meta>.",
     features: [
       {
         title: "Trực quan & Xử lý 100% Client-Side",
@@ -84,7 +84,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         question: "Tại sao CSP lại quan trọng đối với website chạy Google AdSense?",
         answer:
-          "Google AdSense yêu cầu môi trường hiển thị quảng cáo an toàn và đáng tin cậy. Nếu website bị chèn mã độc XSS hoặc tiện ích mở rộng của người dùng tự ý tiêm quảng cáo lạ (Ad Injection) đè lên banner AdSense, tài khoản của bạn có nguy cơ bị phạt do vi phạm chính sách hoặc phát sinh lượt nhấp chuột không hợp lệ (Invalid Traffic). Một chính sách CSP chuẩn xác bảo vệ vị trí hiển thị quảng cáo, ngăn chặn việc nhúng lén qua iframe (Clickjacking) và đảm bảo các đoạn mã của AdSense chạy đúng nguồn quy định.",
+          "Google AdSense yêu cầu môi trường hiển thị quảng cáo an toàn và đáng tin cậy. Nếu website bị chèn mã độc XSS, hoặc bị nhúng lén trong một iframe để lừa người dùng nhấp chuột, quảng cáo và lượt nhấp có thể bị sai lệch và gây rủi ro cho tài khoản của bạn. Hãy đối chiếu với chính sách AdSense hiện hành của Google. Một chính sách CSP chuẩn xác bảo vệ vị trí hiển thị quảng cáo, ngăn chặn việc nhúng lén qua iframe (Clickjacking) và đảm bảo các đoạn mã của AdSense chạy đúng nguồn quy định.",
       },
       {
         question: "Sự khác biệt giữa chế độ Enforce và Report-Only là gì?",

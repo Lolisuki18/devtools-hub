@@ -20,6 +20,7 @@ import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
+import { localizeError } from "@/lib/error-i18n";
 import { useCopy } from "@/lib/use-copy";
 import {
 generateSchemas,
@@ -202,7 +203,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
       icon={icon}
       actions={
         <>
-          <ShareButton persistKey="json-to-zod"
+          <ShareButton onHandoff={(text) => setRawJson(text)} persistKey="json-to-zod"
             value={{ rawJson, options, activeTab }}
             apply={(s) => {
               if (typeof s?.rawJson === "string") setRawJson(s.rawJson);
@@ -250,7 +251,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
             className="gap-1.5"
           >
             <Copy className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-            <span className="hidden sm:inline">
+            <span className="sr-only sm:not-sr-only">
               {ui.copySchema}
             </span>
           </Button>
@@ -264,7 +265,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
             className="gap-1.5"
           >
             <Download className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-            <span className="hidden sm:inline">
+            <span className="sr-only sm:not-sr-only">
               {ui.download}
             </span>
           </Button>
@@ -277,7 +278,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
             className="gap-1.5 text-muted-foreground hover:text-foreground"
           >
             <Eraser className="size-3.5" />
-            <span className="hidden sm:inline">{dict.common.clear}</span>
+            <span className="sr-only sm:not-sr-only">{dict.common.clear}</span>
           </Button>
         </>
       }
@@ -411,7 +412,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
                 </h3>
               </div>
               <div className="flex items-center gap-1">
-                <Button
+                <Button data-primary-action
                   variant="ghost"
                   size="xs"
                   onClick={handleFormatJson}
@@ -420,7 +421,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
                   title="Format JSON"
                 >
                   <Sparkles className="size-3" />
-                  <span className="hidden sm:inline">Format</span>
+                  <span className="sr-only sm:not-sr-only">Format</span>
                 </Button>
                 <Button
                   variant="ghost"
@@ -468,7 +469,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
               <div className="flex items-center gap-2 rounded-md bg-destructive/10 border border-destructive/20 px-3 py-1.5 text-xs text-destructive shrink-0">
                 <AlertCircle className="size-3.5 shrink-0" />
                 <span className="font-mono text-[11px] leading-snug">
-                  {jsonValidation.error}
+                  {localizeError(jsonValidation.error, language)}
                 </span>
               </div>
             )}

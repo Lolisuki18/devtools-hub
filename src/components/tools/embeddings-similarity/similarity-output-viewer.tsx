@@ -58,14 +58,14 @@ export function SimilarityOutputViewer({
 
   const handleCopyReport = async () => {
     if (!result) return;
-    const report = `Verdbench AI - Phân tích Cosine Similarity
-Mô hình: Xenova/all-MiniLM-L6-v2 (384 chiều)
-Điểm số Cosine: ${result.similarity.toFixed(4)} (${percentage}%)
-Đánh giá: ${language === "vi" ? levelInfo?.descriptionVi : levelInfo?.descriptionEn}
-Thời gian suy luận: ${result.executionTimeMs}ms
+    const report = `${ui.reportTitle}
+${ui.reportModel}
+${ui.reportScore}: ${result.similarity.toFixed(4)} (${percentage}%)
+${ui.reportAssessment}: ${language === "vi" ? levelInfo?.descriptionVi : levelInfo?.descriptionEn}
+${ui.reportTime}: ${result.executionTimeMs}ms
 
-Vector A (5 số đầu): ${formatVectorPreview(result.vectorA, 5)}
-Vector B (5 số đầu): ${formatVectorPreview(result.vectorB, 5)}
+${ui.reportVecA}: ${formatVectorPreview(result.vectorA, 5)}
+${ui.reportVecB}: ${formatVectorPreview(result.vectorB, 5)}
 `;
     if (await copy(report, undefined, ui.copiedSimilarityReport)) {
       setCopiedReport(true);
@@ -107,7 +107,7 @@ Vector B (5 số đầu): ${formatVectorPreview(result.vectorB, 5)}
             ) : (
               <Copy className="size-3.5" />
             )}
-            <span className="hidden sm:inline">
+            <span className="sr-only sm:not-sr-only">
               {copiedReport
                 ? ui.copied
                 : ui.copyReport}
@@ -168,12 +168,12 @@ Vector B (5 số đầu): ${formatVectorPreview(result.vectorB, 5)}
                   >
                     {language === "vi"
                       ? levelInfo.level === "high"
-                        ? "Rất tương đồng"
+                        ? ui.lvlHigh
                         : levelInfo.level === "moderate"
-                        ? "Tương đồng khá"
+                        ? ui.lvlModerate
                         : levelInfo.level === "low"
-                        ? "Ít liên quan"
-                        : "Không liên quan"
+                        ? ui.lvlLow
+                        : ui.lvlNone
                       : levelInfo.level.toUpperCase()}
                   </Badge>
                 )}
@@ -190,9 +190,9 @@ Vector B (5 số đầu): ${formatVectorPreview(result.vectorB, 5)}
                   />
                 </div>
                 <div className="flex justify-between text-[10px] font-mono text-muted-foreground">
-                  <span>0% (Khác biệt)</span>
-                  <span>50% (Trung bình)</span>
-                  <span>100% (Giống hệt)</span>
+                  <span>{ui.scaleLow}</span>
+                  <span>{ui.scaleMid}</span>
+                  <span>{ui.scaleHigh}</span>
                 </div>
               </div>
 
@@ -246,7 +246,7 @@ Vector B (5 số đầu): ${formatVectorPreview(result.vectorB, 5)}
                       className="h-6 text-[11px] gap-1 px-2"
                     >
                       {copiedA ? <Check className="size-3 text-emerald-700 dark:text-emerald-400" /> : <Copy className="size-3" />}
-                      <span>{copiedA ? "Đã chép" : "Copy"}</span>
+                      <span>{copiedA ? ui.copiedVec : ui.copyVec}</span>
                     </Button>
                     <Button
                       variant="ghost"
@@ -255,7 +255,7 @@ Vector B (5 số đầu): ${formatVectorPreview(result.vectorB, 5)}
                       className="h-6 text-[11px] gap-1 px-2"
                     >
                       {showFullVectorA ? <ChevronUp className="size-3" /> : <ChevronDown className="size-3" />}
-                      <span>{showFullVectorA ? "Thu gọn" : "Xem đủ"}</span>
+                      <span>{showFullVectorA ? ui.collapseVec : ui.expandVec}</span>
                     </Button>
                   </div>
                 </div>
@@ -287,7 +287,7 @@ Vector B (5 số đầu): ${formatVectorPreview(result.vectorB, 5)}
                       className="h-6 text-[11px] gap-1 px-2"
                     >
                       {copiedB ? <Check className="size-3 text-emerald-700 dark:text-emerald-400" /> : <Copy className="size-3" />}
-                      <span>{copiedB ? "Đã chép" : "Copy"}</span>
+                      <span>{copiedB ? ui.copiedVec : ui.copyVec}</span>
                     </Button>
                     <Button
                       variant="ghost"
@@ -296,7 +296,7 @@ Vector B (5 số đầu): ${formatVectorPreview(result.vectorB, 5)}
                       className="h-6 text-[11px] gap-1 px-2"
                     >
                       {showFullVectorB ? <ChevronUp className="size-3" /> : <ChevronDown className="size-3" />}
-                      <span>{showFullVectorB ? "Thu gọn" : "Xem đủ"}</span>
+                      <span>{showFullVectorB ? ui.collapseVec : ui.expandVec}</span>
                     </Button>
                   </div>
                 </div>

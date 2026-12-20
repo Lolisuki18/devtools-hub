@@ -41,6 +41,28 @@ import { doc as imageBase64 } from "./image-base64";
 import { doc as sqlFormatter } from "./sql-formatter";
 import { doc as passwordGenerator } from "./password-generator";
 import { doc as jsonSchemaValidator } from "./json-schema-validator";
+import { doc as caseConverter } from "./case-converter";
+import { doc as jsonPathTester } from "./json-path-tester";
+import { doc as pemDecoder } from "./pem-decoder";
+import { doc as qrCodeGenerator } from "./qr-code-generator";
+import { doc as qrCodeReader } from "./qr-code-reader";
+import { doc as hmacGenerator } from "./hmac-generator";
+import { doc as totpGenerator } from "./totp-generator";
+import { doc as baseConverter } from "./base-converter";
+import { doc as slugMaker } from "./slug-maker";
+import { doc as textStats } from "./text-stats";
+import { doc as rsaEcdsaKeyGenerator } from "./rsa-ecdsa-key-generator";
+import { doc as gitignoreGenerator } from "./gitignore-generator";
+import { doc as fetchToCurl } from "./fetch-to-curl";
+import { doc as htmlEntityUnicode } from "./html-entity-unicode";
+import { doc as idToolkit } from "./id-toolkit";
+import { doc as colorConverter } from "./color-converter";
+import { doc as cidrCalculator } from "./cidr-calculator";
+import { doc as jsonCsvConverter } from "./json-csv-converter";
+import { doc as envJsonConverter } from "./env-json-converter";
+import { doc as jwtDiff } from "./jwt-diff";
+import { doc as envDiff } from "./env-diff";
+import { doc as pipelineBuilder } from "./pipeline-builder";
 // @new-tool-import
 
 /**
@@ -89,5 +111,27 @@ export const TOOL_DOCUMENTATION_MAP: Record<ToolId, Omit<ToolDocumentationProps,
   "sql-formatter": sqlFormatter,
   "password-generator": passwordGenerator,
   "json-schema-validator": jsonSchemaValidator,
+  "case-converter": caseConverter,
+  "json-path-tester": jsonPathTester,
+  "pem-decoder": pemDecoder,
+  "qr-code-generator": qrCodeGenerator,
+  "qr-code-reader": qrCodeReader,
+  "hmac-generator": hmacGenerator,
+  "totp-generator": totpGenerator,
+  "base-converter": baseConverter,
+  "slug-maker": slugMaker,
+  "text-stats": textStats,
+  "rsa-ecdsa-key-generator": rsaEcdsaKeyGenerator,
+  "gitignore-generator": gitignoreGenerator,
+  "fetch-to-curl": fetchToCurl,
+  "html-entity-unicode": htmlEntityUnicode,
+  "id-toolkit": idToolkit,
+  "color-converter": colorConverter,
+  "cidr-calculator": cidrCalculator,
+  "json-csv-converter": jsonCsvConverter,
+  "env-json-converter": envJsonConverter,
+  "jwt-diff": jwtDiff,
+  "env-diff": envDiff,
+  "pipeline-builder": pipelineBuilder,
   // @new-tool-doc
 };

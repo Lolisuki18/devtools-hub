@@ -18,6 +18,7 @@ const INFO_PAGES: Record<string, { vi: string; en: string }> = {
   "/about":          { vi: "Giới thiệu",       en: "About" },
   "/privacy-policy": { vi: "Chính sách bảo mật", en: "Privacy Policy" },
   "/terms":          { vi: "Điều khoản dịch vụ", en: "Terms of Service" },
+  "/verify-privacy": { vi: "Kiểm chứng quyền riêng tư", en: "Verify privacy" },
   "/changelog":      { vi: "Lịch sử cập nhật",  en: "Changelog" },
   "/shortcuts":      { vi: "Phím tắt",           en: "Shortcuts" },
 };
@@ -46,7 +47,7 @@ export function SiteHeader() {
               className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-500/20 dark:text-emerald-300 transition-colors"
             >
               <ArrowLeft className="size-3.5" />
-              <span className="hidden sm:inline">
+              <span className="sr-only sm:not-sr-only">
                 {ui.home}
               </span>
             </Link>
@@ -84,7 +85,7 @@ export function SiteHeader() {
           sm:h-auto sm:w-auto sm:gap-2 sm:px-2.5 sm:py-1.5 sm:text-sm sm:text-muted-foreground"
       >
         <Search className="size-3.5" />
-        <span className="hidden sm:inline">{dict.common.search}</span>
+        <span className="sr-only sm:not-sr-only">{dict.common.search}</span>
         <kbd className="hidden sm:inline-flex rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px]">
           ⌘K
         </kbd>

@@ -2,7 +2,10 @@
 
 import { SITE_URL } from "@/lib/site";
 import { toolPath } from "@/lib/seo";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useLanguage } from "@/components/language-provider";
+import { defineToolStrings, fmt, useToolStrings } from "@/lib/i18n/tool-strings";
+import { loadEnglishDoc, mergeEnglishDoc, type ToolDocEnglish } from "@/lib/tool-docs-en";
 import {
 BookOpen,
 ChevronDown,
@@ -96,17 +99,57 @@ function renderCellContent(cell: string) {
   return cell;
 }
 
-export function ToolDocumentation({
-  toolId,
-  toolName,
-  category,
-  overview,
-  features,
-  cheatsheet,
-  faqs,
-  canonicalUrl,
-}: ToolDocumentationProps) {
+const DOC_STRINGS = defineToolStrings(
+  {
+    label: "Tài liệu & Hướng dẫn kỹ thuật cho {tool}",
+    tag: "Tài liệu kỹ thuật & Đặc tả RFC",
+    heading: "Tài liệu & Hướng dẫn chuyên sâu: {tool}",
+    collapse: "Thu gọn tài liệu",
+    expand: "Mở rộng tài liệu & FAQ",
+    overview: "1. Tổng quan & Nguyên lý hoạt động",
+    features: "2. Ưu thế kiến trúc & Tính năng nổi bật",
+    faq: "4. Câu hỏi thường gặp (FAQ)",
+    faqLead: "Giải đáp các thắc mắc phổ biến của lập trình viên khi sử dụng tiện ích {tool}.",
+  },
+  {
+    label: "Documentation and technical guide for {tool}",
+    tag: "Technical documentation & RFC reference",
+    heading: "In-depth documentation & guide: {tool}",
+    collapse: "Collapse documentation",
+    expand: "Expand documentation & FAQ",
+    overview: "1. Overview & how it works",
+    features: "2. Key features & design strengths",
+    faq: "4. Frequently asked questions (FAQ)",
+    faqLead: "Answers to the questions developers most often ask about {tool}.",
+  }
+);
+
+export function ToolDocumentation(props: ToolDocumentationProps) {
+  const { toolId, canonicalUrl } = props;
+  const { language } = useLanguage();
+  const ui = useToolStrings(DOC_STRINGS);
+  const [english, setEnglish] = useState<{ id: string; doc: ToolDocEnglish | null } | null>(null);
   const [isExpanded, setIsExpanded] = useState(true);
+
+  // The English text is a separate chunk, fetched only when the language is English. Until it arrives (or when a tool has
+  // no translation yet) the Vietnamese original is shown. Structured data for search engines always stays Vietnamese.
+  useEffect(() => {
+    if (language !== "en") return;
+    let cancelled = false;
+    loadEnglishDoc(toolId).then((doc) => {
+      if (!cancelled) setEnglish({ id: toolId, doc });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [language, toolId]);
+
+  const { toolName: seoName, overview: seoOverview, faqs: seoFaqs } = props;
+  const view = useMemo(
+    () => mergeEnglishDoc(props, language === "en" && english?.id === toolId ? english.doc : null),
+    [props, language, english, toolId]
+  );
+  const { toolName, category, overview, features, cheatsheet, faqs } = view;
 
   // Generate Schema.org JSON-LD for SoftwareApplication and FAQPage
   const jsonLd = {
@@ -114,7 +157,7 @@ export function ToolDocumentation({
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": `Verdbench - ${toolName}`,
+        "name": `Verdbench - ${seoName}`,
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "All (Web Browser)",
         "inLanguage": ["vi", "en"],
@@ -123,12 +166,12 @@ export function ToolDocumentation({
           "price": "0",
           "priceCurrency": "USD",
         },
-        "description": typeof overview === "string" ? overview : `${toolName} trực tuyến 100% Client-Side.`,
+        "description": typeof seoOverview === "string" ? seoOverview : `${seoName} trực tuyến 100% Client-Side.`,
         "url": canonicalUrl || `${SITE_URL}${toolPath(toolId)}`,
       },
       {
         "@type": "FAQPage",
-        "mainEntity": faqs.map((faq) => ({
+        "mainEntity": seoFaqs.map((faq) => ({
           "@type": "Question",
           "name": faq.question,
           "acceptedAnswer": {
@@ -144,7 +187,7 @@ export function ToolDocumentation({
     <article
       id="documentation"
       className="mt-8 border-t border-border/60 bg-muted/20 px-4 py-8 sm:px-6 lg:px-8"
-      aria-label={`Tài liệu & Hướng dẫn kỹ thuật cho ${toolName}`}
+      aria-label={fmt(ui.label, { tool: toolName })}
     >
       {/* Inject JSON-LD for Google Rich Results */}
       <script
@@ -166,11 +209,11 @@ export function ToolDocumentation({
                 </span>
                 <span className="text-muted-foreground/50">•</span>
                 <span className="text-[11px] text-muted-foreground">
-                  Tài liệu kỹ thuật &amp; Đặc tả RFC
+                  {ui.tag}
                 </span>
               </div>
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-                Tài liệu &amp; Hướng dẫn chuyên sâu: {toolName}
+                {fmt(ui.heading, { tool: toolName })}
               </h2>
             </div>
           </div>
@@ -181,7 +224,7 @@ export function ToolDocumentation({
             className="inline-flex items-center gap-2 rounded-lg border border-border/80 bg-background/80 px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors self-start sm:self-auto cursor-pointer"
             aria-expanded={isExpanded}
           >
-            <span>{isExpanded ? "Thu gọn tài liệu" : "Mở rộng tài liệu & FAQ"}</span>
+            <span>{isExpanded ? ui.collapse : ui.expand}</span>
             <ChevronDown
               className={cn("size-3.5 transition-transform duration-200", isExpanded && "rotate-180")}
             />
@@ -195,7 +238,7 @@ export function ToolDocumentation({
             <section className="space-y-3">
               <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
                 <Sparkles className="size-4 text-emerald-700 dark:text-emerald-400" />
-                <span>1. Tổng quan &amp; Nguyên lý hoạt động</span>
+                <span>{ui.overview}</span>
               </h3>
               <div className="text-sm leading-relaxed text-foreground/90 space-y-3">
                 {typeof overview === "string" ? <p>{overview}</p> : overview}
@@ -206,7 +249,7 @@ export function ToolDocumentation({
             <section className="space-y-4">
               <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
                 <ShieldCheck className="size-4 text-emerald-700 dark:text-emerald-400" />
-                <span>2. Ưu thế kiến trúc &amp; Tính năng nổi bật</span>
+                <span>{ui.features}</span>
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                 {features.map((feat, idx) => (
@@ -240,7 +283,7 @@ export function ToolDocumentation({
 
               {/* Table rendering if provided */}
               {cheatsheet.headers && cheatsheet.rows && (
-                <div className="overflow-x-auto rounded-xl border border-border/70 bg-card/60">
+                <div tabIndex={0} className="scroll-x-hint rounded-xl border border-border/70 bg-card/60">
                   <table className="w-full text-left text-xs sm:text-sm">
                     <thead className="border-b border-border/60 bg-muted/60 text-foreground font-semibold">
                       <tr>
@@ -274,7 +317,7 @@ export function ToolDocumentation({
                       {cheatsheet.codeSnippet.title}
                     </div>
                   )}
-                  <pre className="overflow-x-auto text-foreground/90 whitespace-pre leading-relaxed">
+                  <pre tabIndex={0} className="overflow-x-auto text-foreground/90 whitespace-pre leading-relaxed">
                     <code>{cheatsheet.codeSnippet.code}</code>
                   </pre>
                 </div>
@@ -285,10 +328,10 @@ export function ToolDocumentation({
             <section className="space-y-4">
               <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
                 <HelpCircle className="size-4 text-emerald-700 dark:text-emerald-400" />
-                <span>4. Câu hỏi thường gặp (FAQ)</span>
+                <span>{ui.faq}</span>
               </h3>
               <p className="text-xs sm:text-sm text-muted-foreground">
-                Giải đáp các thắc mắc phổ biến của lập trình viên khi sử dụng tiện ích {toolName}.
+                {fmt(ui.faqLead, { tool: toolName })}
               </p>
 
               <Accordion type="single" defaultValue="faq-0" className="pt-1">

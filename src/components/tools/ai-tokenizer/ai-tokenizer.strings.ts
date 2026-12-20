@@ -17,6 +17,7 @@ export const STRINGS = defineToolStrings(
     paste: "Dán",
     copy: "Sao chép",
     pasteYourTextSystemPrompt: "Dán đoạn văn bản, câu lệnh prompt hoặc mã nguồn vào đây để đếm tokens và xem phân tách từ ngữ...",
+    legacyShort: "giá tham khảo",
   },
   {
     pastedTextFromClipboard: "Pasted text from clipboard",
@@ -34,5 +35,6 @@ export const STRINGS = defineToolStrings(
     paste: "Paste",
     copy: "Copy",
     pasteYourTextSystemPrompt: "Paste your text, system prompt, or source code here to count tokens and inspect word splits...",
+    legacyShort: "reference price",
   }
 );

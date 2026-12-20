@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Sparkles, ShieldCheck, Zap, Cpu, Layers, Code2, Mail, CheckCircle2, Lock, ArrowRight, ArrowLeft } from "lucide-react";
+import { Sparkles, ShieldCheck, Zap, Cpu, Layers, Code2, Send, CheckCircle2, Lock, ArrowRight, ArrowLeft } from "lucide-react";
+import { TelegramQrButton } from "@/components/shared/telegram-contact";
+import { CONTACT_TELEGRAM_URL } from "@/lib/contact";
 
 import { STRINGS } from "./about-content.strings";
 import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
@@ -168,7 +170,7 @@ export function AboutContent() {
       <section className="space-y-4 rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/5 via-card/80 to-background p-6 sm:p-8">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-            <Mail className="size-3.5" />
+            <Send className="size-3.5" />
             <span>{ui.contactTag}</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-foreground">{ui.contactTitle}</h2>
@@ -177,12 +179,15 @@ export function AboutContent() {
 
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <a
-            href={`mailto:leninh2004@gmail.com?subject=${encodeURIComponent(ui.mailSubject)}`}
+            href={CONTACT_TELEGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-emerald-500 transition-colors"
           >
-            <Mail className="size-4" />
+            <Send className="size-4" />
             <span>{ui.contactButton}</span>
           </a>
+          <TelegramQrButton />
         </div>
       </section>
 

@@ -11,9 +11,11 @@ Check,Sparkles,TrendingDown
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useCopy } from "@/lib/use-copy";
+import { CostEstimator } from "./cost-estimator";
 import {
 type TokenizeResult,
 AI_MODELS,
+ratesFor,
 TOKEN_COLOR_PALETTES,
 formatCost,
 } from "@/lib/ai-tokenizer-utils";
@@ -54,7 +56,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
   };
 
   const handleCopySingleToken = async (id: number) => {
-    await copy(id.toString(), undefined, `Đã sao chép Token ID: ${id}`);
+    await copy(id.toString(), undefined, fmt(ui.tokenIdCopied, { id }));
   };
 
   return (
@@ -188,7 +190,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
               {ui.contextWindowUsage}
             </span>
             <span className="font-mono font-bold text-foreground">
-              {tokenCount.toLocaleString("en-US")} / {model.contextWindow.toLocaleString("en-US")} ({contextPct}%)
+              {model.contextWindow > 0 ? `${tokenCount.toLocaleString("en-US")} / ${model.contextWindow.toLocaleString("en-US")} (${contextPct}%)` : `${tokenCount.toLocaleString("en-US")} / —`}
             </span>
           </div>
           <div className="w-36 h-2 bg-muted rounded-full overflow-hidden">
@@ -201,7 +203,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
       )}
 
       {/* Main Tab Content View */}
-      <div className="relative min-h-0 flex-1 overflow-y-auto p-4">
+      <div tabIndex={0} className="relative min-h-0 flex-1 overflow-y-auto p-4">
         {tokenCount === 0 ? (
           <div className="flex h-full min-h-[260px] flex-col items-center justify-center p-6 text-center text-muted-foreground">
             <div className="size-12 rounded-full bg-muted flex items-center justify-center mb-3">
@@ -229,7 +231,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                 className="h-6 text-[11px] gap-1"
               >
                 {copiedTokens ? <Check className="size-3 text-emerald-700 dark:text-emerald-400" /> : <Copy className="size-3" />}
-                <span>{copiedTokens ? "Đã sao chép" : "Sao chép toàn bộ ID"}</span>
+                <span>{copiedTokens ? ui.copiedLabel : ui.copyAllIds}</span>
               </Button>
             </div>
 
@@ -245,7 +247,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                     onClick={() => handleCopySingleToken(t.id)}
                     onMouseEnter={() => setHoveredToken(idx)}
                     onMouseLeave={() => setHoveredToken(null)}
-                    title={`Token #${t.index}\nID: ${t.id}\nHex: ${t.hex}\nBytes: [${t.bytes.join(", ")}]\nNhấp để sao chép ID`}
+                    title={fmt(ui.tokenTitle, { index: t.index, id: t.id, hex: t.hex, bytes: t.bytes.join(", ") })}
                     className={`inline-block px-1 py-0.5 mx-0.5 rounded-md border transition-all cursor-pointer select-text ${palette.bg} ${palette.text} ${palette.border} ${
                       isHovered ? "ring-2 ring-emerald-500 scale-105 z-10" : ""
                     }`}
@@ -276,7 +278,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                 <span>Bytes: [{visualTokens[hoveredToken].bytes.join(", ")}]</span>
                 <span>Hex: {visualTokens[hoveredToken].hex}</span>
                 <span className="text-[11px] text-muted-foreground font-sans italic ml-auto">
-                  (Nhấp chuột vào token để sao chép ID)
+                  {ui.clickToCopy}
                 </span>
               </div>
             )}
@@ -295,7 +297,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                 className="h-7 text-xs gap-1.5"
               >
                 {copiedTokens ? <Check className="size-3.5 text-emerald-700 dark:text-emerald-400" /> : <Copy className="size-3.5" />}
-                <span>{copiedTokens ? "Đã sao chép!" : "Sao chép JSON"}</span>
+                <span>{copiedTokens ? ui.copiedJson : ui.copyJson}</span>
               </Button>
             </div>
             <pre className="max-h-96 overflow-y-auto rounded-xl border border-border/70 bg-muted/40 p-4 font-mono text-xs leading-relaxed text-foreground break-all whitespace-pre-wrap select-all">
@@ -312,21 +314,21 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
               </p>
             </div>
 
-            <div className="rounded-xl border border-border/70 overflow-hidden">
+            <div tabIndex={0} className="rounded-xl border border-border/70 scroll-x-hint">
               <table className="w-full text-left text-xs border-collapse">
                 <thead className="bg-muted/50 border-b border-border/60 text-muted-foreground font-semibold">
                   <tr>
-                    <th className="py-2.5 px-3">Mô hình AI</th>
-                    <th className="py-2.5 px-3">Nhà cung cấp</th>
-                    <th className="py-2.5 px-3 text-right">Giá Input / 1M</th>
-                    <th className="py-2.5 px-3 text-right">Chi phí đoạn này</th>
-                    <th className="py-2.5 px-3 text-right">1,000 lượt gọi</th>
+                    <th className="py-2.5 px-3">{ui.colModel}</th>
+                    <th className="py-2.5 px-3">{ui.colProvider}</th>
+                    <th className="py-2.5 px-3 text-right">{ui.colInputPrice}</th>
+                    <th className="py-2.5 px-3 text-right">{ui.colSegmentCost}</th>
+                    <th className="py-2.5 px-3 text-right">{ui.col1kCalls}</th>
                     <th className="py-2.5 px-3 text-right hidden sm:table-cell">Context</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/40 font-mono">
                   {AI_MODELS.map((m) => {
-                    const thisInputCost = (tokenCount / 1_000_000) * m.inputCostPer1M;
+                    const thisInputCost = (tokenCount / 1_000_000) * ratesFor(m, tokenCount).inputCostPer1M;
                     const this1kCost = thisInputCost * 1_000;
                     const isCurrent = m.id === model.id;
 
@@ -339,9 +341,14 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                       >
                         <td className="py-2 px-3 font-sans font-medium text-foreground flex items-center gap-1.5">
                           <span>{m.name}</span>
+                          {m.legacy && (
+                            <Badge variant="outline" className="h-4 px-1 text-[9px] text-muted-foreground" title={ui.legacyHint}>
+                              {ui.legacyShort}
+                            </Badge>
+                          )}
                           {isCurrent && (
                             <Badge variant="outline" className="h-4 px-1 text-[9px] border-emerald-500 text-emerald-700 dark:text-emerald-400">
-                              Đang chọn
+                              {ui.selected}
                             </Badge>
                           )}
                         </td>
@@ -349,7 +356,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                           {m.provider}
                         </td>
                         <td className="py-2 px-3 text-right text-muted-foreground">
-                          ${m.inputCostPer1M.toFixed(2)}
+                          ${ratesFor(m, tokenCount).inputCostPer1M.toFixed(2)}
                         </td>
                         <td className="py-2 px-3 text-right font-bold text-foreground">
                           {formatCost(thisInputCost)}
@@ -358,7 +365,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                           {formatCost(this1kCost)}
                         </td>
                         <td className="py-2 px-3 text-right text-muted-foreground hidden sm:table-cell">
-                          {(m.contextWindow / 1000).toFixed(0)}k
+                          {m.contextWindow > 0 ? `${(m.contextWindow / 1000).toFixed(0)}k` : "—"}
                         </td>
                       </tr>
                     );
@@ -366,17 +373,18 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                 </tbody>
               </table>
             </div>
+            <CostEstimator tokenCount={tokenCount} currentModelId={model.id} />
           </div>
         ) : (
           /* TAB 4: Tokens Table */
           <div className="space-y-3">
-            <div className="rounded-xl border border-border/70 overflow-hidden">
+            <div tabIndex={0} className="rounded-xl border border-border/70 scroll-x-hint">
               <table className="w-full text-left text-xs border-collapse">
                 <thead className="bg-muted/50 border-b border-border/60 text-muted-foreground font-semibold">
                   <tr>
                     <th className="py-2.5 px-3 w-16">#</th>
                     <th className="py-2.5 px-3 w-28">Token ID</th>
-                    <th className="py-2.5 px-3">Chuỗi văn bản (Token Text)</th>
+                    <th className="py-2.5 px-3">{ui.colTokenText}</th>
                     <th className="py-2.5 px-3 text-right w-24">Bytes</th>
                     <th className="py-2.5 px-3 text-right w-36">Hexadecimal</th>
                   </tr>
@@ -406,7 +414,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
             </div>
             {visualTokens.length > 300 && (
               <p className="text-center text-xs text-muted-foreground italic">
-                Hiển thị 300 / {visualTokens.length} tokens đầu tiên để tối ưu hiệu năng hiển thị.
+                {fmt(ui.shownFirst, { total: visualTokens.length })}
               </p>
             )}
           </div>

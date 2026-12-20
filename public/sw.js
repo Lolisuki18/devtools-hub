@@ -1,11 +1,21 @@
 /* Verdbench service worker — makes the app usable offline. Plain JS, no build step. */
-const VERSION = "v1";
+const VERSION = "v2";
+const OFFLINE_URL = "/offline.html"; // shown when a page was never cached and there is no network
 const STATIC_CACHE = `verdbench-static-${VERSION}`; // hashed build assets: cache-first
 const PAGE_CACHE = `verdbench-pages-${VERSION}`; // HTML pages: network-first, cache fallback
 const ALL_CACHES = [STATIC_CACHE, PAGE_CACHE];
 
-self.addEventListener("install", () => {
-  self.skipWaiting();
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    (async () => {
+      try {
+        await (await caches.open(PAGE_CACHE)).add(OFFLINE_URL);
+      } catch {
+        // installing without the offline page is fine; navigation just falls back to the browser error
+      }
+      await self.skipWaiting();
+    })()
+  );
 });
 
 self.addEventListener("activate", (event) => {
@@ -44,7 +54,7 @@ async function networkFirstPage(request) {
     if (response.ok) cache.put(request, response.clone());
     return response;
   } catch (err) {
-    const hit = (await cache.match(request)) || (await cache.match("/"));
+    const hit = (await cache.match(request)) || (await cache.match("/")) || (await cache.match(OFFLINE_URL));
     if (hit) return hit;
     throw err;
   }
@@ -64,17 +74,39 @@ self.addEventListener("fetch", (event) => {
   }
 });
 
+// Build assets a page needs, found in its HTML as `/_next/static/...` (script tags) or `static/chunks/...` (the payload).
+const ASSET_PATTERN = /static\/(?:chunks|css|media)\/[A-Za-z0-9_.~%-]+\.(?:js|css|woff2?)/g;
+
+// Without these a page that was cached as HTML but never opened would show up offline yet never hydrate.
+async function warmAssets(html, alreadyRequested) {
+  const assets = await caches.open(STATIC_CACHE);
+  const urls = [...new Set((html.match(ASSET_PATTERN) || []).map((m) => `/_next/${m}`))].filter((u) => !alreadyRequested.has(u));
+  urls.forEach((u) => alreadyRequested.add(u));
+  await Promise.allSettled(
+    urls.map(async (u) => {
+      if (await assets.match(u)) return;
+      const response = await fetch(u);
+      if (response.ok) await assets.put(u, response);
+    })
+  );
+}
+
 // The page asks the worker to warm the cache with every tool route so the whole app works offline.
 self.addEventListener("message", (event) => {
   if (!event.data || event.data.type !== "PRECACHE" || !Array.isArray(event.data.urls)) return;
   event.waitUntil(
     (async () => {
       const cache = await caches.open(PAGE_CACHE);
+      const requested = new Set();
       await Promise.allSettled(
         event.data.urls.map(async (u) => {
-          if (await cache.match(u)) return;
-          const response = await fetch(u);
-          if (response.ok) await cache.put(u, response);
+          let response = await cache.match(u);
+          if (!response) {
+            response = await fetch(u);
+            if (!response.ok) return;
+            await cache.put(u, response.clone());
+          }
+          await warmAssets(await response.text(), requested);
         })
       );
     })()
