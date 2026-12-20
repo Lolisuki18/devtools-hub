@@ -17,6 +17,10 @@ const PAGES = [
   { name: "pem-decoder", path: "/pem-decoder" },
   { name: "qr-code-generator", path: "/qr-code-generator" },
   { name: "qr-code-reader", path: "/qr-code-reader" },
+  { name: "jwt-diff", path: "/jwt-diff" },
+  { name: "json-csv-converter", path: "/json-csv-converter" },
+  { name: "env-json-converter", path: "/env-json-converter" },
+  { name: "env-diff", path: "/env-diff" },
 ];
 
 test.use({ viewport: { width: 1280, height: 800 } });

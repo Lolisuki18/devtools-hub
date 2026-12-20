@@ -167,6 +167,13 @@ test.describe("v1.4.0 tools", () => {
     await expect(table.getByRole("row", { name: /kid.*k2.*Thêm/ })).toBeVisible();
     await expect(table.getByRole("row", { name: /exp.*lệch \+1h/ })).toBeVisible();
     await expect(page.getByText("Chữ ký khác nhau", { exact: true })).toBeVisible();
+    // The time claims also show their date in UTC (the sample tokens were issued on 2023-11-14).
+    await expect(table.getByRole("row", { name: /^Payload\s+exp.*2023-11-14 23:13:20 UTC/ })).toBeVisible();
+
+    await page.getByRole("button", { name: "Chỉ Header" }).click();
+    await expect(table.getByRole("row", { name: /^Payload\s+role/ })).toHaveCount(0);
+    await expect(table.getByRole("row", { name: /kid.*Thêm/ })).toBeVisible();
+    await page.getByRole("button", { name: "Header và Payload" }).click();
 
     await page.getByLabel("JWT B (sau)").fill("not-a-token");
     await expect(page.getByRole("alert").filter({ hasText: "JWT B" })).toContainText("Token JWT không đúng định dạng");
@@ -184,6 +191,66 @@ test.describe("v1.4.0 tools", () => {
     await expect(compare.getByRole("row").nth(1)).toContainText("16:00");
     await group.getByLabel("Asia/Ho_Chi_Minh").uncheck();
     await expect(compare.getByRole("columnheader", { name: /Asia\/Ho_Chi_Minh/ })).toHaveCount(0);
+  });
+
+  test("cron-visualizer warns about runs inside a daylight-saving change", async ({ page }) => {
+    await open(page, "/cron-visualizer");
+    await page.getByLabel("Biểu thức Cron").fill("30 2 * * *");
+    await expect(page.getByRole("note")).toHaveCount(0);
+    await page.getByRole("combobox", { name: "Biểu thức viết theo múi giờ" }).click();
+    await page.getByRole("option", { name: /America\/New_York/ }).click();
+    const note = page.getByRole("note");
+    await expect(note).toContainText("không tồn tại");
+    await expect(note).toContainText("02:00–03:00");
+  });
+
+  test("env-diff compares by variable, masks values and warns about a blank secret", async ({ page }) => {
+    await open(page, "/env-diff");
+    await page.getByRole("button", { name: "Dữ liệu mẫu" }).click();
+    const table = page.getByRole("table").first();
+    await expect(table.getByRole("row", { name: /^API_KEY.*Đổi/ })).toBeVisible();
+    await expect(table.getByRole("row", { name: /^LEGACY_FLAG.*\(không có\).*Bớt/ })).toBeVisible();
+    await expect(table.getByRole("row", { name: /^SENTRY_DSN.*Thêm/ })).toBeVisible();
+    await expect(page.getByRole("note")).toContainText("API_KEY");
+
+    // Values stay hidden until asked for.
+    await expect(table.getByText("sk_live_example")).toHaveCount(0);
+    await page.getByRole("button", { name: "Hiện giá trị" }).click();
+    await expect(table.getByText("sk_live_example")).toBeVisible();
+    await page.getByRole("button", { name: "Ẩn giá trị" }).click();
+    await expect(table.getByText("sk_live_example")).toHaveCount(0);
+
+    await page.getByRole("button", { name: "Bớt", exact: true }).click();
+    await expect(table.getByRole("row")).toHaveCount(3); // header + DEBUG + LEGACY_FLAG
+  });
+
+  test("env-diff compares several environments in one matrix", async ({ page }) => {
+    await open(page, "/env-diff");
+    await page.getByRole("button", { name: "Nhiều môi trường" }).click();
+    await page.getByRole("button", { name: "Dữ liệu mẫu" }).click();
+    const table = page.getByRole("table").first();
+    await expect(table.getByRole("columnheader", { name: "staging" })).toBeVisible();
+    await expect(table.getByRole("row", { name: /^DEBUG.*Thiếu.*thiếu ở: staging, production/ })).toBeVisible();
+    await expect(table.getByRole("row", { name: /^DATABASE_URL.*Khác nhau/ })).toBeVisible();
+    await expect(table.getByRole("row", { name: /^PORT.*Giống/ })).toBeVisible();
+    await expect(table.getByText("postgres://stg.internal/app")).toHaveCount(0); // masked
+
+    await page.getByRole("button", { name: "Xóa môi trường staging" }).click();
+    await expect(table.getByRole("columnheader", { name: "staging" })).toHaveCount(0);
+    await page.getByRole("button", { name: "Thêm môi trường" }).click();
+    await expect(page.getByLabel("Tên môi trường 3")).toBeVisible();
+  });
+
+  test("env-diff makes a .env.example without any value", async ({ page }) => {
+    await open(page, "/env-diff");
+    await page.getByRole("button", { name: "Tạo .env.example" }).click();
+    await page.getByRole("button", { name: "Dữ liệu mẫu" }).click();
+    const output = page.locator("#env-example-output");
+    await expect(output).toHaveValue(/^# Database\nDATABASE_URL=\n/);
+    await expect(output).toHaveValue(/SENTRY_DSN= # error reports/);
+    const value = await output.inputValue();
+    for (const secret of ["s3cret", "sk_live_example", "example.invalid", "abc", "3000"]) expect(value).not.toContain(secret);
+    await expect(page.getByText("5 biến đã được xóa giá trị")).toBeVisible();
   });
 
   test("text-stats counts what a person sees and transforms lines", async ({ page }) => {

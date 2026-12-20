@@ -5,6 +5,8 @@ import { expect, test, type Page } from "@playwright/test";
 // when dialogs, menus, tabs and results are on screen.
 
 async function expectNoBlockingViolations(page: Page, include?: string) {
+  // A button that has just been enabled is still fading in, and axe reads its half-faded colour as low contrast.
+  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => undefined))));
   let axe = new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]);
   if (include) axe = axe.include(include);
   const results = await axe.analyze();
@@ -74,6 +76,31 @@ for (const { name, colorScheme, viewport } of variants) {
       const { EXAMPLE_CERT_PEM } = await import("../src/lib/pem-decoder-utils");
       await page.locator("#pem-decoder-input").fill(EXAMPLE_CERT_PEM + "\n" + EXAMPLE_CERT_PEM);
       await expect(page.getByRole("heading", { name: /chuỗi chứng chỉ|chain check/i })).toBeVisible();
+      await expectNoBlockingViolations(page);
+    });
+
+    test("jwt diff result table", async ({ page }) => {
+      await page.goto("/jwt-diff");
+      await page.getByRole("button", { name: /Dữ liệu mẫu|Sample/ }).click();
+      await expect(page.getByRole("button", { name: /Chỉ Header|Header only/ })).toBeVisible();
+      await expectNoBlockingViolations(page);
+    });
+
+    test("env diff result table with values shown", async ({ page }) => {
+      await page.goto("/env-diff");
+      await page.getByRole("button", { name: /Dữ liệu mẫu|Sample/ }).click();
+      await expect(page.getByRole("note")).toBeVisible();
+      await expectNoBlockingViolations(page);
+      await page.getByRole("button", { name: /Hiện giá trị|Show values/ }).click();
+      await expectNoBlockingViolations(page);
+    });
+
+    test("cron visualizer daylight-saving notice and zone comparison", async ({ page }) => {
+      await page.goto("/cron-visualizer");
+      await page.getByLabel(/Biểu thức Cron|Cron expression/).fill("30 2 * * *");
+      await page.getByRole("combobox", { name: /Biểu thức viết theo múi giờ|Expression is written in time zone/ }).click();
+      await page.getByRole("option", { name: /America\/New_York/ }).click();
+      await expect(page.getByRole("note")).toBeVisible();
       await expectNoBlockingViolations(page);
     });
 
