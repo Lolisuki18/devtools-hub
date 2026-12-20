@@ -21,7 +21,7 @@ export const RELEASES: Release[] = [
     label: "Bản cập nhật mới nhất",
     labelVariant: "new",
     summary:
-      "Thêm 20 công cụ mới (chuyển kiểu chữ, JSONPath, PEM, QR, HMAC, TOTP, chuyển cơ số, tạo slug, đếm từ, tạo khóa RSA/ECDSA, .gitignore, fetch sang cURL, HTML entity/Unicode, công cụ ID, đổi màu sang Tailwind, máy tính CIDR, JSON ↔ CSV, .env ↔ JSON, So sánh JWT), mở rộng Cron Visualizer, JSONPath, PEM và AI Tokenizer, trang kiểm chứng quyền riêng tư, giới hạn giải nén liên kết chia sẻ và tăng độ tin cậy nhờ kiểm thử, coverage trong CI.",
+      "Thêm 21 công cụ mới (chuyển kiểu chữ, JSONPath, PEM, QR, HMAC, TOTP, chuyển cơ số, tạo slug, đếm từ, tạo khóa RSA/ECDSA, .gitignore, fetch sang cURL, HTML entity/Unicode, công cụ ID, đổi màu sang Tailwind, máy tính CIDR, JSON ↔ CSV, .env ↔ JSON, So sánh JWT, So sánh .env), mở rộng Cron Visualizer, JSONPath, PEM và AI Tokenizer, trang kiểm chứng quyền riêng tư, giới hạn giải nén liên kết chia sẻ và tăng độ tin cậy nhờ kiểm thử, coverage trong CI.",
     changes: [
       { type: "feature", text: "Chuyển kiểu chữ: 12 kiểu (camelCase, snake_case, kebab-case, CONSTANT_CASE, Title Case…) xử lý đúng từ viết tắt và chữ có dấu." },
       { type: "feature", text: "Thử JSONPath: trình thông dịch tự viết (không dùng eval nên chạy được dưới CSP nghiêm ngặt) hỗ trợ bộ lọc, lát cắt, duyệt đệ quy và so khớp regex." },
@@ -62,6 +62,15 @@ export const RELEASES: Release[] = [
       { type: "improvement", text: "Mở trong… nối thêm JSON ↔ CSV, .env ↔ JSON và Chuyển đổi JSON ↔ YAML ↔ TOML; bổ sung bản tiếng Anh cho các chuỗi giao diện còn thiếu (JSON sang Code, cURL sang Code, AI Tokenizer, OCR, Regex, Embeddings)." },
       { type: "feature", text: "So sánh JWT: đặt Header và Payload của hai token cạnh nhau, đánh dấu claim giống, đổi, thêm, bớt, cho biết exp/iat/nbf lệch bao lâu và hai chữ ký có giống nhau không. Chỉ giải mã, không xác minh chữ ký; token không được lưu và không có liên kết chia sẻ." },
       { type: "improvement", text: "Cron Visualizer: chọn múi giờ mà biểu thức được viết (không còn mặc định chỉ là UTC, có tính giờ mùa hè) và bảng so sánh nhiều múi giờ cùng lúc kèm độ lệch so với UTC; ô nhập biểu thức nay có nhãn gắn đúng cho trình đọc màn hình." },
+      { type: "feature", text: "So sánh .env: so sánh hai tệp .env theo tên biến (bỏ qua thứ tự, chú thích, dấu ngoặc), xếp vào giống/đổi/thêm/bớt, cảnh báo biến có giá trị ở một bên nhưng để trống ở bên kia. Giá trị được che theo mặc định, có nút chép danh sách tên biến không kèm giá trị; nội dung không được lưu và không có liên kết chia sẻ." },
+      { type: "improvement", text: "So sánh JWT: có nút Mở trong… sang Giải mã JWT và Kiểm tra bảo mật JWT cho từng token, và chế độ chỉ so sánh Header hoặc chỉ Payload." },
+      { type: "improvement", text: "Cron Visualizer: cảnh báo những ngày đổi giờ mùa hè trong năm tới mà lịch của bạn có lần chạy rơi vào giờ không tồn tại hoặc xảy ra hai lần." },
+      { type: "improvement", text: "AI Tokenizer: bảng giá nhận trước các thay đổi giá đã được công bố và tự chuyển vào đúng ngày (Gemini 3.8 Flash từ 01/01/2027); model mặc định đổi sang GPT-6.2 Sol, các model không còn trên trang giá được gắn nhãn giá tham khảo." },
+      { type: "improvement", text: "CI: kiểm tra ngân sách dung lượng JavaScript của từng trang (báo lỗi khi một trang nặng thêm hơn 10%), rà lại các tuyên bố trong tài liệu tiếng Anh của nhóm bảo mật và mật mã." },
+      { type: "improvement", text: "So sánh .env: thêm chế độ Nhiều môi trường (2 đến 5 tệp trong một bảng, biến thiếu ở môi trường nào được ghi rõ) và chế độ Tạo .env.example (xóa mọi giá trị, giữ tên biến, chú thích và thứ tự; giá trị nhiều dòng cũng bị xóa hết)." },
+      { type: "improvement", text: "So sánh JWT: exp, iat và nbf hiện kèm ngày giờ UTC và khoảng cách tới hiện tại." },
+      { type: "improvement", text: "AI Tokenizer: đối chiếu thêm giá các model còn lại với trang giá chính thức; gpt-4o và gpt-4o mini vẫn còn trên trang nên không còn bị gắn nhãn tham khảo; thêm GPT-5.6 Sol/Terra/Luna, Gemini 3.6 Flash, Gemini Helium và Gemini 2.5 Flash-Lite; ghi chú phí ghi cache của Gemini 4 từ 12/1/2027." },
+      { type: "fix", text: "Khả năng truy cập: khối mã trong phần tài liệu cuộn được bằng bàn phím trên màn hình hẹp; bộ kiểm tra a11y nay quét cả kết quả sau tương tác của So sánh JWT, So sánh .env và Cron Visualizer." },
     ],
   },
   {

@@ -11,7 +11,7 @@ export const RELEASES_EN: Record<string, ReleaseEnglish> = {
     date: "December 17, 2026",
     label: "Latest release",
     summary:
-      "Adds 20 new tools (case converter, JSONPath, PEM, QR, HMAC, TOTP, base converter, slug maker, word counter, RSA/ECDSA key generator, .gitignore, fetch to cURL, HTML entity/Unicode, ID toolkit, colour to Tailwind, CIDR calculator, JSON ↔ CSV, .env ↔ JSON, JWT Diff), extends the Cron Visualizer, JSONPath, PEM and the AI Tokenizer, adds a privacy verification page, a size limit on share-link decompression, and more reliability through tests and coverage in CI.",
+      "Adds 21 new tools (case converter, JSONPath, PEM, QR, HMAC, TOTP, base converter, slug maker, word counter, RSA/ECDSA key generator, .gitignore, fetch to cURL, HTML entity/Unicode, ID toolkit, colour to Tailwind, CIDR calculator, JSON ↔ CSV, .env ↔ JSON, JWT Diff, .env Diff), extends the Cron Visualizer, JSONPath, PEM and the AI Tokenizer, adds a privacy verification page, a size limit on share-link decompression, and more reliability through tests and coverage in CI.",
     changes: [
       "Case converter: 12 styles (camelCase, snake_case, kebab-case, CONSTANT_CASE, Title Case…) that handle acronyms and accented letters correctly.",
       "JSONPath tester: a hand-written interpreter (no eval, so it runs under a strict CSP) supporting filters, slices, recursive descent and regex matching.",
@@ -52,6 +52,15 @@ export const RELEASES_EN: Record<string, ReleaseEnglish> = {
       "Open in… now connects JSON ↔ CSV, .env ↔ JSON and the JSON ↔ YAML ↔ TOML converter; English text was added for the remaining interface strings (JSON to Code, cURL to Code, AI Tokenizer, OCR, Regex, Embeddings).",
       "JWT Diff: sets the header and payload of two tokens side by side, marking claims as same, changed, added or removed, shows how far exp/iat/nbf moved and whether the two signatures match. It only decodes and does not verify signatures; tokens are not stored and there is no share link.",
       "Cron Visualizer: choose the time zone the expression is written in (no longer fixed to UTC, daylight saving included) and compare several time zones at once with their offset from UTC; the expression field now has a label linked for screen readers.",
+      ".env Diff: compares two .env files by variable name (ignoring order, comments and quotes), sorts them into same/changed/added/removed and warns about a variable that has a value on one side but is blank on the other. Values are masked by default, there is a button to copy the variable names without values, and nothing is stored or shared.",
+      "JWT Diff: an Open in… button sends each token to the JWT Decoder or the JWT Security Audit, and a mode compares only the header or only the payload.",
+      "Cron Visualizer: warns about the daylight-saving days in the coming year where your schedule has a run inside an hour that does not exist or happens twice.",
+      "AI Tokenizer: the price table takes announced price changes in advance and switches on the right day (Gemini 3.8 Flash from 2027-01-01); the default model is now GPT-6.2 Sol, and models no longer on the pricing pages are labelled reference price.",
+      "CI: checks a JavaScript size budget for every page (fails when a page grows more than 10%), and the claims in the English security and cryptography docs were reviewed.",
+      ".env Diff: adds a Several environments mode (2 to 5 files in one table, with the environment that lacks a variable named) and a Make .env.example mode (removes every value, keeps names, comments and order; multi-line values are removed whole).",
+      "JWT Diff: exp, iat and nbf now show their date in UTC and how far they are from now.",
+      "AI Tokenizer: the remaining model prices were checked against the official pricing pages; gpt-4o and gpt-4o mini are still listed there, so they are no longer labelled reference price; adds GPT-5.6 Sol/Terra/Luna, Gemini 3.6 Flash, Gemini Helium and Gemini 2.5 Flash-Lite, and a note on Gemini 4 cache-write pricing from 2027-01-12.",
+      "Accessibility: code blocks in the documentation can be scrolled with the keyboard on narrow screens; the accessibility checks now also scan the results after interaction in JWT Diff, .env Diff and the Cron Visualizer.",
     ],
   },
   "v1.3.0": {
