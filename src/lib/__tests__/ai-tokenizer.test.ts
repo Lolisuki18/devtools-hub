@@ -142,3 +142,30 @@ describe("price freshness", () => {
     expect(priceAgeDays()).toBeLessThan(PRICE_STALE_AFTER_DAYS);
   });
 });
+
+describe("cache write pricing", () => {
+  const model = AI_MODELS.find((m) => m.id === "gemini-4-neon")!;
+  const base = { inputTokens: 1_000_000, outputTokens: 0, requestsPerDay: 1, cachedShare: 0, cacheWriteShare: 1 };
+
+  it("does not charge for cache writes before the announced day", () => {
+    const before = estimateUsageCost(model, { ...base, now: new Date("2027-01-11T12:00:00Z") });
+    const none = estimateUsageCost(model, { ...base, cacheWriteShare: 0, now: new Date("2027-01-11T12:00:00Z") });
+    expect(before.perRequest).toBeCloseTo(none.perRequest, 10);
+  });
+
+  it("bills written input at 1.25 times the input rate from that day", () => {
+    const now = new Date("2027-01-12T00:00:00Z");
+    const written = estimateUsageCost(model, { ...base, now });
+    const plain = estimateUsageCost(model, { ...base, cacheWriteShare: 0, now });
+    expect(written.perRequest / plain.perRequest).toBeCloseTo(1.25, 10);
+  });
+
+  it("never lets cached and written shares exceed the whole input, and ignores models without a cache-write price", () => {
+    const now = new Date("2027-02-01T00:00:00Z");
+    const mixed = estimateUsageCost(model, { ...base, cachedShare: 0.8, cacheWriteShare: 0.9, now });
+    const capped = estimateUsageCost(model, { ...base, cachedShare: 0.8, cacheWriteShare: 0.2, now });
+    expect(mixed.perRequest).toBeCloseTo(capped.perRequest, 10);
+    const other = AI_MODELS.find((m) => !m.cacheWrite)!;
+    expect(estimateUsageCost(other, { ...base, now }).perRequest).toBeCloseTo(estimateUsageCost(other, { ...base, cacheWriteShare: 0, now }).perRequest, 10);
+  });
+});

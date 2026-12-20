@@ -26,6 +26,11 @@ export interface JwtDiffCounts {
   removed: number;
 }
 
+export interface TokenTimes {
+  exp?: number;
+  nbf?: number;
+}
+
 export type JwtDiffResult =
   | {
       ok: true;
@@ -35,6 +40,9 @@ export type JwtDiffResult =
       sameSignature: boolean;
       /** True when header and payload are identical, so only the signature (or nothing) differs. */
       sameContent: boolean;
+      /** The exp and nbf claims of each token, for judging whether it is valid at a given moment. */
+      leftTimes: TokenTimes;
+      rightTimes: TokenTimes;
     }
   | { ok: false; side: "left" | "right"; error: string };
 
@@ -70,6 +78,11 @@ export function countRows(rows: readonly JwtDiffRow[]): JwtDiffCounts {
   return counts;
 }
 
+function pickTimes(payload: Record<string, unknown>): TokenTimes {
+  const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : undefined);
+  return { exp: num(payload.exp), nbf: num(payload.nbf) };
+}
+
 export function diffJwts(leftToken: string, rightToken: string, language: "vi" | "en" = "en"): JwtDiffResult {
   const left = decodeJwt(leftToken, language);
   if (!left.isValid || !left.header || !left.payload) return { ok: false, side: "left", error: left.error ?? "Invalid JWT" };
@@ -84,6 +97,8 @@ export function diffJwts(leftToken: string, rightToken: string, language: "vi" |
     counts,
     sameSignature: left.rawSignature === right.rawSignature,
     sameContent: counts.changed + counts.added + counts.removed === 0,
+    leftTimes: pickTimes(left.payload),
+    rightTimes: pickTimes(right.payload),
   };
 }
 
@@ -127,4 +142,19 @@ export function describeTimeClaim(value: unknown, nowMs: number): TimeClaimInfo 
     utc: date.toISOString().slice(0, 19).replace("T", " ") + " UTC",
     fromNowSeconds: Math.round(value - nowMs / 1000),
   };
+}
+
+export type TokenValidity =
+  | { state: "valid"; secondsLeft: number }
+  | { state: "expired"; secondsAgo: number }
+  | { state: "not-yet"; secondsUntil: number }
+  | { state: "no-expiry" };
+
+/** Whether a token is inside its exp/nbf window at `nowMs`. Expiry wins when both are broken; a token with no exp never expires. */
+export function tokenValidity(times: TokenTimes, nowMs: number): TokenValidity {
+  const now = nowMs / 1000;
+  if (times.exp !== undefined && now >= times.exp) return { state: "expired", secondsAgo: Math.round(now - times.exp) };
+  if (times.nbf !== undefined && now < times.nbf) return { state: "not-yet", secondsUntil: Math.round(times.nbf - now) };
+  if (times.exp === undefined) return { state: "no-expiry" };
+  return { state: "valid", secondsLeft: Math.round(times.exp - now) };
 }

@@ -155,3 +155,36 @@ describe("toEnvExample", () => {
     expect(toEnvExample("")).toEqual({ output: "", count: 0 });
   });
 });
+
+import { findSecretsInExample } from "../env-diff-utils";
+
+describe("findSecretsInExample", () => {
+  it("finds secrets that stayed in comments and reports where, never what", () => {
+    const example = [
+      "# prod key: sk_live_abcdefgh12345678",
+      "STRIPE=",
+      "# DB_PASSWORD=hunter2",
+      "# see postgres://app:pw@host/db for the old one",
+      "# AWS AKIAABCDEFGHIJKLMNOP",
+      "# token eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.c2ln",
+      "-----BEGIN RSA PRIVATE KEY-----",
+      "# GITHUB ghp_abcdefghijklmnopqrstuvwxyz0123456789",
+    ].join("\n");
+    const found = findSecretsInExample(example);
+    expect(found).toEqual([
+      { line: 1, kind: "token" },
+      { line: 3, kind: "commented-secret" },
+      { line: 4, kind: "url-password" },
+      { line: 5, kind: "aws-key" },
+      { line: 6, kind: "jwt" },
+      { line: 7, kind: "private-key" },
+      { line: 8, kind: "token" },
+    ]);
+    expect(JSON.stringify(found)).not.toContain("hunter2");
+  });
+
+  it("leaves a clean template and ordinary comments alone", () => {
+    expect(findSecretsInExample("# Database\nDATABASE_URL=\n# the port to listen on\nPORT=\n# API_KEY=\n")).toEqual([]);
+    expect(findSecretsInExample("")).toEqual([]);
+  });
+});
