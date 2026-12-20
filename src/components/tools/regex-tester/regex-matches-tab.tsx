@@ -88,7 +88,7 @@ export function RegexMatchesTab({ matches, flags, onEnableGlobal }: RegexMatches
                 </span>
                 <button
                   onClick={() => handleCopyText(item.match, `match-${idx}`)}
-                  className="flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                  className="flex items-center gap-1 text-[11px] pointer-coarse:px-1.5 pointer-coarse:py-2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                 >
                   {copiedGroupKey === `match-${idx}` ? (
                     <Check className="size-3 text-emerald-700 dark:text-emerald-400" />
@@ -144,7 +144,7 @@ export function RegexMatchesTab({ matches, flags, onEnableGlobal }: RegexMatches
                           <button
                             onClick={() => handleCopyText(grp.value, groupKey)}
                             title={t.copyGroup}
-                            className="p-1 rounded text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors cursor-pointer"
+                            className="p-1 pointer-coarse:p-2 rounded text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors cursor-pointer"
                           >
                             {copiedGroupKey === groupKey ? (
                               <Check className="size-3 text-emerald-700 dark:text-emerald-400" />

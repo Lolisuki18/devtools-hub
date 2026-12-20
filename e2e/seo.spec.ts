@@ -54,7 +54,7 @@ test.describe("search engine optimisation", () => {
     expect(new URL(h.ogUrl!).pathname).toBe("/json-formatter");
     expect(h.ogType).toBe("website");
     expect(h.twitterCard).toBe("summary_large_image");
-    expect(h.ogImage).toMatch(/opengraph-image/);
+    expect(h.ogImage).toMatch(/\/og\/json-formatter/);
     expect(h.twitterImage ?? h.ogImage).toBeTruthy();
     expect(h.h1).toHaveLength(1);
     const types = h.jsonLd.flatMap((j) => (j["@graph"] ?? [j]).map((n: { "@type": string }) => n["@type"]));
@@ -82,6 +82,17 @@ test.describe("search engine optimisation", () => {
       seen.add(h.title);
     }
     expect(seen.size).toBe(6);
+  });
+
+  test("every tool has its own share image", async ({ request }) => {
+    const a = await request.get("/og/json-formatter");
+    const b = await request.get("/og/regex-tester");
+    for (const r of [a, b]) {
+      expect(r.status()).toBe(200);
+      expect(r.headers()["content-type"]).toContain("image/png");
+    }
+    expect((await a.body()).equals(await b.body())).toBe(false);
+    expect((await request.get("/og/not-a-tool")).status()).toBe(404);
   });
 
   test("the share image and iOS icon are real PNGs", async ({ request }) => {

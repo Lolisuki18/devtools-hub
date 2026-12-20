@@ -80,6 +80,11 @@ export const RELEASES_EN: Record<string, ReleaseEnglish> = {
       "The privacy policy matches what the site does: the Google AdSense section is gone (the site runs no ads), the interface cookie sidebar_state is named, and the model downloads of the two AI tools (OCR, Embeddings) from jsDelivr, projectnaptha.com and Hugging Face are disclosed.",
       "Removed absolute promises about accuracy and ownership that had no proof from the About page, the Terms and the changelog; the Terms no longer contradict the About page.",
       "Accessibility: the result boxes of .env.example, .env ↔ JSON, JSON ↔ CSV and JSON ↔ YAML/TOML show a clear focus ring for keyboard users; the OCR preview image has a description in the page language.",
+      "Phones: small buttons (Docs & FAQ, Copy, Clear, the checkbox in CSP Builder) get a touch area of at least 24px on touch screens.",
+      "Hover the main button and the Copy button to see their shortcut (Ctrl/⌘+Enter, Ctrl/⌘+Shift+Enter); screen readers are told through aria-keyshortcuts.",
+      "OCR: the empty state says the first scan needs a connection to download language data (a few MB) and that your image is never uploaded.",
+      "Undo after clearing: when a tool’s content is almost entirely removed (the Clear button, or select-all then delete), an \"Undo\" toast stays for 8 seconds.",
+      "Every tool has its own share image (its name and description) when a link is pasted into Telegram, Zalo, Facebook or Slack.",
     ],
   },
   "v1.3.0": {

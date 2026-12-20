@@ -17,6 +17,8 @@ const SHARE_IMAGE = {
 };
 
 interface PageMetadataInput {
+  /** Share image; defaults to the site-wide one. */
+  image?: typeof SHARE_IMAGE;
   /** Page title without the brand; the root layout template appends "| Verdbench". */
   title: string;
   description: string;
@@ -30,7 +32,7 @@ interface PageMetadataInput {
  * Open Graph / Twitter objects replace the root layout's (Next.js merges metadata shallowly), so they are rebuilt here.
  * The share image comes from src/app/opengraph-image.tsx, which Next.js attaches to every route.
  */
-export function pageMetadata({ title, description, path, robots }: PageMetadataInput): Metadata {
+export function pageMetadata({ title, description, path, robots, image = SHARE_IMAGE }: PageMetadataInput): Metadata {
   return {
     title,
     description,
@@ -44,13 +46,13 @@ export function pageMetadata({ title, description, path, robots }: PageMetadataI
       description,
       locale: "vi_VN",
       alternateLocale: ["en_US"],
-      images: [SHARE_IMAGE],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: `${title} | ${SITE_NAME}`,
       description,
-      images: [SHARE_IMAGE.url],
+      images: [image.url],
     },
   };
 }
@@ -83,5 +85,7 @@ export function toolPath(id: string): string {
 
 /** Per-tool metadata, used by each tool's layout.tsx so every tool page has its own title, description and canonical. */
 export function toolMetadata(id: ToolId): Metadata {
-  return pageMetadata({ title: toolTitle(id), description: toolDescription(id), path: toolPath(id) });
+  const name = dictionaries.en.tools[id].title;
+  const image = { url: `/og/${id}`, width: 1200, height: 630, alt: `${name} - Verdbench` };
+  return pageMetadata({ title: toolTitle(id), description: toolDescription(id), path: toolPath(id), image });
 }

@@ -205,6 +205,7 @@ export function OCROutputViewer({
             <p className="mt-1 max-w-sm text-xs text-muted-foreground leading-relaxed">
               {ui.dragDropAnImageUpload}
             </p>
+            <p className="mt-2 max-w-sm text-[11px] leading-relaxed text-muted-foreground">{ui.firstUseNote}</p>
           </div>
         ) : (
           <textarea

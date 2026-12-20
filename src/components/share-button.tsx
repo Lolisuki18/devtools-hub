@@ -145,6 +145,26 @@ export function ShareButton<T>({ value, apply, persistKey, onHandoff }: ShareBut
     return () => clearTimeout(id);
   }, [persistKey, value]);
 
+  // A big drop in what the tool holds (Clear, or select-all + delete) offers an Undo for a few seconds; typing again dismisses it.
+  const previousRef = useRef<{ value: T; size: number } | null>(null);
+  const undoToastRef = useRef<string | number | null>(null);
+  useEffect(() => {
+    if (!ready) return;
+    const size = JSON.stringify(value)?.length ?? 0;
+    const previous = previousRef.current;
+    previousRef.current = { value, size };
+    if (undoToastRef.current !== null) {
+      toast.dismiss(undoToastRef.current);
+      undoToastRef.current = null;
+    }
+    if (!previous || previous.size < 40 || size > previous.size * 0.25) return;
+    const before = previous.value;
+    undoToastRef.current = toast(ui.cleared, {
+      duration: 8000,
+      action: { label: ui.undo, onClick: () => applyRef.current(before) },
+    });
+  }, [value, ready, ui.cleared, ui.undo]);
+
   async function handleShare() {
     const hash = await encodeShareState(value);
     if (hash.length > MAX_ENCODED_LENGTH) {

@@ -48,6 +48,39 @@ export function ToolLayout({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [dict.common.copy]);
 
+  // Show the shortcut where the mouse already is: a tooltip and aria-keyshortcuts on the main action and the Copy button.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const mac = /Mac|iPhone|iPad/i.test(navigator.platform);
+    const mod = mac ? "⌘" : "Ctrl";
+    const labels = new Set(["Copy", "Sao chép", dict.common.copy]);
+    const hint = (button: HTMLButtonElement, keys: string, aria: string) => {
+      if (button.dataset.shortcutHint === keys) return;
+      const label = (button.getAttribute("aria-label") ?? button.textContent ?? "").trim();
+      button.title = label ? label + " (" + keys + ")" : keys;
+      button.setAttribute("aria-keyshortcuts", aria);
+      button.dataset.shortcutHint = keys;
+    };
+    const apply = () => {
+      const primary = root.querySelector<HTMLButtonElement>("button[data-primary-action]");
+      if (primary) hint(primary, mod + "+Enter", "Control+Enter Meta+Enter");
+      const copy = Array.from(actionsRef.current?.querySelectorAll("button") ?? []).find((b) => labels.has((b.textContent ?? "").trim()));
+      if (copy) hint(copy, mod + "+Shift+Enter", "Control+Shift+Enter Meta+Shift+Enter");
+    };
+    apply();
+    let frame = 0;
+    const observer = new MutationObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(apply);
+    });
+    observer.observe(root, { childList: true, subtree: true });
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [dict.common.copy]);
+
   return (
     <div ref={rootRef} className="flex h-full min-h-0 flex-1 flex-col overflow-hidden">
       {/* Tool header — wraps on very small screens */}
@@ -82,7 +115,7 @@ export function ToolLayout({
           <div className="flex items-center gap-4">{statusBar}</div>
           <a
             href="#documentation"
-            className="ml-auto flex shrink-0 items-center gap-1.5 text-[11px] text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+            className="ml-auto flex shrink-0 items-center gap-1.5 text-[11px] pointer-coarse:py-2 text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
           >
             <BookOpen className="size-3 text-emerald-700 dark:text-emerald-400 shrink-0" />
             <span><span className="sr-only sm:not-sr-only">{dict.common.docsPrefix} </span>FAQ</span>

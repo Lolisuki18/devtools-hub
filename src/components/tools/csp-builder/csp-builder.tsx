@@ -328,7 +328,7 @@ export function CspBuilder({ icon }: CspBuilderProps) {
                         upgradeInsecureRequests: e.target.checked,
                       }))
                     }
-                    className="size-3.5 accent-emerald-600 cursor-pointer"
+                    className="size-3.5 pointer-coarse:size-6 accent-emerald-600 cursor-pointer"
                   />
                   <span className="text-[11px] font-medium text-foreground">
                     upgrade-insecure-requests
@@ -372,7 +372,7 @@ export function CspBuilder({ icon }: CspBuilderProps) {
                         <button
                           type="button"
                           onClick={() => handleClearDirective(meta.key)}
-                          className="text-[10px] text-muted-foreground hover:text-destructive transition-colors cursor-pointer"
+                          className="text-[10px] text-muted-foreground hover:text-destructive transition-colors cursor-pointer pointer-coarse:px-2 pointer-coarse:py-2"
                         >
                           {ui.clear}
                         </button>
@@ -405,7 +405,7 @@ export function CspBuilder({ icon }: CspBuilderProps) {
                             key={kw}
                             type="button"
                             onClick={() => toggleKeyword(meta.key, kw)}
-                            className={`rounded px-2 py-0.5 font-mono text-[11px] font-semibold transition-all cursor-pointer border ${
+                            className={`rounded px-2 py-0.5 pointer-coarse:py-1.5 font-mono text-[11px] font-semibold transition-all cursor-pointer border ${
                               isChecked
                                 ? isWarningKw
                                   ? "bg-amber-500/15 border-amber-500/40 text-amber-800 dark:text-amber-300"

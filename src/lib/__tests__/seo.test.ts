@@ -44,8 +44,10 @@ describe("per-tool metadata", () => {
 
   it("names the share image on every page (a child's openGraph replaces the root's)", () => {
     const meta = toolMetadata("json-formatter");
-    expect((meta.openGraph?.images as { url: string }[])[0].url).toBe("/opengraph-image");
-    expect(meta.twitter?.images).toEqual(["/opengraph-image"]);
+    expect((meta.openGraph?.images as { url: string }[])[0].url).toBe("/og/json-formatter");
+    expect(meta.twitter?.images).toEqual(["/og/json-formatter"]);
+    const page = pageMetadata({ title: "About", description: "x", path: "/about" });
+    expect((page.openGraph?.images as { url: string }[])[0].url).toBe("/opengraph-image");
   });
 
   it("sets a canonical path, Open Graph and Twitter card", () => {

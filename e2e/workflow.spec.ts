@@ -108,8 +108,9 @@ test("? opens the shortcuts page, but not while typing", async ({ page }) => {
 test("a catastrophic regex is stopped after a timeout and the page stays usable", async ({ page }) => {
   test.setTimeout(90_000); // the stuck worker burns a core, so the test needs room when other workers run in parallel
   await page.goto("/regex-tester");
-  await page.waitForLoadState("networkidle");
   const pattern = page.locator("input.font-mono").first();
+  await expect(pattern).toBeVisible();
+  await page.waitForTimeout(1000); // let the saved state finish restoring, or it would overwrite what is typed next
   const text = page.locator("textarea").first();
   await text.fill(`${"a".repeat(40)}b`);
   await pattern.fill("^(a+)+$");
@@ -159,4 +160,44 @@ test("on a phone the JSON formatter shows the input and the output as tabs witho
   // nothing is wider than the screen
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test("clearing a tool offers Undo, and the main buttons show their shortcut", async ({ page }) => {
+  await page.goto("/json-formatter");
+  await page.waitForLoadState("networkidle");
+  const input = page.locator("textarea").first();
+  const json = JSON.stringify({ users: Array.from({ length: 6 }, (_, i) => ({ id: i, name: `user ${i}` })) });
+  await input.fill(json);
+  await input.fill("");
+  await expect(page.getByText("Đã xóa nội dung")).toBeVisible();
+  await page.getByRole("button", { name: "Hoàn tác" }).click();
+  await expect(input).toHaveValue(json);
+
+  const primary = page.locator("button[data-primary-action]").first();
+  await expect(primary).toHaveAttribute("title", /\(Ctrl\+Enter\)/);
+  await expect(primary).toHaveAttribute("aria-keyshortcuts", /Control\+Enter/);
+});
+
+test("the OCR empty state says what the first scan downloads", async ({ page }) => {
+  await page.goto("/image-ocr");
+  await page.waitForLoadState("networkidle");
+  await expect(page.getByText("Lần đầu quét cần mạng")).toBeVisible();
+});
+
+test("touch targets on a phone are at least 24px", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+  const page = await context.newPage();
+  for (const path of ["/csp-builder", "/regex-tester"]) {
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    const tiny = await page.evaluate(() =>
+      [...document.querySelectorAll("button, a[href]")]
+        .filter((e) => (e as HTMLElement).offsetParent)
+        .map((e) => ({ r: e.getBoundingClientRect(), t: (e.textContent ?? "").trim().slice(0, 20) }))
+        .filter(({ r }) => r.height > 0 && r.height < 24)
+        .map(({ r, t }) => `${t}:${Math.round(r.width)}x${Math.round(r.height)}`),
+    );
+    expect(tiny, path).toEqual([]);
+  }
+  await context.close();
 });

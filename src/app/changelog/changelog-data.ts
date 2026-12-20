@@ -90,6 +90,11 @@ export const RELEASES: Release[] = [
       { type: "fix", text: "Chính sách bảo mật khớp với thực tế: bỏ phần quảng cáo Google AdSense (site không chạy quảng cáo), ghi rõ cookie giao diện sidebar_state và việc hai công cụ AI (OCR, Embeddings) tải mô hình từ jsDelivr, projectnaptha.com và Hugging Face." },
       { type: "fix", text: "Bỏ các lời cam kết tuyệt đối về độ chính xác và quyền sở hữu mà chưa có bằng chứng ở trang Giới thiệu, Điều khoản và nhật ký thay đổi; Điều khoản không còn mâu thuẫn với trang Giới thiệu." },
       { type: "fix", text: "Khả năng truy cập: ô kết quả của .env.example, .env ↔ JSON, JSON ↔ CSV và JSON ↔ YAML/TOML có viền focus rõ khi dùng bàn phím; ảnh xem trước của OCR có mô tả theo ngôn ngữ trang." },
+      { type: "improvement", text: "Điện thoại: các nút nhỏ (Tài liệu & FAQ, Chép, Xóa, ô chọn trong CSP Builder) được nới vùng chạm lên tối thiểu 24px trên màn hình cảm ứng." },
+      { type: "improvement", text: "Rê chuột vào nút chính và nút Sao chép sẽ thấy phím tắt (Ctrl/⌘+Enter, Ctrl/⌘+Shift+Enter); trình đọc màn hình cũng được báo qua aria-keyshortcuts." },
+      { type: "improvement", text: "OCR: màn hình trống cho biết lần quét đầu cần mạng để tải dữ liệu ngôn ngữ (vài MB) và ảnh không bị gửi đi." },
+      { type: "feature", text: "Hoàn tác khi xóa: khi nội dung của công cụ bị xóa gần hết (nút Xóa hoặc chọn hết rồi xóa), hiện thông báo \"Hoàn tác\" trong 8 giây." },
+      { type: "feature", text: "Mỗi công cụ có ảnh chia sẻ riêng (tên và mô tả công cụ) khi dán link lên Telegram, Zalo, Facebook, Slack." },
     ],
   },
   {
