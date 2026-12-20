@@ -17,7 +17,6 @@ import {
   ChevronDown,
   ChevronUp,
   Home,
-  Mail,
   Copy,
   Check,
   X,
@@ -25,9 +24,11 @@ import {
 } from "lucide-react";
 
 import { STRINGS } from "./error.strings";
+import { CONTACT_TELEGRAM_LABEL, CONTACT_TELEGRAM_URL } from "@/lib/contact";
+import { TelegramQrButton } from "@/components/shared/telegram-contact";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
 
-const SUPPORT_EMAIL = "leninh2004@gmail.com";
+const SUPPORT_CONTACT = CONTACT_TELEGRAM_LABEL;
 
 export default function GlobalError({
   error,
@@ -81,10 +82,6 @@ export default function GlobalError({
     timeZoneName: "short",
   });
 
-  const emailSubject = `[Verdbench Bug Report] Lỗi hiển thị: ${error.name || "Runtime Error"}${
-    error.message ? ` - ${error.message.slice(0, 45)}` : ""
-  }`;
-
   // Complete pre-filled email template for the user
   const emailTemplate = useMemo(() => {
     return `Kính gửi đội ngũ phát triển Verdbench,
@@ -111,13 +108,6 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
 `;
   }, [error, currentUrl, timestamp, userAgent, userNotes]);
 
-  // Construct mailto URI
-  const mailtoLink = useMemo(() => {
-    return `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
-      emailSubject
-    )}&body=${encodeURIComponent(emailTemplate)}`;
-  }, [emailSubject, emailTemplate]);
-
   const handleCopyTemplate = async () => {
     try {
       await navigator.clipboard.writeText(emailTemplate);
@@ -130,7 +120,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(SUPPORT_EMAIL);
+      await navigator.clipboard.writeText(SUPPORT_CONTACT);
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2000);
     } catch {
@@ -243,7 +233,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                 onClick={() => setShowReportModal(true)}
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-border/80 px-4 py-2.5 text-sm font-semibold text-foreground hover:border-red-500/40 hover:text-red-500 transition-colors cursor-pointer"
               >
-                <Mail className="size-3.5 text-red-700 dark:text-red-400" />
+                <Send className="size-3.5 text-red-700 dark:text-red-400" />
                 <span>{ui.report}</span>
               </button>
             </div>
@@ -282,7 +272,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
             <div className="flex items-center justify-between border-b border-border/70 bg-muted/40 px-5 py-3.5">
               <div className="flex items-center gap-2.5">
                 <div className="flex size-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-800 dark:text-emerald-400">
-                  <Mail className="size-4" />
+                  <Send className="size-4" />
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-foreground">
@@ -310,7 +300,7 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                 <div className="flex items-center gap-1.5 text-muted-foreground">
                   <span className="font-semibold text-foreground">{ui.sendTo}</span>
                   <code className="font-mono text-emerald-700 dark:text-emerald-400 font-bold">
-                    {SUPPORT_EMAIL}
+                    {SUPPORT_CONTACT}
                   </code>
                 </div>
                 <button
@@ -326,10 +316,11 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                   ) : (
                     <>
                       <Copy className="size-3" />
-                      <span>{ui.copyEmail}</span>
+                      <span>{ui.copyContact}</span>
                     </>
                   )}
                 </button>
+                <TelegramQrButton />
               </div>
 
               {/* Optional user notes */}
@@ -397,11 +388,14 @@ ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
                 </button>
 
                 <a
-                  href={mailtoLink}
+                  href={CONTACT_TELEGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => void handleCopyTemplate()}
                   className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-emerald-500 transition-colors"
                 >
                   <Send className="size-3.5" />
-                  <span>{ui.openMail}</span>
+                  <span>{ui.openTelegram}</span>
                 </a>
               </div>
             </div>

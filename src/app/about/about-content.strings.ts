@@ -41,8 +41,7 @@ export const STRINGS = defineToolStrings(
     contactTitle: "Bạn có đề xuất tính năng hoặc ý kiến đóng góp?",
     contactBody:
       "Verdbench liên tục được cải tiến dựa trên phản hồi của cộng đồng lập trình viên. Nếu bạn phát hiện lỗi, cần bổ sung ngôn ngữ xuất code mới hoặc muốn đóng góp ý tưởng, đừng ngần ngại liên hệ với chúng tôi!",
-    contactButton: "Gửi phản hồi qua Email (leninh2004@gmail.com)",
-    mailSubject: "[Verdbench Feedback] Góp ý tính năng",
+    contactButton: "Gửi phản hồi qua Telegram (@LOLISUKI18)",
     backToDashboard: "← Quay lại Bảng điều khiển Verdbench",
     privacy: "Chính sách bảo mật",
     terms: "Điều khoản dịch vụ",
@@ -87,8 +86,7 @@ export const STRINGS = defineToolStrings(
     contactTitle: "Have a feature suggestion or feedback?",
     contactBody:
       "Verdbench keeps improving thanks to feedback from the developer community. If you find a bug, need another code-export language or want to share an idea, don't hesitate to get in touch!",
-    contactButton: "Send feedback by email (leninh2004@gmail.com)",
-    mailSubject: "[Verdbench Feedback] Feature suggestion",
+    contactButton: "Send feedback on Telegram (@LOLISUKI18)",
     backToDashboard: "← Back to the Verdbench dashboard",
     privacy: "Privacy Policy",
     terms: "Terms of Service",

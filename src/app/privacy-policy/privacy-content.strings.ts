@@ -54,7 +54,7 @@ export const STRINGS = defineToolStrings(
       "Chúng tôi có thể cập nhật Chính sách bảo mật này theo thời gian để phản ánh các thay đổi trong dịch vụ hoặc yêu cầu pháp lý mới. Mọi cập nhật sẽ được đăng công khai trên trang này cùng ngày sửa đổi mới nhất.",
     s7Title: "7. Thông tin liên hệ về Quyền riêng tư",
     s7Body:
-      "Nếu bạn có bất kỳ câu hỏi, thắc mắc hoặc yêu cầu nào liên quan đến Chính sách bảo mật này, xin vui lòng liên hệ với đội ngũ quản trị qua email:",
+      "Nếu bạn có bất kỳ câu hỏi, thắc mắc hoặc yêu cầu nào liên quan đến Chính sách bảo mật này, xin vui lòng liên hệ với đội ngũ quản trị qua Telegram:",
     backToDashboard: "← Quay lại Trang chủ Verdbench",
     toTerms: "Xem Điều khoản dịch vụ →",
   },
@@ -111,7 +111,7 @@ export const STRINGS = defineToolStrings(
       "We may update this Privacy Policy from time to time to reflect changes in the service or new legal requirements. Every update will be published on this page together with the latest revision date.",
     s7Title: "7. Privacy contact",
     s7Body:
-      "If you have any questions, concerns or requests about this Privacy Policy, please contact the administrators by email:",
+      "If you have any questions, concerns or requests about this Privacy Policy, please contact the administrators on Telegram:",
     backToDashboard: "← Back to the Verdbench dashboard",
     toTerms: "View the Terms of Service →",
   }
