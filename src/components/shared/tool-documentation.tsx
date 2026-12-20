@@ -317,7 +317,7 @@ export function ToolDocumentation(props: ToolDocumentationProps) {
                       {cheatsheet.codeSnippet.title}
                     </div>
                   )}
-                  <pre className="overflow-x-auto text-foreground/90 whitespace-pre leading-relaxed">
+                  <pre tabIndex={0} className="overflow-x-auto text-foreground/90 whitespace-pre leading-relaxed">
                     <code>{cheatsheet.codeSnippet.code}</code>
                   </pre>
                 </div>
