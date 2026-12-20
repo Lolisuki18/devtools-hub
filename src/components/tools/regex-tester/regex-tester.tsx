@@ -10,7 +10,7 @@ import { RegexMatchesTab } from "./regex-matches-tab";
 import { RegexPresetsTab } from "./regex-presets-tab";
 import { RegexReplaceTab } from "./regex-replace-tab";
 import { RegexTestEditor } from "./regex-test-editor";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { Button } from "@/components/ui/button";
 import { ShareButton } from "@/components/share-button";
@@ -19,7 +19,8 @@ import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/language-provider";
 import { useCopy } from "@/lib/use-copy";
 import { REGEX_PRESETS, type RegexPreset } from "@/lib/regex-presets";
-import { executeRegex, executeSubstitution, createHighlightSegments } from "@/lib/regex-utils";
+import { createHighlightSegments } from "@/lib/regex-utils";
+import { REGEX_TIMEOUT_MS, useRegexRun } from "@/lib/use-regex-run";
 import { explainRegexPattern } from "@/lib/regex-explainer";
 
 interface RegexTesterProps {
@@ -48,20 +49,16 @@ export function RegexTester({ icon }: RegexTesterProps) {
   const [replacement, setReplacement] = useState(defaultPreset.replacePattern ?? "[$&]");
   const [activeTab, setActiveTab] = useState<"matches" | "explanation" | "replace" | "presets">("matches");
 
-  // Execute regex parsing with ReDoS safeguards
-  const parseResult = useMemo(() => {
-    return executeRegex(pattern, flags, testString);
-  }, [pattern, flags, testString]);
+  // The match runs in a worker that is stopped after a timeout, so a catastrophic pattern cannot freeze the page.
+  const { run, status } = useRegexRun(pattern, flags, testString, replacement);
+  const timedOut = status === "timeout";
+  const parseResult = useMemo(() => (timedOut ? { isValid: true, matches: [] } : (run?.parse ?? { isValid: true, matches: [] })), [run, timedOut]);
+  const substitutionResult = timedOut || !run ? { success: true, result: testString } : run.substitution;
 
-  // Execute substitution preview
-  const substitutionResult = useMemo(() => {
-    return executeSubstitution(pattern, flags, testString, replacement);
-  }, [pattern, flags, testString, replacement]);
-
-  // Generate segments for visual highlighting
+  // Highlight only once the result belongs to the text on screen, otherwise the offsets would not line up.
   const highlightSegments = useMemo(() => {
-    return createHighlightSegments(testString, parseResult.matches);
-  }, [testString, parseResult.matches]);
+    return createHighlightSegments(testString, status === "done" ? parseResult.matches : []);
+  }, [testString, status, parseResult.matches]);
 
   // Breakdown pattern into educational explanation tokens
   const explanationItems = useMemo(() => {
@@ -250,6 +247,13 @@ export function RegexTester({ icon }: RegexTesterProps) {
               >
                 {ui.turnOnG}
               </button>
+            </div>
+          )}
+
+          {timedOut && (
+            <div role="alert" className="flex items-center gap-2 rounded-md bg-destructive/10 px-3 py-1.5 text-xs text-destructive">
+              <AlertCircle className="size-3.5 shrink-0" />
+              <span>{fmt(ui.timedOut, { sec: REGEX_TIMEOUT_MS / 1000 })}</span>
             </div>
           )}
 
