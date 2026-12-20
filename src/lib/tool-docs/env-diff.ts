@@ -14,7 +14,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     {
       title: "So sánh nhiều môi trường trong một bảng",
       description:
-        "Chế độ Nhiều môi trường nhận từ 2 đến 5 tệp (ví dụ dev, staging, production), mỗi cột là một môi trường. Mỗi biến được xếp vào giống, khác nhau hoặc thiếu, và hàng thiếu ghi rõ thiếu ở môi trường nào. Đây là cách nhanh nhất để thấy biến nào mới chỉ được thêm ở một nơi.",
+        "Chế độ Nhiều môi trường nhận từ 2 đến 5 tệp (ví dụ dev, staging, production), mỗi cột là một môi trường. Mỗi biến được xếp vào giống, khác nhau hoặc thiếu, và hàng thiếu ghi rõ thiếu ở môi trường nào. Đây là cách nhanh nhất để thấy biến nào mới chỉ được thêm ở một nơi. Mọi ô nhập đều nhận tệp thả vào hoặc chọn bằng nút Mở tệp; tệp được đọc ngay trong trình duyệt và không được tải lên đâu cả.",
     },
     {
       title: "Tạo .env.example từ .env",

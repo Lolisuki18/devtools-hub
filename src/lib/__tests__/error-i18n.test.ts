@@ -74,3 +74,49 @@ describe("localizeError on what the tools really throw", () => {
     expect(vi).toMatch(/[ạảãàáâăắằẳẵặấầẩẫậèéẹẻẽêềếểễệìíịỉĩòóọỏõôồốổỗộơờớởỡợùúụủũưừứửữựỳýỵỷỹđ]/i);
   });
 });
+
+import { parse as parseYaml } from "yaml";
+import { parse as parseToml } from "smol-toml";
+
+describe("localizeError for other engines and libraries", () => {
+  it("translates Firefox JSON.parse messages and keeps the position", () => {
+    expect(localizeError("JSON.parse: expected property name or '}' at line 2 column 3 of the JSON data", "vi")).toBe("Cần tên thuộc tính hoặc '}' (dòng 2, cột 3)");
+    expect(localizeError("JSON.parse: unexpected end of data at line 1 column 2 of the JSON data", "vi")).toBe("Dữ liệu kết thúc đột ngột (dòng 1, cột 2)");
+    expect(localizeError("JSON.parse: unterminated string literal", "vi")).toBe("Chuỗi chưa được đóng dấu nháy");
+  });
+
+  it("translates Safari JSON messages", () => {
+    expect(localizeError("JSON Parse error: Unexpected EOF", "vi")).toBe("Dữ liệu kết thúc đột ngột");
+    expect(localizeError("JSON Parse error: Expected '}'", "vi")).toBe("Cần '}'");
+    expect(localizeError("JSON Parse error: Unrecognized token 'x'", "vi")).toBe("Ký tự không nhận dạng được 'x'");
+  });
+
+  const yamlCases = ["a: b: c", "a: [1, 2", 'a: "x', "- a\nb: 1", "a: 1\na: 2", "a:\n\t- b", "key: *unknown", "a: |x\n b", "{a: 1", "a: @x"];
+  it.each(yamlCases)("translates the YAML error for %j and keeps its code frame", (text) => {
+    let message = "";
+    try {
+      parseYaml(text);
+    } catch (e) {
+      message = (e as Error).message;
+    }
+    expect(message).not.toBe("");
+    const vi = localizeError(message, "vi");
+    expect(vi, message).not.toBe(message);
+    expect(vi).not.toMatch(/\b(must|not allowed|Missing|Unexpected|Unresolved)\b/);
+    if (message.includes("\n")) expect(vi.slice(vi.indexOf("\n"))).toBe(message.slice(message.indexOf("\n")));
+  });
+
+  const tomlCases = ["a =", "a = [1,", 'a = "x', "[t\na=1", "a = 1\na = 2", "= 1", "a = 1 b = 2", "a = 0x", "a = 2020-13-45"];
+  it.each(tomlCases)("translates the TOML error for %j", (text) => {
+    let message = "";
+    try {
+      parseToml(text);
+    } catch (e) {
+      message = (e as Error).message;
+    }
+    expect(message).not.toBe("");
+    const vi = localizeError(message, "vi");
+    expect(vi, message).not.toBe(message);
+    expect(vi.startsWith("TOML không hợp lệ: ")).toBe(true);
+  });
+});

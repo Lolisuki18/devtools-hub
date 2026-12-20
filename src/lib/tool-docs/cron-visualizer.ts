@@ -22,9 +22,9 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
           "Chọn múi giờ mà biểu thức được viết (ví dụ lịch 09:00 theo America/New_York), rồi tích nhiều múi giờ để xem mỗi lần chạy thành một bảng, kèm độ lệch so với UTC (GMT+7, GMT-4…). Với múi giờ có giờ mùa hè, bảng cho thấy giờ chạy lệch đi một tiếng khi đồng hồ đổi, và công cụ cảnh báo những ngày đổi giờ trong năm tới mà lịch của bạn có lần chạy rơi vào giờ không tồn tại (đồng hồ nhảy tới) hoặc giờ xảy ra hai lần (đồng hồ lùi lại), nơi các bộ lập lịch hay bỏ lỡ hoặc chạy đôi.",
       },
       {
-        title: "Xuất sang GitHub Actions và Kubernetes",
+        title: "Xuất sang GitHub Actions, Kubernetes, Quartz và AWS EventBridge",
         description:
-          "Từ biểu thức đang xem, công cụ viết sẵn khối `schedule` của GitHub Actions và một Kubernetes CronJob để chép đi. Kubernetes (từ 1.27) nhận thêm `timeZone` nên giữ được múi giờ bạn chọn, còn GitHub Actions luôn đọc lịch theo UTC và không chạy dày hơn 5 phút một lần; hai điểm này được cảnh báo ngay khi lịch của bạn vướng. Biểu thức có trường giây không xuất được vì cả hai nền tảng chỉ nhận 5 trường.",
+          "Từ biểu thức đang xem, công cụ viết sẵn khối `schedule` của GitHub Actions và một Kubernetes CronJob để chép đi. Kubernetes (từ 1.27) nhận thêm `timeZone` nên giữ được múi giờ bạn chọn, còn GitHub Actions luôn đọc lịch theo UTC và không chạy dày hơn 5 phút một lần; hai điểm này được cảnh báo ngay khi lịch của bạn vướng. Quartz/Spring (có trường giây) và AWS EventBridge (`cron(...)`) cũng được viết sẵn: thứ trong tuần được đổi sang tên (MON-FRI) vì hai nền tảng này đánh số từ Chủ nhật = 1, ngày không dùng được thay bằng `?`. Lịch giới hạn cả ngày trong tháng lẫn thứ trong tuần, hoặc dùng L, W, #, không viết sang hai dạng này được và công cụ sẽ nói rõ. Biểu thức có trường giây không xuất được vì GitHub Actions và Kubernetes chỉ nhận 5 trường.",
       },
       {
         title: "Xác thực cú pháp tức thì",

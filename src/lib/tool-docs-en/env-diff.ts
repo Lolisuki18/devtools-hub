@@ -14,7 +14,7 @@ export const doc: ToolDocEnglish = {
     {
       title: "Several environments in one table",
       description:
-        "The Several environments mode takes 2 to 5 files (for example dev, staging and production), one column per environment. Each variable is sorted into same, different or missing, and a missing row says which environment lacks it. It is the quickest way to see which variable was added in only one place.",
+        "The Several environments mode takes 2 to 5 files (for example dev, staging and production), one column per environment. Each variable is sorted into same, different or missing, and a missing row says which environment lacks it. It is the quickest way to see which variable was added in only one place. Every input takes a dropped file or one chosen with the Open file button; the file is read in your browser and never uploaded.",
     },
     {
       title: "Make .env.example from .env",

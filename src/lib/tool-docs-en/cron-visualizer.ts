@@ -22,9 +22,9 @@ export const doc: ToolDocEnglish = {
         "Choose the zone the expression is written in (for example a 09:00 schedule in America/New_York), then tick several zones to see every run in one table with its offset from UTC (GMT+7, GMT-4…). For a zone with daylight saving, the table shows the run moving by an hour when the clocks change, and the tool warns about the days in the coming year where your schedule has a run inside an hour that does not exist (clocks jump forward) or happens twice (clocks go back), which is where schedulers tend to skip or double-run.",
     },
     {
-      title: "Export to GitHub Actions and Kubernetes",
+      title: "Export to GitHub Actions, Kubernetes, Quartz and AWS EventBridge",
       description:
-        "From the expression you are looking at, the tool writes a ready `schedule` block for GitHub Actions and a Kubernetes CronJob to copy. Kubernetes (1.27 and later) also takes `timeZone`, so it keeps the zone you chose, while GitHub Actions always reads a schedule as UTC and does not run more often than every 5 minutes; both points are flagged as soon as your schedule runs into them. An expression with a seconds field cannot be exported because both platforms take only 5 fields.",
+        "From the expression you are looking at, the tool writes a ready `schedule` block for GitHub Actions and a Kubernetes CronJob to copy. Kubernetes (1.27 and later) also takes `timeZone`, so it keeps the zone you chose, while GitHub Actions always reads a schedule as UTC and does not run more often than every 5 minutes; both points are flagged as soon as your schedule runs into them. Quartz/Spring (with a seconds field) and AWS EventBridge (`cron(...)`) are written too: weekdays become names (MON-FRI) because those two count Sunday as 1, and the unused day field becomes `?`. A schedule that limits both the day of the month and the day of the week, or uses L, W or #, cannot be written in these two forms and the tool says so. An expression with a seconds field cannot be exported because GitHub Actions and Kubernetes take only 5 fields.",
     },
     {
       title: "Instant syntax validation",
