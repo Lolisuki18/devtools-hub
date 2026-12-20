@@ -46,7 +46,7 @@ export const doc: ToolDocEnglish = {
     },
     {
       question: "How do I use the SSH key I just created?",
-      answer: "Save the private key to a file (for example `id_ed25519`), run `chmod 600` on it, then add the public OpenSSH line to `~/.ssh/authorized_keys` on the target machine. OpenSSH reads PKCS#8 from version 7.8; on an older machine, convert with `ssh-keygen -p -m PEM -f file`.",
+      answer: "Save the private key to a file (for example `id_ed25519`), run `chmod 600` on it, then add the public OpenSSH line to `~/.ssh/authorized_keys` on the target machine. Support for PKCS#8 private keys depends on the OpenSSH version and the key type; if ssh rejects the file, check the documentation for your version or convert the key with OpenSSL.",
     },
   ],
 };

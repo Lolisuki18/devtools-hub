@@ -78,12 +78,12 @@ export const doc: ToolDocEnglish = {
         "NIST Level 3 (quantum-resistant)",
       ],
       [
-        "SLH-DSA (SPHINCS+)",
+        "SLH-DSA-SHA2-128f (SPHINCS+)",
         "NIST FIPS 205 (2024)",
         "Stateless hash-based signatures",
         "32 bytes",
         "~17,088 bytes",
-        "NIST Level 3 (conservative, not lattice-dependent)",
+        "NIST Level 1 (conservative, not lattice-dependent)",
       ],
     ],
   },
@@ -91,12 +91,12 @@ export const doc: ToolDocEnglish = {
     {
       question: "How dangerous is the 'Harvest Now, Decrypt Later' (HNDL) threat?",
       answer:
-        "HNDL is a strategy intelligence agencies and attackers are carrying out today: they intercept and store encrypted network traffic (military, financial, medical records, trade secrets). Although RSA-2048 and ECC keys cannot be broken by classical computers now, in 10-15 years, once quantum computers have enough qubits, all that stored data could be decrypted in bulk. Data that must stay secret for 20-50 years is at risk of exposure unless protected with PQC starting now.",
+        "HNDL is a strategy that many experts believe intelligence agencies and attackers are already carrying out: they intercept and store encrypted network traffic (military, financial, medical records, trade secrets). Although RSA-2048 and ECC keys cannot be broken by classical computers now, in 10-15 years, once quantum computers have enough qubits, all that stored data could be decrypted in bulk. Data that must stay secret for 20-50 years is at risk of exposure unless protected with PQC starting now.",
     },
     {
       question: "How does Shor's algorithm break RSA and ECC?",
       answer:
-        "Shor's algorithm (invented by Peter Shor in 1994) uses the quantum Fourier transform to find the period of a function in polynomial time, O(log³ N). RSA's security rests on how hard it is to factor a huge integer into two primes, and ECC's on the discrete-logarithm problem over elliptic curves. Classical computers would need millions of years for these problems, while a quantum computer running Shor's algorithm could solve them in minutes or hours.",
+        "Shor's algorithm (invented by Peter Shor in 1994) uses the quantum Fourier transform to find the period of a function in polynomial time, O(log³ N). RSA's security rests on how hard it is to factor a huge integer into two primes, and ECC's on the discrete-logarithm problem over elliptic curves. Classical computers would need an infeasible amount of time for these problems, while a large enough quantum computer running Shor's algorithm could solve them in polynomial time.",
     },
     {
       question: "Why is lattice-based cryptography safe against quantum computers?",
@@ -106,7 +106,7 @@ export const doc: ToolDocEnglish = {
     {
       question: "How do large PQC keys affect networks and the TLS 1.3 protocol?",
       answer:
-        "ML-KEM-768's public key and ciphertext are 1,184 and 1,088 bytes, roughly 18 times larger than ECC P-256 (65 bytes). Adding packet headers and TLS 1.3 extensions, the ClientHello exceeds the standard Ethernet MTU (1,500 bytes) and TCP MSS (1,460 bytes). That forces the message to fragment into 2 or 3 TCP packets, raising the risk of loss over UDP (such as QUIC / HTTP/3), increasing handshake latency and possibly getting blocked by outdated middleboxes.",
+        "ML-KEM-768's public key and ciphertext are 1,184 and 1,088 bytes, roughly 18 times larger than ECC P-256 (65 bytes). Adding packet headers and TLS 1.3 extensions, the ClientHello exceeds the standard Ethernet MTU (1,500 bytes) and TCP MSS (1,460 bytes). That can force the message to fragment into 2 or 3 TCP packets, raising the risk of loss over UDP (such as QUIC / HTTP/3), increasing handshake latency and possibly getting blocked by outdated middleboxes.",
     },
     {
       question: "What is hybrid key exchange and why do Chrome and Firefox use it?",
