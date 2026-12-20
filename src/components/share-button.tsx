@@ -2,11 +2,12 @@
 
 import { STRINGS } from "./share-button.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
-import { useEffect,useRef } from "react";
+import { useEffect,useRef,useState } from "react";
 import { Link2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { InputHistoryMenu } from "@/components/shared/input-history-menu";
 import { readPersisted, writePersisted } from "@/lib/persist-state";
 import { consumeHandoff } from "@/lib/tool-handoff";
 import { useCopy } from "@/lib/use-copy";
@@ -111,6 +112,7 @@ export function ShareButton<T>({ value, apply, persistKey, onHandoff }: ShareBut
   const applyRef = useRef(apply);
   const restoredRef = useRef(false);
   const handoffRef = useRef(onHandoff);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     applyRef.current = apply;
@@ -129,6 +131,7 @@ export function ShareButton<T>({ value, apply, persistKey, onHandoff }: ShareBut
       const handed = handoffRef.current ? consumeHandoff(persistKey) : null;
       if (handed !== null) handoffRef.current?.(handed);
       restoredRef.current = true;
+      setReady(true);
     });
     return () => {
       cancelled = true;
@@ -152,15 +155,25 @@ export function ShareButton<T>({ value, apply, persistKey, onHandoff }: ShareBut
     await copy(url, undefined, ui.shareLinkCopied);
   }
 
+  // An entry from the history is checked against the tool's schema like any other incoming state.
+  async function restoreFromHistory(entry: unknown) {
+    const { validateShareState } = await import("@/lib/share-schemas");
+    const valid = validateShareState<T>(persistKey, entry);
+    if (valid !== undefined) applyRef.current(valid);
+  }
+
   return (
-    <Button
-      variant="ghost"
-      size="sm"
-      onClick={handleShare}
-      className="gap-1.5 text-muted-foreground hover:text-foreground"
-    >
-      <Link2 className="size-3.5" />
-      <span className="sr-only sm:not-sr-only">{ui.share}</span>
-    </Button>
+    <>
+      <InputHistoryMenu persistKey={persistKey} value={value} ready={ready} restore={restoreFromHistory} />
+      <Button
+        variant="ghost"
+        size="sm"
+        onClick={handleShare}
+        className="gap-1.5 text-muted-foreground hover:text-foreground"
+      >
+        <Link2 className="size-3.5" />
+        <span className="sr-only sm:not-sr-only">{ui.share}</span>
+      </Button>
+    </>
   );
 }

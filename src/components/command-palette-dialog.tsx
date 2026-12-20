@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { LayoutDashboard } from "lucide-react";
+import { Globe, Info, Keyboard, LayoutDashboard, Moon, Monitor, Newspaper, Play, Sun } from "lucide-react";
+import { useTheme } from "next-themes";
 
 import { STRINGS } from "./command-palette.strings";
 import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
@@ -34,7 +35,8 @@ export default function CommandPaletteDialog({
 }) {
   const ui = useToolStrings(STRINGS);
   const router = useRouter();
-  const { dict } = useLanguage();
+  const { dict, language, setLanguage } = useLanguage();
+  const { setTheme } = useTheme();
   const favorites = useFavorites();
   const recents = useRecents();
   const [search, setSearch] = React.useState("");
@@ -69,6 +71,19 @@ export default function CommandPaletteDialog({
     navigate(href);
   }
 
+  // Words that make an action findable in either language, so "dark" and "toi" both find the dark theme.
+  function actionItem(id: string, label: string, keywords: string[], Icon: typeof Sun, run: () => void) {
+    return (
+      <CommandItem key={id} value={`action-${id}`} keywords={keywords.map(normalizeSearch)} onSelect={() => { onOpenChange(false); run(); }}>
+        <Icon />
+        <span>{label}</span>
+      </CommandItem>
+    );
+  }
+
+  // Read when the palette renders (it mounts fresh each time it opens), so it reflects the page behind it.
+  const mainAction = typeof document === "undefined" ? null : document.querySelector<HTMLButtonElement>("button[data-primary-action]:not([disabled])");
+
   function navigate(href: string) {
     onOpenChange(false);
     router.push(href);
@@ -95,6 +110,21 @@ export default function CommandPaletteDialog({
                 <LayoutDashboard />
                 <span>{dict.common.dashboard}</span>
               </CommandItem>
+            </CommandGroup>
+            <CommandSeparator />
+            <CommandGroup heading={ui.actions}>
+              {mainAction && actionItem("run", ui.runMain, ["run", "chay", "format", "generate"], Play, () => setTimeout(() => mainAction.click(), 50))}
+              {actionItem("theme-light", ui.themeLight, ["theme", "sang", "light", "giao dien"], Sun, () => setTheme("light"))}
+              {actionItem("theme-dark", ui.themeDark, ["theme", "toi", "dark", "giao dien"], Moon, () => setTheme("dark"))}
+              {actionItem("theme-system", ui.themeSystem, ["theme", "he thong", "system", "auto", "giao dien"], Monitor, () => setTheme("system"))}
+              {language !== "vi" && actionItem("lang-vi", ui.langVi, ["language", "ngon ngu", "vietnamese", "tieng viet", "vi"], Globe, () => setLanguage("vi"))}
+              {language !== "en" && actionItem("lang-en", ui.langEn, ["language", "ngon ngu", "english", "tieng anh", "en"], Globe, () => setLanguage("en"))}
+            </CommandGroup>
+            <CommandSeparator />
+            <CommandGroup heading={ui.pages}>
+              {actionItem("shortcuts", ui.shortcuts, ["keyboard", "phim tat", "hotkey", "shortcut"], Keyboard, () => router.push("/shortcuts"))}
+              {actionItem("changelog", ui.changelog, ["changelog", "nhat ky", "release", "version", "phien ban"], Newspaper, () => router.push("/changelog"))}
+              {actionItem("about", ui.about, ["about", "gioi thieu", "contact", "lien he"], Info, () => router.push("/about"))}
             </CommandGroup>
             {favoriteTools.length > 0 && (
               <>

@@ -40,6 +40,7 @@ export function ShortcutsContent() {
       shortcuts: [
         { keys: ["⌘", "K"], description: ui.navPalette },
         { keys: ["/"], description: ui.navSlash },
+        { keys: ["?"], description: ui.navHelp },
         { keys: ["Esc"], description: ui.navEsc },
         { keys: ["⌘", "B"], description: ui.navSidebar },
         { keys: ["⌘", "Enter"], description: ui.toolRun },
