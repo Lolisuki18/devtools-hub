@@ -11,6 +11,7 @@ import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
+import { localizeError } from "@/lib/error-i18n";
 import { cn } from "@/lib/utils";
 import { diffJsonText, formatValue, type DiffKind } from "@/lib/json-diff-utils";
 
@@ -41,7 +42,7 @@ const KIND_STYLE: Record<DiffKind, { badge: string; sign: string }> = {
 };
 
 export function JsonDiff({ icon }: JsonDiffProps) {
-  const { dict } = useLanguage();
+  const { dict, language } = useLanguage();
 
   const [left, setLeft] = useState(SAMPLE_LEFT);
   const [right, setRight] = useState(SAMPLE_RIGHT);
@@ -168,7 +169,7 @@ export function JsonDiff({ icon }: JsonDiffProps) {
                 <p className="text-xs font-semibold text-destructive">
                   {outcome.side === "left" ? t.leftError : t.rightError}
                 </p>
-                <p className="break-words font-mono text-xs text-destructive">{outcome.message}</p>
+                <p className="break-words font-mono text-xs text-destructive">{localizeError(outcome.message, language)}</p>
               </div>
             </div>
           ) : outcome.result.identical ? (

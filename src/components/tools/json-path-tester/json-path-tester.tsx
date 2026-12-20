@@ -9,6 +9,7 @@ import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
+import { localizeError } from "@/lib/error-i18n";
 import { useCopy } from "@/lib/use-copy";
 import { JsonPathError, queryJsonPath, type QueryResult } from "@/lib/json-path-tester-utils";
 
@@ -52,7 +53,7 @@ function evaluate(json: string, expression: string): Outcome {
 }
 
 export function JsonPathTester({ icon }: JsonPathTesterProps) {
-  const { dict } = useLanguage();
+  const { dict, language } = useLanguage();
   const ui = useToolStrings(STRINGS);
   const { copy } = useCopy();
 
@@ -146,10 +147,10 @@ export function JsonPathTester({ icon }: JsonPathTesterProps) {
 
           <div className="min-h-0 flex-1 overflow-auto rounded-lg border border-border/80 bg-muted/20 p-2 text-xs" aria-live="polite">
             {outcome.kind === "empty" && <p className="p-1 text-muted-foreground">{ui.emptyJson}</p>}
-            {outcome.kind === "jsonError" && <p role="alert" className="p-1 text-red-500">{fmt(ui.invalidJson, { message: outcome.message })}</p>}
+            {outcome.kind === "jsonError" && <p role="alert" className="p-1 text-red-500">{fmt(ui.invalidJson, { message: localizeError(outcome.message, language) })}</p>}
             {outcome.kind === "pathError" && (
               <div role="alert" className="p-1 text-red-500">
-                <p>{fmt(ui.invalidPath, { message: outcome.message, position: String(outcome.position) })}</p>
+                <p>{fmt(ui.invalidPath, { message: localizeError(outcome.message, language), position: String(outcome.position) })}</p>
                 <pre className="mt-1 overflow-x-auto font-mono" aria-hidden>
                   {expression}
                   {"\n"}

@@ -6,6 +6,8 @@ import { toast } from "sonner";
 
 import { STRINGS } from "./image-compressor.strings";
 import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
+import { useLanguage } from "@/components/language-provider";
+import { localizeError } from "@/lib/error-i18n";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -89,6 +91,7 @@ export function ImageCompressor({ icon }: ImageCompressorProps) {
   );
 
   const strings = useToolStrings(STRINGS);
+  const { language } = useLanguage();
   const t = {
     ...strings,
     fallback: (requested: string) =>
@@ -214,7 +217,7 @@ export function ImageCompressor({ icon }: ImageCompressorProps) {
         {error && (
           <p className="flex shrink-0 items-center gap-1.5 text-xs text-destructive">
             <AlertCircle className="size-3.5" />
-            {error}
+            {localizeError(error, language)}
           </p>
         )}
         {result?.fellBackFrom && (

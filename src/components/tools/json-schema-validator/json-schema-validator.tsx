@@ -12,6 +12,7 @@ import { ShareButton } from "@/components/share-button";
 import { DownloadButton } from "@/components/shared/download-button";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
+import { localizeError } from "@/lib/error-i18n";
 import { useTextFileDrop } from "@/lib/use-file-drop";
 import { cn } from "@/lib/utils";
 import { inferSchema, validateJsonText, type SchemaIssue } from "@/lib/json-schema-validator-utils";
@@ -55,7 +56,7 @@ function prettify(text: string): string | null {
 }
 
 export function JsonSchemaValidator({ icon }: JsonSchemaValidatorProps) {
-  const { dict } = useLanguage();
+  const { dict, language } = useLanguage();
   const t = useToolStrings(STRINGS);
   const [schema, setSchema] = useState(SAMPLE_SCHEMA);
   const [data, setData] = useState(SAMPLE_DATA);
@@ -180,7 +181,7 @@ export function JsonSchemaValidator({ icon }: JsonSchemaValidatorProps) {
               <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
               <div className="min-w-0">
                 <p className="text-xs font-semibold text-destructive">{check.side === "schema" ? t.schemaError : t.dataError}</p>
-                <p className="break-words font-mono text-xs text-destructive">{check.message}</p>
+                <p className="break-words font-mono text-xs text-destructive">{localizeError(check.message, language)}</p>
               </div>
             </div>
           ) : check.outcome.valid ? (
