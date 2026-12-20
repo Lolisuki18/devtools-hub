@@ -33,6 +33,9 @@ jobs:
         run: npm run test:coverage
       - name: Build
         run: npm run build
+      # Fails when a page's first-load JavaScript grows more than 10% over bundle-budget.json.
+      - name: JavaScript size budget
+        run: npm run budget
       - name: Cache production build for E2E
         uses: actions/upload-artifact@v4
         with:

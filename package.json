@@ -15,6 +15,7 @@
     "new-tool": "node scripts/new-tool.cjs",
     "vendor": "node scripts/copy-vendor.cjs",
     "analyze": "next experimental-analyze",
+    "budget": "node scripts/bundle-budget.cjs",
     "test:e2e:visual": "playwright test -c playwright.visual.config.ts"
   },
   "dependencies": {
