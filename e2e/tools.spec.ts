@@ -209,10 +209,18 @@ test.describe("v1.4.0 tools", () => {
   test("cron-visualizer exports the schedule for GitHub Actions and Kubernetes", async ({ page }) => {
     await open(page, "/cron-visualizer");
     await page.getByLabel("Biểu thức Cron").fill("*/2 * * * *");
-    const section = page.getByRole("region", { name: "Dùng lịch này trong CI và Kubernetes" });
+    const section = page.getByRole("region", { name: "Dùng lịch này trong CI, Kubernetes, Quartz và AWS" });
     await expect(section).toContainText('- cron: "*/2 * * * *"');
     await expect(section).toContainText("kind: CronJob");
+    await expect(section).toContainText("0 0/2 * * * ?");
+    await expect(section).toContainText("cron(0/2 * * * ? *)");
     await expect(section).toContainText("không chạy lịch dày hơn 5 phút");
+
+    // Weekdays are written as names, since Quartz and EventBridge count Sunday as 1 where classic cron counts it as 0.
+    await page.getByLabel("Biểu thức Cron").fill("0 9 * * 1-5");
+    await expect(section).toContainText("0 0 9 ? * MON-FRI");
+    await page.getByLabel("Biểu thức Cron").fill("0 9 1 * 1");
+    await expect(section).toContainText("cả ngày trong tháng lẫn thứ trong tuần");
 
     await page.getByLabel("Biểu thức Cron").fill("*/10 * * * * *");
     await expect(section).toContainText("trường giây");
@@ -254,6 +262,35 @@ test.describe("v1.4.0 tools", () => {
     await expect(table.getByRole("columnheader", { name: "staging" })).toHaveCount(0);
     await page.getByRole("button", { name: "Thêm môi trường" }).click();
     await expect(page.getByLabel("Tên môi trường 3")).toBeVisible();
+  });
+
+  test("env-diff loads a chosen file into the field it belongs to", async ({ page }) => {
+    await open(page, "/env-diff");
+    await page.getByRole("button", { name: /Mở tệp: Tệp A/ }).click({ trial: true });
+    // the picker is the input that sits right before its button (the sidebar has a file input of its own)
+    const pickerOf = (label: string) => page.locator(`input[type="file"]:has(+ button[aria-label^="Mở tệp: ${label}"])`);
+    await pickerOf("Tệp A").setInputFiles({ name: ".env", mimeType: "text/plain", buffer: Buffer.from("FROM_FILE=1\n") });
+    await expect(page.locator("#env-diff-a")).toHaveValue("FROM_FILE=1\n");
+    await expect(page.locator("#env-diff-b")).toHaveValue("");
+
+    // dropping a file on a field fills that field
+    await page.locator("#env-diff-b").evaluate((el) => {
+      const dt = new DataTransfer();
+      dt.items.add(new File(["DROPPED=1\n"], ".env.prod", { type: "text/plain" }));
+      el.dispatchEvent(new DragEvent("dragover", { dataTransfer: dt, bubbles: true, cancelable: true }));
+      el.dispatchEvent(new DragEvent("drop", { dataTransfer: dt, bubbles: true, cancelable: true }));
+    });
+    await expect(page.locator("#env-diff-b")).toHaveValue("DROPPED=1\n");
+
+    await page.getByRole("button", { name: "Nhiều môi trường" }).click();
+    await page.getByRole("button", { name: "Mở tệp: staging" }).click({ trial: true });
+    await pickerOf("staging").setInputFiles({ name: ".env.staging", mimeType: "text/plain", buffer: Buffer.from("STAGING_ONLY=yes\n") });
+    await expect(page.getByLabel("Nội dung .env của staging")).toHaveValue("STAGING_ONLY=yes\n");
+    await expect(page.getByLabel("Nội dung .env của dev")).toHaveValue("");
+
+    // a file that is not text is refused and leaves the field as it was
+    await pickerOf("staging").setInputFiles({ name: "image.bin", mimeType: "application/octet-stream", buffer: Buffer.from([0, 1, 2, 3]) });
+    await expect(page.getByLabel("Nội dung .env của staging")).toHaveValue("STAGING_ONLY=yes\n");
   });
 
   test("env-diff makes a .env.example without any value", async ({ page }) => {

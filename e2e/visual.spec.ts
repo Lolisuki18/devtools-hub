@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 // Visual regression for pages whose content is deterministic (no clocks, randomness or network).
 // Baselines are per-platform (see playwright snapshot naming): refresh them with `npm run test:e2e:visual -- --update-snapshots`,
@@ -23,6 +23,35 @@ const PAGES = [
   { name: "env-diff", path: "/env-diff" },
 ];
 
+// Modes and results that only exist after a click. Pages whose result depends on the clock (a token\'s time left,
+// the next cron runs) are left out, or only the part that does not move is captured.
+const STATES: { name: string; path: string; prepare: (page: Page) => Promise<void>; region?: (page: Page) => ReturnType<Page["locator"]> }[] = [
+  {
+    name: "env-diff-matrix",
+    path: "/env-diff",
+    prepare: async (page) => {
+      await page.getByRole("button", { name: "Nhiều môi trường" }).click();
+      await page.getByRole("button", { name: "Dữ liệu mẫu" }).click();
+    },
+  },
+  {
+    name: "env-diff-example",
+    path: "/env-diff",
+    prepare: async (page) => {
+      await page.getByRole("button", { name: "Tạo .env.example" }).click();
+      await page.getByRole("button", { name: "Dữ liệu mẫu" }).click();
+    },
+  },
+  {
+    name: "cron-export",
+    path: "/cron-visualizer",
+    prepare: async (page) => {
+      await page.getByLabel("Biểu thức Cron").fill("*/2 * * * *");
+    },
+    region: (page) => page.getByRole("region", { name: "Dùng lịch này trong CI, Kubernetes, Quartz và AWS" }),
+  },
+];
+
 test.use({ viewport: { width: 1280, height: 800 } });
 
 for (const colorScheme of ["light", "dark"] as const) {
@@ -40,6 +69,18 @@ for (const colorScheme of ["light", "dark"] as const) {
           animations: "disabled",
           maxDiffPixelRatio: 0.01,
         });
+      });
+    }
+
+    for (const { name, path, prepare, region } of STATES) {
+      test(name, async ({ page }) => {
+        await page.goto(path);
+        await page.waitForLoadState("networkidle");
+        await page.evaluate(() => document.fonts.ready);
+        await page.addStyleTag({ content: "*{caret-color:transparent!important}" });
+        await prepare(page);
+        const target = region ? region(page) : page;
+        await expect(target).toHaveScreenshot(`${name}-${colorScheme}.png`, { animations: "disabled", maxDiffPixelRatio: 0.01 });
       });
     }
   });
