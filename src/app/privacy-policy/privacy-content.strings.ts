@@ -22,27 +22,26 @@ export const STRINGS = defineToolStrings(
     s1Item3:
       "Chúng tôi không thu thập địa chỉ IP, dấu vân tay trình duyệt (browser fingerprinting) hay lịch sử thao tác của bạn cho mục đích thương mại.",
     s2Title: "2. Sử dụng Cookie và Local Storage",
-    s2Intro: "Chúng tôi sử dụng bộ nhớ cục bộ (Local Storage) trên thiết bị của bạn với mục đích duy nhất là nâng cao trải nghiệm người dùng:",
+    s2Intro: "Chúng tôi dùng bộ nhớ cục bộ (Local Storage) và một cookie giao diện trên thiết bị của bạn, với mục đích duy nhất là nâng cao trải nghiệm người dùng. Không có cookie quảng cáo hay theo dõi:",
     s2Card1Title: "Tùy chọn giao diện (Theme & Language)",
-    s2Card1: "Ghi nhớ chế độ sáng/tối (Dark/Light Mode) và ngôn ngữ bạn đã chọn (Tiếng Việt hoặc English).",
+    s2Card1: "Ghi nhớ chế độ sáng/tối (Dark/Light Mode) và ngôn ngữ bạn đã chọn (Tiếng Việt hoặc English), cùng trạng thái đóng/mở thanh bên (cookie `sidebar_state`, lưu 1 năm, chỉ để nhớ giao diện, không dùng để theo dõi).",
     s2Card2Title: "Trạng thái công cụ tạm thời",
     s2Card2: "Lưu giữ tạm các tùy chọn công cụ (như kiểu model C# hay chế độ Diff) để tiện sử dụng cho phiên sau.",
     s2Card3Title: "Dữ liệu nhập gần nhất & Yêu thích",
     s2Card3:
-      "Nội dung bạn nhập vào từng công cụ (trừ JWT), danh sách công cụ yêu thích và gần đây được nhớ ngay trên trình duyệt để lần sau mở lại còn nguyên. Dữ liệu này không rời khỏi thiết bị; bạn có thể xóa bất cứ lúc nào bằng nút \"Xóa dữ liệu lưu\" ở thanh bên.",
+      "Nội dung bạn nhập vào từng công cụ (trừ JWT), danh sách công cụ yêu thích và gần đây được nhớ ngay trên trình duyệt để lần sau mở lại còn nguyên. Dữ liệu này không rời khỏi thiết bị; bạn có thể xóa bất cứ lúc nào bằng nút \"Xóa dữ liệu lưu\" ở thanh bên.  Mỗi công cụ còn giữ tối đa 10 lần nhập gần nhất (menu Lịch sử) để bạn khôi phục; công cụ thường chứa bí mật như HMAC, mật khẩu, PEM và .env tắt lịch sử theo mặc định, và bạn có thể tắt hoặc xóa lịch sử bất cứ lúc nào.",
     s2Card4Title: "Nhật ký lỗi & báo cáo lỗi (tùy chọn)",
     s2Card4:
       "Khi gặp lỗi, ứng dụng ghi vài dòng nhật ký ngay trên trình duyệt để bạn có thể sao chép vào báo cáo. Nếu quản trị viên cấu hình điểm nhận báo cáo, bạn sẽ thấy một ô chọn (mặc định tắt) để gửi báo cáo ẩn danh gồm tên lỗi, stack trace, đường dẫn trang (không kèm tham số hay nội dung đã nhập). Không có gì được gửi nếu bạn không đồng ý.",
-    s3Title: "3. Chính sách Google AdSense & Quảng cáo bên thứ ba",
+    s3Title: "3. Quảng cáo và bên thứ ba",
     s3Intro:
-      "Để duy trì hệ thống máy chủ và tiếp tục cung cấp bộ công cụ lập trình miễn phí cho cộng đồng, chúng tôi có thể hiển thị quảng cáo thông qua **Google AdSense** và các đối tác quảng cáo bên thứ ba.",
+      "Verdbench hiện **không hiển thị quảng cáo** và **không tải mã theo dõi hay phân tích của bên thứ ba** (không Google AdSense, không Google Analytics, không pixel mạng xã hội).",
     s3Item1:
-      "• **Cookie quảng cáo của Google:** Google và các đối tác của Google sử dụng cookie (chẳng hạn như cookie DoubleClick DART) để phân phát quảng cáo dựa trên các lần truy cập trước đây của người dùng vào trang web này hoặc các trang web khác trên Internet.",
-    s3Item2: "• **Quảng cáo được cá nhân hóa:** Việc sử dụng cookie quảng cáo của Google cho phép phân phối các quảng cáo phù hợp với mối quan tâm của người dùng.",
-    s3Item3: "• **Cách từ chối (Opt-out) quảng cáo được cá nhân hóa:** Bạn có toàn quyền kiểm soát và có thể tắt tính năng cá nhân hóa quảng cáo bất cứ lúc nào thông qua:",
-    s3Link1: "Cài đặt quảng cáo Google",
-    s3Link2: "AboutAds.info (DAA Opt-out)",
-    s3Link3: "Network Advertising Initiative (NAI)",
+      "• **Tự kiểm chứng:** mở tab Network của trình duyệt khi dùng công cụ, hoặc xem trang [Kiểm chứng quyền riêng tư](/verify-privacy). Không có yêu cầu nào tới máy chủ quảng cáo hay theo dõi.",
+    s3Item2:
+      "• **Ngoại lệ khi dùng công cụ AI chạy trong trình duyệt:** Trích xuất chữ từ ảnh (OCR) và Embeddings & So sánh Cosine tải tệp mô hình hoặc dữ liệu ngôn ngữ từ jsDelivr, projectnaptha.com và Hugging Face khi bạn dùng chúng (các bên này thấy địa chỉ IP của bạn như mọi lần tải tệp). Nội dung bạn nhập hay ảnh bạn chọn không được gửi đi.",
+    s3Item3:
+      "• **Nếu sau này có quảng cáo hoặc phân tích:** chính sách này sẽ được cập nhật trước khi bật, kèm banner xin đồng ý và cách từ chối.",
     s4Title: "4. Liên kết tới các trang web bên thứ ba",
     s4Body:
       "Các công cụ của chúng tôi có thể chứa các liên kết dẫn đến tài liệu bên ngoài (ví dụ: RFC tài liệu chuẩn, kho mã nguồn GitHub, tài liệu Next.js hoặc Flutter). Chúng tôi không chịu trách nhiệm về nội dung hoặc chính sách bảo mật của các trang web bên ngoài này. Vui lòng đọc kỹ chính sách bảo mật của từng trang web bạn truy cập.",
@@ -54,7 +53,7 @@ export const STRINGS = defineToolStrings(
       "Chúng tôi có thể cập nhật Chính sách bảo mật này theo thời gian để phản ánh các thay đổi trong dịch vụ hoặc yêu cầu pháp lý mới. Mọi cập nhật sẽ được đăng công khai trên trang này cùng ngày sửa đổi mới nhất.",
     s7Title: "7. Thông tin liên hệ về Quyền riêng tư",
     s7Body:
-      "Nếu bạn có bất kỳ câu hỏi, thắc mắc hoặc yêu cầu nào liên quan đến Chính sách bảo mật này, xin vui lòng liên hệ với đội ngũ quản trị qua Telegram:",
+      "Verdbench do Lê Nguyễn An Ninh phát triển và vận hành, và là bên chịu trách nhiệm về chính sách này. Nếu bạn có bất kỳ câu hỏi, thắc mắc hoặc yêu cầu nào liên quan đến Chính sách bảo mật này, xin vui lòng liên hệ qua Telegram:",
     backToDashboard: "← Quay lại Trang chủ Verdbench",
     toTerms: "Xem Điều khoản dịch vụ →",
   },
@@ -79,27 +78,26 @@ export const STRINGS = defineToolStrings(
     s1Item3:
       "We do not collect your IP address, browser fingerprint or your activity history for commercial purposes.",
     s2Title: "2. Use of cookies and Local Storage",
-    s2Intro: "We use Local Storage on your device for the sole purpose of improving your experience:",
+    s2Intro: "We use Local Storage and one interface cookie on your device for the sole purpose of improving your experience. There are no advertising or tracking cookies:",
     s2Card1Title: "Interface preferences (theme & language)",
-    s2Card1: "Remembers your light/dark mode and the language you chose (Vietnamese or English).",
+    s2Card1: "Remembers your light/dark mode the language you chose (Vietnamese or English), and whether the sidebar is open (the `sidebar_state` cookie, kept for 1 year, only to remember the layout and never used for tracking).",
     s2Card2Title: "Temporary tool state",
     s2Card2: "Briefly keeps tool options (such as the C# model style or diff mode) for your next session.",
     s2Card3Title: "Last input & favorites",
     s2Card3:
-      "What you typed into each tool (except JWTs), plus your favorite and recent tools, are remembered in your browser so they are still there next time. This data never leaves your device; you can delete it at any time with the \"Clear saved data\" button in the sidebar.",
+      "What you typed into each tool (except JWTs), plus your favorite and recent tools, are remembered in your browser so they are still there next time. This data never leaves your device; you can delete it at any time with the \"Clear saved data\" button in the sidebar. Each tool also keeps its last 10 inputs (the History menu) so you can bring them back; tools that usually hold secrets, such as HMAC, passwords, PEM and .env, have history off by default, and you can turn it off or clear it at any time.",
     s2Card4Title: "Error log & error reports (optional)",
     s2Card4:
       "When an error occurs, the app writes a few log lines in your browser so you can copy them into a report. If the administrator has configured a report endpoint, you will see a checkbox (off by default) to send an anonymous report containing the error name, stack trace and page path (without query parameters or anything you entered). Nothing is sent unless you agree.",
-    s3Title: "3. Google AdSense & third-party advertising",
+    s3Title: "3. Advertising and third parties",
     s3Intro:
-      "To keep our servers running and continue offering free developer tools to the community, we may show ads through **Google AdSense** and other third-party advertising partners.",
+      "Verdbench currently **shows no ads** and **loads no third-party tracking or analytics code** (no Google AdSense, no Google Analytics, no social-media pixels).",
     s3Item1:
-      "• **Google advertising cookies:** Google and its partners use cookies (such as the DoubleClick DART cookie) to serve ads based on a user's previous visits to this and other websites on the Internet.",
-    s3Item2: "• **Personalized ads:** Google's advertising cookies allow it to serve ads that match users' interests.",
-    s3Item3: "• **How to opt out of personalized ads:** You are fully in control and can turn off ad personalization at any time through:",
-    s3Link1: "Google Ads Settings",
-    s3Link2: "AboutAds.info (DAA opt-out)",
-    s3Link3: "Network Advertising Initiative (NAI)",
+      "• **Check it yourself:** open your browser's Network tab while you use a tool, or see the [privacy verification](/verify-privacy) page. No request goes to an ad or tracking server.",
+    s3Item2:
+      "• **Exception when you use the in-browser AI tools:** Client-side Image OCR and Local Text Embeddings & Similarity download model files or language data from jsDelivr, projectnaptha.com and Hugging Face when you use them (those hosts see your IP address, as with any file download). What you type or the image you pick is not sent.",
+    s3Item3:
+      "• **If ads or analytics are added later:** this policy will be updated before they are switched on, together with a consent banner and a way to opt out.",
     s4Title: "4. Links to third-party websites",
     s4Body:
       "Our tools may link to external documentation (for example RFC standards, GitHub repositories, Next.js or Flutter docs). We are not responsible for the content or privacy policies of those websites. Please read the privacy policy of every site you visit.",
@@ -111,7 +109,7 @@ export const STRINGS = defineToolStrings(
       "We may update this Privacy Policy from time to time to reflect changes in the service or new legal requirements. Every update will be published on this page together with the latest revision date.",
     s7Title: "7. Privacy contact",
     s7Body:
-      "If you have any questions, concerns or requests about this Privacy Policy, please contact the administrators on Telegram:",
+      "Verdbench is built and run by Lê Nguyễn An Ninh, who is responsible for this policy. If you have any questions, concerns or requests about this Privacy Policy, please contact them on Telegram:",
     backToDashboard: "← Back to the Verdbench dashboard",
     toTerms: "View the Terms of Service →",
   }

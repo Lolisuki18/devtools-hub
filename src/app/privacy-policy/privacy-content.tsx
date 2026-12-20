@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ShieldCheck, Lock, Cookie, ExternalLink, Send, ServerOff, ArrowLeft } from "lucide-react";
+import { ShieldCheck, Lock, Cookie, Send, ServerOff, ArrowLeft } from "lucide-react";
 import { TelegramLink, TelegramQrButton } from "@/components/shared/telegram-contact";
 
 import { STRINGS } from "./privacy-content.strings";
@@ -10,12 +10,6 @@ import { RichText } from "@/components/shared/rich-text";
 import { SiteFooter } from "@/components/layout/site-footer";
 
 const STRONG = "text-foreground";
-
-const AD_LINKS = [
-  { href: "https://www.google.com/settings/ads", key: "s3Link1" },
-  { href: "http://www.aboutads.info/choices/", key: "s3Link2" },
-  { href: "http://www.networkadvertising.org/choices/", key: "s3Link3" },
-] as const;
 
 export function PrivacyContent() {
   const ui = useToolStrings(STRINGS);
@@ -114,20 +108,6 @@ export function PrivacyContent() {
                 <RichText text={item} strongClassName={STRONG} />
               </p>
             ))}
-            <div className="flex flex-wrap gap-2 pt-1">
-              {AD_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:border-emerald-500/50 hover:text-emerald-600 transition-colors"
-                >
-                  <span>{ui[link.key]}</span>
-                  <ExternalLink className="size-3" />
-                </a>
-              ))}
-            </div>
           </div>
         </section>
 
