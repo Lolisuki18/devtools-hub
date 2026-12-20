@@ -19,7 +19,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         title: "So sánh nhiều múi giờ cùng lúc và giờ mùa hè",
         description:
-          "Chọn múi giờ mà biểu thức được viết (ví dụ lịch 09:00 theo America/New_York), rồi tích nhiều múi giờ để xem mỗi lần chạy thành một bảng, kèm độ lệch so với UTC (GMT+7, GMT-4…). Với múi giờ có giờ mùa hè, bảng cho thấy giờ chạy lệch đi một tiếng khi đồng hồ đổi, điều hay gây lỗi khi lịch ở máy chủ này và người xem ở nơi khác.",
+          "Chọn múi giờ mà biểu thức được viết (ví dụ lịch 09:00 theo America/New_York), rồi tích nhiều múi giờ để xem mỗi lần chạy thành một bảng, kèm độ lệch so với UTC (GMT+7, GMT-4…). Với múi giờ có giờ mùa hè, bảng cho thấy giờ chạy lệch đi một tiếng khi đồng hồ đổi, và công cụ cảnh báo những ngày đổi giờ trong năm tới mà lịch của bạn có lần chạy rơi vào giờ không tồn tại (đồng hồ nhảy tới) hoặc giờ xảy ra hai lần (đồng hồ lùi lại), nơi các bộ lập lịch hay bỏ lỡ hoặc chạy đôi.",
       },
       {
         title: "Xác thực cú pháp tức thì",

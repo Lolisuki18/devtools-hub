@@ -563,6 +563,11 @@ const vi: Dictionary = {
       description:
         "So sánh Header và Payload của hai JWT: claim thêm, bớt, đổi, chênh lệch thời gian exp/iat/nbf và chữ ký",
     },
+    "env-diff": {
+      title: "So sánh .env",
+      description:
+        "So sánh hai tệp .env: biến thêm, bớt, đổi giá trị, giá trị rỗng; che giá trị mặc định để không lộ bí mật",
+    },
     // @new-tool-vi
   },
   pagination: {
@@ -1071,6 +1076,11 @@ const en: Dictionary = {
       title: "JWT Diff",
       description:
         "Compare the header and payload of two JWTs: added, removed and changed claims, exp/iat/nbf time differences and the signature",
+    },
+    "env-diff": {
+      title: ".env Diff",
+      description:
+        "Compare two .env files: added, removed and changed variables and empty values, with values masked by default so secrets stay hidden",
     },
     // @new-tool-en
   },
