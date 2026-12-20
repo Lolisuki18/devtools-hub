@@ -5,6 +5,7 @@ import { AlertTriangle, Copy, Download } from "lucide-react";
 
 import { fmt, type ToolStrings } from "@/lib/i18n/tool-strings";
 import { Button } from "@/components/ui/button";
+import { FileLoadButton, FileTextarea } from "@/components/shared/file-textarea";
 import { useCopy } from "@/lib/use-copy";
 import { downloadBlob } from "@/lib/download";
 import { findSecretsInExample, toEnvExample, type SecretKind } from "@/lib/env-diff-utils";
@@ -40,13 +41,16 @@ export function EnvExample({ t, value, onChange }: EnvExampleProps) {
       <p className="shrink-0 text-[11px] text-muted-foreground">{t.exampleHint}</p>
       <div className="grid shrink-0 grid-cols-1 gap-3 lg:grid-cols-2">
         <section className="flex flex-col gap-1.5">
-          <label htmlFor="env-example-input" className="text-xs font-semibold text-foreground">
-            {t.exampleInput}
-          </label>
-          <textarea
+          <div className="flex items-center justify-between gap-2">
+            <label htmlFor="env-example-input" className="text-xs font-semibold text-foreground">
+              {t.exampleInput}
+            </label>
+            <FileLoadButton onText={onChange} target={t.exampleInput} />
+          </div>
+          <FileTextarea
             id="env-example-input"
             value={value}
-            onChange={(e) => onChange(e.target.value)}
+            onValue={onChange}
             spellCheck={false}
             placeholder={t.placeholder}
             className="h-64 resize-none break-all rounded-lg border border-input bg-background p-3 font-mono text-xs outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20"

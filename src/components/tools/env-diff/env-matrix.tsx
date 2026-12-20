@@ -5,6 +5,7 @@ import { Plus, X } from "lucide-react";
 
 import { fmt, type ToolStrings } from "@/lib/i18n/tool-strings";
 import { Button } from "@/components/ui/button";
+import { FileLoadButton, FileTextarea } from "@/components/shared/file-textarea";
 import { cn } from "@/lib/utils";
 import { compareEnvMatrix, displayValue, type EnvMatrixFile, type EnvMatrixStatus } from "@/lib/env-diff-utils";
 import type { EnvWarning } from "@/lib/env-json-converter-utils";
@@ -80,16 +81,17 @@ export function EnvMatrix({ t, files, onChange, expand, onExpand, reveal, onReve
                 maxLength={30}
                 className="h-7 min-w-0 flex-1 rounded-md border border-input bg-background px-2 text-xs font-semibold outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20"
               />
+              <FileLoadButton onText={(text) => update(i, { text })} target={file.name || String(i + 1)} />
               {files.length > MIN_ENVIRONMENTS && (
                 <Button variant="ghost" size="icon-xs" aria-label={fmt(t.removeEnv, { name: file.name || String(i + 1) })} onClick={() => onChange(files.filter((_, j) => j !== i))}>
                   <X className="size-3.5" />
                 </Button>
               )}
             </div>
-            <textarea
+            <FileTextarea
               aria-label={fmt(t.envTextOf, { name: file.name || String(i + 1) })}
               value={file.text}
-              onChange={(e) => update(i, { text: e.target.value })}
+              onValue={(text) => update(i, { text })}
               spellCheck={false}
               placeholder={t.placeholder}
               className="h-32 resize-none break-all rounded-lg border border-input bg-background p-3 font-mono text-xs outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20"

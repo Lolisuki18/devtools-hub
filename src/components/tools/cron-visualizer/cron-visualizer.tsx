@@ -316,7 +316,15 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
                   <ul aria-label={t.exportTitle} className="list-disc space-y-0.5 pl-5 text-[11px] text-amber-800 dark:text-amber-300">
                     {exported.value.warnings.map((w) => (
                       <li key={w.kind}>
-                        {w.kind === "github-utc" ? fmt(t.exportUtcWarn, { timezone: w.timezone }) : fmt(t.exportFrequentWarn, { minutes: w.minutes })}
+                        {w.kind === "github-utc"
+                          ? fmt(t.exportUtcWarn, { timezone: w.timezone })
+                          : w.kind === "github-too-frequent"
+                            ? fmt(t.exportFrequentWarn, { minutes: w.minutes })
+                            : w.kind === "eventbridge-utc"
+                              ? fmt(t.exportEventBridgeUtcWarn, { timezone: w.timezone })
+                              : w.kind === "both-days"
+                                ? t.exportBothDays
+                                : t.exportQuartzSyntax}
                       </li>
                     ))}
                   </ul>
@@ -326,8 +334,12 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
                     [
                       [t.exportGithub, exported.value.githubActions],
                       [t.exportK8s, exported.value.kubernetes],
+                      [t.exportQuartz, exported.value.quartz],
+                      [t.exportEventBridge, exported.value.eventBridge],
                     ] as const
-                  ).map(([label, code]) => (
+                  )
+                    .filter((entry): entry is readonly [string, string] => entry[1] !== undefined)
+                    .map(([label, code]) => (
                     <div key={label} className="flex min-w-0 flex-col gap-1.5">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-medium text-foreground">{label}</span>

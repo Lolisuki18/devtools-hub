@@ -12,6 +12,7 @@ import { useLanguage } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
 import { useHandoff } from "@/lib/use-handoff";
 import { OpenInMenu } from "@/components/shared/open-in-menu";
+import { FileLoadButton, FileTextarea } from "@/components/shared/file-textarea";
 import { compareEnvMatrix, diffEnv, displayValue, keysReport, matrixKeysReport, toEnvExample, type EnvDiffStatus, type EnvMatrixFile } from "@/lib/env-diff-utils";
 import { DEFAULT_ENVIRONMENTS, EnvMatrix, SAMPLE_ENVIRONMENTS } from "./env-matrix";
 import { EnvExample, SAMPLE_ENV_FOR_EXAMPLE } from "./env-example";
@@ -201,6 +202,8 @@ export function EnvDiff({ icon }: EnvDiffProps) {
                 <label htmlFor={`env-diff-${key}`} className="text-xs font-semibold text-foreground">
                   {label}
                 </label>
+                <div className="flex items-center gap-1">
+                <FileLoadButton onText={set} target={label} />
                 {key === "a" && (
                   <Button
                     variant="ghost"
@@ -214,11 +217,12 @@ export function EnvDiff({ icon }: EnvDiffProps) {
                     {t.sample}
                   </Button>
                 )}
+                </div>
               </div>
-              <textarea
+              <FileTextarea
                 id={`env-diff-${key}`}
                 value={value}
-                onChange={(e) => set(e.target.value)}
+                onValue={set}
                 spellCheck={false}
                 placeholder={t.placeholder}
                 className="h-36 resize-none break-all rounded-lg border border-input bg-background p-3 font-mono text-xs outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20"
