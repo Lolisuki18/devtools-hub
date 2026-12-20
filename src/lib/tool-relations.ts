@@ -63,6 +63,7 @@ export const TOOL_RELATIONS: Partial<Record<ToolId, ToolId[]>> = {
   "env-json-converter": ["data-format-converter", "json-formatter", "env-diff"],
   "jwt-diff": ["jwt-decoder", "jwt-security-audit", "json-diff"],
   "env-diff": ["env-json-converter", "text-diff-checker", "json-diff"],
+  "pipeline-builder": ["json-formatter", "base64-url-encoder", "data-format-converter"],
   // @new-tool-relation
 };
 

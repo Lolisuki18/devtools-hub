@@ -45,6 +45,7 @@ import {
   Pipette,
   FileSpreadsheet,
   Variable,
+  Workflow,
   type LucideIcon,
 } from "lucide-react";
 
@@ -112,6 +113,7 @@ export const TOOL_IDS = [
   "env-json-converter",
   "jwt-diff",
   "env-diff",
+  "pipeline-builder",
   // @new-tool-id
 ] as const;
 
@@ -514,6 +516,12 @@ export const toolsRegistry: ToolDefinition[] = [
     id: "env-diff",
     href: "/env-diff",
     icon: FileDiff,
+    category: "Data",
+  },
+  {
+    id: "pipeline-builder",
+    href: "/pipeline-builder",
+    icon: Workflow,
     category: "Data",
   },
   // @new-tool-entry
