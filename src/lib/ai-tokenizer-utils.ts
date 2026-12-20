@@ -20,9 +20,28 @@ export interface EffectiveRates {
   isLongContext: boolean;
 }
 
+/** A price the provider has announced for a later day. It replaces the model's base rates from `from` (UTC) on. */
+export interface PriceChange {
+  /** First day the new rates apply, as YYYY-MM-DD in UTC. */
+  from: string;
+  inputCostPer1M: number;
+  outputCostPer1M: number;
+  cachedInputCostPer1M?: number;
+  longContext?: LongContextRates;
+}
+
+/** The base rates, replaced by the latest announced change that has already started on `now`. */
+function currentPrices(model: AIModelConfig, now: Date): Pick<AIModelConfig, "inputCostPer1M" | "outputCostPer1M" | "cachedInputCostPer1M" | "longContext"> {
+  const today = now.toISOString().slice(0, 10);
+  const started = (model.priceSchedule ?? []).filter((c) => c.from <= today).sort((a, b) => a.from.localeCompare(b.from));
+  const change = started[started.length - 1];
+  return change ?? model;
+}
+
 /** The rates that apply to a request whose prompt has `promptTokens` tokens. */
-export function ratesFor(model: AIModelConfig, promptTokens: number): EffectiveRates {
-  const long = model.longContext;
+export function ratesFor(model: AIModelConfig, promptTokens: number, now: Date = new Date()): EffectiveRates {
+  const prices = currentPrices(model, now);
+  const long = prices.longContext;
   if (long && promptTokens > long.thresholdTokens) {
     return {
       inputCostPer1M: long.inputCostPer1M,
@@ -32,9 +51,9 @@ export function ratesFor(model: AIModelConfig, promptTokens: number): EffectiveR
     };
   }
   return {
-    inputCostPer1M: model.inputCostPer1M,
-    outputCostPer1M: model.outputCostPer1M,
-    cachedInputCostPer1M: model.cachedInputCostPer1M,
+    inputCostPer1M: prices.inputCostPer1M,
+    outputCostPer1M: prices.outputCostPer1M,
+    cachedInputCostPer1M: prices.cachedInputCostPer1M,
     isLongContext: false,
   };
 }
@@ -60,9 +79,16 @@ export interface AIModelConfig {
   cachedInputCostPer1M?: number;
   /** Higher rates the provider applies to the whole request once the prompt passes a size threshold. */
   longContext?: LongContextRates;
+  /** Price changes the provider has announced ahead of time; the table switches to them on its own on that day. */
+  priceSchedule?: PriceChange[];
+  /** The provider's current pricing page no longer lists this model, so its prices are for reference only. */
+  legacy?: boolean;
   description: string;
   isPopular?: boolean;
 }
+
+/** The model the tool opens with: one that is current, so its price can be trusted. */
+export const DEFAULT_MODEL_ID = "gpt-6-2-sol";
 
 // Prices checked on 2026-12-17 against the providers' own pricing pages (standard tier, USD per 1M tokens).
 // contextWindow 0 means the provider's pricing page does not state one, and the UI shows a dash instead of a guess.
@@ -117,6 +143,42 @@ export const AI_MODELS: AIModelConfig[] = [
     cachedInputCostPer1M: 0.01,
     longContext: { thresholdTokens: 272000, inputCostPer1M: 0.2, outputCostPer1M: 0.75, cachedInputCostPer1M: 0.02 },
     description: "Mô hình nhỏ, rẻ nhất của dòng GPT-6 (đếm token bằng bộ mã o200k_base, chỉ là ước lượng)",
+  },
+  {
+    id: "gpt-5-6-sol",
+    name: "GPT-5.6 Sol",
+    provider: "OpenAI",
+    encoding: "o200k_base",
+    contextWindow: 0,
+    inputCostPer1M: 5,
+    outputCostPer1M: 30,
+    cachedInputCostPer1M: 0.5,
+    longContext: { thresholdTokens: 272000, inputCostPer1M: 10, outputCostPer1M: 45, cachedInputCostPer1M: 1 },
+    description: "Mô hình GPT-5.6; giá cao hơn khi prompt trên 272K token (đếm token bằng bộ mã o200k_base, chỉ là ước lượng)",
+  },
+  {
+    id: "gpt-5-6-terra",
+    name: "GPT-5.6 Terra",
+    provider: "OpenAI",
+    encoding: "o200k_base",
+    contextWindow: 0,
+    inputCostPer1M: 2,
+    outputCostPer1M: 12,
+    cachedInputCostPer1M: 0.2,
+    longContext: { thresholdTokens: 272000, inputCostPer1M: 4, outputCostPer1M: 18, cachedInputCostPer1M: 0.4 },
+    description: "Mô hình GPT-5.6; giá cao hơn khi prompt trên 272K token (đếm token bằng bộ mã o200k_base, chỉ là ước lượng)",
+  },
+  {
+    id: "gpt-5-6-luna",
+    name: "GPT-5.6 Luna",
+    provider: "OpenAI",
+    encoding: "o200k_base",
+    contextWindow: 0,
+    inputCostPer1M: 0.2,
+    outputCostPer1M: 1.2,
+    cachedInputCostPer1M: 0.02,
+    longContext: { thresholdTokens: 272000, inputCostPer1M: 0.4, outputCostPer1M: 1.8, cachedInputCostPer1M: 0.04 },
+    description: "Mô hình GPT-5.6; giá cao hơn khi prompt trên 272K token (đếm token bằng bộ mã o200k_base, chỉ là ước lượng)",
   },
   {
     id: "gpt-5-5",
@@ -212,6 +274,7 @@ export const AI_MODELS: AIModelConfig[] = [
   },
   {
     id: "o1",
+    legacy: true,
     name: "o1 (Reasoning)",
     provider: "OpenAI",
     encoding: "o200k_base",
@@ -223,6 +286,7 @@ export const AI_MODELS: AIModelConfig[] = [
   },
   {
     id: "o3-mini",
+    legacy: true,
     name: "o3-mini",
     provider: "OpenAI",
     encoding: "o200k_base",
@@ -235,6 +299,7 @@ export const AI_MODELS: AIModelConfig[] = [
   },
   {
     id: "gpt-4-turbo",
+    legacy: true,
     name: "GPT-4 Turbo",
     provider: "OpenAI",
     encoding: "cl100k_base",
@@ -245,6 +310,7 @@ export const AI_MODELS: AIModelConfig[] = [
   },
   {
     id: "gpt-3.5-turbo",
+    legacy: true,
     name: "GPT-3.5 Turbo",
     provider: "OpenAI",
     encoding: "cl100k_base",
@@ -358,6 +424,7 @@ export const AI_MODELS: AIModelConfig[] = [
   },
   {
     id: "claude-3-5-sonnet",
+    legacy: true,
     name: "Claude 3.5 Sonnet",
     provider: "Anthropic",
     encoding: "cl100k_base",
@@ -369,6 +436,7 @@ export const AI_MODELS: AIModelConfig[] = [
   },
   {
     id: "claude-3-5-haiku",
+    legacy: true,
     name: "Claude 3.5 Haiku",
     provider: "Anthropic",
     encoding: "cl100k_base",
@@ -380,6 +448,7 @@ export const AI_MODELS: AIModelConfig[] = [
   },
   {
     id: "claude-3-opus",
+    legacy: true,
     name: "Claude 3 Opus",
     provider: "Anthropic",
     encoding: "cl100k_base",
@@ -399,7 +468,7 @@ export const AI_MODELS: AIModelConfig[] = [
     inputCostPer1M: 4,
     outputCostPer1M: 20,
     cachedInputCostPer1M: 0.2,
-    description: "Mô hình Gemini 4 cao cấp nhất; giá cache chỉ áp dụng cache ngầm (xấp xỉ bằng cl100k_base)",
+    description: "Mô hình Gemini 4 cao cấp nhất; giá cache chỉ áp dụng cache ngầm; từ 12/1/2027 việc ghi cache tính 1,25 lần giá đầu vào (chưa tính trong ước lượng) (xấp xỉ bằng cl100k_base)",
     isPopular: true,
   },
   {
@@ -411,7 +480,7 @@ export const AI_MODELS: AIModelConfig[] = [
     inputCostPer1M: 3,
     outputCostPer1M: 15,
     cachedInputCostPer1M: 0.15,
-    description: "Gemini 4 tầm trung với ngữ cảnh 1M token (xấp xỉ bằng cl100k_base)",
+    description: "Gemini 4 tầm trung với ngữ cảnh 1M token; từ 12/1/2027 việc ghi cache tính 1,25 lần giá đầu vào (chưa tính trong ước lượng) (xấp xỉ bằng cl100k_base)",
   },
   {
     id: "gemini-4-hydrogen",
@@ -422,10 +491,11 @@ export const AI_MODELS: AIModelConfig[] = [
     inputCostPer1M: 1.5,
     outputCostPer1M: 7.5,
     cachedInputCostPer1M: 0.075,
-    description: "Gemini 4 giá thấp với ngữ cảnh 1M token (xấp xỉ bằng cl100k_base)",
+    description: "Gemini 4 giá thấp với ngữ cảnh 1M token; từ 12/1/2027 việc ghi cache tính 1,25 lần giá đầu vào (chưa tính trong ước lượng) (xấp xỉ bằng cl100k_base)",
   },
   {
     id: "gemini-1-5-pro",
+    legacy: true,
     name: "Gemini 1.5 Pro",
     provider: "Google",
     encoding: "cl100k_base",
@@ -437,6 +507,7 @@ export const AI_MODELS: AIModelConfig[] = [
   },
   {
     id: "gemini-1-5-flash",
+    legacy: true,
     name: "Gemini 1.5 Flash",
     provider: "Google",
     encoding: "cl100k_base",
@@ -450,6 +521,7 @@ export const AI_MODELS: AIModelConfig[] = [
   // DeepSeek
   {
     id: "deepseek-v3",
+    legacy: true,
     name: "DeepSeek V3",
     provider: "DeepSeek",
     encoding: "cl100k_base",
@@ -462,6 +534,7 @@ export const AI_MODELS: AIModelConfig[] = [
   },
   {
     id: "deepseek-r1",
+    legacy: true,
     name: "DeepSeek R1",
     provider: "DeepSeek",
     encoding: "cl100k_base",
@@ -474,6 +547,7 @@ export const AI_MODELS: AIModelConfig[] = [
   },
   {
     id: "gemini-3-8-flash",
+    priceSchedule: [{ from: "2027-01-01", inputCostPer1M: 1.5, outputCostPer1M: 7.5, cachedInputCostPer1M: 0.15 }],
     name: "Gemini 3.8 Flash",
     provider: "Google",
     encoding: "cl100k_base",
@@ -494,6 +568,40 @@ export const AI_MODELS: AIModelConfig[] = [
     cachedInputCostPer1M: 0.2,
     longContext: { thresholdTokens: 200000, inputCostPer1M: 4, outputCostPer1M: 18, cachedInputCostPer1M: 0.4 },
     description: "Giá cao hơn khi prompt trên 200K token (xấp xỉ bằng cl100k_base)",
+  },
+  {
+    id: "gemini-3-6-flash",
+    name: "Gemini 3.6 Flash",
+    provider: "Google",
+    encoding: "cl100k_base",
+    contextWindow: 0,
+    priceSchedule: [{ from: "2027-01-01", inputCostPer1M: 1.5, outputCostPer1M: 7.5, cachedInputCostPer1M: 0.15 }],
+    inputCostPer1M: 0.75,
+    outputCostPer1M: 3.75,
+    cachedInputCostPer1M: 0.075,
+    description: "Giá đến hết 31/12/2026; từ 1/1/2027 giá gấp đôi (1,50 / 7,50 USD) (xấp xỉ bằng cl100k_base)",
+  },
+  {
+    id: "gemini-helium",
+    name: "Gemini Helium",
+    provider: "Google",
+    encoding: "cl100k_base",
+    contextWindow: 0,
+    inputCostPer1M: 1.5,
+    outputCostPer1M: 7.5,
+    cachedInputCostPer1M: 0.075,
+    description: "Giá cache chỉ áp dụng cache ngầm (xấp xỉ bằng cl100k_base)",
+  },
+  {
+    id: "gemini-2-5-flash-lite",
+    name: "Gemini 2.5 Flash-Lite",
+    provider: "Google",
+    encoding: "cl100k_base",
+    contextWindow: 0,
+    inputCostPer1M: 0.1,
+    outputCostPer1M: 0.4,
+    cachedInputCostPer1M: 0.01,
+    description: "Bản nhỏ, rẻ của Gemini 2.5; giá đầu vào âm thanh là 0,30 USD (xấp xỉ bằng cl100k_base)",
   },
   {
     id: "gemini-3-5-flash-lite",

@@ -197,3 +197,106 @@ export function formatCompactDate(date: Date, tz: string, locale: CronLocale): s
     hour12: false,
   }).format(date);
 }
+
+/** Offset of `tz` from UTC at the instant `ms`, in minutes (daylight saving included). */
+function offsetMinutesAt(formatter: Intl.DateTimeFormat, ms: number): number {
+  const parts = Object.fromEntries(formatter.formatToParts(new Date(ms)).map((p) => [p.type, p.value]));
+  const wall = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour % 24, +parts.minute, +parts.second);
+  return Math.round((wall - Math.floor(ms / 1000) * 1000) / 60_000);
+}
+
+export interface DstNotice {
+  /** "gap": the clock jumps forward and these wall-clock times do not exist. "overlap": the clock goes back and they happen twice. */
+  kind: "gap" | "overlap";
+  /** Day of the change in the schedule's zone, as YYYY-MM-DD. */
+  date: string;
+  /** Wall-clock window affected, as HH:mm (end not included). */
+  from: string;
+  to: string;
+  /** How many runs of the expression fall inside the window. */
+  runs: number;
+  /** The instant the clocks change. */
+  at: Date;
+}
+
+/**
+ * Finds the clock changes of `tz` in the next `days` days where the expression has a run inside the
+ * affected wall-clock window. Those are the runs a scheduler may skip, shift or run twice.
+ * The window is compared against the expression read as plain wall-clock time, so this does not depend
+ * on how a particular scheduler resolves the change.
+ */
+export function findDstNotices(expression: string, tz: string, from: Date = new Date(), days = 366): DstNotice[] {
+  const trimmed = expression.trim();
+  if (!trimmed || !isValidTimezone(tz)) return [];
+  try {
+    CronExpressionParser.parse(trimmed, { tz: "UTC" });
+  } catch {
+    return [];
+  }
+  const formatter = new Intl.DateTimeFormat("en-US", {
+    timeZone: tz,
+    hourCycle: "h23",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    minute: "numeric",
+    second: "numeric",
+  });
+  const STEP = 6 * 3_600_000;
+  const end = from.getTime() + days * 86_400_000;
+  const notices: DstNotice[] = [];
+
+  let t = from.getTime();
+  let offset = offsetMinutesAt(formatter, t);
+  while (t < end) {
+    const next = t + STEP;
+    const nextOffset = offsetMinutesAt(formatter, next);
+    if (nextOffset !== offset) {
+      // Narrow the change down to the minute.
+      let lo = t;
+      let hi = next;
+      while (hi - lo > 60_000) {
+        const mid = lo + Math.floor((hi - lo) / 120_000) * 60_000;
+        if (offsetMinutesAt(formatter, mid) === offset) lo = mid;
+        else hi = mid;
+      }
+      const delta = nextOffset - offset;
+      // Wall-clock window as a "wall time read as UTC" range.
+      const wallStart = delta > 0 ? hi + offset * 60_000 : hi + nextOffset * 60_000;
+      const wallEnd = wallStart + Math.abs(delta) * 60_000;
+      const runs = countRuns(trimmed, wallStart, wallEnd);
+      if (runs > 0) {
+        const startIso = new Date(wallStart).toISOString();
+        notices.push({
+          kind: delta > 0 ? "gap" : "overlap",
+          date: startIso.slice(0, 10),
+          from: startIso.slice(11, 16),
+          to: new Date(wallEnd).toISOString().slice(11, 16),
+          runs,
+          at: new Date(hi),
+        });
+      }
+    }
+    t = next;
+    offset = nextOffset;
+  }
+  return notices;
+}
+
+/** Runs of the expression, read as wall-clock time, in [start, end) (both given as wall time read as UTC). */
+function countRuns(expression: string, start: number, end: number): number {
+  const interval = CronExpressionParser.parse(expression, { currentDate: new Date(start - 1000), tz: "UTC" });
+  let runs = 0;
+  while (runs < 1000) {
+    let next: number;
+    try {
+      next = interval.next().toDate().getTime();
+    } catch {
+      break;
+    }
+    if (next >= end) break;
+    if (next >= start) runs++;
+  }
+  return runs;
+}

@@ -13,6 +13,8 @@ export interface JwtDiffRow {
   status: JwtDiffStatus;
   left?: unknown;
   right?: unknown;
+  /** True for the payload claims exp, iat and nbf, whose values are dates. */
+  time?: boolean;
   /** For exp / iat / nbf: the right value minus the left value, in seconds. */
   deltaSeconds?: number;
 }
@@ -53,11 +55,19 @@ function diffSection(section: JwtSection, left: object, right: object): JwtDiffR
     const row: JwtDiffRow = { section, path, status };
     if (inLeft) row.left = a[path];
     if (inRight) row.right = b[path];
+    if (section === "payload" && TIME_CLAIMS.has(path)) row.time = true;
     if (section === "payload" && TIME_CLAIMS.has(path) && typeof a[path] === "number" && typeof b[path] === "number") {
       row.deltaSeconds = (b[path] as number) - (a[path] as number);
     }
     return row;
   });
+}
+
+/** How many rows have each status. Pass a filtered list to count only one part. */
+export function countRows(rows: readonly JwtDiffRow[]): JwtDiffCounts {
+  const counts: JwtDiffCounts = { same: 0, changed: 0, added: 0, removed: 0 };
+  for (const row of rows) counts[row.status]++;
+  return counts;
 }
 
 export function diffJwts(leftToken: string, rightToken: string, language: "vi" | "en" = "en"): JwtDiffResult {
@@ -67,8 +77,7 @@ export function diffJwts(leftToken: string, rightToken: string, language: "vi" |
   if (!right.isValid || !right.header || !right.payload) return { ok: false, side: "right", error: right.error ?? "Invalid JWT" };
 
   const rows = [...diffSection("header", left.header, right.header), ...diffSection("payload", left.payload, right.payload)];
-  const counts: JwtDiffCounts = { same: 0, changed: 0, added: 0, removed: 0 };
-  for (const row of rows) counts[row.status]++;
+  const counts = countRows(rows);
   return {
     ok: true,
     rows,
@@ -78,10 +87,9 @@ export function diffJwts(leftToken: string, rightToken: string, language: "vi" |
   };
 }
 
-/** `5400` -> "1h 30m", `-90` -> "-1m 30s": a short, signed duration for a claim that moved. */
-export function formatDelta(seconds: number): string {
+/** `5400` -> "1h 30m": a short duration with its two largest units. */
+export function formatDuration(seconds: number): string {
   if (seconds === 0) return "0s";
-  const sign = seconds < 0 ? "-" : "+";
   let rest = Math.abs(seconds);
   const units: [string, number][] = [
     ["d", 86_400],
@@ -95,5 +103,28 @@ export function formatDelta(seconds: number): string {
     if (n > 0) parts.push(`${n}${label}`);
     rest -= n * size;
   }
-  return sign + parts.slice(0, 2).join(" ");
+  return parts.slice(0, 2).join(" ");
+}
+
+/** `5400` -> "+1h 30m", `-90` -> "-1m 30s": a short, signed duration for a claim that moved. */
+export function formatDelta(seconds: number): string {
+  return seconds === 0 ? "0s" : (seconds < 0 ? "-" : "+") + formatDuration(seconds);
+}
+
+export interface TimeClaimInfo {
+  /** The instant as "YYYY-MM-DD HH:mm:ss UTC". */
+  utc: string;
+  /** Whole seconds from `nowMs` to the claim; negative when it is in the past. */
+  fromNowSeconds: number;
+}
+
+/** A readable form of a NumericDate claim (seconds since 1970), or null when it is not a usable date. */
+export function describeTimeClaim(value: unknown, nowMs: number): TimeClaimInfo | null {
+  if (typeof value !== "number" || !Number.isFinite(value)) return null;
+  const date = new Date(value * 1000);
+  if (Number.isNaN(date.getTime())) return null;
+  return {
+    utc: date.toISOString().slice(0, 19).replace("T", " ") + " UTC",
+    fromNowSeconds: Math.round(value - nowMs / 1000),
+  };
 }

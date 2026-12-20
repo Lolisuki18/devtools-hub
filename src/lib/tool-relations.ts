@@ -60,8 +60,9 @@ export const TOOL_RELATIONS: Partial<Record<ToolId, ToolId[]>> = {
   "color-converter": ["contrast-checker", "shadcn-theme", "css-to-tailwind"],
   "cidr-calculator": ["url-parser", "base-converter", "chmod-calculator"],
   "json-csv-converter": ["data-format-converter", "json-formatter"],
-  "env-json-converter": ["data-format-converter", "json-formatter"],
+  "env-json-converter": ["data-format-converter", "json-formatter", "env-diff"],
   "jwt-diff": ["jwt-decoder", "jwt-security-audit", "json-diff"],
+  "env-diff": ["env-json-converter", "text-diff-checker", "json-diff"],
   // @new-tool-relation
 };
 
