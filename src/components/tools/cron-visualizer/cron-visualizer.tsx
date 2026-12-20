@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import {
   AlertCircle,
+  AlertTriangle,
   CalendarClock,
   Columns3,
   Check,
@@ -14,7 +15,7 @@ import {
 import { toast } from "sonner";
 
 import { STRINGS } from "./cron-visualizer.strings";
-import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { Button } from "@/components/ui/button";
 import { ShareButton } from "@/components/share-button";
@@ -33,6 +34,7 @@ import {
   compareZoneChoices,
   defaultCompareZones,
   describeCron,
+  findDstNotices,
   formatCompactDate,
   formatExecutionDate,
   getDeviceTimezone,
@@ -71,6 +73,12 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
   // Depends on "now": computed only in the browser so prerendered HTML never disagrees with hydration.
   const nextExecutions = useMemo(
     () => (isClient && result.isValid ? getNextExecutions(expression, EXECUTION_COUNT, scheduleTz) : []),
+    [isClient, expression, result.isValid, scheduleTz]
+  );
+
+  // Depends on "now" as well, so like the run list it is computed only in the browser.
+  const dstNotices = useMemo(
+    () => (isClient && result.isValid ? findDstNotices(expression, scheduleTz) : []),
     [isClient, expression, result.isValid, scheduleTz]
   );
 
@@ -278,6 +286,21 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
             )}
           </div>
         </div>
+
+        {dstNotices.length > 0 && (
+          <section role="note" aria-labelledby="cron-dst-title" className="shrink-0 rounded-xl border border-amber-500/40 bg-amber-500/5 p-3">
+            <h3 id="cron-dst-title" className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-amber-800 dark:text-amber-300">
+              <AlertTriangle className="size-4" />
+              {t.dstTitle}
+            </h3>
+            <p className="mb-2 text-[11px] text-muted-foreground">{t.dstHint}</p>
+            <ul className="list-disc space-y-0.5 pl-5 text-xs text-foreground">
+              {dstNotices.map((n) => (
+                <li key={n.date + n.kind}>{fmt(n.kind === "gap" ? t.dstGap : t.dstOverlap, { date: n.date, from: n.from, to: n.to, runs: n.runs })}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* 4. The same runs in several time zones at once */}
         <section aria-labelledby="cron-compare-title" className="shrink-0 flex flex-col gap-3 rounded-xl border border-border bg-card/40 p-3">

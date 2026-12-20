@@ -22,6 +22,10 @@ export const STRINGS = defineToolStrings(
     compareZones: "Múi giờ cần so sánh",
     runNumber: "Lần",
     noZones: "Chọn ít nhất một múi giờ để xem bảng so sánh.",
+    dstTitle: "Lưu ý khi đổi giờ mùa hè",
+    dstHint: "Trong năm tới, múi giờ này đổi đồng hồ vào những ngày sau và lịch của bạn có lần chạy rơi vào giờ bị ảnh hưởng. Tùy bộ lập lịch, các lần chạy đó có thể bị bỏ qua, dời đi hoặc chạy hai lần.",
+    dstGap: "{date}: đồng hồ nhảy tới, giờ {from}–{to} không tồn tại ({runs} lần chạy rơi vào đó).",
+    dstOverlap: "{date}: đồng hồ lùi lại, giờ {from}–{to} xảy ra hai lần ({runs} lần chạy rơi vào đó).",
   },
   {
     title: "Cron Expression Visualizer",
@@ -44,5 +48,9 @@ export const STRINGS = defineToolStrings(
     compareZones: "Time zones to compare",
     runNumber: "Run",
     noZones: "Pick at least one time zone to see the comparison.",
+    dstTitle: "Daylight saving notice",
+    dstHint: "In the coming year this time zone changes its clocks on the days below, and your schedule has runs inside the affected hours. Depending on the scheduler, those runs may be skipped, shifted or run twice.",
+    dstGap: "{date}: the clocks jump forward, so {from}–{to} does not exist ({runs} runs fall in it).",
+    dstOverlap: "{date}: the clocks go back, so {from}–{to} happens twice ({runs} runs fall in it).",
   }
 );
