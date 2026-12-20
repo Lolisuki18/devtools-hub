@@ -62,6 +62,7 @@ import { doc as jsonCsvConverter } from "./json-csv-converter";
 import { doc as envJsonConverter } from "./env-json-converter";
 import { doc as jwtDiff } from "./jwt-diff";
 import { doc as envDiff } from "./env-diff";
+import { doc as pipelineBuilder } from "./pipeline-builder";
 // @new-tool-import
 
 /**
@@ -131,5 +132,6 @@ export const TOOL_DOCUMENTATION_MAP: Record<ToolId, Omit<ToolDocumentationProps,
   "env-json-converter": envJsonConverter,
   "jwt-diff": jwtDiff,
   "env-diff": envDiff,
+  "pipeline-builder": pipelineBuilder,
   // @new-tool-doc
 };

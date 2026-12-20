@@ -568,6 +568,11 @@ const vi: Dictionary = {
       description:
         "So sánh hai tệp .env: biến thêm, bớt, đổi giá trị, giá trị rỗng; che giá trị mặc định để không lộ bí mật",
     },
+    "pipeline-builder": {
+      title: "Chuỗi xử lý văn bản",
+      description:
+        "Nối nhiều bước (Base64, URL, JSON, YAML, JWT, sắp xếp dòng...) thành một chuỗi, xem kết quả từng bước và lưu lại để dùng lại",
+    },
     // @new-tool-vi
   },
   pagination: {
@@ -1081,6 +1086,11 @@ const en: Dictionary = {
       title: ".env Diff",
       description:
         "Compare two .env files: added, removed and changed variables and empty values, with values masked by default so secrets stay hidden",
+    },
+    "pipeline-builder": {
+      title: "Text Pipeline",
+      description:
+        "Chain several steps (Base64, URL, JSON, YAML, JWT, sort lines...) into one pipeline, see every intermediate result and save it for reuse",
     },
     // @new-tool-en
   },
