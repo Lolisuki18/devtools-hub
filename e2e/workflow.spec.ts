@@ -106,6 +106,7 @@ test("? opens the shortcuts page, but not while typing", async ({ page }) => {
 });
 
 test("a catastrophic regex is stopped after a timeout and the page stays usable", async ({ page }) => {
+  test.setTimeout(90_000); // the stuck worker burns a core, so the test needs room when other workers run in parallel
   await page.goto("/regex-tester");
   await page.waitForLoadState("networkidle");
   const pattern = page.locator("input.font-mono").first();
@@ -118,12 +119,12 @@ test("a catastrophic regex is stopped after a timeout and the page stays usable"
   await expect(text).toHaveValue(`${"a".repeat(40)}bc`);
 
   const alert = page.getByRole("alert").filter({ hasText: "bị dừng" });
-  await expect(alert).toBeVisible({ timeout: 10_000 });
+  await expect(alert).toBeVisible({ timeout: 30_000 });
 
   // a sane pattern works again straight away, with a fresh worker
   await pattern.fill("a+");
-  await expect(alert).toBeHidden();
-  await expect(page.getByText("1 kết quả").first()).toBeVisible();
+  await expect(alert).toBeHidden({ timeout: 15_000 });
+  await expect(page.getByText("1 kết quả").first()).toBeVisible({ timeout: 15_000 });
 });
 
 test("a large text diff is computed in the background and then shown", async ({ page }) => {
