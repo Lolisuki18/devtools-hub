@@ -78,12 +78,12 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
           "NIST Level 3 (Kháng lượng tử tuyệt đối)",
         ],
         [
-          "SLH-DSA (SPHINCS+)",
+          "SLH-DSA-SHA2-128f (SPHINCS+)",
           "NIST FIPS 205 (2024)",
           "Chữ ký dựa trên hàm băm (Stateless Hash-based)",
           "32 bytes",
           "~17,088 bytes",
-          "NIST Level 3 (Bảo thủ, không phụ thuộc Lattice)",
+          "NIST Level 1 (Bảo thủ, không phụ thuộc Lattice)",
         ],
       ],
     },
@@ -91,12 +91,12 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         question: "Mối đe dọa 'Harvest Now, Decrypt Later' (HNDL) nguy hiểm như thế nào?",
         answer:
-          "HNDL là chiến lược mà các tổ chức tình báo và tin tặc đang thực hiện ngay hôm nay: họ chặn bắt và lưu trữ toàn bộ lưu lượng mạng được mã hóa (dữ liệu quân sự, tài chính, hồ sơ y tế, bí mật thương mại). Dù hiện tại các khóa RSA-2048 hay ECC chưa thể bị bẻ gãy bằng máy tính cổ điển, nhưng trong 10-15 năm tới khi máy tính lượng tử đạt đủ số lượng Qubit cần thiết, toàn bộ dữ liệu lưu trữ này sẽ bị giải mã hàng loạt. Những dữ liệu có thời hạn bảo mật dài (20-50 năm) đang đứng trước nguy cơ bị phơi bày nếu không được bảo vệ bằng PQC ngay từ bây giờ.",
+          "HNDL là chiến lược mà nhiều chuyên gia cho rằng các tổ chức tình báo và tin tặc đã và đang thực hiện: họ chặn bắt và lưu trữ toàn bộ lưu lượng mạng được mã hóa (dữ liệu quân sự, tài chính, hồ sơ y tế, bí mật thương mại). Dù hiện tại các khóa RSA-2048 hay ECC chưa thể bị bẻ gãy bằng máy tính cổ điển, nhưng trong 10-15 năm tới khi máy tính lượng tử đạt đủ số lượng Qubit cần thiết, toàn bộ dữ liệu lưu trữ này sẽ bị giải mã hàng loạt. Những dữ liệu có thời hạn bảo mật dài (20-50 năm) đang đứng trước nguy cơ bị phơi bày nếu không được bảo vệ bằng PQC ngay từ bây giờ.",
       },
       {
         question: "Thuật toán Shor bẻ gãy RSA và ECC bằng cách nào?",
         answer:
-          "Thuật toán Shor (được Peter Shor phát minh năm 1994) tận dụng hiện tượng biến đổi Fourier lượng tử (Quantum Fourier Transform) để tìm chu kỳ của một hàm số trong thời gian đa thức O(log³ N). Độ an toàn của RSA dựa trên độ khó của việc phân tích một số nguyên cực lớn thành tích 2 số nguyên tố, còn ECC dựa trên bài toán logarit rời rạc trên đường cong elliptic. Máy tính cổ điển cần hàng triệu năm để giải các bài toán này, nhưng máy tính lượng tử chạy thuật toán Shor có thể giải quyết chúng chỉ trong vài phút hoặc vài giờ.",
+          "Thuật toán Shor (được Peter Shor phát minh năm 1994) tận dụng hiện tượng biến đổi Fourier lượng tử (Quantum Fourier Transform) để tìm chu kỳ của một hàm số trong thời gian đa thức O(log³ N). Độ an toàn của RSA dựa trên độ khó của việc phân tích một số nguyên cực lớn thành tích 2 số nguyên tố, còn ECC dựa trên bài toán logarit rời rạc trên đường cong elliptic. Máy tính cổ điển cần một khoảng thời gian không khả thi để giải các bài toán này, còn máy tính lượng tử đủ lớn chạy thuật toán Shor có thể giải chúng trong thời gian đa thức.",
       },
       {
         question: "Tại sao Mật mã Mạng lưới (Lattice-based Cryptography) lại an toàn trước máy tính lượng tử?",
@@ -106,7 +106,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         question: "Kích thước khóa PQC lớn ảnh hưởng như thế nào đến mạng máy tính và giao thức TLS 1.3?",
         answer:
-          "Kích thước khóa công khai và bản mã của ML-KEM-768 lần lượt là 1,184 bytes và 1,088 bytes, lớn hơn gấp 18 lần so với ECC P-256 (65 bytes). Khi cộng thêm tiêu đề gói tin và các tiện ích mở rộng của TLS 1.3, gói tin ClientHello sẽ vượt quá kích thước MTU tiêu chuẩn của Ethernet (1,500 bytes) và TCP MSS (1,460 bytes). Điều này buộc gói tin phải phân mảnh thành 2 hoặc 3 gói TCP, làm tăng nguy cơ bị rớt gói trên đường truyền UDP (như giao thức QUIC / HTTP/3), tăng độ trễ bắt tay mạng (Handshake latency) và có thể bị các thiết bị mạng trung gian (Middleboxes) lỗi thời chặn lại.",
+          "Kích thước khóa công khai và bản mã của ML-KEM-768 lần lượt là 1,184 bytes và 1,088 bytes, lớn hơn gấp 18 lần so với ECC P-256 (65 bytes). Khi cộng thêm tiêu đề gói tin và các tiện ích mở rộng của TLS 1.3, gói tin ClientHello sẽ vượt quá kích thước MTU tiêu chuẩn của Ethernet (1,500 bytes) và TCP MSS (1,460 bytes). Điều này có thể buộc gói tin phải phân mảnh thành 2 hoặc 3 gói TCP, làm tăng nguy cơ bị rớt gói trên đường truyền UDP (như giao thức QUIC / HTTP/3), tăng độ trễ bắt tay mạng (Handshake latency) và có thể bị các thiết bị mạng trung gian (Middleboxes) lỗi thời chặn lại.",
       },
       {
         question: "Chế độ lai (Hybrid Key Exchange) là gì và tại sao Chrome/Firefox đang sử dụng?",

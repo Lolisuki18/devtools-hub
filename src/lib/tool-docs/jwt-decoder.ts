@@ -41,7 +41,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         question: "Dán Token JWT vào Verdbench có làm lộ dữ liệu mật khẩu hay token không?",
         answer:
-          "Tuyệt đối an toàn. Các công cụ giải mã JWT trực tuyến thông thường (như jwt.io) có thể ghi log token của bạn về máy chủ phân tích của họ. Tại Verdbench, việc giải mã chỉ đơn thuần là phân tách chuỗi bằng dấu chấm '.' và giải mã Base64URL trong bộ nhớ RAM trình duyệt. Không có bất kỳ dữ liệu nào rời khỏi thiết bị của bạn.",
+          "Tuyệt đối an toàn. Một số công cụ giải mã JWT trực tuyến xử lý token trên máy chủ của họ, nên token có thể bị ghi lại. Tại Verdbench, việc giải mã chỉ đơn thuần là phân tách chuỗi bằng dấu chấm '.' và giải mã Base64URL trong bộ nhớ RAM trình duyệt. Không có bất kỳ dữ liệu nào rời khỏi thiết bị của bạn.",
       },
       {
         question: "Tại sao không bao giờ nên lưu trữ mật khẩu hoặc số thẻ tín dụng trong JWT Payload?",
@@ -49,7 +49,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
           "JWT chỉ được mã hóa biểu diễn (Base64URL encoded) và ký số chống giả mạo (Signed), chứ KHÔNG hề được mã hóa bí mật (Encrypted - trừ khi dùng JWE). Bất kỳ ai chặn được gói tin hoặc xem qua DevTools đều có thể giải mã đọc toàn bộ nội dung Payload trong 1 giây. Vì vậy, JWT chỉ nên chứa các thông tin định danh công khai (User ID, Role, Permissions).",
       },
       {
-        question: "Lỗ hổng 'Algorithm Confusion Attack' (alg: none) là gì?",
+        question: "Lỗ hổng tấn công `alg: none` là gì?",
         answer:
           "Đây là lỗ hổng nghiêm trọng xảy ra khi backend chấp nhận header `{\"alg\": \"none\"}` từ phía client và bỏ qua bước kiểm tra chữ ký số. Kẻ tấn công có thể sửa đổi payload thành `{\"role\": \"admin\"}` rồi gửi lên máy chủ mà không cần chữ ký. Để phòng chống, hệ thống backend phải luôn kiểm tra và chỉ định rõ thuật toán xác thực (ví dụ: chỉ cho phép HS256 hoặc RS256).",
       },

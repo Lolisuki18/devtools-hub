@@ -72,12 +72,12 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         question: "Tại sao Base64URL của JWT không được coi là một lớp bảo mật mã hóa?",
         answer:
-          "Base64URL chỉ là phương thức chuyển đổi dữ liệu nhị phân thành chuỗi ký tự ASCII an toàn cho URL và HTTP Header, không hề có chìa khóa mã hóa. Bất kỳ ai có chuỗi token đều có thể dùng hàm `atob()` để đọc 100% nội dung Payload dưới dạng plaintext. Để bảo mật thông tin bên trong token khỏi người dùng, bạn bắt buộc phải sử dụng chuẩn JWE (JSON Web Encryption).",
+          "Base64URL chỉ là phương thức chuyển đổi dữ liệu nhị phân thành chuỗi ký tự ASCII an toàn cho URL và HTTP Header, không hề có chìa khóa mã hóa. Bất kỳ ai có chuỗi token đều có thể dùng bất kỳ bộ giải mã Base64URL nào để đọc 100% nội dung Payload dưới dạng plaintext. Để bảo mật thông tin bên trong token khỏi người dùng, bạn bắt buộc phải sử dụng chuẩn JWE (JSON Web Encryption).",
       },
       {
         question: "Lỗ hổng thuật toán 'none' trong JWT hoạt động như thế nào?",
         answer:
-          "Trong đặc tả RFC 7518, thuật toán `none` cho phép tạo token không cần chữ ký cho mục đích kiểm thử nội bộ. Nhiều thư viện JWT cũ hoặc cấu hình sai đã tin tưởng trường `alg` do client gửi lên. Kẻ tấn công chỉ cần đổi payload thành `{\"admin\": true}`, đặt `alg: \"none\"` và bỏ phần chữ ký để vượt qua lớp kiểm tra danh tính của hệ thống.",
+          "Trong đặc tả RFC 7518, thuật toán `none` cho phép tạo token không có chữ ký, dành cho trường hợp tính toàn vẹn đã được đảm bảo bằng cách khác. Nhiều thư viện JWT cũ hoặc cấu hình sai đã tin tưởng trường `alg` do client gửi lên. Kẻ tấn công chỉ cần đổi payload thành `{\"admin\": true}`, đặt `alg: \"none\"` và bỏ phần chữ ký để vượt qua lớp kiểm tra danh tính của hệ thống.",
       },
       {
         question: "Thời gian sống (TTL) lý tưởng cho Access Token là bao lâu?",
@@ -87,7 +87,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         question: "Web Crypto API thực hiện xác thực chữ ký HMAC-SHA256 trên trình duyệt ra sao?",
         answer:
-          "Trình duyệt sử dụng hàm `window.crypto.subtle.verify(\"HMAC\", key, signature, data)`. Đây là API mật mã cấp hệ điều hành (native hardware-accelerated), chạy 100% trong môi trường sandbox trình duyệt mà không cần cài thêm thư viện phụ thuộc cồng kềnh, đảm bảo an toàn và tốc độ xử lý tính bằng micro-giây.",
+          "Trình duyệt sử dụng hàm `window.crypto.subtle.verify(\"HMAC\", key, signature, data)`. Đây là API mật mã có sẵn trong trình duyệt (cài đặt gốc, không cần thư viện ngoài), chạy 100% trong môi trường sandbox của trình duyệt nên vừa an toàn vừa nhanh.",
       },
       {
         question: "Dữ liệu Secret Key hoặc Token của tôi có bị gửi lên máy chủ Verdbench không?",

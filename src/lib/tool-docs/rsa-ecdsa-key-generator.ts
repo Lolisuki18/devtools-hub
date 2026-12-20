@@ -46,7 +46,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     },
     {
       question: "Làm sao dùng khóa SSH vừa tạo?",
-      answer: "Lưu khóa riêng tư thành file (ví dụ `id_ed25519`), chạy `chmod 600` trên file đó, rồi thêm dòng OpenSSH công khai vào `~/.ssh/authorized_keys` của máy đích. OpenSSH đọc được PKCS#8 từ phiên bản 7.8 trở lên; nếu máy cũ hơn, chuyển bằng `ssh-keygen -p -m PEM -f file`.",
+      answer: "Lưu khóa riêng tư thành file (ví dụ `id_ed25519`), chạy `chmod 600` trên file đó, rồi thêm dòng OpenSSH công khai vào `~/.ssh/authorized_keys` của máy đích. Khả năng đọc khóa riêng tư PKCS#8 phụ thuộc vào phiên bản OpenSSH và loại khóa; nếu ssh từ chối tệp, hãy xem tài liệu của phiên bản bạn dùng hoặc chuyển định dạng khóa bằng OpenSSL.",
     },
   ],
 };

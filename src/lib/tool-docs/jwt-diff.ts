@@ -14,17 +14,17 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     {
       title: "Chênh lệch thời gian của exp, iat và nbf",
       description:
-        "Với ba claim thời gian, bảng hiện độ lệch có dấu (`lệch +1h 30m`). Hữu ích khi kiểm tra thời hạn token đã bị rút ngắn, đồng hồ máy chủ lệch hoặc cấu hình thời gian sống khác nhau giữa hai môi trường.",
+        "Với ba claim thời gian, bảng hiện độ lệch có dấu (`lệch +1h 30m`). Mỗi giá trị còn kèm ngày giờ UTC và khoảng cách tới hiện tại (còn 2h, hoặc 3d trước). Hữu ích khi kiểm tra thời hạn token đã bị rút ngắn, đồng hồ máy chủ lệch hoặc cấu hình thời gian sống khác nhau giữa hai môi trường.",
     },
     {
       title: "Cho biết bên nào không đọc được",
       description:
-        "Nếu một token sai định dạng, thông báo nói rõ là JWT A hay JWT B và lý do, thay vì một lỗi chung. Có nút đổi chỗ A và B, và bộ lọc chỉ hiện chỗ khác nhau.",
+        "Nếu một token sai định dạng, thông báo nói rõ là JWT A hay JWT B và lý do, thay vì một lỗi chung. Có nút đổi chỗ A và B, bộ lọc chỉ hiện chỗ khác nhau, và chế độ chỉ so sánh Header hoặc chỉ Payload (số đếm ở thanh trạng thái theo phạm vi đang chọn).",
     },
     {
       title: "Không xác minh chữ ký, không lưu token",
       description:
-        "Công cụ chỉ giải mã và báo hai chữ ký có giống nhau hay không; chữ ký khác là bình thường khi nội dung hoặc khóa đổi. Token không được ghi vào bộ nhớ cục bộ và không có liên kết chia sẻ. Để kiểm tra chữ ký hoặc điểm yếu, dùng Giải mã JWT hoặc Kiểm tra bảo mật JWT.",
+        "Công cụ chỉ giải mã và báo hai chữ ký có giống nhau hay không; chữ ký khác là bình thường khi nội dung hoặc khóa đổi. Token không được ghi vào bộ nhớ cục bộ và không có liên kết chia sẻ. Nút `Mở trong…` cạnh mỗi ô chuyển token sang Giải mã JWT hoặc Kiểm tra bảo mật JWT qua sessionStorage của tab, chỉ tồn tại tối đa 30 giây và bị xóa ngay khi công cụ kia đọc.",
     },
   ],
   cheatsheet: {
