@@ -72,12 +72,12 @@ export const doc: ToolDocEnglish = {
     {
       question: "Why is a JWT's Base64URL not considered an encryption layer?",
       answer:
-        "Base64URL only converts binary data into ASCII characters safe for URLs and HTTP headers, with no encryption key at all. Anyone with the token string can use `atob()` to read 100% of the payload as plaintext. To keep the contents of a token secret from the user, you must use JWE (JSON Web Encryption).",
+        "Base64URL only converts binary data into ASCII characters safe for URLs and HTTP headers, with no encryption key at all. Anyone with the token string can use any Base64URL decoder to read 100% of the payload as plaintext. To keep the contents of a token secret from the user, you must use JWE (JSON Web Encryption).",
     },
     {
       question: "How does the 'none' algorithm flaw in JWT work?",
       answer:
-        "In the RFC 7518 specification, the `none` algorithm allows tokens without a signature for internal testing. Many older or misconfigured JWT libraries trusted the `alg` field sent by the client. An attacker only has to change the payload to `{\"admin\": true}`, set `alg: \"none\"` and drop the signature to get past the identity check.",
+        "In the RFC 7518 specification, the `none` algorithm allows tokens without a signature, meant for cases where integrity is guaranteed by other means. Many older or misconfigured JWT libraries trusted the `alg` field sent by the client. An attacker only has to change the payload to `{\"admin\": true}`, set `alg: \"none\"` and drop the signature to get past the identity check.",
     },
     {
       question: "What is a good lifetime (TTL) for an access token?",
@@ -87,7 +87,7 @@ export const doc: ToolDocEnglish = {
     {
       question: "How does the Web Crypto API verify an HMAC-SHA256 signature in the browser?",
       answer:
-        "The browser uses `window.crypto.subtle.verify(\"HMAC\", key, signature, data)`. This is an operating-system-level, hardware-accelerated cryptography API that runs 100% inside the browser sandbox with no heavy extra libraries, giving both safety and microsecond-level speed.",
+        "The browser uses `window.crypto.subtle.verify(\"HMAC\", key, signature, data)`. This is a cryptography API built into the browser (a native implementation, no extra library needed) that runs 100% inside the browser sandbox, so it is both safe and fast.",
     },
     {
       question: "Are my secret key or token sent to a Verdbench server?",

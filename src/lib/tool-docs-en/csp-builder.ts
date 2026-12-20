@@ -4,7 +4,7 @@ export const doc: ToolDocEnglish = {
   toolName: "Content Security Policy (CSP) Builder",
   category: "Security",
   overview:
-    "Content Security Policy (CSP) is one of the leading HTTP security defences. It lets a site owner state exactly which resources (JavaScript, CSS, images, iframes, API connections) may load and run in the user's browser. Without a CSP, or with a badly written one, a site is exposed to cross-site scripting (XSS), stealthy code injection and clickjacking. For sites that use or apply for Google AdSense, a correct CSP also helps protect pages from browser extensions that inject unwanted ads, prevents click fraud and supports Google's technical safety expectations. The Verdbench CSP Builder gives you a visual interface, syntax checks and ready-to-use output for Next.js (headers/middleware), Nginx and the HTML <meta> tag.",
+    "Content Security Policy (CSP) is one of the leading HTTP security defences. It lets a site owner state exactly which resources (JavaScript, CSS, images, iframes, API connections) may load and run in the user's browser. Without a CSP, or with a badly written one, a site is exposed to cross-site scripting (XSS), stealthy code injection and clickjacking. For sites that use or apply for Google AdSense, a correct CSP also helps reduce the risk of injected XSS code and of your pages being framed by others, both of which can distort the ads shown. The Verdbench CSP Builder gives you a visual interface, syntax checks and ready-to-use output for Next.js (headers/middleware), Nginx and the HTML <meta> tag.",
   features: [
     {
       title: "Visual and 100% client-side",
@@ -84,7 +84,7 @@ export const doc: ToolDocEnglish = {
     {
       question: "Why does CSP matter for a site running Google AdSense?",
       answer:
-        "AdSense expects a safe, trustworthy place to show ads. If your site is hit by injected XSS code, or users' browser extensions inject unrelated ads over your AdSense banners, your account risks penalties for policy violations or invalid traffic. A correct CSP protects the ad slots, blocks sneaky iframe embedding (clickjacking) and makes sure AdSense scripts load only from the allowed origins.",
+        "AdSense expects a safe, trustworthy place to show ads. If your site is hit by injected XSS code, or is framed on another page to trick users into clicking, the ads and clicks can be distorted and put your account at risk. Check Google's current AdSense policies. A correct CSP protects the ad slots, blocks sneaky iframe embedding (clickjacking) and makes sure AdSense scripts load only from the allowed origins.",
     },
     {
       question: "What is the difference between Enforce and Report-Only?",

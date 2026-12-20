@@ -19,7 +19,7 @@ export const doc: ToolDocEnglish = {
     {
       title: "Compare several time zones at once, with daylight saving",
       description:
-        "Choose the zone the expression is written in (for example a 09:00 schedule in America/New_York), then tick several zones to see every run in one table with its offset from UTC (GMT+7, GMT-4…). For a zone with daylight saving, the table shows the run moving by an hour when the clocks change, which often causes trouble when the schedule lives on one server and the viewer is somewhere else.",
+        "Choose the zone the expression is written in (for example a 09:00 schedule in America/New_York), then tick several zones to see every run in one table with its offset from UTC (GMT+7, GMT-4…). For a zone with daylight saving, the table shows the run moving by an hour when the clocks change, and the tool warns about the days in the coming year where your schedule has a run inside an hour that does not exist (clocks jump forward) or happens twice (clocks go back), which is where schedulers tend to skip or double-run.",
     },
     {
       title: "Instant syntax validation",

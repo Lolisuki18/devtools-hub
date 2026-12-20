@@ -41,7 +41,7 @@ export const doc: ToolDocEnglish = {
     {
       question: "Does pasting a JWT into Verdbench expose my password or token?",
       answer:
-        "It is safe. Typical online JWT decoders (such as jwt.io) may log your token on their analytics servers. At Verdbench, decoding is simply splitting the string on the '.' character and Base64URL-decoding it in your browser's memory. No data leaves your device.",
+        "It is safe. Some online JWT decoders process the token on their own servers, so it may be logged. At Verdbench, decoding is simply splitting the string on the '.' character and Base64URL-decoding it in your browser's memory. No data leaves your device.",
     },
     {
       question: "Why should you never store passwords or credit card numbers in a JWT payload?",
@@ -49,7 +49,7 @@ export const doc: ToolDocEnglish = {
         "A JWT is only encoded (Base64URL) and signed against tampering; it is NOT secretly encrypted (unless you use JWE). Anyone who intercepts the message or opens DevTools can decode the whole payload in a second. So a JWT should carry only public identifying information (user ID, role, permissions).",
     },
     {
-      question: "What is the 'algorithm confusion attack' (alg: none)?",
+      question: "What is the `alg: none` attack?",
       answer:
         "It is a serious flaw that occurs when a backend accepts the `{\"alg\": \"none\"}` header from the client and skips signature verification. An attacker can change the payload to `{\"role\": \"admin\"}` and send it without a signature. To prevent it, the backend must always check and explicitly fix the verification algorithm (for example allow only HS256 or RS256).",
     },

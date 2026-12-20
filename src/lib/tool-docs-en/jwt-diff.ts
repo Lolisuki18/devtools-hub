@@ -14,17 +14,17 @@ export const doc: ToolDocEnglish = {
     {
       title: "Time differences for exp, iat and nbf",
       description:
-        "For the three time claims the table shows the signed difference (`moved +1h 30m`). Useful for checking that a token's lifetime was shortened, that a server clock is off, or that two environments use different lifetimes.",
+        "For the three time claims the table shows the signed difference (`moved +1h 30m`). Each value also shows its date in UTC and how far it is from now (in 2h, or 3d ago). Useful for checking that a token's lifetime was shortened, that a server clock is off, or that two environments use different lifetimes.",
     },
     {
       title: "Says which side cannot be read",
       description:
-        "If a token is malformed, the message says whether it is JWT A or JWT B and why, instead of a generic error. There is a button to swap A and B, and a filter that shows only the differences.",
+        "If a token is malformed, the message says whether it is JWT A or JWT B and why, instead of a generic error. There is a button to swap A and B, a filter that shows only the differences, and a mode that compares only the header or only the payload (the counts in the status bar follow the part you chose).",
     },
     {
       title: "No signature verification, no stored tokens",
       description:
-        "The tool only decodes and reports whether the two signatures are identical; a different signature is normal when the content or key changes. Tokens are not written to local storage and there is no share link. To check a signature or look for weaknesses, use the JWT Decoder or the JWT Security Audit.",
+        "The tool only decodes and reports whether the two signatures are identical; a different signature is normal when the content or key changes. Tokens are not written to local storage and there is no share link. The `Open in…` button next to each box passes the token to the JWT Decoder or the JWT Security Audit through the tab's sessionStorage, where it stays for at most 30 seconds and is removed as soon as the other tool reads it.",
     },
   ],
   cheatsheet: {
