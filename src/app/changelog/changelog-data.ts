@@ -77,6 +77,10 @@ export const RELEASES: Release[] = [
       { type: "improvement", text: "AI Tokenizer: ước lượng chi phí có thêm ô phần đầu vào ghi vào cache (phí ghi cache của Gemini 4 từ 12/1/2027); thêm GPT-6 Astra, GPT-6.2 Astra, GPT-6 Sol, GPT-6.1 Sol; giá đã đối chiếu lại ngày 20/12/2026." },
       { type: "fix", text: "Thông báo lỗi của trình phân tích (JSON, CIDR, PEM/X.509, JSONPath, fetch sang cURL, SQL Explain, JWT, ID, khóa RSA/ECDSA, TOML) nay hiển thị bằng tiếng Việt thay vì tiếng Anh gốc." },
       { type: "fix", text: "Bài kiểm tra truy cập tĩnh nay đợi hiệu ứng chuyển màu kết thúc trước khi quét, tránh báo sai độ tương phản." },
+      { type: "improvement", text: "Cron Visualizer: xuất thêm sang Quartz/Spring (có trường giây) và AWS EventBridge; thứ trong tuần được đổi sang tên (MON-FRI) vì hai nền tảng này đánh số khác cron thường, và công cụ báo rõ khi lịch không viết sang được (giới hạn cả ngày lẫn thứ, hoặc dùng L, W, #)." },
+      { type: "improvement", text: "So sánh .env: mọi ô nhập đều nhận tệp thả vào hoặc chọn bằng nút Mở tệp (đọc ngay trong trình duyệt, không tải lên); tệp nhị phân bị từ chối." },
+      { type: "fix", text: "Thông báo lỗi của Firefox và Safari (JSON), của thư viện YAML và TOML cũng hiển thị bằng tiếng Việt; có kiểm thử e2e nhập dữ liệu sai ở 12 trường hợp trên các công cụ để lỗi tiếng Anh không quay lại." },
+      { type: "improvement", text: "CI: workflow nhắc cập nhật giá mô hình AI (mở issue khi bảng giá quá 60 ngày); thêm ảnh chụp thị giác cho các chế độ mới của So sánh .env và phần xuất cron." },
     ],
   },
   {

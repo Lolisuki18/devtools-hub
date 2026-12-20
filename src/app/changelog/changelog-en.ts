@@ -67,6 +67,10 @@ export const RELEASES_EN: Record<string, ReleaseEnglish> = {
       "AI Tokenizer: the cost estimate has a share of input written to cache (Gemini 4 cache-write fee from 2027-01-12); adds GPT-6 Astra, GPT-6.2 Astra, GPT-6 Sol and GPT-6.1 Sol; prices were checked again on 2026-12-20.",
       "Parser error messages (JSON, CIDR, PEM/X.509, JSONPath, fetch to cURL, SQL Explain, JWT, IDs, RSA/ECDSA keys, TOML) are now shown in Vietnamese on the Vietnamese page instead of the original English.",
       "The static accessibility checks now wait for colour transitions to finish before scanning, which avoids false contrast reports.",
+      "Cron Visualizer: also exports to Quartz/Spring (with a seconds field) and AWS EventBridge; weekdays are written as names (MON-FRI) because those two number them differently from classic cron, and the tool says so when a schedule cannot be written that way (it limits both day fields, or uses L, W or #).",
+      ".env Diff: every input takes a dropped file or one chosen with the Open file button (read in the browser, never uploaded); binary files are refused.",
+      "Error messages from Firefox and Safari (JSON) and from the YAML and TOML libraries are also shown in Vietnamese; an e2e test types wrong input into 12 cases across the tools so English errors do not come back.",
+      "CI: a workflow reminds you to refresh the AI model prices (it opens an issue once the table is older than 60 days); visual snapshots were added for the new .env Diff modes and the cron export.",
     ],
   },
   "v1.3.0": {
