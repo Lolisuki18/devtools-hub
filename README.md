@@ -5,6 +5,16 @@ Built with Next.js (App Router), React 19, Tailwind v4 and shadcn/ui on `@base-u
 
 > This repo uses a recent Next.js with breaking changes. Read `node_modules/next/dist/docs/` before changing framework-level code (see `AGENTS.md`).
 
+## What is in it
+
+- **60+ tools** (JSON, JWT, regex, cron, cURL, SQL, Base64, diff, OCR, local embeddings, a text-processing pipeline builder…), each with
+  Vietnamese and English UI and documentation, a share link and a "History" menu of recent inputs.
+- **Installable and offline-capable** (PWA: `public/sw.js`, `src/app/manifest.ts`), with a command palette (`/`), a shortcuts page (`?`)
+  and a per-tool share image (`/og/<tool-id>`).
+- **Nothing leaves the browser.** No account, no ads, no third-party scripts in production; the only cookie is `sidebar_state`.
+  The two AI tools download their model/language data from a CDN the first time they are used (see the privacy policy).
+- Heavy work (regex matching, large text diffs) runs in Web Workers (`src/lib/workers/`) so a runaway pattern times out instead of freezing the tab.
+
 ## Development
 
 ```bash
@@ -21,6 +31,8 @@ npm run dev          # http://localhost:3000
 | `npm run test:e2e` | Playwright against the production build: every route, every dropdown, axe accessibility (light + dark), phone viewport |
 | `npm run test:e2e:visual` | Visual regression (per-platform baselines, see below) |
 | `npm run analyze` | Next.js bundle analyzer |
+| `npm run budget` | Fails if a route's first-load JS grows more than 10% over `bundle-budget.json` (`node scripts/bundle-budget.cjs --update` records a new baseline after a deliberate change; run `npm run build` first) |
+| `node scripts/price-staleness.cjs` | Reports AI model prices in the tokenizer that have not been re-checked recently (also run every Monday by the `price-reminder` workflow) |
 | `npm run vendor` | Copies the in-browser AI runtime (Transformers.js + ONNX wasm) from `node_modules` into the git-ignored `public/vendor/` (runs automatically before `dev` and `build`; needs dev dependencies installed) |
 | `npm run new-tool -- …` | Scaffold a complete new tool (see below) |
 
@@ -54,7 +66,20 @@ Conventions worth knowing:
 - No `eval` / `new Function` anywhere (the CSP forbids it), so libraries that compile code at runtime (e.g. Ajv) cannot be used —
   see `json-schema-validator-utils.ts` for an interpreter-style alternative.
 - `ShareButton` puts tool state in the URL hash (deflate-compressed, never uploaded) and remembers it in `localStorage`.
-  Incoming state is validated against `SHARE_SCHEMAS[persistKey]` before it reaches the tool.
+  Incoming state is validated against `SHARE_SCHEMAS[persistKey]` before it reaches the tool. The same component also owns the
+  **History** menu (last 10 inputs per tool, `src/lib/input-history.ts`; tools that hold secrets are listed in `SENSITIVE_HISTORY_KEYS`
+  and never save history) and the **Undo** toast shown when a tool's content is almost entirely cleared.
+- `ToolLayout` wires the shared shortcuts: a button marked `data-primary-action` runs on Ctrl/⌘+Enter, the toolbar's Copy button on
+  Ctrl/⌘+Shift+Enter, and both show the shortcut as a tooltip.
+- Contact details (Telegram handle, link, QR code) live in `src/lib/contact.ts` and `src/components/shared/telegram-contact.tsx`; change them
+  there, not in each page. The operator named in the privacy policy and terms is in their `*.strings.ts` files.
+- Per-tool share images come from `src/app/og/[id]/route.tsx` (English text only: the built-in font has no Vietnamese diacritics);
+  `toolMetadata` points each tool at its own image, other pages use `src/app/opengraph-image.tsx`.
+- Work that can block the UI (regex, big diffs) goes in a Web Worker created with
+  `new Worker(new URL("./workers/x.worker.ts", import.meta.url))`; the CSP allows `worker-src 'self' blob:`.
+- On touch screens, small controls need a hit area of at least 24px: use the `pointer-coarse:` Tailwind variant to enlarge them.
+- Changelog entries go in `src/app/changelog/changelog-data.ts` (Vietnamese) and `changelog-en.ts` (English); the counts must match and the
+  English text must not contain Vietnamese letters outside backticks.
 - Anything that depends on the current time, timezone or locale must not render during SSR (`useIsClient`), otherwise hydration fails.
   The e2e suites run the browser in a different timezone/locale than the server on purpose to catch this.
 - Heavy dependencies must be loaded on demand (dynamic `import()`), see `ai-tokenizer-utils.ts` and `json-to-code-utils.ts`.
@@ -64,6 +89,12 @@ Conventions worth knowing:
 
 Screenshots are platform-specific (`*-win32.png` locally, `*-linux.png` in CI). To create/refresh the Linux ones that CI compares
 against, run the **Update visual baselines** GitHub workflow on your branch; CI starts gating on them once they exist.
+
+## Pre-launch checks
+
+`launch-check/` holds the reports of the web-launch checklist (legal pages, cookies and third parties, claims, accessibility basics) and a
+fact sheet for a lawyer. `e2e/launch.spec.ts` keeps the findings fixed: no third-party requests, only the `sidebar_state` cookie, a privacy
+policy that matches what the site does, and no absolute accuracy promises. Re-run the checklist before turning on analytics, ads or error reports.
 
 ## Security & privacy
 
