@@ -4,7 +4,8 @@ import { STRINGS } from "./site-footer.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
 import Link from "next/link";
 import { BrandLogo } from "@/components/layout/brand-logo";
-import { Mail,ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
+import { TelegramLink, TelegramQrButton } from "@/components/shared/telegram-contact";
 import { useSidebar } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 
@@ -93,14 +94,10 @@ export function SiteFooter({ className }: SiteFooterProps) {
             >
               {ui.termsOfService}
             </Link>
-            <a
-              href="mailto:leninh2004@gmail.com"
-              className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors text-emerald-700 dark:text-emerald-400 font-medium"
-              title={ui.emailDeveloper}
-            >
-              <Mail className="size-3" />
-              <span>leninh2004@gmail.com</span>
-            </a>
+            <span className="inline-flex items-center gap-1.5">
+              <TelegramLink className="hover:text-foreground transition-colors text-emerald-700 dark:text-emerald-400 font-medium" iconClassName="size-3" title={ui.contactDeveloper} />
+              <TelegramQrButton iconOnly className="size-6" />
+            </span>
           </nav>
         </div>
 

@@ -40,7 +40,7 @@ function greet(name: string): string {
 }
 \`\`\`
 
-Contact: [leninh2004@gmail.com](mailto:leninh2004@gmail.com).
+Contact: [@LOLISUKI18](https://t.me/LOLISUKI18).
 `;
 
 // react-markdown, remark-gfm and highlight.js are the heavy part of this page: load them only when a preview shows.
