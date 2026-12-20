@@ -33,6 +33,8 @@ export const STRINGS = defineToolStrings(
     selected: "Đang chọn",
     colTokenText: "Chuỗi văn bản (Token Text)",
     shownFirst: "Hiển thị 300 / {total} tokens đầu tiên để tối ưu hiệu năng hiển thị.",
+    legacyShort: "tham khảo",
+    legacyHint: "Trang giá hiện tại của nhà cung cấp không còn liệt kê model này, nên giá chỉ để tham khảo.",
   },
   {
     copiedTokenIdsArray: "Copied Token IDs array!",
@@ -66,5 +68,7 @@ export const STRINGS = defineToolStrings(
     selected: "Selected",
     colTokenText: "Token text",
     shownFirst: "Showing the first 300 of {total} tokens to keep the page fast.",
+    legacyShort: "reference",
+    legacyHint: "The provider's current pricing page no longer lists this model, so its price is for reference only.",
   }
 );

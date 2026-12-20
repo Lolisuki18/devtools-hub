@@ -15,6 +15,7 @@ import { CostEstimator } from "./cost-estimator";
 import {
 type TokenizeResult,
 AI_MODELS,
+ratesFor,
 TOKEN_COLOR_PALETTES,
 formatCost,
 } from "@/lib/ai-tokenizer-utils";
@@ -327,7 +328,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                 </thead>
                 <tbody className="divide-y divide-border/40 font-mono">
                   {AI_MODELS.map((m) => {
-                    const thisInputCost = (tokenCount / 1_000_000) * m.inputCostPer1M;
+                    const thisInputCost = (tokenCount / 1_000_000) * ratesFor(m, tokenCount).inputCostPer1M;
                     const this1kCost = thisInputCost * 1_000;
                     const isCurrent = m.id === model.id;
 
@@ -340,6 +341,11 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                       >
                         <td className="py-2 px-3 font-sans font-medium text-foreground flex items-center gap-1.5">
                           <span>{m.name}</span>
+                          {m.legacy && (
+                            <Badge variant="outline" className="h-4 px-1 text-[9px] text-muted-foreground" title={ui.legacyHint}>
+                              {ui.legacyShort}
+                            </Badge>
+                          )}
                           {isCurrent && (
                             <Badge variant="outline" className="h-4 px-1 text-[9px] border-emerald-500 text-emerald-700 dark:text-emerald-400">
                               {ui.selected}
@@ -350,7 +356,7 @@ export function TokenMetricsViewer({ result }: TokenMetricsViewerProps) {
                           {m.provider}
                         </td>
                         <td className="py-2 px-3 text-right text-muted-foreground">
-                          ${m.inputCostPer1M.toFixed(2)}
+                          ${ratesFor(m, tokenCount).inputCostPer1M.toFixed(2)}
                         </td>
                         <td className="py-2 px-3 text-right font-bold text-foreground">
                           {formatCost(thisInputCost)}
