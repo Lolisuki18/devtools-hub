@@ -18,15 +18,16 @@ export function CostEstimator({ tokenCount, currentModelId }: { tokenCount: numb
   const [outputTokens, setOutputTokens] = useState(500);
   const [requestsPerDay, setRequestsPerDay] = useState(1000);
   const [cachedPercent, setCachedPercent] = useState(0);
+  const [cacheWritePercent, setCacheWritePercent] = useState(0);
 
   const inputTokens = inputOverride ?? tokenCount;
   const rows = useMemo(
     () =>
       AI_MODELS.map((model) => ({
         model,
-        ...estimateUsageCost(model, { inputTokens, outputTokens, requestsPerDay, cachedShare: cachedPercent / 100 }),
+        ...estimateUsageCost(model, { inputTokens, outputTokens, requestsPerDay, cachedShare: cachedPercent / 100, cacheWriteShare: cacheWritePercent / 100 }),
       })).sort((a, b) => a.perMonth - b.perMonth),
-    [inputTokens, outputTokens, requestsPerDay, cachedPercent]
+    [inputTokens, outputTokens, requestsPerDay, cachedPercent, cacheWritePercent]
   );
 
   const num = (v: string) => Math.max(0, Number(v) || 0);
@@ -37,7 +38,7 @@ export function CostEstimator({ tokenCount, currentModelId }: { tokenCount: numb
         <h4 id="cost-estimator-title" className="text-sm font-semibold text-foreground">{ui.title}</h4>
         <p className="mt-0.5 text-[11px] text-muted-foreground">{ui.intro}</p>
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <label className="flex flex-col gap-1 text-[11px] text-muted-foreground">
           {ui.inputTokens}
           <input type="number" min={0} value={inputTokens} onChange={(e) => setInputOverride(num(e.target.value))} className={inputClass} />
@@ -53,6 +54,10 @@ export function CostEstimator({ tokenCount, currentModelId }: { tokenCount: numb
         <label className="flex flex-col gap-1 text-[11px] text-muted-foreground">
           {ui.cachedShare}
           <input type="number" min={0} max={100} value={cachedPercent} onChange={(e) => setCachedPercent(Math.min(100, num(e.target.value)))} className={inputClass} />
+        </label>
+        <label className="flex flex-col gap-1 text-[11px] text-muted-foreground">
+          {ui.cacheWriteShare}
+          <input type="number" min={0} max={100} value={cacheWritePercent} onChange={(e) => setCacheWritePercent(Math.min(100, num(e.target.value)))} className={inputClass} />
         </label>
       </div>
       <div tabIndex={0} className="scroll-x-hint rounded-xl border border-border/70">

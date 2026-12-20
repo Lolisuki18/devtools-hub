@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { buildCronExports } from "@/lib/cron-export-utils";
+import { useCopy } from "@/lib/use-copy";
 import {
   AlertCircle,
   AlertTriangle,
@@ -70,6 +72,8 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
   const scheduleOptions = useMemo(() => getTimezoneOptions(deviceTimezone), [deviceTimezone]);
 
   const result = useMemo(() => describeCron(expression, language), [expression, language]);
+  const { copy } = useCopy();
+  const exported = useMemo(() => (isClient && result.isValid ? buildCronExports(expression, scheduleTz) : null), [isClient, expression, result.isValid, scheduleTz]);
   // Depends on "now": computed only in the browser so prerendered HTML never disagrees with hydration.
   const nextExecutions = useMemo(
     () => (isClient && result.isValid ? getNextExecutions(expression, EXECUTION_COUNT, scheduleTz) : []),
@@ -299,6 +303,48 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
                 <li key={n.date + n.kind}>{fmt(n.kind === "gap" ? t.dstGap : t.dstOverlap, { date: n.date, from: n.from, to: n.to, runs: n.runs })}</li>
               ))}
             </ul>
+          </section>
+        )}
+
+        {exported && (
+          <section aria-labelledby="cron-export-title" className="shrink-0 flex flex-col gap-3 rounded-xl border border-border bg-card/40 p-3">
+            <h3 id="cron-export-title" className="text-xs font-semibold text-foreground">{t.exportTitle}</h3>
+            {exported.ok ? (
+              <>
+                <p className="text-[11px] text-muted-foreground">{t.exportHint}</p>
+                {exported.value.warnings.length > 0 && (
+                  <ul aria-label={t.exportTitle} className="list-disc space-y-0.5 pl-5 text-[11px] text-amber-800 dark:text-amber-300">
+                    {exported.value.warnings.map((w) => (
+                      <li key={w.kind}>
+                        {w.kind === "github-utc" ? fmt(t.exportUtcWarn, { timezone: w.timezone }) : fmt(t.exportFrequentWarn, { minutes: w.minutes })}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+                  {(
+                    [
+                      [t.exportGithub, exported.value.githubActions],
+                      [t.exportK8s, exported.value.kubernetes],
+                    ] as const
+                  ).map(([label, code]) => (
+                    <div key={label} className="flex min-w-0 flex-col gap-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-medium text-foreground">{label}</span>
+                        <Button variant="outline" size="xs" onClick={() => copy(code)} aria-label={label + ": " + t.exportCopy} className="h-7 text-xs">
+                          {t.exportCopy}
+                        </Button>
+                      </div>
+                      <pre tabIndex={0} className="overflow-x-auto rounded-lg border border-border/60 bg-muted/30 p-3 font-mono text-[11px] leading-relaxed">{code}</pre>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <p className="text-xs text-muted-foreground">
+                {exported.reason === "seconds" ? t.exportSeconds : exported.reason === "unsafe" ? t.exportUnsafe : t.exportInvalid}
+              </p>
+            )}
           </section>
         )}
 

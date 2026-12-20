@@ -10,6 +10,7 @@ import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
+import { localizeError } from "@/lib/error-i18n";
 import { OpenInMenu } from "@/components/shared/open-in-menu";
 import { SegmentedControl } from "@/components/shared/segmented-control";
 import { useCopy } from "@/lib/use-copy";
@@ -46,7 +47,7 @@ function sampleFor(format: DataFormat): string {
 }
 
 export function DataFormatConverter({ icon }: DataFormatConverterProps) {
-  const { dict } = useLanguage();
+  const { dict, language } = useLanguage();
 
   const [from, setFrom] = useState<DataFormat>("json");
   const [to, setTo] = useState<DataFormat>("yaml");
@@ -212,7 +213,7 @@ export function DataFormatConverter({ icon }: DataFormatConverterProps) {
                 <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-destructive">{t.parseError}</p>
-                  <pre className="mt-1 whitespace-pre-wrap break-words font-mono text-xs text-destructive">{result.error}</pre>
+                  <pre className="mt-1 whitespace-pre-wrap break-words font-mono text-xs text-destructive">{localizeError(result.error, language)}</pre>
                 </div>
               </div>
             )}

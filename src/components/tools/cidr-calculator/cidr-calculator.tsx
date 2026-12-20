@@ -9,6 +9,7 @@ import { ToolLayout } from "@/components/layout/tool-layout";
 import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
+import { localizeError } from "@/lib/error-i18n";
 import { useCopy } from "@/lib/use-copy";
 import { MAX_SUBNETS, analyzeCidr, contains, parseCidr, splitCidr } from "@/lib/cidr-calculator-utils";
 
@@ -22,7 +23,7 @@ const inputClass =
   "w-full rounded-lg border border-input bg-background px-3 py-1.5 font-mono text-xs outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20";
 
 export function CidrCalculator({ icon }: CidrCalculatorProps) {
-  const { dict } = useLanguage();
+  const { dict, language } = useLanguage();
   const t = useToolStrings(STRINGS);
   const { copy } = useCopy();
 
@@ -106,7 +107,7 @@ export function CidrCalculator({ icon }: CidrCalculatorProps) {
         <section className="flex flex-col gap-3">
           <label htmlFor="cidr-input" className="text-xs font-semibold text-foreground">{t.input}</label>
           <input id="cidr-input" value={input} onChange={(e) => setInput(e.target.value)} placeholder={t.placeholder} spellCheck={false} autoComplete="off" className={inputClass} />
-          {outcome && "error" in outcome && <p role="alert" className="text-xs text-red-500">{fmt(t.error, { message: outcome.error ?? "" })}</p>}
+          {outcome && "error" in outcome && <p role="alert" className="text-xs text-red-500">{fmt(t.error, { message: localizeError(outcome.error ?? "", language) })}</p>}
           {info?.hostBitsSet && <p className="text-xs text-amber-700 dark:text-amber-400">{fmt(t.hostBitsSet, { network: `${info.network}/${info.prefix}` })}</p>}
 
           {info && (
