@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
 import { localizeError } from "@/lib/error-i18n";
+import { formatJson } from "@/lib/json-utils";
 import { useCopy } from "@/lib/use-copy";
 import {
 generateSchemas,
@@ -128,8 +129,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
 
   const handleFormatJson = () => {
     try {
-      const parsed = JSON.parse(rawJson);
-      setRawJson(JSON.stringify(parsed, null, 2));
+      setRawJson(formatJson(rawJson));
       toast.success(ui.formattedJson);
     } catch {
       toast.error(
@@ -504,7 +504,7 @@ export function JsonToZod({ icon }: JsonToZodProps) {
               schemaLib={activeTab}
               schemaName={options.schemaName}
               isGenerating={isGenerating}
-              error={genError}
+              error={genError && localizeError(genError, language)}
             />
           </div>
         </div>

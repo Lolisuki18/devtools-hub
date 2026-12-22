@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
 import { localizeError } from "@/lib/error-i18n";
 import { useTextFileDrop } from "@/lib/use-file-drop";
+import { formatJson } from "@/lib/json-utils";
 import { cn } from "@/lib/utils";
 import { inferSchema, validateJsonText, type SchemaIssue } from "@/lib/json-schema-validator-utils";
 
@@ -49,7 +50,7 @@ const SAMPLE_DATA = `{
 
 function prettify(text: string): string | null {
   try {
-    return JSON.stringify(JSON.parse(text), null, 2);
+    return formatJson(text);
   } catch {
     return null;
   }

@@ -12,6 +12,8 @@ import { STRINGS } from "./converter-options.strings";
 interface ConverterOptionsProps {
   options: JsonToCodeOptions;
   onChange: (options: JsonToCodeOptions) => void;
+  /** The JSON has keys that camelCase naming rewrites (order_id, user-name, OrderId). */
+  hasRenamedKeys: boolean;
 }
 
 const LANGUAGES: {
@@ -25,7 +27,7 @@ const LANGUAGES: {
   { id: "dart", name: "Dart", badge: "Flutter" },
 ];
 
-export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
+export function ConverterOptions({ options, onChange, hasRenamedKeys }: ConverterOptionsProps) {
   const ui = useToolStrings(STRINGS);
   const currentLang = options.targetLanguage;
 
@@ -365,6 +367,10 @@ export function ConverterOptions({ options, onChange }: ConverterOptionsProps) {
           </>
         )}
       </div>
+
+      {currentLang === "typescript" && options.typescript.camelCaseProperties && hasRenamedKeys && (
+        <p className="px-1 text-[11px] text-amber-800 dark:text-amber-300">{ui.camelCaseHint}</p>
+      )}
     </div>
   );
 }

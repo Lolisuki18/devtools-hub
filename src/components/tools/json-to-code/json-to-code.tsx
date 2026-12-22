@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/language-provider";
 import { localizeError } from "@/lib/error-i18n";
+import { formatJson } from "@/lib/json-utils";
 import { useCopy } from "@/lib/use-copy";
 import {
 convertJsonToCode,
@@ -142,8 +143,7 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
 
   const handleFormatJson = () => {
     try {
-      const parsed = JSON.parse(rawJson);
-      setRawJson(JSON.stringify(parsed, null, 2));
+      setRawJson(formatJson(rawJson));
       toast.success(
         ui.formattedJson
       );
@@ -409,7 +409,7 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
           {/* RIGHT COLUMN: Output Language Options & Code Viewer */}
           <div className="flex h-full min-h-0 flex-1 flex-col gap-2">
             {/* Options Toolbar */}
-            <ConverterOptions options={options} onChange={setOptions} />
+            <ConverterOptions options={options} onChange={setOptions} hasRenamedKeys={/"(?:[A-Z][^"\\]*|[^"\\]*[^"\\\w$][^"\\]*|[^"\\]+_[^"\\]*)"\s*:/.test(rawJson)} />
 
             {/* Code Output Viewer */}
             <CodeOutputViewer

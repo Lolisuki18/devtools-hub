@@ -86,7 +86,7 @@ export function OpenGraphPreviewer({ icon }: OpenGraphPreviewerProps) {
     >
       <div className="grid h-full min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[300px_1fr] lg:overflow-hidden">
         {/* Input panel */}
-        <div className="flex flex-col gap-4 overflow-y-auto border-b border-border p-4 lg:border-r lg:border-b-0">
+        <div className="flex flex-col gap-4 border-b lg:overflow-y-auto border-border p-4 lg:border-r lg:border-b-0">
           <FieldWithCounter
             label={t.fieldTitle}
             value={data.title}
@@ -121,7 +121,7 @@ export function OpenGraphPreviewer({ icon }: OpenGraphPreviewerProps) {
         </div>
 
         {/* Preview + code */}
-        <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <div className="flex flex-col lg:min-h-0 lg:overflow-hidden">
           {/* Platform preview */}
           <div className="flex min-h-[320px] flex-[1.3] flex-col overflow-hidden border-b border-border">
             <div className="flex shrink-0 items-center gap-1.5 border-b border-border/70 px-3 py-2 overflow-x-auto">
