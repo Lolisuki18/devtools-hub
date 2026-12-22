@@ -27,7 +27,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
           "Schema được sinh kèm theo export type sử dụng z.infer<> (Zod) hoặc yup.InferType<> (Yup), giúp bạn có type-safety ngay mà không cần viết thêm một dòng nào.",
       },
       {
-        title: "100% client-side & bảo mật tuyệt đối",
+        title: "100% client-side, dữ liệu không rời trình duyệt",
         description:
           "Toàn bộ quá trình phân tích và sinh code diễn ra trong bộ nhớ RAM trình duyệt. Dữ liệu JSON nhạy cảm (token, PII) không bao giờ rời khỏi máy tính của bạn.",
       },

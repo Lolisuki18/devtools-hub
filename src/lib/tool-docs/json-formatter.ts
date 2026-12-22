@@ -17,7 +17,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
           "Hỗ trợ chế độ xem dạng cây (Tree View) cho phép đóng/mở từng node, tô màu trực quan theo kiểu dữ liệu (string, number, boolean, null, array, object).",
       },
       {
-        title: "Bảo mật tuyệt đối & Tốc độ tức thì",
+        title: "Riêng tư & Tốc độ tức thì",
         description:
           "Xử lý trực tiếp trên client với tốc độ tức thì, không bị giới hạn độ dài payload do không phụ thuộc vào băng thông tải lên máy chủ.",
       },

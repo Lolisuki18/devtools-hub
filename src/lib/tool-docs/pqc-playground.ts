@@ -67,7 +67,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
           "Module Learning with Errors (M-LWE trên Lattice)",
           "1,184 bytes",
           "1,088 bytes",
-          "NIST Level 3 (Kháng lượng tử tuyệt đối)",
+          "NIST Level 3 (Kháng lượng tử)",
         ],
         [
           "ML-DSA-65 (Dilithium)",
@@ -75,7 +75,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
           "Module Short Integer Solution (M-SIS trên Lattice)",
           "1,952 bytes",
           "3,309 bytes",
-          "NIST Level 3 (Kháng lượng tử tuyệt đối)",
+          "NIST Level 3 (Kháng lượng tử)",
         ],
         [
           "SLH-DSA-SHA2-128f (SPHINCS+)",

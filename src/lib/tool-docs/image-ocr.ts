@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     toolName: "Trích xuất chữ từ ảnh (Client-side Image OCR - Image to Text)",
     category: "Nhóm Trí tuệ nhân tạo (AI)",
     overview:
-      "Nhận dạng ký tự quang học (Optical Character Recognition - OCR) là công nghệ cốt lõi giúp chuyển đổi hình ảnh chứa chữ viết, tài liệu quét, ảnh chụp màn hình mã nguồn hoặc biên lai hóa đơn thành văn bản kỹ thuật số có thể tìm kiếm, chỉnh sửa và sao chép. Thay vì gửi ảnh lên các API đám mây có nguy cơ làm rò rỉ dữ liệu cá nhân, Verdbench tích hợp Tesseract.js — phiên bản WebAssembly của cỗ máy Tesseract OCR mã nguồn mở trứ danh do HP và Google phát triển. Toàn bộ chu trình từ xử lý nhị phân ảnh, trích xuất đường viền chữ cái đến phân tích ngữ nghĩa ngôn ngữ đều được thực thi 100% ngay trong bộ nhớ RAM trình duyệt của bạn, mang lại sự riêng tư tuyệt đối và tốc độ phản hồi tức thì.",
+      "Nhận dạng ký tự quang học (Optical Character Recognition - OCR) là công nghệ cốt lõi giúp chuyển đổi hình ảnh chứa chữ viết, tài liệu quét, ảnh chụp màn hình mã nguồn hoặc biên lai hóa đơn thành văn bản kỹ thuật số có thể tìm kiếm, chỉnh sửa và sao chép. Thay vì gửi ảnh lên các API đám mây có nguy cơ làm rò rỉ dữ liệu cá nhân, Verdbench tích hợp Tesseract.js — phiên bản WebAssembly của cỗ máy Tesseract OCR mã nguồn mở trứ danh do HP và Google phát triển. Toàn bộ chu trình từ xử lý nhị phân ảnh, trích xuất đường viền chữ cái đến phân tích ngữ nghĩa ngôn ngữ đều được thực thi 100% ngay trong bộ nhớ RAM trình duyệt của bạn, nên ảnh không rời khỏi máy bạn.",
     features: [
       {
         title: "Xử lý 100% Client-Side qua WebAssembly (Tesseract.js)",
