@@ -51,7 +51,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
         [
           "decimal Price / [Precision(18, 2)]",
           "NUMERIC(18, 2)",
-          "[check] Độ chính xác tuyệt đối cho dữ liệu tài chính kế toán, triệt tiêu sai số làm tròn số học.",
+          "[check] Số thập phân chính xác cho dữ liệu tài chính kế toán, triệt tiêu sai số làm tròn số học.",
         ],
         [
           "DateTime / DateTimeOffset",

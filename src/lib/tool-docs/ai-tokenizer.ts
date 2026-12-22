@@ -9,7 +9,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         title: "Bộ mã hóa BPE o200k_base & cl100k_base chuẩn xác",
         description:
-          "Sử dụng thuật toán Tiktoken nguyên bản chạy trực tiếp trên trình duyệt, đảm bảo số lượng token trả về trùng khớp tuyệt đối 100% với OpenAI API.",
+          "Sử dụng thuật toán Tiktoken nguyên bản chạy trực tiếp trên trình duyệt, dùng cùng bảng mã với các mô hình OpenAI; token do API tự thêm quanh mỗi tin nhắn không được tính.",
       },
       {
         title: "Trực quan hóa Tokens với dải màu Pastel luân phiên",

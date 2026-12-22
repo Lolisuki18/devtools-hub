@@ -371,7 +371,7 @@ const vi: Dictionary = {
     "image-ocr": {
       title: "Trích xuất chữ từ ảnh (OCR)",
       description:
-        "Nhận dạng chữ viết từ hình ảnh, ảnh chụp màn hình và tài liệu 100% trên trình duyệt qua WebAssembly Tesseract.js, bảo mật tuyệt đối.",
+        "Nhận dạng chữ viết từ hình ảnh, ảnh chụp màn hình và tài liệu 100% trên trình duyệt qua WebAssembly Tesseract.js, không gửi ảnh đi đâu.",
     },
     "sql-explain-visualizer": {
       title: "Trực quan hóa PostgreSQL EXPLAIN",
@@ -431,7 +431,7 @@ const vi: Dictionary = {
     "unit-converter": {
       title: "Đổi số, dung lượng & màu",
       description:
-        "Đổi hệ cơ số (BIN/OCT/DEC/HEX), dung lượng (KB↔KiB) và màu (HEX/RGB/HSL/OKLCH) tức thì, chính xác tuyệt đối.",
+        "Đổi hệ cơ số (BIN/OCT/DEC/HEX), dung lượng (KB↔KiB) và màu (HEX/RGB/HSL/OKLCH) tức thì.",
     },
     "cron-generator": {
       title: "Tạo biểu thức Cron",

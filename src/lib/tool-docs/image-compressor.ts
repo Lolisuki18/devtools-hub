@@ -29,7 +29,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       rows: [
         ["WebP", "Ảnh chụp và đồ họa web nói chung; hỗ trợ trong suốt", "Hầu hết trình duyệt hiện đại"],
         ["AVIF", "Dung lượng nhỏ nhất ở cùng chất lượng", "Hiển thị rộng rãi, nhưng mã hoá bằng canvas còn hạn chế"],
-        ["JPEG", "Ảnh chụp, tương thích tuyệt đối", "Mọi nơi (không có độ trong suốt)"],
+        ["JPEG", "Ảnh chụp, tương thích rộng nhất", "Mọi nơi (không có độ trong suốt)"],
         ["PNG", "Ảnh chụp màn hình, logo, đồ họa cần giữ nguyên điểm ảnh", "Mọi nơi (không mất dữ liệu)"],
       ],
     },

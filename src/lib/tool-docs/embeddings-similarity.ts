@@ -32,7 +32,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
           "0.80 – 1.00",
           "Rất cao (High)",
           "[check] Cùng thể hiện một ý tưởng cốt lõi, chỉ khác biệt về từ vựng đồng nghĩa hoặc ngữ pháp.",
-          "Deduplication (lọc trùng lặp bài viết), khớp câu hỏi thường gặp FAQ chính xác tuyệt đối.",
+          "Deduplication (lọc trùng lặp bài viết), khớp câu hỏi thường gặp (FAQ).",
         ],
         [
           "0.60 – 0.79",
