@@ -197,7 +197,7 @@ export const SAMPLE_PRESETS: SampleImagePreset[] = [
         [
           "1. Client-Side Processing: Tất cả dữ liệu chạy trong bộ nhớ RAM trình duyệt.",
           "2. WebAssembly Engine: Tích hợp Transformers.js và Tesseract.js WASM.",
-          "3. Bảo mật tuyệt đối: Không gửi payload nhạy cảm qua bất kỳ máy chủ nào.",
+          "3. Riêng tư: Không gửi payload nhạy cảm qua bất kỳ máy chủ nào.",
           "4. PostgreSQL Replication: Active streaming with zero data loss recovery.",
           "5. Status: Hệ thống hoạt động ổn định 99.99% uptime.",
         ],

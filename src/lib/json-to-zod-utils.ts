@@ -43,122 +43,112 @@ function toPascalCase(str: string): string {
   return words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join("");
 }
 
-function generateZodValue(val: unknown, opts: JsonToZodOptions, indentLevel: number): string {
-  const indent = "  ".repeat(indentLevel);
-  const innerIndent = "  ".repeat(indentLevel + 1);
+type Kind = "string" | "number" | "boolean" | "array" | "object";
 
-  if (val === null) {
-    return "z.null()";
+/** All the values seen at one place in the JSON, sorted by kind. Array elements are samples of the same place. */
+function groupSamples(samples: unknown[]) {
+  const byKind = new Map<Kind, unknown[]>();
+  for (const value of samples) {
+    if (value === null) continue;
+    const kind = Array.isArray(value) ? "array" : (typeof value as Kind);
+    byKind.set(kind, [...(byKind.get(kind) ?? []), value]);
   }
-
-  if (typeof val === "string") {
-    if (opts.coerce) {
-      if (ISO_DATE_RE.test(val)) return "z.coerce.date()";
-      if (EMAIL_RE.test(val)) return "z.coerce.string().email()";
-      if (URL_RE.test(val)) return "z.coerce.string().url()";
-      if (UUID_RE.test(val)) return "z.coerce.string().uuid()";
-      return "z.coerce.string()";
-    }
-    if (EMAIL_RE.test(val)) return "z.string().email()";
-    if (URL_RE.test(val)) return "z.string().url()";
-    if (UUID_RE.test(val)) return "z.string().uuid()";
-    if (ISO_DATE_RE.test(val)) return "z.string().datetime()";
-    return "z.string()";
-  }
-
-  if (typeof val === "number") {
-    return opts.coerce ? "z.coerce.number()" : "z.number()";
-  }
-
-  if (typeof val === "boolean") {
-    return opts.coerce ? "z.coerce.boolean()" : "z.boolean()";
-  }
-
-  if (Array.isArray(val)) {
-    if (val.length === 0) {
-      return "z.array(z.unknown())";
-    }
-    const elemType = generateZodValue(val[0], opts, indentLevel);
-    return `z.array(${elemType})`;
-  }
-
-  if (typeof val === "object") {
-    const keys = Object.keys(val as Record<string, unknown>);
-    if (keys.length === 0) {
-      return "z.object({})";
-    }
-    const lines = keys.map((key) => {
-      const childVal = (val as Record<string, unknown>)[key];
-      let fieldType = generateZodValue(childVal, opts, indentLevel + 1);
-      if (opts.allOptional) {
-        fieldType += ".optional()";
-      }
-      return `${innerIndent}${formatKey(key)}: ${fieldType},`;
-    });
-    return `z.object({\n${lines.join("\n")}\n${indent}})`;
-  }
-
-  return "z.unknown()";
+  return { byKind, hasNull: samples.includes(null) };
 }
 
-function generateYupValue(val: unknown, opts: JsonToZodOptions, indentLevel: number): string {
-  const indent = "  ".repeat(indentLevel);
-  const innerIndent = "  ".repeat(indentLevel + 1);
-
-  if (val === null) {
-    return opts.allOptional
-      ? "yup.mixed().nullable().optional()"
-      : "yup.mixed().nullable().required()";
-  }
-
-  if (typeof val === "string") {
-    let base = "yup.string()";
-    if (EMAIL_RE.test(val)) {
-      base = "yup.string().email()";
-    } else if (URL_RE.test(val)) {
-      base = "yup.string().url()";
-    } else if (UUID_RE.test(val)) {
-      base = "yup.string().uuid()";
-    } else if (ISO_DATE_RE.test(val)) {
-      base = "yup.date()";
+/** Each key with the values it takes, and whether some of the objects lack it. */
+function objectFields(objects: Record<string, unknown>[]) {
+  const values = new Map<string, unknown[]>();
+  for (const object of objects) {
+    for (const [key, value] of Object.entries(object)) {
+      const seen = values.get(key);
+      if (seen) seen.push(value);
+      else values.set(key, [value]);
     }
-    return opts.allOptional ? `${base}.optional()` : `${base}.required()`;
   }
+  return [...values].map(([key, seen]) => ({ key, seen, missing: seen.length < objects.length }));
+}
 
-  if (typeof val === "number") {
-    return opts.allOptional ? "yup.number().optional()" : "yup.number().required()";
-  }
+type StringFormat = "date" | "email" | "url" | "uuid" | "plain";
 
-  if (typeof val === "boolean") {
-    return opts.allOptional ? "yup.boolean().optional()" : "yup.boolean().required()";
-  }
+function stringFormat(values: string[]): StringFormat {
+  const all = (re: RegExp) => values.every((v) => re.test(v));
+  if (all(EMAIL_RE)) return "email";
+  if (all(URL_RE)) return "url";
+  if (all(UUID_RE)) return "uuid";
+  return all(ISO_DATE_RE) ? "date" : "plain";
+}
 
-  if (Array.isArray(val)) {
-    if (val.length === 0) {
-      const base = "yup.array()";
-      return opts.allOptional ? `${base}.optional()` : `${base}.required()`;
+function zodForKind(kind: Kind, values: unknown[], opts: JsonToZodOptions, indentLevel: number): string {
+  const base = opts.coerce ? "z.coerce" : "z";
+  switch (kind) {
+    case "string": {
+      const format = stringFormat(values as string[]);
+      if (format === "plain") return `${base}.string()`;
+      if (format === "date") return opts.coerce ? "z.coerce.date()" : "z.string().datetime()";
+      return `${base}.string().${format}()`;
     }
-    const elemType = generateYupValue(val[0], opts, indentLevel);
-    const base = `yup.array().of(${elemType})`;
-    return opts.allOptional ? `${base}.optional()` : `${base}.required()`;
-  }
-
-  if (typeof val === "object") {
-    const keys = Object.keys(val as Record<string, unknown>);
-    if (keys.length === 0) {
-      const base = "yup.object({})";
-      return opts.allOptional ? `${base}.optional()` : `${base}.required()`;
+    case "number":
+    case "boolean":
+      return `${base}.${kind}()`;
+    case "array": {
+      const elements = (values as unknown[][]).flat(1);
+      return elements.length === 0 ? "z.array(z.unknown())" : `z.array(${generateZodValue(elements, opts, indentLevel)})`;
     }
-    const lines = keys.map((key) => {
-      const childVal = (val as Record<string, unknown>)[key];
-      const fieldType = generateYupValue(childVal, opts, indentLevel + 1);
-      return `${innerIndent}${formatKey(key)}: ${fieldType},`;
-    });
-    const base = `yup.object({\n${lines.join("\n")}\n${indent}})`;
-    return opts.allOptional ? `${base}.optional()` : `${base}.required()`;
+    case "object": {
+      const fields = objectFields(values as Record<string, unknown>[]);
+      if (fields.length === 0) return "z.object({})";
+      const innerIndent = "  ".repeat(indentLevel + 1);
+      const lines = fields.map(({ key, seen, missing }) => {
+        const optional = opts.allOptional || missing ? ".optional()" : "";
+        return `${innerIndent}${formatKey(key)}: ${generateZodValue(seen, opts, indentLevel + 1)}${optional},`;
+      });
+      return `z.object({\n${lines.join("\n")}\n${"  ".repeat(indentLevel)}})`;
+    }
   }
+}
 
-  return opts.allOptional ? "yup.mixed().optional()" : "yup.mixed().required()";
+function generateZodValue(samples: unknown[], opts: JsonToZodOptions, indentLevel: number): string {
+  const { byKind, hasNull } = groupSamples(samples);
+  const types = [...byKind].map(([kind, values]) => zodForKind(kind, values, opts, indentLevel));
+  if (types.length === 0) return "z.null()";
+  const type = types.length === 1 ? types[0] : `z.union([${types.join(", ")}])`;
+  return hasNull ? `${type}.nullable()` : type;
+}
+
+function yupForKind(kind: Kind, values: unknown[], opts: JsonToZodOptions, indentLevel: number): string {
+  switch (kind) {
+    case "string": {
+      const format = stringFormat(values as string[]);
+      if (format === "plain") return "yup.string()";
+      return format === "date" ? "yup.date()" : `yup.string().${format}()`;
+    }
+    case "number":
+    case "boolean":
+      return `yup.${kind}()`;
+    case "array": {
+      const elements = (values as unknown[][]).flat(1);
+      return elements.length === 0 ? "yup.array()" : `yup.array().of(${generateYupValue(elements, opts, indentLevel)})`;
+    }
+    case "object": {
+      const fields = objectFields(values as Record<string, unknown>[]);
+      if (fields.length === 0) return "yup.object({})";
+      const innerIndent = "  ".repeat(indentLevel + 1);
+      const lines = fields.map(({ key, seen, missing }) => `${innerIndent}${formatKey(key)}: ${generateYupValue(seen, opts, indentLevel + 1, missing)},`);
+      return `yup.object({\n${lines.join("\n")}\n${"  ".repeat(indentLevel)}})`;
+    }
+  }
+}
+
+function generateYupValue(samples: unknown[], opts: JsonToZodOptions, indentLevel: number, missing = false): string {
+  const { byKind, hasNull } = groupSamples(samples);
+  const presence = opts.allOptional || missing ? "optional()" : "required()";
+  if (byKind.size === 0) return `yup.mixed().nullable().${presence}`;
+  // Yup has no union type: a field that takes several kinds of value is mixed().
+  const [first] = byKind;
+  const type = byKind.size === 1 ? yupForKind(first[0], first[1], opts, indentLevel) : "yup.mixed()";
+  // In Yup required() also rejects null, so a nullable field that is always present is defined().
+  return hasNull ? `${type}.nullable().${presence === "required()" ? "defined()" : presence}` : `${type}.${presence}`;
 }
 
 export function generateSchemas(
@@ -175,10 +165,10 @@ export function generateSchemas(
     const sName = options.schemaName.trim() || "schema";
     const typeName = toPascalCase(sName);
 
-    const zodBody = generateZodValue(parsed, options, 0);
+    const zodBody = generateZodValue([parsed], options, 0);
     const zodCode = `import { z } from "zod";\n\nexport const ${sName} = ${zodBody};\n\nexport type ${typeName} = z.infer<typeof ${sName}>;\n`;
 
-    const yupBody = generateYupValue(parsed, options, 0);
+    const yupBody = generateYupValue([parsed], options, 0);
     const yupCode = `import * as yup from "yup";\n\nexport const ${sName} = ${yupBody};\n\nexport type ${typeName} = yup.InferType<typeof ${sName}>;\n`;
 
     return { zod: zodCode, yup: yupCode };

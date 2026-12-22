@@ -2,6 +2,7 @@ import { transform } from "./base64-url-utils";
 import { convertCase } from "./case-converter-utils";
 import { convertData } from "./data-format-utils";
 import { decodeHtml } from "./html-entity-unicode-utils";
+import { formatJson } from "./json-utils";
 import { slugify } from "./slug-maker-utils";
 import { transformLines } from "./text-stats-utils";
 
@@ -34,13 +35,15 @@ function normalizeBase64(text: string): string {
   return compact + "=".repeat((4 - (compact.length % 4)) % 4);
 }
 
-function parseJson(text: string): unknown {
+function orFail<T>(run: () => T): T {
   try {
-    return JSON.parse(text);
+    return run();
   } catch (e) {
     return fail("raw", e instanceof Error ? e.message : String(e));
   }
 }
+
+const parseJson = (text: string): unknown => orFail(() => JSON.parse(text));
 
 function jwtPart(text: string, index: 0 | 1): string {
   const parts = text.trim().replace(/^bearer\s+/i, "").split(".");
@@ -87,8 +90,8 @@ const STEPS: Record<StepId, (text: string) => string> = {
     });
     return out;
   },
-  "json-format": (t) => JSON.stringify(parseJson(t), null, 2),
-  "json-minify": (t) => JSON.stringify(parseJson(t)),
+  "json-format": (t) => orFail(() => formatJson(t)),
+  "json-minify": (t) => orFail(() => formatJson(t, 0)),
   "json-to-yaml": (t) => data(t, "json", "yaml"),
   "yaml-to-json": (t) => data(t, "yaml", "json"),
   "jwt-header": (t) => jwtPart(t, 0),

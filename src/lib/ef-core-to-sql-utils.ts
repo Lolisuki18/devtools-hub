@@ -626,6 +626,18 @@ function getFirstPositionalArg(argsRaw: string): string | undefined {
   return undefined;
 }
 
+/** Index of the "}" matching the "{" just before `start` (string literals skipped), or the end of the code. */
+function findClosingBrace(code: string, start: number): number {
+  const token = /"(?:\\.|[^"\\\n])*"|[{}]/g;
+  token.lastIndex = start;
+  let depth = 1;
+  for (let m = token.exec(code); m; m = token.exec(code)) {
+    if (m[0] === "{") depth++;
+    else if (m[0] === "}" && --depth === 0) return m.index;
+  }
+  return code.length;
+}
+
 // Parse class definition block
 export function parseEFCoreEntities(csharpCode: string, options: EFCoreToSqlOptions): ParseResult {
   const warnings: string[] = [];
@@ -649,14 +661,16 @@ export function parseEFCoreEntities(csharpCode: string, options: EFCoreToSqlOpti
     .replace(/\/\/.*/g, "");
 
   // Match class blocks: attributes followed by `public (partial )?class (or record) ClassName`
-  const classRegex = /((?:\[[^\]]+\]\s*)*)(?:public\s+|internal\s+)?(?:partial\s+)?(?:class|record)\s+([A-Za-z0-9_]+)(?:\s*:[^{]+)?\s*\{([\s\S]*?)\n\s*\}/g;
+  const classRegex = /((?:\[[^\]]+\]\s*)*)(?:public\s+|internal\s+)?(?:partial\s+)?(?:class|record)\s+([A-Za-z0-9_]+)(?:\s*:[^{]+)?\s*\{/g;
 
   let classMatch: RegExpExecArray | null;
 
   while ((classMatch = classRegex.exec(cleanCode)) !== null) {
     const classAttributesRaw = classMatch[1] || "";
     const className = classMatch[2];
-    const classBody = classMatch[3];
+    const bodyEnd = findClosingBrace(cleanCode, classRegex.lastIndex);
+    const classBody = cleanCode.slice(classRegex.lastIndex, bodyEnd);
+    classRegex.lastIndex = bodyEnd;
 
     const classAttrs = extractAttributes(classAttributesRaw);
 

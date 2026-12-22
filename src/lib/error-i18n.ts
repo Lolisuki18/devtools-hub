@@ -8,6 +8,28 @@
 const TOKEN_KINDS: Record<string, string> = { number: "số", string: "chuỗi" };
 const ASN1_PARTS: Record<string, string> = { data: "nội dung", tag: "thẻ", length: "độ dài" };
 
+/** V8's reasons in "Invalid regular expression: /x/: <reason>". */
+const REGEX_REASONS: Record<string, string> = {
+  "Unterminated group": "thiếu dấu ) đóng nhóm",
+  "Unmatched ')'": "thừa dấu )",
+  "Unterminated character class": "thiếu dấu ] đóng tập ký tự",
+  "Nothing to repeat": "ký hiệu lặp (*, +, ?, {n}) không có gì phía trước để lặp",
+  "\\ at end of pattern": "dấu \\ ở cuối biểu thức",
+  "Invalid group": "nhóm không hợp lệ",
+  "Range out of order in character class": "khoảng ký tự bị ngược (ví dụ z-a)",
+  "numbers out of order in {} quantifier": "hai số trong {} bị ngược",
+  "Incomplete quantifier": "số lần lặp {} chưa hoàn chỉnh",
+  "Lone quantifier brackets": "dấu { hoặc } đứng lẻ",
+  "Invalid capture group name": "tên nhóm không hợp lệ",
+  "Duplicate capture group name": "trùng tên nhóm",
+  "Invalid named reference": "tham chiếu tên nhóm không hợp lệ",
+  "Invalid named capture referenced": "tham chiếu tới nhóm không tồn tại",
+  "Invalid property name": "tên thuộc tính Unicode không hợp lệ",
+  "Invalid escape": "ký tự thoát không hợp lệ",
+  "Invalid Unicode escape": "mã thoát Unicode không hợp lệ",
+  "Invalid character class": "tập ký tự không hợp lệ",
+};
+
 type Rule = [RegExp, (m: RegExpMatchArray) => string];
 
 const RULES: Rule[] = [
@@ -86,6 +108,9 @@ const RULES: Rule[] = [
   [/^Expected a value, a path starting with @ or \$, or \($/, () => "Cần một giá trị, đường dẫn bắt đầu bằng @ hoặc $, hoặc ("],
   [/^Unknown function (.+)\(\); use length, count, match, search or value$/, (m) => `Hàm ${m[1]}() không tồn tại; hãy dùng length, count, match, search hoặc value`],
   [/^(.+)\(\) takes (\d+) arguments?, got (\d+)$/, (m) => `${m[1]}() nhận ${m[2]} tham số, nhưng có ${m[3]}`],
+
+  // ---- Regex tester (V8) ----
+  [/^Invalid regular expression: (.*): (.+?)$/s, (m) => `Biểu thức chính quy không hợp lệ ${m[1]}: ${REGEX_REASONS[m[2]] ?? m[2]}`],
 
   // ---- PEM / X.509 ----
   [/^The (.+) block is not valid base64$/, (m) => `Khối ${m[1]} không phải base64 hợp lệ`],
