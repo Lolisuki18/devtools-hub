@@ -104,7 +104,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
         {/* Bottom copyright & AdSense disclosure notice */}
         <div className="flex flex-col items-center justify-between gap-3 border-t border-border/40 pt-4 text-xs text-muted-foreground sm:flex-row">
           <p>
-            &copy; {new Date().getFullYear()} Verdbench. All rights reserved.
+            &copy; {new Date().getFullYear()} Verdbench. MIT License.
           </p>
           <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
             <ShieldCheck className="size-3.5 text-emerald-700 dark:text-emerald-400" />

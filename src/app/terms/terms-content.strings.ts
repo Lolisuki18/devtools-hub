@@ -40,7 +40,7 @@ export const STRINGS = defineToolStrings(
     s5Item3: "Không sử dụng các công cụ tự động hóa dạng scraper quá mức gây quá tải cho hệ thống CDN phục vụ tài nguyên tĩnh của Verdbench.",
     s6Title: "6. Quyền sở hữu trí tuệ nền tảng",
     s6Body:
-      "Giao diện người dùng, biểu trưng thương hiệu (logo Verdbench), đồ họa, thiết kế CSS, bố cục và các đoạn script giao diện người dùng cấu thành nên Verdbench là tài sản trí tuệ của Verdbench và các bên cấp phép liên quan, được bảo hộ bởi luật sở hữu trí tuệ.",
+      "Mã nguồn của Verdbench được phát hành theo giấy phép MIT: bạn được sử dụng, sao chép, chỉnh sửa và phân phối lại, miễn là giữ thông báo bản quyền và nội dung giấy phép. Tên và logo Verdbench không thuộc phạm vi giấy phép này. Các thư viện bên thứ ba giữ giấy phép riêng của chúng.",
     s7Title: "7. Đối tác bên thứ ba và Quảng cáo trực tuyến",
     s7Body:
       "Trang web có thể hiển thị quảng cáo được phân phối bởi đối tác thứ ba (bao gồm Google AdSense) nhằm duy trì hoạt động máy chủ CDN và chi phí phát triển miễn phí cho cộng đồng. Chúng tôi không kiểm soát nội dung quảng cáo cụ thể do thuật toán Google phân phối và không chịu trách nhiệm về sản phẩm/dịch vụ của các nhà quảng cáo bên thứ ba này.",
@@ -92,7 +92,7 @@ export const STRINGS = defineToolStrings(
     s5Item3: "Not use automated scrapers to an excessive degree that overloads the CDN serving Verdbench's static resources.",
     s6Title: "6. Intellectual property of the platform",
     s6Body:
-      "The user interface, brand marks (the Verdbench logo), graphics, CSS design, layout and interface scripts that make up Verdbench are the intellectual property of Verdbench and its licensors and are protected by intellectual property law.",
+      "The Verdbench source code is released under the MIT License: you may use, copy, modify and redistribute it as long as you keep the copyright notice and the licence text. The Verdbench name and logo are not covered by this licence. Third-party libraries keep their own licences.",
     s7Title: "7. Third-party partners and online advertising",
     s7Body:
       "The website may display ads delivered by third-party partners (including Google AdSense) to cover CDN hosting and the cost of developing it free for the community. We do not control the specific ads served by Google's algorithms and are not responsible for the products or services of those third-party advertisers.",

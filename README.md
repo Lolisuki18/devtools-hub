@@ -92,8 +92,7 @@ against, run the **Update visual baselines** GitHub workflow on your branch; CI 
 
 ## Pre-launch checks
 
-`launch-check/` holds the reports of the web-launch checklist (legal pages, cookies and third parties, claims, accessibility basics) and a
-fact sheet for a lawyer. `e2e/launch.spec.ts` keeps the findings fixed: no third-party requests, only the `sidebar_state` cookie, a privacy
+`e2e/launch.spec.ts` guards the results of the web-launch checklist (legal pages, cookies and third parties, claims): no third-party requests, only the `sidebar_state` cookie, a privacy
 policy that matches what the site does, and no absolute accuracy promises. Re-run the checklist before turning on analytics, ads or error reports.
 
 ## Security & privacy
@@ -106,3 +105,7 @@ policy that matches what the site does, and no absolute accuracy promises. Re-ru
   header, groups the requests the page made by origin, and tries a request to a forbidden host (the CSP must block it).
   Its e2e test (`e2e/tools-v15.spec.ts`) fails if the CSP stops blocking unknown hosts.
 - Production dependencies are audited in CI (`npm audit --omit=dev`); Dependabot proposes updates weekly.
+
+## License
+
+[MIT](LICENSE). The Verdbench name and logo are not covered by the license; third-party libraries keep their own.

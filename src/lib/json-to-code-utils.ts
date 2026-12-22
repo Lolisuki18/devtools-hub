@@ -294,7 +294,7 @@ export const JSON_CODE_PRESETS: JsonCodePreset[] = [
         customer: {
           id: 4821,
           name: "Lê Nguyễn An Ninh",
-          email: "leninh2004@gmail.com",
+          email: "an.ninh@example.com",
           is_vip: true,
         },
         items: [
@@ -346,7 +346,7 @@ export const JSON_CODE_PRESETS: JsonCodePreset[] = [
           avatar_url: "https://avatar.verdbench.ninhhub.id.vn/u/7a8b9c.png",
           bio: "Fullstack Software Engineer building developer tools.",
           social: {
-            email: "leninh2004@gmail.com",
+            email: "an.ninh@example.com",
             twitter: "@anninhle",
             website: "https://verdbench.ninhhub.id.vn",
           },

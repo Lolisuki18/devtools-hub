@@ -2,6 +2,7 @@
   "name": "verdbench",
   "version": "1.4.0",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "predev": "node scripts/copy-vendor.cjs",
     "dev": "next dev",
