@@ -12,7 +12,7 @@ import { STRINGS } from "./converter-options.strings";
 interface ConverterOptionsProps {
   options: JsonToCodeOptions;
   onChange: (options: JsonToCodeOptions) => void;
-  /** The JSON has keys that camelCase naming rewrites (order_id, user-name, OrderId). */
+  /** The JSON has keys that camelCase naming rewrites (order_id, user-name, OrderId, userID). */
   hasRenamedKeys: boolean;
 }
 

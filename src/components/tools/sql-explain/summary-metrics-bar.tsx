@@ -136,7 +136,7 @@ export function SummaryMetricsBar({
             : "border-border/70 bg-card/60"
         }`}
       >
-        <div className="flex items-center justify-between text-xs text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-1 text-xs text-muted-foreground">
           <span className="flex items-center gap-1.5 font-medium text-red-700 dark:text-red-400">
             <Flame className="w-3.5 h-3.5 fill-current animate-pulse" />
             {ui.topBottleneck}

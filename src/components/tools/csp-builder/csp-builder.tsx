@@ -242,7 +242,7 @@ export function CspBuilder({ icon }: CspBuilderProps) {
             title="Content-Security-Policy-Report-Only mode"
           >
             <span className={`size-2 rounded-full ${state.reportOnly ? "bg-amber-500" : "bg-muted-foreground/40"}`} />
-            <span>{state.reportOnly ? "Report-Only (Báo cáo)" : "Enforced (Bắt buộc)"}</span>
+            <span>{language === "vi" ? (state.reportOnly ? "Report-Only (Báo cáo)" : "Enforced (Bắt buộc)") : state.reportOnly ? "Report-Only" : "Enforced"}</span>
           </button>
 
           {/* Reset */}

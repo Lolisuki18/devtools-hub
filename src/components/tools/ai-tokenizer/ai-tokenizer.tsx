@@ -218,7 +218,7 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
               onClick={() => handleApplyPreset(TOKENIZER_PRESETS[1])}
               className="h-8 text-xs font-medium border-border/80 hover:border-emerald-500/50"
             >
-              Tiếng Việt
+              {language === "vi" ? "Tiếng Việt" : "Vietnamese"}
             </Button>
           </div>
 
@@ -262,7 +262,7 @@ export function AITokenizer({ icon: Icon = Calculator }: AITokenizerProps) {
             onClick={handleClear}
             disabled={!inputText}
             className="h-8 px-2 text-muted-foreground hover:text-foreground"
-            title="Xóa nội dung"
+            title={language === "vi" ? "Xóa nội dung" : "Clear content"}
           >
             <Eraser className="size-3.5" />
           </Button>

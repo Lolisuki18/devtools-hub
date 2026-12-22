@@ -27,6 +27,7 @@ import { STRINGS } from "./error.strings";
 import { CONTACT_TELEGRAM_LABEL, CONTACT_TELEGRAM_URL } from "@/lib/contact";
 import { TelegramQrButton } from "@/components/shared/telegram-contact";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { useLanguage } from "@/components/language-provider";
 
 const SUPPORT_CONTACT = CONTACT_TELEGRAM_LABEL;
 
@@ -38,6 +39,7 @@ export default function GlobalError({
   reset: () => void;
 }) {
   const ui = useToolStrings(STRINGS);
+  const { language } = useLanguage();
   const [showDetails, setShowDetails] = useState(false);
   const [showReportModal, setShowReportModal] = useState(false);
   const [copiedTemplate, setCopiedTemplate] = useState(false);
@@ -78,12 +80,36 @@ export default function GlobalError({
 
   const currentUrl = typeof window !== "undefined" ? window.location.href : "N/A";
   const userAgent = typeof navigator !== "undefined" ? navigator.userAgent : "N/A";
-  const timestamp = new Date().toLocaleString("vi-VN", {
+  const timestamp = new Date().toLocaleString(language === "vi" ? "vi-VN" : "en-US", {
     timeZoneName: "short",
   });
 
   // Complete pre-filled email template for the user
   const emailTemplate = useMemo(() => {
+    if (language !== "vi") {
+      return `Hello Verdbench developer,
+
+I ran into a problem while using the app. Details:
+
+---
+[1. WHAT I WAS DOING]
+${userNotes.trim() || "- Before the error: (for example: clicked a convert button, pasted data, opened a tool...)"}
+- Expected: the page works without crashing.
+
+---
+[2. SYSTEM INFORMATION]
+- Page (URL): ${currentUrl}
+- Time: ${timestamp}
+- Error name: ${error.name || "Error"}
+- Message: ${error.message || "An unknown error occurred."}
+- Digest: ${error.digest || "N/A"}
+- Browser and device: ${userAgent}
+
+---
+[3. STACK TRACE]
+${(error.stack || "No stack trace available.").slice(0, 1500)}
+`;
+    }
     return `Kính gửi đội ngũ phát triển Verdbench,
 
 Tôi gặp phải sự cố khi sử dụng ứng dụng. Dưới đây là thông tin chi tiết:
@@ -106,7 +132,7 @@ ${userNotes.trim() ? userNotes.trim() : "- Thao tác trước khi lỗi xảy ra
 [3. CHI TIẾT KỸ THUẬT (STACK TRACE)]
 ${(error.stack || "Không có stack trace khả dụng.").slice(0, 1500)}
 `;
-  }, [error, currentUrl, timestamp, userAgent, userNotes]);
+  }, [error, currentUrl, timestamp, userAgent, userNotes, language]);
 
   const handleCopyTemplate = async () => {
     try {

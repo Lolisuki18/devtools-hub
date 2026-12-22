@@ -82,7 +82,7 @@ export function JwtSecurityAudit({
       return {
         decoded: null,
         auditReport: null,
-        errorMsg: err?.message || "Không thể phân tích định dạng JWT.",
+        errorMsg: err?.message || "Could not parse the JWT.",
       };
     }
   }, [isClient, rawToken]);

@@ -49,6 +49,11 @@ export default function CommandPaletteDialog({
     return tool ? [{ ...s, tool }] : [];
   });
 
+  // cmdk 1.x never moves its groups by score, so the category holding the best match is put first here.
+  const categoryScore = (category: (typeof toolCategories)[number]) =>
+    Math.max(0, ...toolsRegistry.filter((t) => t.category === category).map((t) => searchScore(search, toolSearchParts(t.id, dict.tools[t.id].title, dict.tools[t.id].description))));
+  const categories = search.trim() ? [...toolCategories].sort((a, b) => categoryScore(b) - categoryScore(a)) : toolCategories;
+
   function toolItem(prefix: string, tool: (typeof toolsRegistry)[number]) {
     const title = dict.tools[tool.id].title;
     return (
@@ -146,7 +151,7 @@ export default function CommandPaletteDialog({
                 </CommandGroup>
               </>
             )}
-            {toolCategories.map((category) => {
+            {categories.map((category) => {
               const tools = toolsRegistry.filter((t) => t.category === category);
               if (tools.length === 0) return null;
 

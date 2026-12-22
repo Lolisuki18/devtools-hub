@@ -1,0 +1,28 @@
+name: New tool or improvement / Đề xuất công cụ hoặc cải tiến
+description: Suggest a tool or a change to an existing one / Đề xuất công cụ mới hoặc cải tiến công cụ có sẵn
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you need to do? / Bạn cần làm việc gì?
+      description: Describe the task, not only the feature. / Hãy tả công việc bạn cần làm, không chỉ tính năng.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example input and output / Ví dụ đầu vào và đầu ra
+  - type: checkboxes
+    id: browser
+    attributes:
+      label: Runs in the browser / Chạy trong trình duyệt
+      description: Verdbench never sends user input to a server. / Verdbench không gửi dữ liệu người dùng nhập lên máy chủ.
+      options:
+        - label: As far as I know, this can work without a server. / Theo tôi biết, việc này làm được mà không cần máy chủ.
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contributing / Đóng góp
+      options:
+        - label: I would like to build this myself. / Tôi muốn tự làm tính năng này.

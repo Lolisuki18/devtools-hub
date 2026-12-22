@@ -2,6 +2,7 @@
 
 import { Globe } from "lucide-react";
 
+import { useLanguage } from "@/components/language-provider";
 import type { OgMetadata } from "@/lib/og-preview-utils";
 import { getDisplayDomain } from "@/lib/og-preview-utils";
 
@@ -10,6 +11,7 @@ interface GooglePreviewProps {
 }
 
 export function GooglePreview({ data }: GooglePreviewProps) {
+  const { language } = useLanguage();
   const domain = getDisplayDomain(data.baseUrl);
   const path = (() => {
     try {
@@ -35,10 +37,10 @@ export function GooglePreview({ data }: GooglePreviewProps) {
         </div>
       </div>
       <p className="mb-0.5 line-clamp-1 text-xl leading-snug text-[#1a0dab] hover:underline dark:text-[#8ab4f8]">
-        {data.title || "Tiêu đề trang web"}
+        {data.title || (language === "vi" ? "Tiêu đề trang web" : "Page title")}
       </p>
       <p className="line-clamp-2 text-sm leading-relaxed text-[#4d5156] dark:text-[#bdc1c6]">
-        {data.description || "Mô tả trang web sẽ hiển thị ở đây."}
+        {data.description || (language === "vi" ? "Mô tả trang web sẽ hiển thị ở đây." : "The page description will appear here.")}
       </p>
     </div>
   );

@@ -53,7 +53,7 @@ export const PK_TYPES: PkTypeDefinition[] = [
   },
   {
     id: "uuid_v4_bin",
-    name: "UUID v4 (Ngẫu nhiên - 16 bytes Binary / UUID type)",
+    name: "UUID v4 (Random - 16 bytes Binary / UUID type)",
     category: "random_uuid",
     keyBytes: 16,
     isMonotonic: false,
@@ -64,7 +64,7 @@ export const PK_TYPES: PkTypeDefinition[] = [
   },
   {
     id: "uuid_v4_text",
-    name: "UUID v4 (Dạng chuỗi Text / CHAR(36))",
+    name: "UUID v4 (Text / CHAR(36))",
     category: "string",
     keyBytes: 36, // Stored as CHAR(36) string
     isMonotonic: false,

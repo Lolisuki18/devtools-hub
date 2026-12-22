@@ -266,7 +266,7 @@ export function EFCoreToSql({ icon: Icon = Database }: EFCoreToSqlProps) {
             onClick={handleClear}
             disabled={!rawCode}
             className="h-8 px-2 text-muted-foreground hover:text-foreground"
-            title="Xóa nội dung nhập"
+            title={ui.clearInput}
           >
             <Eraser className="size-3.5" />
           </Button>

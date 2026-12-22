@@ -32,8 +32,8 @@ type DsaSignatureResult,
 import { truncateMiddle } from "@/lib/pqc-utils";
 
 const PRESET_MESSAGES = [
-  "Ủy nhiệm chi chuyển khoản $500,000 tới tài khoản Post-Quantum #VN-9821",
-  "Bản phát hành phần mềm Firmware v2.4.0 (SHA-256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855)",
+  "Payment order: transfer $500,000 to Post-Quantum account #VN-9821",
+  "Firmware release v2.4.0 (SHA-256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855)",
   "TLS 1.3 Server Certificate Verification Token - Valid until 2030",
 ];
 

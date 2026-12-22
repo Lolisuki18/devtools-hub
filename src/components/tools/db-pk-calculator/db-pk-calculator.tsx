@@ -266,7 +266,7 @@ export function DbPkCalculator({ icon: Icon = Database }: DbPkCalculatorProps) {
                         </td>
                         <td className="py-3 font-mono font-semibold">
                           {row.sizeRatioVsBigint === 1 ? (
-                            <span className="text-muted-foreground">1.0x (Gốc)</span>
+                            <span className="text-muted-foreground">1.0x ({language === "vi" ? "Gốc" : "Baseline"})</span>
                           ) : (
                             <span className={row.sizeRatioVsBigint > 1.3 ? "text-rose-700 dark:text-rose-400" : "text-amber-700 dark:text-amber-400"}>
                               {row.sizeRatioVsBigint}x

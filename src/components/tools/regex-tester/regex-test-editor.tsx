@@ -18,7 +18,7 @@ interface RegexTestEditorProps {
 
 /** The test-string editor: a transparent textarea over a backdrop that highlights the matches live. */
 export function RegexTestEditor({ testString, setTestString, segments, onInsertSample }: RegexTestEditorProps) {
-  const { dict } = useLanguage();
+  const { dict, language } = useLanguage();
   const t = dict.regexTester;
 
   const backdropRef = useRef<HTMLDivElement>(null);
@@ -51,7 +51,7 @@ export function RegexTestEditor({ testString, setTestString, segments, onInsertS
             <span className="relative flex size-1.5">
               <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500"></span>
             </span>
-            <span>Highlight thời gian thực</span>
+            <span>{language === "vi" ? "Tô sáng trực tiếp" : "Live highlighting"}</span>
           </div>
 
           <Button

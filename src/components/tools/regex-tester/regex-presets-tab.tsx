@@ -18,7 +18,7 @@ export function RegexPresetsTab({ onApply }: RegexPresetsTabProps) {
   return (
     <div className="space-y-2.5">
       <p className="text-xs text-muted-foreground mb-3">
-        Chọn một mẫu có sẵn bên dưới để nạp biểu thức và văn bản mẫu thử nghiệm ngay lập tức:
+        {language === "vi" ? "Chọn một mẫu có sẵn bên dưới để nạp biểu thức và văn bản mẫu:" : "Pick a preset below to load its expression and sample text:"}
       </p>
 
       <div className="grid grid-cols-1 gap-2.5">

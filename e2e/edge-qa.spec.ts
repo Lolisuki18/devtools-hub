@@ -47,6 +47,11 @@ test("the palette ranks by name and keeps keys typed while it is loading", async
   await page.keyboard.type(" x");
   await expect(search).toHaveValue("mat khau x");
 
+  // A name match in a later category comes before a keyword match in an earlier one.
+  await search.fill("jwt");
+  await expect(page.locator("[role=dialog] [cmdk-item]").first()).toContainText("JWT");
+  await expect(page.locator("[role=dialog] [cmdk-item][data-selected=true]")).toContainText("JWT");
+
   // Opened again, it starts empty.
   await page.keyboard.press("Escape");
   await expect(search).toHaveCount(0);
@@ -73,6 +78,8 @@ test("JSON to Code warns when camelCase renames fields", async ({ page }) => {
   const hint = page.getByText("Tên trường đã đổi so với JSON");
   const input = page.locator("main textarea").first();
   await input.fill('{"user_name":"a"}');
+  await expect(hint).toBeVisible();
+  await input.fill('{"userID":"a"}');
   await expect(hint).toBeVisible();
   await input.fill('{"userName":"a"}');
   await expect(hint).toHaveCount(0);

@@ -16,7 +16,7 @@ interface RegexReplaceTabProps {
 /** Substitution preview. */
 export function RegexReplaceTab({ replacement, setReplacement, result }: RegexReplaceTabProps) {
   const { copy } = useCopy();
-  const { dict } = useLanguage();
+  const { dict, language } = useLanguage();
   const t = dict.regexTester;
 
   return (
@@ -34,7 +34,7 @@ export function RegexReplaceTab({ replacement, setReplacement, result }: RegexRe
           spellCheck={false}
         />
         <span className="text-[11px] text-muted-foreground">
-          Dùng <code className="font-mono text-foreground font-semibold">$&amp;</code> để chèn chuỗi khớp, <code className="font-mono text-foreground font-semibold">$1</code>, <code className="font-mono text-foreground font-semibold">$2</code> cho nhóm.
+          {language === "vi" ? "Dùng" : "Use"} <code className="font-mono text-foreground font-semibold">$&amp;</code> {language === "vi" ? "để chèn chuỗi khớp," : "to insert the match,"} <code className="font-mono text-foreground font-semibold">$1</code>, <code className="font-mono text-foreground font-semibold">$2</code> {language === "vi" ? "cho nhóm." : "for groups."}
         </span>
       </div>
 

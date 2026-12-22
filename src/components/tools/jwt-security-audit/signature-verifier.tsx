@@ -138,7 +138,7 @@ export function SignatureVerifier({
       });
     } catch (caught) {
       const err = caught as Error | undefined;
-      toast.error(err?.message || "Không thể ký token.");
+      toast.error(err?.message || (language === "vi" ? "Không thể ký token." : "Could not sign the token."));
     }
   };
 
@@ -185,7 +185,7 @@ export function SignatureVerifier({
             type="button"
             onClick={() => setShowSecret(!showSecret)}
             className="absolute right-2.5 p-1 text-muted-foreground hover:text-foreground transition-colors"
-            title={showSecret ? "Ẩn secret" : "Hiện secret"}
+            title={language === "vi" ? (showSecret ? "Ẩn secret" : "Hiện secret") : showSecret ? "Hide secret" : "Show secret"}
           >
             {showSecret ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
           </button>

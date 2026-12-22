@@ -227,7 +227,7 @@ export function SqlExplainVisualizer({
         </>
       }
     >
-      <div className="flex h-full min-h-0 flex-col gap-3 overflow-y-auto lg:overflow-visible">
+      <div className="flex h-full min-h-0 flex-col gap-3 overflow-y-auto p-4 lg:overflow-visible">
         {/* Split View Container */}
         <div className="grid shrink-0 grid-cols-1 gap-4 lg:min-h-0 lg:flex-1 lg:shrink lg:grid-cols-12">
           {/* LEFT COLUMN: Input Textarea & Preset Chips (col-span-5) */}

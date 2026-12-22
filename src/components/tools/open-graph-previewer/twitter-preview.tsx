@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/components/language-provider";
 import type { OgMetadata } from "@/lib/og-preview-utils";
 import { getDisplayDomain } from "@/lib/og-preview-utils";
 import { PreviewImage } from "@/components/tools/open-graph-previewer/preview-image";
@@ -9,6 +10,7 @@ interface TwitterPreviewProps {
 }
 
 export function TwitterPreview({ data }: TwitterPreviewProps) {
+  const { language } = useLanguage();
   const domain = getDisplayDomain(data.baseUrl);
 
   return (
@@ -19,10 +21,10 @@ export function TwitterPreview({ data }: TwitterPreviewProps) {
       <div className="p-3">
         <p className="truncate text-[13px] text-[#536471] dark:text-[#71767b]">{domain}</p>
         <p className="line-clamp-1 text-[15px] leading-snug text-[#0f1419] dark:text-[#e7e9ea]">
-          {data.title || "Tiêu đề trang web"}
+          {data.title || (language === "vi" ? "Tiêu đề trang web" : "Page title")}
         </p>
         <p className="line-clamp-1 text-[13px] leading-snug text-[#536471] dark:text-[#71767b]">
-          {data.description || "Mô tả trang web sẽ hiển thị ở đây."}
+          {data.description || (language === "vi" ? "Mô tả trang web sẽ hiển thị ở đây." : "The page description will appear here.")}
         </p>
       </div>
     </div>

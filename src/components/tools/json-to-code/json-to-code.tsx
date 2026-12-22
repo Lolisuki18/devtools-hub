@@ -89,7 +89,7 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
       return {
         isValid: false,
         isEmpty: false,
-        error: err instanceof Error ? err.message : "Cú pháp JSON không hợp lệ",
+        error: err instanceof Error ? err.message : "Invalid JSON",
       };
     }
   }, [rawJson]);
@@ -409,7 +409,7 @@ export function JsonToCode({ icon }: JsonToCodeProps) {
           {/* RIGHT COLUMN: Output Language Options & Code Viewer */}
           <div className="flex h-full min-h-0 flex-1 flex-col gap-2">
             {/* Options Toolbar */}
-            <ConverterOptions options={options} onChange={setOptions} hasRenamedKeys={/"(?:[A-Z][^"\\]*|[^"\\]*[^"\\\w$][^"\\]*|[^"\\]+_[^"\\]*)"\s*:/.test(rawJson)} />
+            <ConverterOptions options={options} onChange={setOptions} hasRenamedKeys={/"(?:[A-Z][^"\\]*|[^"\\]*[^"\\\w$][^"\\]*|[^"\\]+_[^"\\]*|[^"\\]*[A-Z]{2}[^"\\]*)"\s*:/.test(rawJson)} />
 
             {/* Code Output Viewer */}
             <CodeOutputViewer

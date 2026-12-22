@@ -178,6 +178,7 @@ export async function convertJsonToCode(
       rendererOptions["just-types"] = "true";
       rendererOptions["prefer-types"] = options.typescript.useTypeAlias ? "true" : "false";
       rendererOptions["nice-property-names"] = options.typescript.camelCaseProperties ? "true" : "false";
+      rendererOptions["acronym-style"] = "camel"; // the default turns orderId into orderID, a name the JSON does not have
     } else if (options.targetLanguage === "csharp") {
       rendererOptions["framework"] = "SystemTextJson";
       rendererOptions["features"] = "attributes-only";

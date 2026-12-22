@@ -56,11 +56,11 @@ export function ToolLayout({
     const mod = mac ? "⌘" : "Ctrl";
     const labels = new Set(["Copy", "Sao chép", dict.common.copy]);
     const hint = (button: HTMLButtonElement, keys: string, aria: string) => {
-      if (button.dataset.shortcutHint === keys) return;
       const label = (button.getAttribute("aria-label") ?? button.textContent ?? "").trim();
-      button.title = label ? label + " (" + keys + ")" : keys;
+      const title = label ? label + " (" + keys + ")" : keys;
+      if (button.title === title) return; // the label changes with the language
+      button.title = title;
       button.setAttribute("aria-keyshortcuts", aria);
-      button.dataset.shortcutHint = keys;
     };
     const apply = () => {
       const primary = root.querySelector<HTMLButtonElement>("button[data-primary-action]");
@@ -74,7 +74,7 @@ export function ToolLayout({
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(apply);
     });
-    observer.observe(root, { childList: true, subtree: true });
+    observer.observe(root, { childList: true, subtree: true, characterData: true });
     return () => {
       observer.disconnect();
       cancelAnimationFrame(frame);

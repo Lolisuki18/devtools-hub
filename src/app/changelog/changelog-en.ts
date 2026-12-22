@@ -95,6 +95,9 @@ export const RELEASES_EN: Record<string, ReleaseEnglish> = {
       "Text Diff: adding a line at the end no longer marks the previous line as changed, and ignoring whitespace also covers spaces inside a line; EF Core accepts a class written on one line; cURL accepts a glued -XPUT; SVG to React drops script and on... handlers; SQL Explain reports text that is not a plan.",
       "OCR reminds you to check the numbers; JSON to Code says when camelCase makes field names differ from the JSON; Regex errors are translated to Vietnamese; the remaining absolute promises are gone from the docs.",
       "First visit: preparing the site for offline use no longer takes up the whole connection, so opening a tool or pasting a cURL command in the palette no longer waits for seconds.",
+      "The command palette puts the group with the best name match first (typing jwt shows JWT Decoder first); the SQL Explain page has its margins back.",
+      "JSON to Code (TypeScript): orderId is kept instead of becoming orderID, and order_id becomes orderId.",
+      "English version: the labels, tooltips and error report template that still showed Vietnamese are translated.",
     ],
   },
   "v1.3.0": {

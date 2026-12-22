@@ -1,0 +1,39 @@
+name: Bug report / Báo lỗi
+description: Something does not work or gives a wrong result / Công cụ chạy sai hoặc không chạy
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Vietnamese, both are fine. / Bạn viết tiếng Anh hay tiếng Việt đều được.
+
+        **Remove real tokens, passwords and personal data first: issues are public.** Report security problems privately, see [SECURITY.md](https://github.com/Lolisuki18/devtools-hub/blob/main/SECURITY.md).
+        **Hãy xóa token, mật khẩu và dữ liệu cá nhân thật trước khi gửi, vì issue là công khai.** Lỗ hổng bảo mật xin báo riêng theo SECURITY.md.
+  - type: input
+    id: tool
+    attributes:
+      label: Tool or page / Công cụ hoặc trang
+      placeholder: /json-formatter
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Input and steps / Dữ liệu nhập và các bước
+      description: The exact input matters most. / Quan trọng nhất là dữ liệu bạn đã nhập.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what you expected / Kết quả thực tế và kết quả mong đợi
+      description: You can drop screenshots here. / Có thể kéo ảnh chụp màn hình vào đây.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and OS / Trình duyệt và hệ điều hành
+      placeholder: Edge 143, Windows 11
+    validations:
+      required: true

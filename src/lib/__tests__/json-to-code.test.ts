@@ -12,6 +12,13 @@ async function convert(json: string, options: Partial<JsonToCodeOptions>) {
   return result.code;
 }
 
+describe("TypeScript camelCase", () => {
+  it("keeps names that are already camelCase, and converts the others the same way", async () => {
+    expect(await convert('{"orderId":1,"imageUrl":"x"}', { targetLanguage: "typescript" })).toMatch(/orderId: +number;\s+imageUrl: +string;/);
+    expect(await convert('{"order_id":1}', { targetLanguage: "typescript" })).toContain("orderId: number;");
+  });
+});
+
 describe("Java", () => {
   it("maps every JSON key with @JsonProperty, without the converter class", async () => {
     const code = await convert(KEYS, { targetLanguage: "java" });

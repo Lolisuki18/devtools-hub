@@ -22,7 +22,7 @@ export function RegexExplanationTab({ items, pattern, flags }: RegexExplanationT
     <div className="space-y-3">
       <div className="border-b border-border/40 pb-2">
         <p className="text-xs text-muted-foreground">
-          Phân tích chi tiết từng token, lượng từ và nhóm của biểu thức{" "}
+          {language === "vi" ? "Phân tích chi tiết từng token, lượng từ và nhóm của biểu thức" : "Every token, quantifier and group of the expression"}{" "}
           <code className="font-mono text-foreground font-semibold">
             /{pattern}/{flags}
           </code>

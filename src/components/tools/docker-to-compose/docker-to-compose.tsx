@@ -325,7 +325,7 @@ export function DockerToCompose({ icon }: DockerToComposeProps) {
               <option value="none">
                 {ui.modernSpecNoVersion}
               </option>
-              <option value="3.8">v3.8 (Phổ biến)</option>
+              <option value="3.8">{language === "vi" ? "v3.8 (Phổ biến)" : "v3.8 (Common)"}</option>
               <option value="3">v3.0</option>
               <option value="2.4">v2.4</option>
             </select>
