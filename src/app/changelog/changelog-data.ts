@@ -104,6 +104,7 @@ export const RELEASES: Release[] = [
       { type: "fix", text: "Cron: danh sách lần chạy tiếp theo không còn bị ép mất trên màn hình thấp; Spring, Open Graph và SQL Explain không còn bị cắt trên điện thoại." },
       { type: "fix", text: "So sánh văn bản: thêm dòng ở cuối không còn làm dòng trước bị báo đã sửa, tùy chọn bỏ qua khoảng trắng áp dụng cả giữa dòng; EF Core nhận lớp viết trên một dòng; cURL nhận -XPUT viết liền; SVG sang React bỏ script và on...; SQL Explain báo lỗi khi nội dung không phải kế hoạch." },
       { type: "improvement", text: "OCR nhắc đối chiếu lại các con số; JSON sang Code nhắc khi camelCase làm tên trường khác JSON; lỗi biểu thức Regex được dịch; bỏ nốt các lời hứa tuyệt đối trong tài liệu." },
+      { type: "fix", text: "Lần ghé đầu tiên: việc tải sẵn để dùng offline không còn chiếm hết đường truyền, nên mở công cụ và dán cURL từ bảng lệnh không còn chờ vài giây." },
     ],
   },
   {

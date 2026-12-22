@@ -94,6 +94,7 @@ export const RELEASES_EN: Record<string, ReleaseEnglish> = {
       "Cron: the list of next runs is no longer squeezed away on short screens; Spring, Open Graph and SQL Explain are no longer cut off on phones.",
       "Text Diff: adding a line at the end no longer marks the previous line as changed, and ignoring whitespace also covers spaces inside a line; EF Core accepts a class written on one line; cURL accepts a glued -XPUT; SVG to React drops script and on... handlers; SQL Explain reports text that is not a plan.",
       "OCR reminds you to check the numbers; JSON to Code says when camelCase makes field names differ from the JSON; Regex errors are translated to Vietnamese; the remaining absolute promises are gone from the docs.",
+      "First visit: preparing the site for offline use no longer takes up the whole connection, so opening a tool or pasting a cURL command in the palette no longer waits for seconds.",
     ],
   },
   "v1.3.0": {

@@ -82,13 +82,15 @@ async function warmAssets(html, alreadyRequested) {
   const assets = await caches.open(STATIC_CACHE);
   const urls = [...new Set((html.match(ASSET_PATTERN) || []).map((m) => `/_next/${m}`))].filter((u) => !alreadyRequested.has(u));
   urls.forEach((u) => alreadyRequested.add(u));
-  await Promise.allSettled(
-    urls.map(async (u) => {
-      if (await assets.match(u)) return;
+  for (const u of urls) {
+    try {
+      if (await assets.match(u)) continue;
       const response = await fetch(u);
       if (response.ok) await assets.put(u, response);
-    })
-  );
+    } catch {
+      // one missing file must not stop the rest
+    }
+  }
 }
 
 // The page asks the worker to warm the cache with every tool route so the whole app works offline.
@@ -98,17 +100,20 @@ self.addEventListener("message", (event) => {
     (async () => {
       const cache = await caches.open(PAGE_CACHE);
       const requested = new Set();
-      await Promise.allSettled(
-        event.data.urls.map(async (u) => {
+      // One request at a time: asking for everything at once starved the page itself, and a first click took seconds.
+      for (const u of event.data.urls) {
+        try {
           let response = await cache.match(u);
           if (!response) {
             response = await fetch(u);
-            if (!response.ok) return;
+            if (!response.ok) continue;
             await cache.put(u, response.clone());
           }
           await warmAssets(await response.text(), requested);
-        })
-      );
+        } catch {
+          // one missing page must not stop the rest
+        }
+      }
     })()
   );
 });
