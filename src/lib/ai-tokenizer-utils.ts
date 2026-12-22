@@ -867,7 +867,8 @@ export function tokenizeText(
     };
   }
 
-  const tokens = enc.encode(text);
+  // No special and no disallowed tokens: "<|endoftext|>" typed by the user is counted as ordinary text instead of throwing.
+  const tokens = enc.encode(text, [], []);
   const tokenCount = tokens.length;
   const charsPerToken = tokenCount > 0 ? Math.round((charCount / tokenCount) * 10) / 10 : 0;
 

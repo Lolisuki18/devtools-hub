@@ -3,7 +3,7 @@ import { defineToolStrings } from "@/lib/i18n/tool-strings";
 export const STRINGS = defineToolStrings(
   {
     footprintComparisonClassicalVsPost: "So sánh Kích thước: Mật mã Cổ điển vs Kháng Lượng tử",
-    theFundamentalLatticeTradeOff: "Sự đánh đổi cơ bản của Mật mã Mạng lưới (Lattice-based PQC): Kháng lượng tử tuyệt đối nhưng kích thước khóa và chữ ký phình to gấp 15x - 50x lần.",
+    theFundamentalLatticeTradeOff: "Sự đánh đổi cơ bản của Mật mã Mạng lưới (Lattice-based PQC): Được thiết kế để kháng lượng tử nhưng kích thước khóa và chữ ký phình to gấp 15x - 50x lần.",
     quantumSafe: "Kháng Lượng tử",
     brokenByShorS: "Bị Shor bẻ gãy (0-bit)",
     tcpMtuPacketFragmentationSimulator: "Mô phỏng Phân mảnh Gói tin TCP (MTU 1500 Bytes Limit)",

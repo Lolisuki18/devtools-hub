@@ -227,11 +227,11 @@ export function SqlExplainVisualizer({
         </>
       }
     >
-      <div className="flex h-full min-h-0 flex-col gap-3">
+      <div className="flex h-full min-h-0 flex-col gap-3 overflow-y-auto lg:overflow-visible">
         {/* Split View Container */}
-        <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-12">
+        <div className="grid shrink-0 grid-cols-1 gap-4 lg:min-h-0 lg:flex-1 lg:shrink lg:grid-cols-12">
           {/* LEFT COLUMN: Input Textarea & Preset Chips (col-span-5) */}
-          <div className="flex h-full min-h-0 flex-col rounded-xl border border-input bg-card/60 shadow-xs overflow-hidden lg:col-span-5">
+          <div className="flex h-[460px] min-h-0 flex-col rounded-xl border border-input bg-card/60 shadow-xs overflow-hidden lg:col-span-5 lg:h-full">
             {/* Header toolbar */}
             <div className="flex shrink-0 items-center justify-between border-b border-border/70 bg-muted/40 px-3.5 py-2">
               <div className="flex items-center gap-2">

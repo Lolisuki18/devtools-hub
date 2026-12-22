@@ -18,6 +18,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/language-provider";
 import { useCopy } from "@/lib/use-copy";
+import { localizeError } from "@/lib/error-i18n";
 import { REGEX_PRESETS, type RegexPreset } from "@/lib/regex-presets";
 import { createHighlightSegments } from "@/lib/regex-utils";
 import { REGEX_TIMEOUT_MS, useRegexRun } from "@/lib/use-regex-run";
@@ -261,7 +262,7 @@ export function RegexTester({ icon }: RegexTesterProps) {
           {!parseResult.isValid && parseResult.error && (
             <div className="flex items-center gap-2 rounded-md bg-destructive/10 px-3 py-1.5 text-xs text-destructive">
               <AlertCircle className="size-3.5 shrink-0" />
-              <span className="font-mono">{parseResult.error}</span>
+              <span className="font-mono">{localizeError(parseResult.error, language)}</span>
             </div>
           )}
         </div>

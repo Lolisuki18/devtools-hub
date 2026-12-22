@@ -153,11 +153,17 @@ export function calculateDiff(
 
   // To support caseSensitive option while preserving original casing,
   // we compute the line diff matching using normalized texts if not case-sensitive.
-  const textForDiffOld = options.caseSensitive ? oldText : oldText.toLowerCase();
-  const textForDiffNew = options.caseSensitive ? newText : newText.toLowerCase();
+  // jsdiff's ignoreWhitespace only trims each line, so runs of spaces inside a line are collapsed here.
+  const forDiff = (text: string) => {
+    const cased = options.caseSensitive ? text : text.toLowerCase();
+    return options.ignoreWhitespace ? cased.replace(/[^\S\n]+/g, " ") : cased;
+  };
+  const textForDiffOld = forDiff(oldText);
+  const textForDiffNew = forDiff(newText);
 
   const rawChanges: Change[] = diffLines(textForDiffOld, textForDiffNew, {
     ignoreWhitespace: options.ignoreWhitespace,
+    ignoreNewlineAtEof: true, // otherwise adding a line after the last one also marks that last line as changed
     stripTrailingCr: true,
   });
 
@@ -572,6 +578,6 @@ DevTools Hub là không gian tập trung gồm các công cụ thiết yếu dà
 - **Regex Tester**: Thử nghiệm biểu thức chính quy kèm giải thích chi tiết.
 - **Text Diff Checker**: So sánh văn bản từng dòng và từng ký tự.
 
-> **Bảo mật tuyệt đối**: Toàn bộ dữ liệu được xử lý cục bộ tại máy khách, không gửi bất kỳ request nào ra ngoài.`,
+> **Riêng tư**: Toàn bộ dữ liệu được xử lý cục bộ tại máy khách, không gửi bất kỳ request nào ra ngoài.`,
   },
 ];

@@ -10,7 +10,7 @@ export const STRINGS = defineToolStrings(
     shorSAlgorithm1994: "Thuật toán Shor (1994)",
     solvesIntegerFactorizationAndDiscrete: "Bẻ gãy hoàn toàn RSA, ECC, Diffie-Hellman trong thời gian đa thức O(log³ N). Nhân thừa số nguyên và logarit rời rạc không còn là rào cản.",
     groverSAlgorithm1996: "Thuật toán Grover (1996)",
-    providesQuadraticSpeedupForBrute: "Tăng tốc tìm kiếm căn bậc 2 O(√N). Giảm độ an toàn của AES-128 xuống 64-bit (không an toàn). AES-256 giảm xuống 128-bit (vẫn an toàn tuyệt đối).",
+    providesQuadraticSpeedupForBrute: "Tăng tốc tìm kiếm căn bậc 2 O(√N). Giảm độ an toàn của AES-128 xuống 64-bit (không an toàn). AES-256 giảm xuống 128-bit (vẫn được coi là an toàn).",
     pqcMigrationRoadmap: "Lộ trình Chuyển dịch Sang Mật mã Kháng Lượng tử (PQC Migration)",
     text2024NistReleasesOfficialFips: "2024: NIST Ban hành Tiêu chuẩn FIPS Chính thức",
     text20262028MandatesForGovernment: "2026 - 2028: Áp dụng Bắt buộc cho Hạ tầng Chính phủ & Ngân hàng",

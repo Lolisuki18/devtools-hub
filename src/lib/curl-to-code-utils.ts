@@ -3,6 +3,8 @@
  * 100% Client-side parser and multi-language generator.
  */
 
+import { formatJson } from "./json-utils";
+
 export type CurlTargetLanguage =
   | "javascript-fetch"
   | "javascript-axios"
@@ -138,6 +140,25 @@ export function tokenizeCurlCommand(command: string): string[] {
   return tokens;
 }
 
+/** Splits short options glued to their value or to each other, as curl allows: -XPUT, -sSkXPOST, -d@file. */
+function splitShortOptions(tokens: string[]): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const glued = tokens[i].match(/^-([fgiksvGLS]*)([XHdFuAb])([\s\S]*)$/);
+    if (!glued) {
+      out.push(tokens[i]);
+      continue;
+    }
+    const [, flags, option, value] = glued;
+    if (flags) out.push(`-${flags}`);
+    out.push(`-${option}`);
+    // The next token is this option's value: copied as is, even when it starts with "-".
+    if (value) out.push(value);
+    else if (i + 1 < tokens.length) out.push(tokens[++i]);
+  }
+  return out;
+}
+
 /**
  * Parses raw cURL command into structured object
  */
@@ -163,7 +184,7 @@ export function parseCurl(command: string, lang: "vi" | "en" = "en"): ParsedCurl
     };
   }
 
-  const tokens = tokenizeCurlCommand(trimmed);
+  const tokens = splitShortOptions(tokenizeCurlCommand(trimmed));
   if (tokens.length === 0 || (!tokens[0].toLowerCase().includes("curl") && !tokens.some((t) => t.startsWith("http")))) {
     const errorVi = "Không nhận diện được lệnh cURL. Lệnh cần bắt đầu bằng 'curl' hoặc chứa URL hợp lệ.";
     const errorEn = "Unrecognized cURL command. Must start with 'curl' or contain a valid URL.";
@@ -476,7 +497,7 @@ export function formatCurlCommand(parsed: ParsedCurl): string {
   if (parsed.body) {
     if (parsed.isJsonBody) {
       try {
-        const pretty = JSON.stringify(parsed.jsonBody, null, 2);
+        const pretty = formatJson(parsed.body);
         parts.push(`--data-raw ${shellQuote(pretty)}`);
       } catch {
         parts.push(`--data-raw ${shellQuote(parsed.body)}`);
@@ -525,8 +546,8 @@ function formFile(value: string): { path: string; name: string } {
 }
 
 /** JSON whose first line continues the current one and whose other lines are indented by `indent` spaces. */
-function indentedJson(value: unknown, indent: number): string {
-  return JSON.stringify(value, null, 2).replace(/\n/g, `\n${" ".repeat(indent)}`);
+function indentedJson(json: string, indent: number): string {
+  return formatJson(json).replace(/\n/g, `\n${" ".repeat(indent)}`);
 }
 
 const NODE_FILE_IMPORT = 'import { openAsBlob } from "node:fs"; // Node.js 20+. In a browser, append fileInput.files[0] instead.';
@@ -575,7 +596,7 @@ export function generateFetchCode(parsed: ParsedCurl): string {
 
   if (hasBody) {
     if (isJsonBody) {
-      lines.push(`    body: JSON.stringify(${indentedJson(parsed.jsonBody, 4)}),`);
+      lines.push(`    body: JSON.stringify(${indentedJson(parsed.body!, 4)}),`);
     } else {
       lines.push(`    body: ${JSON.stringify(body)},`);
     }
@@ -634,7 +655,7 @@ export function generateAxiosCode(parsed: ParsedCurl): string {
 
   if (hasBody) {
     if (isJsonBody) {
-      lines.push(`    data: ${indentedJson(parsed.jsonBody, 4)},`);
+      lines.push(`    data: ${indentedJson(parsed.body!, 4)},`);
     } else {
       lines.push(`    data: ${JSON.stringify(body)},`);
     }
@@ -726,7 +747,7 @@ export function generateCSharpCode(parsed: ParsedCurl): string {
     lines.push("");
     const mediaType = isJsonBody ? "application/json" : contentType || "text/plain";
     if (isJsonBody) {
-      const escapedJson = JSON.stringify(parsed.jsonBody).replace(/"/g, '""');
+      const escapedJson = formatJson(parsed.body!, 0).replace(/"/g, '""');
       lines.push(`            request.Content = new StringContent(@"${escapedJson}", Encoding.UTF8, "${mediaType}");`);
     } else {
       const escapedRaw = (body || "").replace(/"/g, '""');
@@ -806,7 +827,7 @@ export function generateDartDioCode(parsed: ParsedCurl): string {
 
   if (hasBody) {
     if (isJsonBody) {
-      lines.push(`      data: ${indentedJson(parsed.jsonBody, 6).replace(/\$/g, "\\$")},`);
+      lines.push(`      data: ${indentedJson(parsed.body!, 6).replace(/\$/g, "\\$")},`);
     } else {
       lines.push(`      data: '${(body || "").replace(/'/g, "\\'")}',`);
     }
@@ -873,7 +894,7 @@ export function generatePythonRequestsCode(parsed: ParsedCurl): string {
 
   if (hasBody) {
     if (isJsonBody) {
-      lines.push(`payload = ${formatPythonObject(parsed.jsonBody)}`);
+      lines.push(`payload = ${formatPythonObject(parsed.body!)}`);
     } else {
       lines.push(`payload = """${body}"""`);
     }
@@ -918,10 +939,10 @@ export function generatePythonRequestsCode(parsed: ParsedCurl): string {
   return lines.join("\n");
 }
 
-function formatPythonObject(obj: unknown): string {
+function formatPythonObject(json: string): string {
   const python: Record<string, string> = { true: "True", false: "False", null: "None" };
   // Strings are matched first, so "true" inside one is left alone.
-  return JSON.stringify(obj, null, 4).replace(/"(?:\\.|[^"\\])*"|\b(?:true|false|null)\b/g, (token) => python[token] ?? token);
+  return formatJson(json, 4).replace(/"(?:\\.|[^"\\])*"|\b(?:true|false|null)\b/g, (token) => python[token] ?? token);
 }
 
 /**
