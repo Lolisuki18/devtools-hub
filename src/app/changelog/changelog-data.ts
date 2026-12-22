@@ -98,6 +98,12 @@ export const RELEASES: Release[] = [
       { type: "fix", text: "cURL sang Code: hỗ trợ -F/--form (multipart, có tệp đính kèm), -k/--insecure và -L/--location ở cả 5 ngôn ngữ; token trong Headers được che cùng khối AUTH; thụt lề body đồng nhất; khung tóm tắt không còn tràn khỏi thẻ trên màn hình thấp." },
       { type: "fix", text: "JSON sang Code: Java có @JsonProperty cho mọi trường; TypeScript dùng string cho ngày giờ, unknown cho trường chỉ có null và viết T | null; C# sinh string? và dùng string thay cho Uri." },
       { type: "fix", text: "Dịch thêm lỗi cú pháp JSON dạng rút gọn (Unexpected token ...\"...\") sang tiếng Việt; thanh bên ẩn phím tắt khi ngôi sao yêu thích đang hiện." },
+      { type: "fix", text: "Đếm Token AI không còn sập trang khi văn bản chứa ký hiệu đặc biệt như <|endoftext|>; Kiểm tra JSON và các nút định dạng JSON giữ nguyên số lớn (12345678901234567890) thay vì làm tròn." },
+      { type: "fix", text: "JSON sang Schema: mảng đối tượng được đọc hết mọi phần tử, trường chỉ có ở vài phần tử thành tùy chọn, giá trị lẫn null thành nullable, nhiều kiểu thành union." },
+      { type: "fix", text: "Bảng lệnh: kết quả khớp tên công cụ lên đầu, bỏ các kết quả không liên quan, và không mất chữ khi gõ ngay sau khi mở. Phím tắt hiện Ctrl trên Windows/Linux, ⌘ trên macOS." },
+      { type: "fix", text: "Cron: danh sách lần chạy tiếp theo không còn bị ép mất trên màn hình thấp; Spring, Open Graph và SQL Explain không còn bị cắt trên điện thoại." },
+      { type: "fix", text: "So sánh văn bản: thêm dòng ở cuối không còn làm dòng trước bị báo đã sửa, tùy chọn bỏ qua khoảng trắng áp dụng cả giữa dòng; EF Core nhận lớp viết trên một dòng; cURL nhận -XPUT viết liền; SVG sang React bỏ script và on...; SQL Explain báo lỗi khi nội dung không phải kế hoạch." },
+      { type: "improvement", text: "OCR nhắc đối chiếu lại các con số; JSON sang Code nhắc khi camelCase làm tên trường khác JSON; lỗi biểu thức Regex được dịch; bỏ nốt các lời hứa tuyệt đối trong tài liệu." },
     ],
   },
   {

@@ -7,7 +7,7 @@ import { AboutContent } from "./about-content";
 export const metadata: Metadata = pageMetadata({
   title: "Giới thiệu và sứ mệnh",
   description:
-    "Verdbench là nền tảng tiện ích lập trình viên hiện đại, chạy 100% Client-Side trong trình duyệt với cam kết không thu thập dữ liệu và bảo mật tuyệt đối.",
+    "Verdbench là nền tảng tiện ích lập trình viên hiện đại, chạy 100% Client-Side trong trình duyệt với cam kết không thu thập dữ liệu bạn nhập.",
   path: "/about",
 });
 

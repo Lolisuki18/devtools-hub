@@ -88,6 +88,12 @@ export const RELEASES_EN: Record<string, ReleaseEnglish> = {
       "cURL to Code: -F/--form (multipart, with files), -k/--insecure and -L/--location now reach all 5 targets; the token in Headers is masked together with the AUTH block; request bodies are indented consistently; the summary panel no longer spills out of its card on short screens.",
       "JSON to Code: Java gets @JsonProperty on every field; TypeScript uses string for dates, unknown for null-only fields and writes T | null; C# emits string? and uses string instead of Uri.",
       "Shortened JSON syntax errors (Unexpected token ...\"...\") are now translated to Vietnamese; the sidebar hides the shortcut while the favorite star is shown.",
+      "AI Tokenizer no longer crashes the page on special markers such as <|endoftext|>; JSON Formatter and the JSON format buttons keep big numbers (12345678901234567890) instead of rounding them.",
+      "JSON to Schema: every element of an object array is read, a field found in only some elements becomes optional, a value mixed with null becomes nullable, several types become a union.",
+      "Command palette: matches on a tool's name come first, unrelated results are gone, and typing right after opening no longer loses letters. Shortcuts show Ctrl on Windows/Linux and ⌘ on macOS.",
+      "Cron: the list of next runs is no longer squeezed away on short screens; Spring, Open Graph and SQL Explain are no longer cut off on phones.",
+      "Text Diff: adding a line at the end no longer marks the previous line as changed, and ignoring whitespace also covers spaces inside a line; EF Core accepts a class written on one line; cURL accepts a glued -XPUT; SVG to React drops script and on... handlers; SQL Explain reports text that is not a plan.",
+      "OCR reminds you to check the numbers; JSON to Code says when camelCase makes field names differ from the JSON; Regex errors are translated to Vietnamese; the remaining absolute promises are gone from the docs.",
     ],
   },
   "v1.3.0": {

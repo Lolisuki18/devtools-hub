@@ -12,12 +12,14 @@ import {
 import { toolsRegistry } from "@/lib/tools-registry";
 import { ToolExplorer } from "@/components/home/tool-explorer";
 import { useLanguage } from "@/components/language-provider";
+import { useModPrefix } from "@/components/shared/mod-key";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export default function Home() {
   const { dict } = useLanguage();
+  const mod = useModPrefix();
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -131,7 +133,7 @@ export default function Home() {
                     {dict.home.quickStatsPrivacy}
                   </span>
                   <p className="text-[11px] text-muted-foreground">
-                    Zero cookies, zero analytics
+                    No tracking cookies, no analytics
                   </p>
                 </div>
               </div>
@@ -140,10 +142,10 @@ export default function Home() {
                 <Command className="mt-0.5 size-3.5 shrink-0 text-primary" />
                 <div className="flex-1">
                   <span className="font-medium text-foreground">
-                    {dict.home.quickStatsShortcut}
+                    {dict.home.quickStatsShortcut.replaceAll("⌘", mod)}
                   </span>
                   <p className="text-[11px] text-muted-foreground">
-                    {dict.home.quickStatsShortcutHint}
+                    {dict.home.quickStatsShortcutHint.replaceAll("⌘", mod)}
                   </p>
                 </div>
               </div>
