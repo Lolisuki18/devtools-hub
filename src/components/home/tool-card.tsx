@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { ModKey } from "@/components/shared/mod-key";
 import { cn } from "@/lib/utils";
 import type { ToolDefinition } from "@/lib/tools-registry";
 import { useLanguage } from "@/components/language-provider";
@@ -81,7 +82,7 @@ export function ToolCard({ tool }: ToolCardProps) {
           </span>
           {tool.shortcut ? (
             <span className="inline-flex items-center gap-1 rounded border border-border/70 bg-muted/30 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors group-hover:border-emerald-500/30 group-hover:text-foreground">
-              ⌘{tool.shortcut}
+              <ModKey />{tool.shortcut}
             </span>
           ) : (
             <span className="font-mono text-[10px] text-muted-foreground/50">

@@ -2,6 +2,7 @@
 
 import { STRINGS } from "./app-sidebar.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { ModKey } from "@/components/shared/mod-key";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -132,6 +133,8 @@ export function AppSidebar() {
           render={<Link href={tool.href} />}
           className={cn(
             "border-l-2 border-transparent pr-8 transition-colors",
+            // Room for the "Ctrl+1" badge.
+            tool.shortcut && !isFavorite && "md:pr-14 md:group-has-data-[sidebar=menu-action]/menu-item:pr-14",
             isActive && "border-primary bg-gradient-to-r from-primary/10 to-transparent font-medium",
           )}
         >
@@ -160,7 +163,7 @@ export function AppSidebar() {
               isFavorite && "opacity-0",
             )}
           >
-            ⌘{tool.shortcut}
+            <ModKey />{tool.shortcut}
           </SidebarMenuBadge>
         ) : null}
       </SidebarMenuItem>
@@ -194,7 +197,7 @@ export function AppSidebar() {
           <Search className="size-3.5" />
           <span className="flex-1 text-left">{dict.common.searchTools}</span>
           <kbd className="rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px]">
-            ⌘K
+            <ModKey />K
           </kbd>
         </button>
       </SidebarHeader>

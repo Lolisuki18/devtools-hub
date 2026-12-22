@@ -28,7 +28,12 @@ export function useCommandPalette() {
 }
 
 export function CommandPaletteProvider({ children }: { children: React.ReactNode }) {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpenState] = React.useState(false);
+  const [search, setSearch] = React.useState("");
+  const setOpen = React.useCallback((next: boolean) => {
+    if (next) setSearch("");
+    setOpenState(next);
+  }, []);
   const [mounted, setMounted] = React.useState(false);
 
   // Adjusting state during render (not in an effect): the dialog bundle is requested the first time it opens.
@@ -47,6 +52,12 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
     }
 
     function handleKeyDown(event: KeyboardEvent) {
+      // The first open downloads the dialog: keep what is typed until its search box has the focus.
+      if (open && !document.activeElement?.closest("[role=dialog]") && event.key.length === 1 && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        event.preventDefault();
+        setSearch((text) => text + event.key);
+        return;
+      }
       // "/" opens the palette from any page (the home page uses it to focus its own search box instead).
       if (event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey && pathname !== "/") {
         if (!isTyping(event.target as HTMLElement | null) && !document.querySelector("[role=dialog]")) {
@@ -67,7 +78,7 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
 
       if (event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setOpen((value) => !value);
+        setOpen(!open);
         return;
       }
 
@@ -89,12 +100,12 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [router, pathname]);
+  }, [router, pathname, open, setOpen]);
 
   return (
     <CommandPaletteContext.Provider value={{ open, setOpen }}>
       {children}
-      {mounted && <CommandPaletteDialog open={open} onOpenChange={setOpen} />}
+      {mounted && <CommandPaletteDialog open={open} onOpenChange={setOpen} search={search} onSearchChange={setSearch} />}
     </CommandPaletteContext.Provider>
   );
 }

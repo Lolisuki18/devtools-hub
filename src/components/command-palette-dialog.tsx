@@ -21,17 +21,22 @@ import {
   CommandShortcut,
 } from "@/components/ui/command";
 import { toolCategories, toolsRegistry } from "@/lib/tools-registry";
-import { normalizeSearch, toolSearchParts } from "@/lib/tool-search";
+import { searchScore, toolSearchParts } from "@/lib/tool-search";
 import { useLanguage } from "@/components/language-provider";
+import { ModKey } from "@/components/shared/mod-key";
 import { useFavorites, useRecents } from "@/lib/tool-preferences";
 
 /** The cmdk-based palette UI. Loaded on demand by CommandPaletteProvider so cmdk stays out of the initial bundle. */
 export default function CommandPaletteDialog({
   open,
   onOpenChange,
+  search,
+  onSearchChange,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  search: string;
+  onSearchChange: (search: string) => void;
 }) {
   const ui = useToolStrings(STRINGS);
   const router = useRouter();
@@ -39,7 +44,6 @@ export default function CommandPaletteDialog({
   const { setTheme } = useTheme();
   const favorites = useFavorites();
   const recents = useRecents();
-  const [search, setSearch] = React.useState("");
   const suggestions = detectPaste(search).flatMap((s) => {
     const tool = toolsRegistry.find((t) => t.id === s.toolId);
     return tool ? [{ ...s, tool }] : [];
@@ -51,12 +55,12 @@ export default function CommandPaletteDialog({
       <CommandItem
         key={`${prefix}-${tool.id}`}
         value={`${prefix}-${tool.id}`}
-        keywords={[...toolSearchParts(tool.id, title, dict.tools[tool.id].description), normalizeSearch(title), dict.categories[tool.category], tool.href.slice(1)]}
+        keywords={[...toolSearchParts(tool.id, title, dict.tools[tool.id].description), dict.categories[tool.category], tool.href.slice(1)]}
         onSelect={() => navigate(tool.href)}
       >
         <tool.icon />
         <span>{title}</span>
-        {tool.shortcut && <CommandShortcut>⌘{tool.shortcut}</CommandShortcut>}
+        {tool.shortcut && <CommandShortcut><ModKey />{tool.shortcut}</CommandShortcut>}
       </CommandItem>
     );
   }
@@ -74,7 +78,7 @@ export default function CommandPaletteDialog({
   // Words that make an action findable in either language, so "dark" and "toi" both find the dark theme.
   function actionItem(id: string, label: string, keywords: string[], Icon: typeof Sun, run: () => void) {
     return (
-      <CommandItem key={id} value={`action-${id}`} keywords={keywords.map(normalizeSearch)} onSelect={() => { onOpenChange(false); run(); }}>
+      <CommandItem key={id} value={`action-${id}`} keywords={[label, "", ...keywords]} onSelect={() => { onOpenChange(false); run(); }}>
         <Icon />
         <span>{label}</span>
       </CommandItem>
@@ -91,8 +95,8 @@ export default function CommandPaletteDialog({
 
   return (
       <CommandDialog open={open} onOpenChange={onOpenChange}>
-        <Command>
-          <CommandInput placeholder={dict.commandPalette.inputPlaceholder} value={search} onValueChange={setSearch} />
+        <Command filter={(value, query, keywords) => searchScore(query, keywords?.length ? keywords : [value, ""])}>
+          <CommandInput placeholder={dict.commandPalette.inputPlaceholder} value={search} onValueChange={onSearchChange} />
           <CommandList>
             {suggestions.length === 0 && <CommandEmpty>{dict.commandPalette.empty}</CommandEmpty>}
             {suggestions.length > 0 && (

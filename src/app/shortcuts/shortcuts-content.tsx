@@ -8,6 +8,7 @@ import { useToolStrings } from "@/lib/i18n/tool-strings";
 import { RichText } from "@/components/shared/rich-text";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { useLanguage } from "@/components/language-provider";
+import { useModKey, useModPrefix } from "@/components/shared/mod-key";
 import { toolsRegistry, type ToolId } from "@/lib/tools-registry";
 
 interface ShortcutSection {
@@ -27,10 +28,12 @@ function Kbd({ children }: { children: string }) {
 export function ShortcutsContent() {
   const ui = useToolStrings(STRINGS);
   const { dict } = useLanguage();
+  const modKey = useModKey();
+  const mod = useModPrefix();
 
   const label = (id: ToolId) => {
     const tool = toolsRegistry.find((t) => t.id === id);
-    return tool?.shortcut ? ` (⌘${tool.shortcut.toUpperCase()})` : "";
+    return tool?.shortcut ? ` (${mod}${tool.shortcut.toUpperCase()})` : "";
   };
 
   const sections: ShortcutSection[] = [
@@ -38,24 +41,24 @@ export function ShortcutsContent() {
       title: ui.navTitle,
       icon: Keyboard,
       shortcuts: [
-        { keys: ["⌘", "K"], description: ui.navPalette },
+        { keys: [modKey, "K"], description: ui.navPalette },
         { keys: ["/"], description: ui.navSlash },
         { keys: ["?"], description: ui.navHelp },
         { keys: ["Esc"], description: ui.navEsc },
-        { keys: ["⌘", "B"], description: ui.navSidebar },
-        { keys: ["⌘", "Enter"], description: ui.toolRun },
-        { keys: ["⌘", "Shift", "Enter"], description: ui.toolCopy },
+        { keys: [modKey, "B"], description: ui.navSidebar },
+        { keys: [modKey, "Enter"], description: ui.toolRun },
+        { keys: [modKey, "Shift", "Enter"], description: ui.toolCopy },
       ],
     },
     {
       title: `${ui.jsonTitle}${label("json-formatter")}`,
       icon: FileJson,
-      shortcuts: [{ keys: ["⌘", "Enter"], description: ui.jsonFormat }],
+      shortcuts: [{ keys: [modKey, "Enter"], description: ui.jsonFormat }],
     },
     {
       title: `${ui.diffTitle}${label("text-diff-checker")}`,
       icon: FileText,
-      shortcuts: [{ keys: ["⌘", "Enter"], description: ui.diffCompare }],
+      shortcuts: [{ keys: [modKey, "Enter"], description: ui.diffCompare }],
     },
     {
       title: ui.paletteTitle,
@@ -69,7 +72,7 @@ export function ShortcutsContent() {
   ];
 
   const tips = [
-    { icon: CornerDownLeft, text: ui.tip1 },
+    { icon: CornerDownLeft, text: ui.tip1.replaceAll("⌘", mod) },
     { icon: Slash, text: ui.tip2 },
     { icon: ChevronDown, text: ui.tip3 },
     { icon: Sun, text: ui.tip4 },
@@ -109,7 +112,7 @@ export function ShortcutsContent() {
       <section className="space-y-4">
         <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
           <Command className="size-5 text-emerald-700 dark:text-emerald-400" />
-          {ui.quickLaunch}
+          {ui.quickLaunch.replaceAll("⌘", mod)}
         </h2>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {toolsRegistry
@@ -127,7 +130,7 @@ export function ShortcutsContent() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-xs font-medium text-foreground/90">{dict.tools[tool.id].title}</p>
                     <div className="mt-1 flex items-center gap-1">
-                      <Kbd>⌘</Kbd>
+                      <Kbd>{modKey}</Kbd>
                       <Kbd>{(tool.shortcut || "").toUpperCase()}</Kbd>
                     </div>
                   </div>
