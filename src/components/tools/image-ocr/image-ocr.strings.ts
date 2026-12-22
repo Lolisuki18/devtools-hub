@@ -9,7 +9,7 @@ export const STRINGS = defineToolStrings(
     initializingTesseractWasm: "Khởi tạo Tesseract WASM...",
     failedToRecognizeTextPlease: "Không thể nhận dạng văn bản. Vui lòng thử lại với ảnh rõ nét hơn hoặc chọn ngôn ngữ phù hợp.",
     clientSideImageOcrImage: "Trích xuất chữ từ ảnh (Image OCR - Image to Text)",
-    extractAndConvertTextFrom: "Quét và chuyển đổi hình ảnh, ảnh chụp màn hình hoặc tài liệu thành văn bản 100% trên trình duyệt qua WebAssembly Tesseract.js, bảo mật tuyệt đối không gửi ảnh ra ngoài.",
+    extractAndConvertTextFrom: "Quét và chuyển đổi hình ảnh, ảnh chụp màn hình hoặc tài liệu thành văn bản 100% trên trình duyệt qua WebAssembly Tesseract.js, không gửi ảnh ra ngoài.",
     samplePresets: "Ảnh mẫu",
     selectSampleTestImage: "Chọn ảnh mẫu kiểm thử nhanh",
     clearImageResult: "Xóa ảnh & kết quả",

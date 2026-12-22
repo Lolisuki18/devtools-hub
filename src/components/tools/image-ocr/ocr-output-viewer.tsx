@@ -180,6 +180,12 @@ export function OCROutputViewer({
         </div>
       )}
 
+      {!isProcessing && result && /\d/.test(result.text) && (
+        <p className="shrink-0 border-b border-amber-500/30 bg-amber-500/10 px-3.5 py-1.5 text-[11px] text-amber-800 dark:text-amber-300">
+          {ui.checkNumbers}
+        </p>
+      )}
+
       {/* Text Output Body */}
       <div className="relative min-h-0 flex-1 overflow-hidden bg-background/50 flex">
         {isProcessing && !result?.text ? (

@@ -17,7 +17,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ShareButton } from "@/components/share-button";
 import { Textarea } from "@/components/ui/textarea";
-import { safeParseJson,type ParseResult } from "@/lib/json-utils";
+import { safeParseJson,stringifyLossless,type ParseResult } from "@/lib/json-utils";
 import { JsonTree } from "@/components/tools/json-formatter/json-tree";
 import { ToolLayout } from "@/components/layout/tool-layout";
 import { useLanguage } from "@/components/language-provider";
@@ -71,7 +71,7 @@ export function JsonFormatter({ icon }: JsonFormatterProps) {
 
   const formattedOutput = useMemo(() => {
     if (!parseResult?.success) return null;
-    return JSON.stringify(parseResult.data, null, 2);
+    return stringifyLossless(parseResult.data);
   }, [parseResult]);
 
   function handleManualParse() {
@@ -84,7 +84,7 @@ export function JsonFormatter({ icon }: JsonFormatterProps) {
     setParseResult(result);
     setParsedInput(input);
     if (result.success) {
-      const pretty = JSON.stringify(result.data, null, 2);
+      const pretty = stringifyLossless(result.data);
       setInput(pretty);
       setParsedInput(pretty);
     } else {

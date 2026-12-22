@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { ChevronRight, ChevronDown } from "lucide-react";
 
-import { type JsonValue, type JsonArray, type JsonObject } from "@/lib/json-utils";
+import { useLanguage } from "@/components/language-provider";
+import { rawNumber, type JsonValue, type JsonArray, type JsonObject } from "@/lib/json-utils";
 
 interface JsonTreeProps {
   data: JsonValue;
@@ -13,6 +14,7 @@ interface JsonTreeProps {
 }
 
 export function JsonTree({ data, name, isLast = true, level = 0 }: JsonTreeProps) {
+  const { language } = useLanguage();
   // Auto-collapse if nesting is deeper than 3 levels to save DOM rendering
   const [isExpanded, setIsExpanded] = useState(level < 3);
 
@@ -24,15 +26,15 @@ export function JsonTree({ data, name, isLast = true, level = 0 }: JsonTreeProps
 
   const getValueColor = (val: JsonValue) => {
     if (val === null) return "text-muted-foreground";
+    if (typeof val === "number" || rawNumber(val) !== null) return "text-orange-700 dark:text-orange-400";
     if (typeof val === "string") return "text-green-700 dark:text-green-400";
-    if (typeof val === "number") return "text-orange-700 dark:text-orange-400";
     if (typeof val === "boolean") return "text-purple-700 dark:text-purple-400";
     return "text-foreground";
   };
 
   const renderPrimitive = (val: JsonValue) => {
     if (val === null) return "null";
-    if (typeof val === "string") return `"${val}"`;
+    if (typeof val === "string") return rawNumber(val) ?? `"${val}"`;
     return String(val);
   };
 
@@ -74,7 +76,7 @@ export function JsonTree({ data, name, isLast = true, level = 0 }: JsonTreeProps
             onClick={toggle}
             className="px-1 text-muted-foreground hover:text-foreground mx-1 bg-accent/50 hover:bg-accent rounded text-xs cursor-pointer"
           >
-            {items.length} {items.length === 1 ? "item" : "items"}
+            {items.length} {language === "vi" ? "mục" : items.length === 1 ? "item" : "items"}
           </button>
         )}
         {!isExpanded && (

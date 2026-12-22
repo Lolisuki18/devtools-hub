@@ -115,7 +115,7 @@ export function FramerMotionVisualizer({ icon }: FramerMotionVisualizerProps) {
     >
       <div className="grid h-full min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[280px_1fr] lg:overflow-hidden">
         {/* Physics controls */}
-        <div className="flex flex-col gap-5 overflow-y-auto border-b border-border p-4 lg:border-r lg:border-b-0">
+        <div className="flex flex-col gap-5 border-b lg:overflow-y-auto border-border p-4 lg:border-r lg:border-b-0">
           <p className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
             <Sparkles className="size-3.5 text-emerald-700 dark:text-emerald-400" />
             {t.physics}
@@ -153,7 +153,7 @@ export function FramerMotionVisualizer({ icon }: FramerMotionVisualizerProps) {
         </div>
 
         {/* Playground + output */}
-        <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <div className="flex flex-col lg:min-h-0 lg:overflow-hidden">
           {/* Playground */}
           <div className="flex min-h-[180px] flex-1 flex-col items-center justify-center gap-3 bg-muted/30 p-4">
             <span className="text-xs font-medium text-muted-foreground">{t.instruction}</span>
