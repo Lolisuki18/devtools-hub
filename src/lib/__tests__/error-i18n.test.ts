@@ -119,4 +119,10 @@ describe("localizeError for other engines and libraries", () => {
     expect(vi, message).not.toBe(message);
     expect(vi.startsWith("TOML không hợp lệ: ")).toBe(true);
   });
+
+  it("translates V8 errors whose excerpt was cut with ...", () => {
+    const message = `Unexpected token ']', ..."["a", "b",]\n}" is not valid JSON`;
+    expect(localizeError(message, "vi")).toBe(`Ký tự không hợp lệ ']' trong ..."["a", "b",]\n}": đây không phải JSON hợp lệ`);
+    expect(localizeError(`Unexpected token 'x', "xaaaaaaaaaa"... is not valid JSON`, "vi")).toContain("Ký tự không hợp lệ 'x'");
+  });
 });

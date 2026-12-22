@@ -34,6 +34,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
         ["-F, --form", "Multipart Form", "Gửi dữ liệu kèm tệp tin (File Upload)", "FormData() / files={'file': open(...)}"],
         ["-u, --user", "Basic Auth", "Gửi username và password xác thực", 'headers: { "Authorization": "Basic " + btoa(...) }'],
         ["-k, --insecure", "Allow Insecure", "Bỏ qua kiểm tra chứng chỉ SSL/TLS", "rejectUnauthorized: false / verify=False"],
+        ["-L, --location", "Follow Redirects", "Tự động đi theo chuyển hướng (3xx)", 'redirect: "follow" / allow_redirects=True'],
       ],
     },
     faqs: [

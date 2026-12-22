@@ -34,6 +34,7 @@ export const doc: ToolDocEnglish = {
       ["-F, --form", "Multipart Form", "Sends data together with files (file upload)", "FormData() / files={'file': open(...)}"],
       ["-u, --user", "Basic Auth", "Sends a username and password for authentication", 'headers: { "Authorization": "Basic " + btoa(...) }'],
       ["-k, --insecure", "Allow Insecure", "Skips SSL/TLS certificate verification", "rejectUnauthorized: false / verify=False"],
+      ["-L, --location", "Follow Redirects", "Follows 3xx redirects automatically", 'redirect: "follow" / allow_redirects=True'],
     ],
   },
   faqs: [
