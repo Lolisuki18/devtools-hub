@@ -36,6 +36,8 @@ export interface ParsedCurl {
   formData?: Array<{ key: string; value: string; isFile: boolean }>;
   cookies?: Record<string, string>;
   insecure?: boolean;
+  /** -L / --location */
+  followRedirects?: boolean;
 }
 
 export interface CurlCodePreset {
@@ -188,6 +190,7 @@ export function parseCurl(command: string, lang: "vi" | "en" = "en"): ParsedCurl
   const bodyParts: string[] = [];
   const formData: Array<{ key: string; value: string; isFile: boolean }> = [];
   let insecure = false;
+  let followRedirects = false;
   let isGetWithData = false;
 
   for (let i = 0; i < tokens.length; i++) {
@@ -294,14 +297,12 @@ export function parseCurl(command: string, lang: "vi" | "en" = "en"): ParsedCurl
       continue;
     }
 
-    // Flags
-    if (token === "-k" || token === "--insecure") {
-      insecure = true;
-      continue;
-    }
-
-    if (token === "-G" || token === "--get") {
-      isGetWithData = true;
+    // Flags without a value; short ones can be combined (-sSkL)
+    const shortFlags = /^-[fgiksvGLS]+$/.test(token) ? token : "";
+    if (shortFlags || ["--insecure", "--get", "--location", "--location-trusted"].includes(token)) {
+      if (shortFlags.includes("k") || token === "--insecure") insecure = true;
+      if (shortFlags.includes("G") || token === "--get") isGetWithData = true;
+      if (shortFlags.includes("L") || token.startsWith("--location")) followRedirects = true;
       continue;
     }
 
@@ -444,7 +445,12 @@ export function parseCurl(command: string, lang: "vi" | "en" = "en"): ParsedCurl
     formData: formData.length > 0 ? formData : undefined,
     cookies: Object.keys(cookies).length > 0 ? cookies : undefined,
     insecure,
+    followRedirects,
   };
+}
+
+function shellQuote(text: string): string {
+  return `'${text.replace(/'/g, "'\\''")}'`;
 }
 
 /**
@@ -471,12 +477,12 @@ export function formatCurlCommand(parsed: ParsedCurl): string {
     if (parsed.isJsonBody) {
       try {
         const pretty = JSON.stringify(parsed.jsonBody, null, 2);
-        parts.push(`--data-raw '${pretty}'`);
+        parts.push(`--data-raw ${shellQuote(pretty)}`);
       } catch {
-        parts.push(`--data-raw '${parsed.body}'`);
+        parts.push(`--data-raw ${shellQuote(parsed.body)}`);
       }
     } else {
-      parts.push(`--data-raw '${parsed.body}'`);
+      parts.push(`--data-raw ${shellQuote(parsed.body)}`);
     }
   }
 
@@ -491,6 +497,10 @@ export function formatCurlCommand(parsed: ParsedCurl): string {
     parts.push("-k");
   }
 
+  if (parsed.followRedirects) {
+    parts.push("-L");
+  }
+
   return parts.join(" \\\n  ");
 }
 
@@ -498,25 +508,66 @@ export function formatCurlCommand(parsed: ParsedCurl): string {
 /* CODE GENERATORS                                                           */
 /* ========================================================================= */
 
+/** What the request sends: -F fields win over -d, and neither goes out with GET/HEAD. */
+function requestParts(parsed: ParsedCurl) {
+  const sendsBody = parsed.method !== "GET" && parsed.method !== "HEAD";
+  const form = sendsBody ? parsed.formData : undefined;
+  // The client must write the multipart Content-Type itself, because it carries the boundary.
+  const headers = Object.entries(parsed.headers).filter(([k]) => !form || k.toLowerCase() !== "content-type");
+  return { form, headers, hasBody: Boolean(!form && parsed.body && sendsBody) };
+}
+
+/** Path and file name of a "-F name=@path" field. */
+function formFile(value: string): { path: string; name: string } {
+  // shortcut: ";type=" and ";filename=" are dropped, carry them over if someone needs a custom part type.
+  const path = value.split(";")[0];
+  return { path, name: path.split(/[\\/]/).pop() || path };
+}
+
+/** JSON whose first line continues the current one and whose other lines are indented by `indent` spaces. */
+function indentedJson(value: unknown, indent: number): string {
+  return JSON.stringify(value, null, 2).replace(/\n/g, `\n${" ".repeat(indent)}`);
+}
+
+const NODE_FILE_IMPORT = 'import { openAsBlob } from "node:fs"; // Node.js 20+. In a browser, append fileInput.files[0] instead.';
+
+function jsFormLines(form: NonNullable<ParsedCurl["formData"]>): string[] {
+  const lines = ["  const form = new FormData();"];
+  form.forEach((f) => {
+    if (f.isFile) {
+      const { path, name } = formFile(f.value);
+      lines.push(`  form.append(${JSON.stringify(f.key)}, await openAsBlob(${JSON.stringify(path)}), ${JSON.stringify(name)});`);
+    } else {
+      lines.push(`  form.append(${JSON.stringify(f.key)}, ${JSON.stringify(f.value)});`);
+    }
+  });
+  return [...lines, ""];
+}
+
 /**
  * 1. JavaScript / TypeScript Native Fetch
  */
 export function generateFetchCode(parsed: ParsedCurl): string {
-  const { method, url, headers, body, isJsonBody } = parsed;
-  const hasHeaders = Object.keys(headers).length > 0;
-  const hasBody = Boolean(body && method !== "GET" && method !== "HEAD");
+  const { method, url, body, isJsonBody } = parsed;
+  const { form, headers, hasBody } = requestParts(parsed);
+  const hasHeaders = headers.length > 0;
 
   const lines: string[] = [];
   lines.push("// Native Fetch API (Browser & Node.js 18+)");
+  if (parsed.insecure) {
+    lines.push("// curl -k: fetch has no option to skip TLS verification. In Node.js (development only), run with NODE_TLS_REJECT_UNAUTHORIZED=0.");
+  }
+  if (form?.some((f) => f.isFile)) lines.push(NODE_FILE_IMPORT, "");
   lines.push("async function sendRequest() {");
   lines.push(`  const url = "${url}";`);
   lines.push("");
+  if (form) lines.push(...jsFormLines(form));
   lines.push("  const options: RequestInit = {");
   lines.push(`    method: "${method}",`);
 
   if (hasHeaders) {
     lines.push("    headers: {");
-    Object.entries(headers).forEach(([k, v]) => {
+    headers.forEach(([k, v]) => {
       lines.push(`      "${k}": "${v.replace(/"/g, '\\"')}",`);
     });
     lines.push("    },");
@@ -524,11 +575,14 @@ export function generateFetchCode(parsed: ParsedCurl): string {
 
   if (hasBody) {
     if (isJsonBody) {
-      lines.push(`    body: JSON.stringify(${JSON.stringify(parsed.jsonBody, null, 6).trim()}),`);
+      lines.push(`    body: JSON.stringify(${indentedJson(parsed.jsonBody, 4)}),`);
     } else {
       lines.push(`    body: ${JSON.stringify(body)},`);
     }
   }
+
+  if (form) lines.push("    body: form,");
+  if (parsed.followRedirects) lines.push('    redirect: "follow", // curl -L');
 
   lines.push("  };");
   lines.push("");
@@ -555,21 +609,24 @@ export function generateFetchCode(parsed: ParsedCurl): string {
  * 2. JavaScript / TypeScript Axios
  */
 export function generateAxiosCode(parsed: ParsedCurl): string {
-  const { method, url, headers, body, isJsonBody } = parsed;
-  const hasHeaders = Object.keys(headers).length > 0;
-  const hasBody = Boolean(body && method !== "GET" && method !== "HEAD");
+  const { method, url, body, isJsonBody } = parsed;
+  const { form, headers, hasBody } = requestParts(parsed);
+  const hasHeaders = headers.length > 0;
 
   const lines: string[] = [];
   lines.push("import axios, { type AxiosRequestConfig } from 'axios';");
+  if (parsed.insecure) lines.push('import https from "node:https";');
+  if (form?.some((f) => f.isFile)) lines.push(NODE_FILE_IMPORT);
   lines.push("");
   lines.push("async function executeApiCall() {");
+  if (form) lines.push(...jsFormLines(form));
   lines.push("  const config: AxiosRequestConfig = {");
   lines.push(`    method: '${method.toLowerCase()}',`);
   lines.push(`    url: '${url}',`);
 
   if (hasHeaders) {
     lines.push("    headers: {");
-    Object.entries(headers).forEach(([k, v]) => {
+    headers.forEach(([k, v]) => {
       lines.push(`      '${k}': '${v.replace(/'/g, "\\'")}',`);
     });
     lines.push("    },");
@@ -577,11 +634,15 @@ export function generateAxiosCode(parsed: ParsedCurl): string {
 
   if (hasBody) {
     if (isJsonBody) {
-      lines.push(`    data: ${JSON.stringify(parsed.jsonBody, null, 6).trim()},`);
+      lines.push(`    data: ${indentedJson(parsed.jsonBody, 4)},`);
     } else {
       lines.push(`    data: ${JSON.stringify(body)},`);
     }
   }
+
+  if (form) lines.push("    data: form,");
+  if (parsed.followRedirects) lines.push("    maxRedirects: 50, // curl -L (Node.js; browsers always follow)");
+  if (parsed.insecure) lines.push("    httpsAgent: new https.Agent({ rejectUnauthorized: false }), // curl -k (Node.js only, development only)");
 
   lines.push("  };");
   lines.push("");
@@ -608,11 +669,12 @@ export function generateAxiosCode(parsed: ParsedCurl): string {
  * 3. C# (.NET) HttpClient
  */
 export function generateCSharpCode(parsed: ParsedCurl): string {
-  const { method, url, headers, body, isJsonBody, contentType } = parsed;
-  const hasBody = Boolean(body && method !== "GET" && method !== "HEAD");
+  const { method, url, body, isJsonBody, contentType } = parsed;
+  const { form, headers, hasBody } = requestParts(parsed);
 
   const lines: string[] = [];
   lines.push("using System;");
+  if (form?.some((f) => f.isFile)) lines.push("using System.IO;");
   lines.push("using System.Net.Http;");
   lines.push("using System.Text;");
   lines.push("using System.Threading.Tasks;");
@@ -623,16 +685,42 @@ export function generateCSharpCode(parsed: ParsedCurl): string {
   lines.push("    {");
   lines.push("        public static async Task Main(string[] args)");
   lines.push("        {");
-  lines.push("            using var client = new HttpClient();");
+  if (parsed.insecure || parsed.followRedirects) {
+    lines.push("            using var handler = new HttpClientHandler");
+    lines.push("            {");
+    if (parsed.followRedirects) lines.push("                AllowAutoRedirect = true, // curl -L");
+    if (parsed.insecure) {
+      lines.push("                // curl -k: accepts any certificate, development only");
+      lines.push("                ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator,");
+    }
+    lines.push("            };");
+    lines.push("            using var client = new HttpClient(handler);");
+  } else {
+    lines.push("            using var client = new HttpClient();");
+  }
   lines.push("");
   lines.push(`            using var request = new HttpRequestMessage(HttpMethod.${getHttpMethodIdentifier(method)}, "${url}");`);
   lines.push("");
 
   // Headers (excluding Content-Type which belongs on content)
-  Object.entries(headers).forEach(([k, v]) => {
+  headers.forEach(([k, v]) => {
     if (k.toLowerCase() === "content-type") return;
     lines.push(`            request.Headers.TryAddWithoutValidation("${k}", "${v.replace(/"/g, '\\"')}");`);
   });
+
+  if (form) {
+    lines.push("");
+    lines.push("            var form = new MultipartFormDataContent();");
+    form.forEach((f) => {
+      if (f.isFile) {
+        const { path, name } = formFile(f.value);
+        lines.push(`            form.Add(new StreamContent(File.OpenRead(${JSON.stringify(path)})), ${JSON.stringify(f.key)}, ${JSON.stringify(name)});`);
+      } else {
+        lines.push(`            form.Add(new StringContent(${JSON.stringify(f.value)}), ${JSON.stringify(f.key)});`);
+      }
+    });
+    lines.push("            request.Content = form;");
+  }
 
   if (hasBody) {
     lines.push("");
@@ -681,40 +769,62 @@ function getHttpMethodIdentifier(method: string): string {
  * 4. Dart / Flutter (Dio)
  */
 export function generateDartDioCode(parsed: ParsedCurl): string {
-  const { method, url, headers, body, isJsonBody } = parsed;
-  const hasHeaders = Object.keys(headers).length > 0;
-  const hasBody = Boolean(body && method !== "GET" && method !== "HEAD");
+  const { method, url, body, isJsonBody } = parsed;
+  const { form, headers, hasBody } = requestParts(parsed);
+  const hasHeaders = headers.length > 0;
 
   const lines: string[] = [];
   lines.push("// Add dio dependency: flutter pub add dio");
+  if (parsed.insecure) lines.push("import 'dart:io';");
   lines.push("import 'package:dio/dio.dart';");
+  if (parsed.insecure) lines.push("import 'package:dio/io.dart';");
   lines.push("");
   lines.push("Future<void> sendRequest() async {");
   lines.push("  final dio = Dio();");
+  if (parsed.insecure) {
+    lines.push("  // curl -k: accepts any certificate, development only (not available on Flutter web)");
+    lines.push("  dio.httpClientAdapter = IOHttpClientAdapter(");
+    lines.push("    createHttpClient: () => HttpClient()..badCertificateCallback = (cert, host, port) => true,");
+    lines.push("  );");
+  }
   lines.push("");
   lines.push("  try {");
+  if (form) {
+    lines.push("    final form = FormData();");
+    form.forEach((f) => {
+      if (f.isFile) {
+        const { path, name } = formFile(f.value);
+        lines.push(`    form.files.add(MapEntry(${dartString(f.key)}, await MultipartFile.fromFile(${dartString(path)}, filename: ${dartString(name)})));`);
+      } else {
+        lines.push(`    form.fields.add(const MapEntry(${dartString(f.key)}, ${dartString(f.value)}));`);
+      }
+    });
+    lines.push("");
+  }
   lines.push("    final response = await dio.request(");
   lines.push(`      '${url}',`);
 
   if (hasBody) {
     if (isJsonBody) {
-      lines.push(`      data: ${formatDartMap(parsed.jsonBody, 6).trim()},`);
+      lines.push(`      data: ${indentedJson(parsed.jsonBody, 6).replace(/\$/g, "\\$")},`);
     } else {
       lines.push(`      data: '${(body || "").replace(/'/g, "\\'")}',`);
     }
   }
 
+  if (form) lines.push("      data: form,");
   lines.push("      options: Options(");
   lines.push(`        method: '${method}',`);
 
   if (hasHeaders) {
     lines.push("        headers: {");
-    Object.entries(headers).forEach(([k, v]) => {
+    headers.forEach(([k, v]) => {
       lines.push(`          '${k}': '${v.replace(/'/g, "\\'")}',`);
     });
     lines.push("        },");
   }
 
+  if (parsed.followRedirects) lines.push("        followRedirects: true, // curl -L");
   lines.push("      ),");
   lines.push("    );");
   lines.push("");
@@ -732,20 +842,18 @@ export function generateDartDioCode(parsed: ParsedCurl): string {
   return lines.join("\n");
 }
 
-function formatDartMap(obj: unknown, indent = 2): string {
-  return JSON.stringify(obj, null, 2)
-    .split("\n")
-    .map((l) => " ".repeat(indent) + l)
-    .join("\n");
+/** A double-quoted Dart literal; "$" would start an interpolation. */
+function dartString(text: string): string {
+  return JSON.stringify(text).replace(/\$/g, "\\$");
 }
 
 /**
  * 5. Python (Requests)
  */
 export function generatePythonRequestsCode(parsed: ParsedCurl): string {
-  const { method, url, headers, body, isJsonBody } = parsed;
-  const hasHeaders = Object.keys(headers).length > 0;
-  const hasBody = Boolean(body && method !== "GET" && method !== "HEAD");
+  const { method, url, body, isJsonBody } = parsed;
+  const { form, headers, hasBody } = requestParts(parsed);
+  const hasHeaders = headers.length > 0;
 
   const lines: string[] = [];
   lines.push("# pip install requests");
@@ -756,7 +864,7 @@ export function generatePythonRequestsCode(parsed: ParsedCurl): string {
 
   if (hasHeaders) {
     lines.push("headers = {");
-    Object.entries(headers).forEach(([k, v]) => {
+    headers.forEach(([k, v]) => {
       lines.push(`    "${k}": "${v.replace(/"/g, '\\"')}",`);
     });
     lines.push("}");
@@ -772,6 +880,17 @@ export function generatePythonRequestsCode(parsed: ParsedCurl): string {
     lines.push("");
   }
 
+  if (form) {
+    // (None, value) keeps plain fields in the multipart body even when there is no file.
+    lines.push("files = [");
+    form.forEach((f) => {
+      const value = f.isFile ? `open(${JSON.stringify(formFile(f.value).path)}, "rb")` : `(None, ${JSON.stringify(f.value)})`;
+      lines.push(`    (${JSON.stringify(f.key)}, ${value}),`);
+    });
+    lines.push("]");
+    lines.push("");
+  }
+
   lines.push("try:");
   const args: string[] = [`"${method}"`, "url"];
   if (hasHeaders) args.push("headers=headers");
@@ -781,6 +900,13 @@ export function generatePythonRequestsCode(parsed: ParsedCurl): string {
     } else {
       args.push("data=payload");
     }
+  }
+
+  if (form) args.push("files=files");
+  if (parsed.followRedirects) args.push("allow_redirects=True");
+  if (parsed.insecure) {
+    args.push("verify=False");
+    lines.push("    # verify=False is curl -k: accepts any certificate, development only");
   }
 
   lines.push(`    response = requests.request(${args.join(", ")})`);
@@ -793,12 +919,9 @@ export function generatePythonRequestsCode(parsed: ParsedCurl): string {
 }
 
 function formatPythonObject(obj: unknown): string {
-  const jsonStr = JSON.stringify(obj, null, 4);
-  // Convert JS boolean & null to Python True, False, None
-  return jsonStr
-    .replace(/: true/g, ": True")
-    .replace(/: false/g, ": False")
-    .replace(/: null/g, ": None");
+  const python: Record<string, string> = { true: "True", false: "False", null: "None" };
+  // Strings are matched first, so "true" inside one is left alone.
+  return JSON.stringify(obj, null, 4).replace(/"(?:\\.|[^"\\])*"|\b(?:true|false|null)\b/g, (token) => python[token] ?? token);
 }
 
 /**

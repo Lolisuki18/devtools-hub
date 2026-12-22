@@ -271,11 +271,11 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
         </div>
       }
     >
-      <div className="flex h-full min-h-0 flex-1 flex-col gap-3 p-4 overflow-hidden">
+      <div className="flex h-full min-h-0 flex-1 flex-col gap-3 p-4 overflow-y-auto lg:overflow-hidden">
         {/* 2-Column Split Workspace */}
-        <div className="grid h-full min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="grid shrink-0 grid-cols-1 gap-4 lg:h-full lg:min-h-0 lg:flex-1 lg:grid-cols-2">
           {/* LEFT COLUMN: cURL Input Editor & Parsed Preview */}
-          <div className="flex h-full min-h-0 flex-1 flex-col gap-2 rounded-xl border border-input bg-card/50 p-3 shadow-xs">
+          <div className="flex flex-col gap-2 lg:h-full lg:min-h-0 rounded-xl border border-input bg-card/50 p-3 shadow-xs">
             {/* Input Header & Action Buttons */}
             <div className="flex shrink-0 items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2">
@@ -352,14 +352,14 @@ export function CurlToCode({ icon }: CurlToCodeProps) {
 
             {/* Parsed cURL Summary Card */}
             {parsed.isValid && (
-              <div className="shrink-0 max-h-[280px] overflow-auto">
+              <div className="shrink-0 max-h-[280px] overflow-auto lg:min-h-0 lg:shrink">
                 <CurlParsedSummary parsed={parsed} onUpdateUrl={handleUpdateUrl} />
               </div>
             )}
           </div>
 
           {/* RIGHT COLUMN: Output Code Viewer */}
-          <div className="flex h-full min-h-0 flex-1 flex-col gap-2">
+          <div className="flex h-[480px] min-w-0 flex-col gap-2 lg:h-full lg:min-h-0">
             <CurlCodeViewer
               code={generatedCode}
               targetLanguage={targetLang}

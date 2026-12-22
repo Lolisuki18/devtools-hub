@@ -101,6 +101,29 @@ export function makeTypeScriptPropertiesOptional(tsCode: string): string {
     .join("\n");
 }
 
+/** quicktype types a field that is only ever null as `null`, and sorts unions alphabetically (`null | string`). */
+function tidyTypeScriptNulls(code: string): string {
+  let out = code.replace(/(: +)null((?:\[\])*);$/gm, "$1unknown$2; // only null in the sample");
+  const nullFirst = /\bnull \| ((?:[\w$]+(?:<[^<>]*>)?|\{[^{}]*\}|\([^()]*\))(?:\[\])*)/g;
+  for (let previous = ""; previous !== out; ) {
+    previous = out;
+    out = out.replace(nullFirst, "$1 | null");
+  }
+  return out;
+}
+
+/** Turns quicktype's Jackson output into plain annotated classes: no Converter.java, one @JsonProperty per field. */
+function plainJacksonClasses(code: string): string {
+  const all = code.split(/^(?=\/\/ \w+\.java$)/m);
+  const classes = all.filter((file) => !file.startsWith("// Converter.java"));
+  // A union with a date calls Converter.parseDateTimeString, so the converter has to stay then.
+  const files = classes.some((file) => file.includes("Converter.")) ? all : classes;
+  const kept = files.length === 1 ? files[0].replace(/^\/\/ \w+\.java\n+/, "") : files.join("");
+  return kept
+    .replace(/@lombok\.Getter\(onMethod_ = \{(@JsonProperty\(.*\))\}\)\n\s*@lombok\.Setter\(onMethod_ = \{.*\}\)/g, "$1")
+    .trim();
+}
+
 /**
  * Core conversion function wrapping quicktype-core
  */
@@ -132,8 +155,15 @@ export async function convertJsonToCode(
   const typeName = (options.typeName || "Root").trim().replace(/[^a-zA-Z0-9_]/g, "") || "Root";
 
   try {
-    const { quicktype, InputData, jsonInputForTargetLanguage } = await import("quicktype-core");
-    const jsonInput = jsonInputForTargetLanguage(options.targetLanguage);
+    const { quicktype, InputData, jsonInputForTargetLanguage, CSharpTargetLanguage } = await import("quicktype-core");
+    // System.Uri fails on "" or a relative path, which real APIs do return, so URLs stay strings in C#.
+    class CSharpWithStringUrls extends CSharpTargetLanguage {
+      override get stringTypeMapping() {
+        return new Map([...super.stringTypeMapping].filter(([kind]) => kind !== "uri"));
+      }
+    }
+    const lang = options.targetLanguage === "csharp" ? new CSharpWithStringUrls() : options.targetLanguage;
+    const jsonInput = jsonInputForTargetLanguage(lang);
     await jsonInput.addSource({
       name: typeName,
       samples: [trimmed],
@@ -151,7 +181,7 @@ export async function convertJsonToCode(
     } else if (options.targetLanguage === "csharp") {
       rendererOptions["framework"] = "SystemTextJson";
       rendererOptions["features"] = "attributes-only";
-      rendererOptions["csharp-version"] = "6";
+      rendererOptions["csharp-version"] = "8"; // nullable reference types: string?
       rendererOptions["type"] = options.csharp.type;
       rendererOptions["keep-property-name"] = options.csharp.pascalCaseProperties ? "false" : "true";
       if (options.csharp.namespace.trim()) {
@@ -159,7 +189,8 @@ export async function convertJsonToCode(
       }
     } else if (options.targetLanguage === "java") {
       rendererOptions["lombok"] = options.java.useLombok ? "true" : "false";
-      rendererOptions["just-types"] = options.java.justTypes ? "true" : "false";
+      // quicktype drops @JsonProperty together with the converter, so always ask for both and strip the converter below.
+      rendererOptions["just-types"] = "false";
       if (options.java.package.trim()) {
         rendererOptions["package"] = options.java.package.trim();
       }
@@ -170,11 +201,22 @@ export async function convertJsonToCode(
 
     const result = await quicktype({
       inputData,
-      lang: options.targetLanguage,
+      lang,
       rendererOptions,
+      // JSON.parse returns date strings, never Date objects.
+      inferDateTimes: options.targetLanguage !== "typescript",
     });
 
     let code = result.lines.join("\n").trim();
+
+    if (options.targetLanguage === "typescript") {
+      code = tidyTypeScriptNulls(code);
+    } else if (options.targetLanguage === "java" && options.java.justTypes) {
+      code = plainJacksonClasses(code);
+    } else if (options.targetLanguage === "csharp") {
+      // "annotations" allows string? in projects that have not enabled nullable, without adding warnings.
+      code = `#nullable enable annotations\n\n${code.replace(/\bpublic object (?=\w+ \{ get;)/g, "public object? ")}`;
+    }
 
     // Post-process: ensure all fields get ? in TypeScript when allOptional is enabled
     if (options.targetLanguage === "typescript" && options.typescript.allOptional) {

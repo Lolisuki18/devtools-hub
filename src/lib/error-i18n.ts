@@ -18,7 +18,8 @@ const RULES: Rule[] = [
   [/^Empty input$/, () => "Chưa có dữ liệu"],
   [/^Unexpected end of JSON input$/, () => "Dữ liệu JSON kết thúc đột ngột (thiếu dấu đóng hoặc nội dung)"],
   [/^"undefined" is not valid JSON$/, () => '"undefined" không phải JSON hợp lệ'],
-  [/^Unexpected token '(.*)', "(.*)" is not valid JSON$/s, (m) => `Ký tự không hợp lệ '${m[1]}' trong "${m[2]}": đây không phải JSON hợp lệ`],
+  // V8 adds "..." on either side of the excerpt when it had to cut it.
+  [/^Unexpected token '(.*?)', ((?:\.{3})?".*"(?:\.{3})?) is not valid JSON$/s, (m) => `Ký tự không hợp lệ '${m[1]}' trong ${m[2]}: đây không phải JSON hợp lệ`],
   [/^"(.*)" is not valid JSON$/s, (m) => `"${m[1]}" không phải JSON hợp lệ`],
   [/^Unexpected token (.+?) in JSON(?: at position \d+.*)?$/s, (m) => `Ký tự không hợp lệ ${m[1]}`],
   [/^Unexpected (number|string) in JSON/, (m) => `Không được có ${TOKEN_KINDS[m[1]]} ở vị trí này`],

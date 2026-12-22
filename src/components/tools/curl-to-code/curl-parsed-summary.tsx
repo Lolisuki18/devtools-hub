@@ -5,6 +5,7 @@ import {
 ChevronDown,
 ChevronRight,
 Copy,
+CornerDownRight,
 Eye,
 EyeOff,
 Globe,
@@ -15,6 +16,7 @@ Plus,
 ShieldAlert,
 Trash2,
 FileText,
+Paperclip,
 } from "lucide-react";
 import { useCopy } from "@/lib/use-copy";
 import { fmt, useToolStrings } from "@/lib/i18n/tool-strings";
@@ -141,6 +143,9 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
   };
 
   const headersList = Object.entries(parsed.headers);
+  // The same secret is in the auth row and in the headers, so one eye button hides or shows both.
+  const headerValue = (value: string) =>
+    showAuthToken || value !== parsed.auth?.raw ? value : value.replace(/^(\S+ )?.*$/, "$1••••••••••••••••");
   const activeParamsCount = queryParamsList.filter((p) => p.enabled && p.key.trim()).length;
 
   return (
@@ -179,9 +184,9 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
               {activeParamsCount} params
             </span>
           )}
-          {parsed.body && (
+          {(parsed.body || parsed.formData) && (
             <span className="text-[10px] text-emerald-800 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded font-mono">
-              Body
+              {parsed.formData ? "Form" : "Body"}
             </span>
           )}
         </div>
@@ -264,6 +269,14 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
             <div className="flex items-center gap-2 rounded bg-rose-500/10 border border-rose-500/20 px-2 py-1 text-[11px] text-rose-800 dark:text-rose-300">
               <ShieldAlert className="size-3.5 shrink-0" />
               <span>{ui.insecure}</span>
+            </div>
+          )}
+
+          {/* -L flag */}
+          {parsed.followRedirects && (
+            <div className="flex items-center gap-2 rounded bg-sky-500/10 border border-sky-500/20 px-2 py-1 text-[11px] text-sky-800 dark:text-sky-300">
+              <CornerDownRight className="size-3.5 shrink-0" />
+              <span>{ui.redirects}</span>
             </div>
           )}
 
@@ -364,9 +377,28 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
                     className="flex items-center gap-1 rounded bg-background px-2 py-0.5 border border-border/60 max-w-full"
                   >
                     <span className="font-medium text-emerald-700 dark:text-emerald-400">{k}:</span>
-                    <span className="text-foreground truncate max-w-[200px]" title={v}>
-                      {v}
+                    <span className="text-foreground truncate max-w-[200px]" title={headerValue(v)}>
+                      {headerValue(v)}
                     </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Multipart fields (-F) */}
+          {parsed.formData && (
+            <div className="flex flex-col gap-1 pt-1 border-t border-border/40">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-muted-foreground">
+                <Paperclip className="size-3" />
+                <span>Multipart Form-Data ({parsed.formData.length}):</span>
+              </div>
+              <div className="flex flex-wrap gap-1 font-mono text-[11px]">
+                {parsed.formData.map((f, idx) => (
+                  <div key={idx} className="flex items-center gap-1 rounded bg-background px-2 py-0.5 border border-border/60 max-w-full">
+                    <span className="font-medium text-emerald-700 dark:text-emerald-400">{f.key}:</span>
+                    <span className="text-foreground truncate max-w-[200px]" title={f.value}>{f.value}</span>
+                    {f.isFile && <span className="text-muted-foreground">({ui.file})</span>}
                   </div>
                 ))}
               </div>
