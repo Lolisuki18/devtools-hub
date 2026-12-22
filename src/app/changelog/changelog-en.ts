@@ -85,6 +85,9 @@ export const RELEASES_EN: Record<string, ReleaseEnglish> = {
       "OCR: the empty state says the first scan needs a connection to download language data (a few MB) and that your image is never uploaded.",
       "Undo after clearing: when a tool’s content is almost entirely removed (the Clear button, or select-all then delete), an \"Undo\" toast stays for 8 seconds.",
       "Every tool has its own share image (its name and description) when a link is pasted into Telegram, Zalo, Facebook or Slack.",
+      "cURL to Code: -F/--form (multipart, with files), -k/--insecure and -L/--location now reach all 5 targets; the token in Headers is masked together with the AUTH block; request bodies are indented consistently; the summary panel no longer spills out of its card on short screens.",
+      "JSON to Code: Java gets @JsonProperty on every field; TypeScript uses string for dates, unknown for null-only fields and writes T | null; C# emits string? and uses string instead of Uri.",
+      "Shortened JSON syntax errors (Unexpected token ...\"...\") are now translated to Vietnamese; the sidebar hides the shortcut while the favorite star is shown.",
     ],
   },
   "v1.3.0": {

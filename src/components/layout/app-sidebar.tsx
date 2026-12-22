@@ -155,7 +155,8 @@ export function AppSidebar() {
         {tool.shortcut ? (
           <SidebarMenuBadge
             className={cn(
-              "font-mono text-[10px] text-muted-foreground group-hover/menu-item:opacity-0",
+              // Hidden whenever the star is shown (see showOnHover in SidebarMenuAction): hover, focus, and always on phones.
+              "font-mono text-[10px] text-muted-foreground group-hover/menu-item:opacity-0 group-focus-within/menu-item:opacity-0 max-md:hidden",
               isFavorite && "opacity-0",
             )}
           >

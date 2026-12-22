@@ -95,6 +95,9 @@ export const RELEASES: Release[] = [
       { type: "improvement", text: "OCR: màn hình trống cho biết lần quét đầu cần mạng để tải dữ liệu ngôn ngữ (vài MB) và ảnh không bị gửi đi." },
       { type: "feature", text: "Hoàn tác khi xóa: khi nội dung của công cụ bị xóa gần hết (nút Xóa hoặc chọn hết rồi xóa), hiện thông báo \"Hoàn tác\" trong 8 giây." },
       { type: "feature", text: "Mỗi công cụ có ảnh chia sẻ riêng (tên và mô tả công cụ) khi dán link lên Telegram, Zalo, Facebook, Slack." },
+      { type: "fix", text: "cURL sang Code: hỗ trợ -F/--form (multipart, có tệp đính kèm), -k/--insecure và -L/--location ở cả 5 ngôn ngữ; token trong Headers được che cùng khối AUTH; thụt lề body đồng nhất; khung tóm tắt không còn tràn khỏi thẻ trên màn hình thấp." },
+      { type: "fix", text: "JSON sang Code: Java có @JsonProperty cho mọi trường; TypeScript dùng string cho ngày giờ, unknown cho trường chỉ có null và viết T | null; C# sinh string? và dùng string thay cho Uri." },
+      { type: "fix", text: "Dịch thêm lỗi cú pháp JSON dạng rút gọn (Unexpected token ...\"...\") sang tiếng Việt; thanh bên ẩn phím tắt khi ngôi sao yêu thích đang hiện." },
     ],
   },
   {
