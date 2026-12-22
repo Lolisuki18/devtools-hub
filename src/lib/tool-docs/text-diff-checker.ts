@@ -4,7 +4,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
     toolName: "So sánh văn bản & Tìm khác biệt (Text Diff Checker)",
     category: "Nhóm Văn bản (Text)",
     overview:
-      "So sánh hai phiên bản văn bản (Text Diff) là nghiệp vụ cốt lõi trong kiểm soát phiên bản (Version Control - Git), đánh giá mã nguồn (Code Review) và đối soát tài liệu pháp lý. Tiện ích Text Diff Checker của Verdbench được xây dựng dựa trên thuật toán Eugene Myers Diff (thuật toán nền tảng của lệnh 'git diff'), cho phép bạn so sánh hai đoạn văn bản hoặc mã nguồn với độ chính xác tuyệt đối. Hỗ trợ hiển thị dạng phân chia hai cột (Split View) hoặc dạng hợp nhất (Unified View), cùng 3 mức độ chi tiết (so sánh theo dòng, theo từ hoặc theo từng ký tự).",
+      "So sánh hai phiên bản văn bản (Text Diff) là nghiệp vụ cốt lõi trong kiểm soát phiên bản (Version Control - Git), đánh giá mã nguồn (Code Review) và đối soát tài liệu pháp lý. Tiện ích Text Diff Checker của Verdbench được xây dựng dựa trên thuật toán Eugene Myers Diff (thuật toán nền tảng của lệnh 'git diff'), cho phép bạn so sánh hai đoạn văn bản hoặc mã nguồn. Hỗ trợ hiển thị dạng phân chia hai cột (Split View) hoặc dạng hợp nhất (Unified View), cùng 3 mức độ chi tiết (so sánh theo dòng, theo từ hoặc theo từng ký tự).",
     features: [
       {
         title: "Thuật toán Myers Diff chuẩn xác",
@@ -73,7 +73,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         question: "Dữ liệu hai đoạn văn bản của tôi có được lưu trên máy chủ không?",
         answer:
-          "Không. Quá trình tính toán diff được thực thi 100% bằng thư viện JavaScript thuần trong trình duyệt của bạn. Không có bất kỳ dòng chữ nào được gửi lên mạng, đảm bảo an toàn tuyệt đối cho tài liệu nội bộ và mã nguồn thương mại bí mật.",
+          "Không. Quá trình tính toán diff được thực thi 100% bằng thư viện JavaScript thuần trong trình duyệt của bạn. Không có bất kỳ dòng chữ nào được gửi lên mạng.",
       },
     ],
   };

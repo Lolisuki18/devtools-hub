@@ -14,7 +14,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
       {
         title: "Tính mã băm tệp tin 100% Client-Side",
         description:
-          "Kéo thả tệp tin bất kỳ để tính checksum SHA-256/MD5 ngay trên trình duyệt mà không cần tải file lên mạng, đảm bảo an toàn tuyệt đối cho file tài liệu mật.",
+          "Kéo thả tệp tin bất kỳ để tính checksum SHA-256/MD5 ngay trên trình duyệt mà không cần tải file lên mạng.",
       },
       {
         title: "Tạo hàng loạt (Bulk Generation lên tới 500 IDs)",
@@ -53,7 +53,7 @@ export const doc: Omit<ToolDocumentationProps, "toolId"> = {
           "SHA-256 (Web Crypto)",
           "256 bit (64 ký tự hex)",
           "Không áp dụng (Hàm băm)",
-          "Bảo mật mật mã học, kháng va chạm tuyệt đối (NIST).",
+          "Bảo mật mật mã học, chưa có va chạm nào được biết (NIST).",
           "Kiểm tra checksum file, chữ ký số, blockchain hash.",
         ],
         [
