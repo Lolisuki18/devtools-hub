@@ -65,6 +65,17 @@ export function matchesQuery(query: string, parts: string[]): boolean {
   return q.split(/\s+/).every((word) => haystack.includes(word));
 }
 
+/**
+ * Ranks a command palette entry, 0 meaning no match: every word in the label beats every word in the keywords,
+ * which beats a match that needs the description. `parts` is [label, description, ...keywords].
+ */
+export function searchScore(query: string, parts: string[]): number {
+  const [label, description, ...keywords] = parts;
+  if (matchesQuery(query, [label])) return 1;
+  if (matchesQuery(query, [label, ...keywords])) return 0.8;
+  return matchesQuery(query, [label, description, ...keywords]) ? 0.5 : 0;
+}
+
 export function toolSearchParts(id: ToolId, title: string, description: string): string[] {
   return [title, description, id, ...(TOOL_KEYWORDS[id] ?? [])];
 }

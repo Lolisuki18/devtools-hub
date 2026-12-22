@@ -507,6 +507,11 @@ export function parseExplainText(rawText: string): ParsedExplainResult {
     children: LineNode[];
   }
 
+  // Without this, any text at all became a one-node "optimal" plan. COSTS OFF output has no (cost=...), only node names.
+  if (!/\((?:cost|actual)|^\s*->|^\s*(?:Seq Scan|Index|Bitmap|Tid|Hash|Merge|Nested Loop|Sort|Incremental|Limit|Aggregate|GroupAggregate|Group|HashAggregate|Unique|Append|Result|Gather|Materialize|Memoize|CTE|Subquery|Function|Values|WindowAgg|SetOp|LockRows|Insert|Update|Delete|Foreign|Parallel)\b/m.test(rawText)) {
+    throw new Error("No execution plan nodes found in the EXPLAIN text output.");
+  }
+
   const rootLineNodes: LineNode[] = [];
   const stack: LineNode[] = [];
 
@@ -520,7 +525,8 @@ export function parseExplainText(rawText: string): ParsedExplainResult {
       trimmed.startsWith("Planning Time:") ||
       trimmed.startsWith("Execution Time:") ||
       trimmed.startsWith("Trigger ") ||
-      trimmed.startsWith("Settings:")
+      trimmed.startsWith("Settings:") ||
+      /^(?:QUERY PLAN|-{3,}|\(\d+ rows?\))$/.test(trimmed) // psql's header, rule and footer
     ) {
       continue;
     }

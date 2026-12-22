@@ -306,6 +306,8 @@ function nodeToJsx(
 
   const attrParts: string[] = [];
   for (const [name, value] of node.attrs) {
+    // Inline handlers are strings in SVG; React needs functions and throws on them.
+    if (/^on/i.test(name)) continue;
     if (name === "style") {
       attrParts.push(`style={${styleStringToObjectLiteral(value)}}`);
       continue;
@@ -323,6 +325,7 @@ function nodeToJsx(
   }
 
   const childrenJsx = node.children
+    .filter((child) => child.type === "text" || child.tag.toLowerCase() !== "script")
     .map((child) => nodeToJsx(child, options, depth + 1, false, usedTags))
     .join("\n");
 

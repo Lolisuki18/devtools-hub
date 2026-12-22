@@ -100,7 +100,7 @@ export const CRYPTO_COMPARISON_SPECS: CryptoAlgorithmSpec[] = [
     privateKeyBytes: 4032,
     ciphertextOrSigBytes: 3309,
     quantumSecurityStatus: "NIST Level 3 (192-bit Classical / Quantum Safe)",
-    descriptionVi: "Chữ ký số kháng lượng tử FIPS 204. Kích thước chữ ký 3.3 KB, cần nhiều gói tin TCP nhưng bảo mật tuyệt đối.",
+    descriptionVi: "Chữ ký số kháng lượng tử FIPS 204. Kích thước chữ ký 3.3 KB, cần nhiều gói tin TCP.",
     descriptionEn: "NIST FIPS 204 quantum-resistant signature. 3.3 KB signature size requires multiple TCP segments.",
   },
 ];
