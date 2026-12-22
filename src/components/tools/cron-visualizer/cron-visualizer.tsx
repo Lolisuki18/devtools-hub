@@ -229,7 +229,7 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
         </div>
 
         {/* 3. Next executions list */}
-        <div className="flex min-h-0 flex-1 flex-col gap-2 rounded-xl border border-border bg-card/40 p-3">
+        <div className="flex flex-[1_0_auto] flex-col gap-2 rounded-xl border border-border bg-card/40 p-3">
           <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <CalendarClock className="size-4 text-emerald-700 dark:text-emerald-400" />
@@ -256,7 +256,7 @@ export function CronVisualizer({ icon }: CronVisualizerProps) {
             </div>
           </div>
 
-          <div tabIndex={0} className="min-h-0 flex-1 overflow-auto rounded-lg border border-border/60">
+          <div tabIndex={0} className="flex-1 overflow-x-auto rounded-lg border border-border/60">
             {!result.isValid || nextExecutions.length === 0 ? (
               <div className="flex h-full min-h-[120px] items-center justify-center p-6 text-center text-xs text-muted-foreground">
                 {t.waiting}

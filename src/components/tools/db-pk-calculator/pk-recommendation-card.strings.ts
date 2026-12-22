@@ -25,7 +25,7 @@ export const STRINGS = defineToolStrings(
     hardLockNeeded: "Khó (Cần lock/sequence)",
     internalTablesLogsAnalytics: "Bảng nội bộ, logs, analytics, micro-app",
     monotonicMs: "Tuần tự ms",
-    protected74b: "Bảo vệ tuyệt đối",
+    protected74b: "Khó đoán (74 bit)",
     perfectZeroLock: "Hoàn hảo (Zero-lock)",
     defaultStandardForSaasApis: "Chuẩn mực mặc định cho SaaS, API, E-commerce",
     protected: "Bảo vệ tốt",

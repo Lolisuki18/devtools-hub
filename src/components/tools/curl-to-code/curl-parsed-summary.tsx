@@ -24,6 +24,7 @@ import { STRINGS } from "./curl-parsed-summary.strings";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { type ParsedCurl } from "@/lib/curl-to-code-utils";
+import { formatJson } from "@/lib/json-utils";
 import { cn } from "@/lib/utils";
 
 interface QueryParamItem {
@@ -425,8 +426,8 @@ export function CurlParsedSummary({ parsed, onUpdateUrl }: CurlParsedSummaryProp
 
               {showBody && (
                 <pre className="max-h-36 overflow-auto rounded bg-background p-2 font-mono text-[11px] leading-relaxed text-foreground border border-border/60 select-text">
-                  {parsed.isJsonBody
-                    ? JSON.stringify(parsed.jsonBody, null, 2)
+                  {parsed.isJsonBody && parsed.body
+                    ? formatJson(parsed.body)
                     : parsed.body}
                 </pre>
               )}

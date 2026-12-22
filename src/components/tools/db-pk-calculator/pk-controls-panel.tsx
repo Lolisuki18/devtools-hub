@@ -71,9 +71,10 @@ export function PkControlsPanel({
                     variant={rowCount === p.value ? "secondary" : "ghost"}
                     size="sm"
                     onClick={() => setRowCount(p.value)}
+                    title={isVi ? p.labelVi : p.labelEn}
                     className="h-7 px-2 text-xs font-mono"
                   >
-                    {isVi ? p.labelVi.split(" ")[0] : p.labelEn.split(" ")[0]}
+                    {p.labelEn.split(" ")[0]}
                   </Button>
                 ))}
               </div>

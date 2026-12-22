@@ -2,6 +2,7 @@
 
 import { STRINGS } from "./site-header.strings";
 import { useToolStrings } from "@/lib/i18n/tool-strings";
+import { ModKey } from "@/components/shared/mod-key";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, Search } from "lucide-react";
@@ -87,7 +88,7 @@ export function SiteHeader() {
         <Search className="size-3.5" />
         <span className="sr-only sm:not-sr-only">{dict.common.search}</span>
         <kbd className="hidden sm:inline-flex rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px]">
-          ⌘K
+          <ModKey />K
         </kbd>
       </button>
 
